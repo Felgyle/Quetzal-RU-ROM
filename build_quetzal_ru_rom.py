@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""
+Build NATIVE Russian + Full 585-Glyph Pokémon Quetzal Alpha 9v1 GBA ROM (NO Lua overlay!).
+
+Features:
+1. Original /home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip is NEVER modified.
+2. Injects 48 unique Russian 1-byte PCS3 glyphs into ALL 9 native Latin 2bpp ROM fonts
+   (homoglyphs reuse native ROM Latin glyphs -> full 7-letter trainer & 10-letter Pokémon names!).
+3. Packs ALL remaining glyphs from fonts_quetzal_extended.lua (9px) + F1 HP overrides
+   (fonts_quetzal_hp_f1.lua, 7px) as compact 1bpp foreground bitmasks (~6.5 KB total!).
+   Quetzal's exact 3-direction shadow (+1,0),(0,+1),(+1,+1) is generated dynamically on-the-fly
+   in Thumb C (quetzal_ext.c + stubs.s), calling DecompressGlyphTile so ALL game colors work!
+4. Assigns ALL extended glyphs to collision-free 2-byte prefixes:
+     0xF5 0x01..0xFE (254 slots -> glyphId 0x201..0x2FE)
+     0xF6 0x01..0xFE (254 slots -> glyphId 0x301..0x3FE)
+   Zero conflict with native 0xF9 button/arrow icons or 0xFA..0xFF control codes!
+5. Expands the in-game Naming Screen (trainer name, Pokémon nickname, Name Rater, box name)
+   to 21 scrollable 4x8 pages covering 100% of all 585 glyphs (Russian, English, extra Cyrillic,
+   Symbols, Latin Extended, Greek, Roman numerals, Hiragana, Katakana, Hangul)!
+   - SELECT or R / side-button: next page
+   - L: previous page
+   - Top blue bar shows current page number & script name (e.g. "L< 01/21 АБВ >R")
+   - Full 2-byte add/delete/render support respecting .sav byte limits!
+6. Patches core UI, start/region menu, naming screen labels, Mom's dialog, and battle strings.
+"""
+import zipfile, struct, subprocess, os, sys
+
+ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+OUT_DIR  = "/home/felgyle/Рабочий стол/Quetzal-RU-ROM"
+OUT_ROM  = os.path.join(OUT_DIR, "Pokemon_Quetzal_RU.gba")
+LUA_F9   = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_extended.lua"
+LUA_F1   = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_hp_f1.lua"
+
+CODE_BASE = 0x1FF5300
+DATA_BASE = 0x1FF6000
+FREE_END  = 0x2000000
+
+os.makedirs(OUT_DIR, exist_ok=True)
+
+# 1. Load exact verified glyphs from our Lua font tables
+def load_lua_font(path):
+    code = f'''
+local f = dofile("{path}")
+for cp, g in pairs(f.glyphs) do
+  print(cp .. "\\t" .. g.adv .. "\\t" .. g.y0 .. "\\t" .. g.w .. "\\t" .. table.concat(g.fg,",") .. "\\t" .. table.concat(g.sh,","))
+end
+'''
+    out = subprocess.check_output(["lua", "-e", code], text=True)
+    gm = {}
+    for line in out.splitlines():
+        cp, adv, y0, w, fg_s, sh_s = line.split("\t")
+        cp, adv, y0, w = int(cp), int(adv), int(y0), int(w)
+        fg_rows = [int(x) for x in fg_s.split(",")] if fg_s else []
+        sh_rows = [int(x) for x in sh_s.split(",")] if sh_s else []
+        fg, sh = set(), set()
+        for dy, b in enumerate(fg_rows):
+            for x in range(w):
+                if b & (1 << x): fg.add((x, y0 + dy))
+        for dy, b in enumerate(sh_rows):
+            for x in range(w):
+                if b & (1 << x): sh.add((x, y0 + dy))
+        gm[cp] = {"adv": adv, "y0": y0, "w": w, "fg_rows": fg_rows, "fg": fg, "sh": sh}
+    return gm
+
+F9 = load_lua_font(LUA_F9)
+F1 = load_lua_font(LUA_F1)
+print(f"Loaded F9={len(F9)} glyphs, F1={len(F1)} glyphs")
+
+# 2. Single-byte PCS3 mapping (ASCII core + 48 unique Russian + 18 Russian homoglyphs + core icons)
+SLOTS = (
+    list(range(0x5E, 0x68)) +  # 10 slots
+    list(range(0x69, 0x6F)) +  # 6 slots
+    list(range(0x70, 0x77)) +  # 7 slots
+    [0x78] +                   # 1 slot (replaces 0x87 which was non-empty in F1_SMNARROW)
+    list(range(0x88, 0xA0))    # 24 slots
+)
+UNIQUE_UP = list("БГДЁЖЗИЙЛПУФЦЧШЩЪЫЬЭЮЯ")
+UNIQUE_LO = [ch for ch in "абвгдеёжзийклмнопрстуфхцчшщъыьэюя" if ch not in "аеорсух"]
+UNIQUE_CYR = UNIQUE_UP + UNIQUE_LO
+assert len(SLOTS) == 48 and len(UNIQUE_CYR) == 48
+
+CHAR_TO_PCS3 = {
+    " ":0x00, "!":0xAB, "?":0xAC, ".":0xAD, "-":0xAE, "…":0xB0,
+    "“":0xB1, "”":0xB2, "‘":0xB3, "'":0xB4, "’":0xB4,
+    "♂":0xB5, "♀":0xB6, "¥":0xB7, ",":0xB8, "×":0xB9, "/":0xBA,
+    "+":0x2E, "=":0x35, ";":0x36, ":":0xF0, "(":0x5C, ")":0x5D,
+    "%":0x5B, "&":0x2D,
+}
+for i in range(10): CHAR_TO_PCS3[chr(ord("0")+i)] = 0xA1 + i
+for i in range(26):
+    CHAR_TO_PCS3[chr(ord("A")+i)] = 0xBB + i
+    CHAR_TO_PCS3[chr(ord("a")+i)] = 0xD5 + i
+
+HOMO = {
+    "А":"A","В":"B","Е":"E","К":"K","М":"M","Н":"H","О":"O","Р":"P","С":"C","Т":"T","Х":"X",
+    "а":"a","е":"e","о":"o","р":"p","с":"c","у":"y","х":"x",
+}
+for cyr, lat in HOMO.items():
+    CHAR_TO_PCS3[cyr] = CHAR_TO_PCS3[lat]
+
+CYR_SLOT = {}
+for ch, code in zip(UNIQUE_CYR, SLOTS):
+    CHAR_TO_PCS3[ch] = code
+    CYR_SLOT[ch] = code
+
+# 3. Assign ALL remaining glyphs from F9 (not in verified 1-byte CHAR_TO_PCS3) to 0xF5/0xF6!
+#    NOTE: We intentionally encode ASCII punct not in native PCS3 ("#$*@<>[\]^_`{|}~) via 0xF5/0xF6 too!
+ext_cps = sorted(cp for cp in F9 if chr(cp) not in CHAR_TO_PCS3)
+assert len(ext_cps) <= 508, f"Too many extended glyphs: {len(ext_cps)} > 508"
+
+CHAR_TO_U16 = {ch: code for ch, code in CHAR_TO_PCS3.items()}
+EXT_IDX = {}
+for idx, cp in enumerate(ext_cps):
+    if idx < 254:
+        gid = 0x200 | (idx + 1)   # encoded as 0xF5 (idx+1)
+    else:
+        gid = 0x300 | (idx - 254 + 1)  # encoded as 0xF6 (idx-254+1)
+    CHAR_TO_U16[chr(cp)] = gid
+    EXT_IDX[cp] = idx
+
+print(f"Encoding: {len(CHAR_TO_PCS3)} 1-byte chars + {len(ext_cps)} 2-byte extended glyphs (0xF5/0xF6)")
+# Sanity check: EVERY SINGLE glyph in F9 is now encodable!
+missing_f9 = [cp for cp in F9 if chr(cp) not in CHAR_TO_U16]
+assert not missing_f9, f"Unmapped F9 glyphs: {missing_f9}"
+
+def enc_bytes(s, add_end=True):
+    out = bytearray()
+    for ch in s:
+        if ch == "\n": out.append(0xFE); continue
+        if ch == "\f": out.append(0xFB); continue
+        if ch == "\v": out.append(0xFA); continue
+        v = CHAR_TO_U16[ch]
+        if v >= 0x300:
+            out.extend([0xF6, v & 0xFF])
+        elif v >= 0x200:
+            out.extend([0xF5, v & 0xFF])
+        else:
+            out.append(v)
+    if add_end:
+        out.append(0xFF)
+    return bytes(out)
+
+# 4. Pack 1bpp glyph records (f9_offsets + f9_blob + f1_map + f1_blob)
+def encode_1bpp_rec(g):
+    adv = max(2, min(16, g["adv"]))
+    y0  = max(0, min(15, g["y0"]))
+    rows = g["fg_rows"]
+    h   = min(15, len(rows))
+    wide = 1 if any(b > 255 for b in rows[:h]) else 0
+    rec = bytearray([adv, (y0 << 4) | h, wide])
+    for b in rows[:h]:
+        if wide:
+            rec.extend(struct.pack("<H", b & 0xFFFF))
+        else:
+            rec.append(b & 0xFF)
+    return bytes(rec)
+
+f9_offsets = []
+f9_blob = bytearray()
+for cp in ext_cps:
+    f9_offsets.append(len(f9_blob))
+    f9_blob.extend(encode_1bpp_rec(F9[cp]))
+
+f1_map = bytearray()
+f1_blob = bytearray()
+f1_count = 0
+for cp in ext_cps:
+    if cp in F1:
+        f1_map.extend(struct.pack("<HH", EXT_IDX[cp], len(f1_blob)))
+        f1_blob.extend(encode_1bpp_rec(F1[cp]))
+        f1_count += 1
+f1_map.extend(struct.pack("<HH", 0xFFFF, 0))
+
+print(f"1bpp packed: F9={len(f9_blob):,} B ({len(ext_cps)} glyphs) + offsets={len(f9_offsets)*2:,} B, F1={len(f1_blob):,} B ({f1_count} overrides)")
+
+# 5. Build complete multi-page 4x8 keyboard covering 100% of ALL 585 F9 glyphs!
+def chunk32(chars):
+    return [chars[i:i+32] for i in range(0, len(chars), 32)]
+
+raw_pages = []
+def add_page(label, chars):
+    assert len(chars) <= 32, f"Page {label} > 32 chars ({len(chars)})"
+    padded = list(chars) + [" "] * (32 - len(chars))
+    raw_pages.append((label, padded))
+
+# Primary intuitive Russian + English pages first!
+add_page("АБВ", list("АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"))
+add_page("абв", list("абвгдежзийклмнопрстуфхцчшщъыьэюя"))
+add_page("123+Ё", list("Ёё0123456789!?.,♂♀-/:&()…“”‘’+=×"))
+add_page("ABC", list("ABCDEFGHIJKLMNOPQRSTUVWXYZ.,!?'-"))
+add_page("abc", list("abcdefghijklmnopqrstuvwxyz.,!?'-"))
+
+# Categorize remaining F9 characters cleanly (ensuring 100% coverage of every single glyph!)
+placed = set(ch for _, p in raw_pages for ch in p)
+def remaining(pred):
+    return [chr(cp) for cp in sorted(F9) if pred(cp) and chr(cp) not in placed]
+
+# Extra Cyrillic (Ukrainian, Serbian, Macedonian, etc.)
+cyr_extra = remaining(lambda cp: 0x0400 <= cp <= 0x04FF)
+for i, ch in enumerate(chunk32(cyr_extra)):
+    add_page("КИР+" if len(cyr_extra) <= 32 else f"КИР{i+1}", ch)
+    placed.update(ch)
+
+# Remaining ASCII punct + Symbols (skip space ' ' since padding/space is already on every page!)
+ascii_sym = [c for c in remaining(lambda cp: 0x20 <= cp <= 0x7E) if c != " "]
+gen_sym   = remaining(lambda cp: not (0x20 <= cp <= 0x7E or 0x00A0 <= cp <= 0x024F or 0x0370 <= cp <= 0x03FF or 0x0400 <= cp <= 0x04FF or 0x1100 <= cp <= 0x11FF or 0x2160 <= cp <= 0x217F or 0x3040 <= cp <= 0x30FF))
+sym_all = ascii_sym + gen_sym
+placed.add(" ")
+for i, ch in enumerate(chunk32(sym_all)):
+    add_page("СИМ" if len(sym_all) <= 32 else f"СИМ{i+1}", ch)
+    placed.update(ch)
+
+# Latin Extended (accented European letters, ¡¢£¤¥§©®«»°±²³ etc.)
+lat_ext = remaining(lambda cp: 0x00A0 <= cp <= 0x024F)
+for i, ch in enumerate(chunk32(lat_ext)):
+    add_page(f"LAT{i+1}", ch)
+    placed.update(ch)
+
+# Greek (uppercase + lowercase + accents)
+greek = remaining(lambda cp: 0x0370 <= cp <= 0x03FF)
+for i, ch in enumerate(chunk32(greek)):
+    add_page(f"GRK{i+1}", ch)
+    placed.update(ch)
+
+# Roman numerals (Ⅰ–Ⅻ, ⅰ–ⅻ)
+roman = remaining(lambda cp: 0x2160 <= cp <= 0x217F)
+# Hangul Jamo (15)
+hangul = remaining(lambda cp: 0x1100 <= cp <= 0x11FF)
+if roman:
+    add_page("РИМ", roman)
+    placed.update(roman)
+
+# Japanese Hiragana (86)
+hira = remaining(lambda cp: 0x3040 <= cp <= 0x309F)
+for i, ch in enumerate(chunk32(hira)):
+    add_page(f"ひら{i+1}", ch)
+    placed.update(ch)
+
+# Japanese Katakana (90)
+kata = remaining(lambda cp: 0x30A0 <= cp <= 0x30FF)
+for i, ch in enumerate(chunk32(kata)):
+    add_page(f"カタ{i+1}", ch)
+    placed.update(ch)
+
+if hangul:
+    add_page("ᄀᄂᄃ", hangul)
+    placed.update(hangul)
+
+# Catch-all for anything left over (should be empty!)
+leftover = [chr(cp) for cp in sorted(F9) if chr(cp) not in placed]
+if leftover:
+    for i, ch in enumerate(chunk32(leftover)):
+        add_page(f"ETC{i+1}", ch)
+        placed.update(ch)
+
+assert set(chr(cp) for cp in F9).issubset(placed), f"Missing from keyboard: {[hex(cp) for cp in F9 if chr(cp) not in placed]}"
+NUM_PAGES = len(raw_pages)
+print(f"Keyboard: {NUM_PAGES} pages covering ALL {len(F9)}/{len(F9)} F9 glyphs!")
+for idx, (lbl, chs) in enumerate(raw_pages):
+    nonsp = sum(1 for c in chs if c != " ")
+    print(f"  Page {idx+1:2d}/{NUM_PAGES} [{lbl:5s}] ({nonsp:2d} glyphs): {''.join(chs[:16])} | {''.join(chs[16:])}")
+
+# 6. Compile stubs.s + quetzal_ext.c -> raw binary at 0x09FF5300!
+def build_hook_bin():
+    stubs_s = os.path.join(OUT_DIR, "stubs.s")
+    ext_c   = os.path.join(OUT_DIR, "quetzal_ext.c")
+    link_ld = os.path.join(OUT_DIR, "link.ld")
+    o_stubs = "/tmp/q_stubs.o"
+    o_ext   = "/tmp/q_ext.o"
+    elf     = "/tmp/q_hook.elf"
+    binp    = "/tmp/q_hook.bin"
+
+    subprocess.check_call([
+        "clang", "--target=thumbv4t-none-eabi", "-mcpu=arm7tdmi", "-mthumb",
+        "-c", stubs_s, "-o", o_stubs
+    ])
+    subprocess.check_call([
+        "clang", "--target=thumbv4t-none-eabi", "-mcpu=arm7tdmi", "-mthumb",
+        "-Os", "-ffreestanding", "-fno-builtin", "-fno-stack-protector",
+        "-Wall", "-Wextra", "-c", ext_c, "-o", o_ext
+    ])
+    subprocess.check_call([
+        "ld.lld", "-T", link_ld, o_stubs, o_ext, "-o", elf
+    ])
+    subprocess.check_call([
+        "llvm-objcopy", "-O", "binary", elf, binp
+    ])
+    sym_out = subprocess.check_output(["llvm-objdump", "-t", elf], text=True)
+    syms = {}
+    for line in sym_out.splitlines():
+        parts = line.split()
+        if len(parts) >= 6 and parts[0] != "SYMBOL":
+            try:
+                addr = int(parts[0], 16)
+                name = parts[-1]
+                syms[name] = addr
+            except ValueError:
+                pass
+    with open(binp, "rb") as f:
+        code = f.read()
+    print(f"Compiled Thumb hook binary: {len(code):,} bytes (fits in 0x0D00={0x0D00:,} B)")
+    assert len(code) <= 0x0D00, f"Hook code too big ({len(code)} > 0x0D00)"
+    return code, syms
+
+hook_bin, syms = build_hook_bin()
+for req in [
+    "hook_render_fetch", "hook_render_decomp", "hook_width_loop", "hook_width_fd",
+    "hook_ns_col_x", "ext_ns_get_page", "ext_ns_get_col_count", "ext_ns_get_char_at",
+    "ext_ns_add_char", "ext_ns_del_char", "ext_ns_print_buf", "ext_ns_draw_kb_page",
+    "ext_ns_trigger_swap", "ext_ns_select_page_swap", "ext_ns_state2_input", "ext_ns_print_top_bar",
+]:
+    assert req in syms, f"Missing symbol: {req}"
+    print(f"  sym {req:22s} = 0x{syms[req]:08X}")
+
+# 7. Load original ROM into mutable bytearray
+with zipfile.ZipFile(ORIG_ZIP) as z:
+    rom_name = [n for n in z.namelist() if n.lower().endswith(".gba")][0]
+    rom = bytearray(z.read(rom_name))
+print(f"\nLoaded {rom_name}: {len(rom):,} bytes")
+
+# 8. Inject ALL 48 unique Russian 1-byte glyphs into ALL 9 Latin 2bpp ROM fonts!
+def encode_glyph_2bpp(fg, sh):
+    grid = [[3]*16 for _ in range(16)]
+    for (x, y) in sh:
+        if 0 <= x < 16 and 0 <= y < 16: grid[y][x] = 2
+    for (x, y) in fg:
+        if 0 <= x < 16 and 0 <= y < 16: grid[y][x] = 1
+    buf = bytearray(64)
+    for t in range(4):
+        tx, ty = (t & 1) * 8, (t >> 1) * 8
+        for ry in range(8):
+            row = 0
+            for rx in range(8):
+                v = grid[ty + ry][tx + (7 - rx)]
+                row |= (v << (rx * 2))
+            struct.pack_into("<H", buf, t*16 + ry*2, row)
+    return buf
+
+ROM_FONTS = [
+    ("F0_HP",       0x12FD3D0, 0x13053D0, F1),
+    ("F1_SMNARROW", 0x13055D0, 0x130D5D0, F1),
+    ("F2_MID",      0x130D7D0, 0x13157D0, F9),
+    ("F3_NORM_UI",  0x13159D0, 0x131D9D0, F9),
+    ("F4_NORM_DLG", 0x131DBD0, 0x1325BD0, F9),
+    ("F5_NARROW",   0x1325DD0, 0x132DDD0, F9),
+    ("F6_SMALL",    0x132DFD0, 0x1335FD0, F1),
+    ("F7_SHORT",    0x13361D0, 0x133E1D0, F9),
+    ("F8_NARROWER", 0x133E3D0, 0x13463D0, F9),
+]
+for fname, gbase, waddr, fsrc in ROM_FONTS:
+    for ch, code in CYR_SLOT.items():
+        g = fsrc[ord(ch)]
+        adv = max(2, min(8, g["adv"]))
+        off = gbase + code * 64
+        rom[off:off+64] = encode_glyph_2bpp(g["fg"], g["sh"])
+        rom[waddr + code] = adv
+    # Also fix F0_HP '=' (0x35) width which was 0 in original ROM!
+    if fname == "F0_HP" and rom[waddr + 0x35] == 0:
+        rom[waddr + 0x35] = 5
+print(f"Injected 48 unique Russian 1-byte glyphs into ALL 9 ROM font tables!")
+
+# 9. Write compiled Thumb hook code @ 0x1FF5300
+rom[CODE_BASE:CODE_BASE + len(hook_bin)] = hook_bin
+
+# 10. Serialize ExtHeader + 1bpp blobs + kb_pages + kb_names @ 0x1FF6000
+def align4(x): return (x + 3) & ~3
+
+cur = DATA_BASE + 28  # sizeof(ExtHeader) = 28 bytes (2+2 + 6*4)
+
+f9_offsets_off = align4(cur)
+f9_offsets_bytes = struct.pack(f"<{len(f9_offsets)}H", *f9_offsets)
+cur = f9_offsets_off + len(f9_offsets_bytes)
+
+f9_blob_off = align4(cur)
+cur = f9_blob_off + len(f9_blob)
+
+f1_map_off = align4(cur)
+cur = f1_map_off + len(f1_map)
+
+f1_blob_off = align4(cur)
+cur = f1_blob_off + len(f1_blob)
+
+kb_pages_off = align4(cur)
+kb_pages_bytes = bytearray()
+for lbl, chs in raw_pages:
+    for ch in chs:
+        kb_pages_bytes.extend(struct.pack("<H", CHAR_TO_U16[ch]))
+cur = kb_pages_off + len(kb_pages_bytes)
+
+kb_names_off = align4(cur)
+kb_names_bytes = bytearray()
+for idx, (lbl, _) in enumerate(raw_pages):
+    badge = f"L< {idx+1}/{NUM_PAGES} {lbl} >R"
+    # Note: '<' and '>' are in F9! Check exact encoded length <= 27 + 0xFF
+    bs = enc_bytes(badge, add_end=True)
+    if len(bs) > 28:
+        badge = f"L {idx+1}/{NUM_PAGES} {lbl} R"
+        bs = enc_bytes(badge, add_end=True)
+    assert len(bs) <= 28, f"Badge too long ({len(bs)} B): {badge}"
+    kb_names_bytes.extend(bs + b"\xFF" * (28 - len(bs)))
+cur = kb_names_off + len(kb_names_bytes)
+
+assert cur <= FREE_END, f"Overflowed 0x2000000! end=0x{cur:07X}"
+
+# Write header + sections
+hdr = struct.pack(
+    "<HHIIIIII",
+    len(ext_cps), NUM_PAGES,
+    0x08000000 + f9_offsets_off,
+    0x08000000 + f9_blob_off,
+    0x08000000 + f1_map_off,
+    0x08000000 + f1_blob_off,
+    0x08000000 + kb_pages_off,
+    0x08000000 + kb_names_off,
+)
+rom[DATA_BASE:DATA_BASE+28] = hdr
+rom[f9_offsets_off:f9_offsets_off+len(f9_offsets_bytes)] = f9_offsets_bytes
+rom[f9_blob_off:f9_blob_off+len(f9_blob)] = f9_blob
+rom[f1_map_off:f1_map_off+len(f1_map)] = f1_map
+rom[f1_blob_off:f1_blob_off+len(f1_blob)] = f1_blob
+rom[kb_pages_off:kb_pages_off+len(kb_pages_bytes)] = kb_pages_bytes
+rom[kb_names_off:kb_names_off+len(kb_names_bytes)] = kb_names_bytes
+
+print(f"Wrote ExtData @ 0x{DATA_BASE:07X}..0x{cur:07X} ({cur - DATA_BASE:,} bytes)")
+
+# 11. Install clean Thumb trampoline hooks (ldr r3, [pc, #0]; bx r3; .word target|1)
+def write_jump_hook(rom_off, target_addr, total_bytes, label):
+    assert (rom_off & 3) == 0, f"{label} @ 0x{rom_off:06X} not 4-byte aligned!"
+    assert total_bytes >= 8 and (total_bytes & 1) == 0
+    patch = struct.pack("<HHI", 0x4B00, 0x4718, target_addr | 1)
+    patch += struct.pack("<H", 0x46C0) * ((total_bytes - 8) // 2)
+    rom[rom_off:rom_off + total_bytes] = patch
+    print(f"  [HOOK] {label:20s} @ 0x{rom_off:06X} -> 0x{target_addr|1:08X} ({total_bytes}B)")
+
+print("\nInstalling hooks:")
+# Text rendering & width measurement (handles 0xF5/0xF6 everywhere including 0xFD placeholders!)
+write_jump_hook(0x005A4C, syms["hook_render_fetch"],   12, "RenderText_fetch")
+write_jump_hook(0x005D48, syms["hook_render_decomp"],  10, "RenderText_decomp")
+write_jump_hook(0x00617C, syms["hook_width_loop"],      8, "GetStrWidth_loop")
+write_jump_hook(0x006204, syms["hook_width_fd"],       10, "GetStrWidth_FD")
+
+# Naming Screen multi-page + 2-byte character support (trainer, Pokémon, Name Rater, box!)
+write_jump_hook(0x158894, syms["ext_ns_get_page"],     18, "NS_GetCurPage")
+write_jump_hook(0x1588B4, syms["ext_ns_get_page"],     18, "NS_GetPageOrder")
+write_jump_hook(0x1589D8, syms["ext_ns_state2_input"],     16, "NS_State2_Input")
+write_jump_hook(0x1593F0, syms["hook_ns_col_x"],           20, "NS_SetCursorColX")
+write_jump_hook(0x159468, syms["ext_ns_trigger_swap"],     12, "NS_TriggerSwap")
+write_jump_hook(0x1595B0, syms["ext_ns_get_col_count"],    12, "NS_GetColCount")
+write_jump_hook(0x159C34, syms["ext_ns_select_page_swap"], 16, "NS_SelectSwap")
+write_jump_hook(0x15A07C, syms["ext_ns_get_char_at"],      12, "NS_GetCharAt")
+write_jump_hook(0x15A148, syms["ext_ns_del_char"],         12, "NS_DelTextChar")
+write_jump_hook(0x15A1A4, syms["ext_ns_add_char"],         12, "NS_AddTextChar")
+write_jump_hook(0x15A374, syms["ext_ns_print_buf"],        12, "NS_PrintBuf")
+write_jump_hook(0x15A448, syms["ext_ns_draw_kb_page"],     12, "NS_DrawKbPage")
+write_jump_hook(0x15A554, syms["ext_ns_print_top_bar"],    12, "NS_PrintTopBar")
+
+# NOP old (currentPage + 1) % 3 in HandlePageSwap (0x158CFE..0x158D17 = 26 bytes)
+rom[0x158CFE:0x158D18] = struct.pack("<H", 0x46C0) * 13
+print("  [PATCH] NS_PageSwap_mod     @ 0x158CFE (26B NOPs; ext_ns_handle_input/trigger_swap own page)")
+
+# Always use clean blue tilemap[0] in SwapPage (0x15A508: ldrb r0, [r0] -> movs r0, #0)
+assert rom[0x15A508:0x15A50A] == b"\x00\x78", f"Unexpected bytes at 0x15A508: {rom[0x15A508:0x15A50A].hex()}"
+rom[0x15A508:0x15A50A] = b"\x00\x20"
+print("  [PATCH] NS_SwapPage_bg      @ 0x15A508 (movs r0, #0 -> always clean blue tilemap)")
+
+# 12. Patch core UI, start/region menu, naming screen labels, Mom's dialog, and battle strings
+free_ptr = 0x1FF5190
+def alloc_small(bs):
+    global free_ptr
+    if free_ptr & 3: free_ptr = (free_ptr + 3) & ~3
+    assert free_ptr + len(bs) <= CODE_BASE, "Small string pool overflow!"
+    addr = free_ptr
+    rom[addr:addr+len(bs)] = bs
+    free_ptr += len(bs)
+    return addr
+
+def repoint_all(old_rom_off, new_rom_off):
+    old_ptr = struct.pack("<I", 0x08000000 + old_rom_off)
+    new_ptr = struct.pack("<I", 0x08000000 + new_rom_off)
+    cnt, pos = 0, 0
+    while True:
+        idx = rom.find(old_ptr, pos)
+        if idx == -1: break
+        rom[idx:idx+4] = new_ptr
+        cnt += 1
+        pos = idx + 4
+    return cnt
+
+def patch_str(addr, ru_text, label):
+    end = rom.find(b"\xFF", addr)
+    orig_len = (end - addr) + 1
+    bs = enc_bytes(ru_text, add_end=True)
+    if len(bs) <= orig_len:
+        rom[addr:addr+len(bs)] = bs
+        for i in range(addr+len(bs), end+1): rom[i] = 0xFF
+        print(f"  [IN-PLACE] {label:22s} @ 0x{addr:07X} ({len(bs)}/{orig_len} B)")
+    else:
+        new_addr = alloc_small(bs)
+        refs = repoint_all(addr, new_addr)
+        print(f"  [REPOINT]  {label:22s} 0x{addr:07X} -> 0x{new_addr:07X} ({len(bs)} B, {refs} refs)")
+
+print("\nPatching core UI, naming screen, Mom's dialog, and battle strings:")
+patch_str(0x1281E6B, "НОВАЯ ИГРА", "NEW GAME")
+patch_str(0x1281E74, "ДАЛЕЕ", "CONTINUE")
+patch_str(0x1281E7D, "ОПЦИИ", "OPTION")
+patch_str(0x19AA4C8, "ВЫБЕРИ РЕГИОН", "CHOOSE REGION")
+end_bar = rom.find(b"\xFF", 0x19AA4D6) + 1
+bar_bs = bytes([0xF8, 0x00]) + enc_bytes("  ВЫБОР   ", False) + bytes([0xF8, 0x01]) + enc_bytes(" НАЗАД", True)
+assert len(bar_bs) <= end_bar - 0x19AA4D6
+rom[0x19AA4D6:0x19AA4D6+len(bar_bs)] = bar_bs
+for j in range(0x19AA4D6+len(bar_bs), end_bar): rom[j] = 0xFF
+print(f"  [RAW-INPLACE] REGION CONFIRM/BACK @ 0x19AA4D6 ({len(bar_bs)}/{end_bar-0x19AA4D6} B)")
+
+patch_str(0x1288F8A, "ТВОЁ ИМЯ?", "YOUR NAME?")
+patch_str(0x1288F95, "ИМЯ БОКСА?", "BOX NAME?")
+patch_str(0x12875C4, "АБВГ", "UPPER")
+patch_str(0x12875CA, "абвг", "lower")
+patch_str(0x12875D0, "123+Ё", "OTHERS")
+
+patch_str(0x043DCA0, "МАМА: …Верно.\nВсе мальчики уходят из дома.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (boy)")
+patch_str(0x043DD10, "МАМА: …Верно.\nВсе девочки мечтают о пути.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (girl)")
+
+patch_str(0x12202D3, "БОЙ", "FIGHT")
+patch_str(0x121F72F, "СУМКА", "BAG")
+patch_str(0x122282C, "ПОБЕГ", "RUN")
+patch_str(0x125F8EB, "Убежали успешно!", "Got away safely!")
+patch_str(0x125E096, "Не убежать!", "Can't escape! (1)")
+patch_str(0x125FA3F, "Не убежать!", "Can't escape! (2)")
+patch_str(0x125F840, "Крит. удар!", "A critical hit!")
+patch_str(0x125F8D1, "Суперэффективно!", "It's super effective!")
+
+# 13. Save ROM & report exact free space usage
+with open(OUT_ROM, "wb") as f:
+    f.write(rom)
+
+used_total = (free_ptr - 0x1FF5190) + len(hook_bin) + (cur - DATA_BASE)
+total_free = FREE_END - 0x1FF5190
+print(f"\nDONE! Saved: {OUT_ROM} ({len(rom):,} bytes)")
+print(f"Trailing 0xFF usage: {used_total:,} / {total_free:,} B ({used_total*100.0/total_free:.1f}%) — {FREE_END - cur:,} B STILL FREE after ExtData!")
+print(f"  Small strings : {free_ptr - 0x1FF5190:,} B @ 0x1FF5190..0x{free_ptr:07X}")
+print(f"  Thumb C hooks : {len(hook_bin):,} B @ 0x{CODE_BASE:07X}..0x{CODE_BASE+len(hook_bin):07X}")
+print(f"  1bpp + KB data: {cur - DATA_BASE:,} B @ 0x{DATA_BASE:07X}..0x{cur:07X}")

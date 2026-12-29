@@ -1,0 +1,8 @@
+*.gba
+*.sav
+.superpowers/
+__pycache__/
+.pytest_cache/
+*.o
+*.elf
+*.bin
