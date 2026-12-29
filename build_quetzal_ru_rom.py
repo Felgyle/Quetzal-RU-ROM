@@ -342,12 +342,46 @@ print(f"Injected 48 unique Russian 1-byte glyphs into ALL 9 ROM font tables!")
 # 9. Write compiled Thumb hook code @ 0x1FF5300
 rom[CODE_BASE:CODE_BASE + len(hook_bin)] = hook_bin
 
-# 10. Build DTE dictionary for compressible dialog strings & serialize ExtHeader + data @ DATA_BASE
+# 10. Load all translated shard JSONs (if present), build shared DTE dictionary across entire Russian prose corpus!
+import glob as _glob
+from tools.patch_ui_graphics import patch_ui_graphics
+
+ORIG_ROM_COPY = bytes(rom)
+
 MOM_DIALOGS = [
     (0x043DCA0, "МАМА: …Верно.\nВсе мальчики уходят из дома.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (boy)"),
     (0x043DD10, "МАМА: …Верно.\nВсе девочки мечтают о пути.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (girl)"),
 ]
+
+RU_SHARD_FILES = [
+    ("ui_battle", os.path.join(OUT_DIR, "translations", "strings_ui_battle_ru.json"), os.path.join(OUT_DIR, "translations", "extracted", "strings_ui_battle.json")),
+    ("descriptions", os.path.join(OUT_DIR, "translations", "strings_descriptions_ru.json"), os.path.join(OUT_DIR, "translations", "extracted", "strings_descriptions.json")),
+    ("pokedex", os.path.join(OUT_DIR, "translations", "strings_pokedex_ru.json"), os.path.join(OUT_DIR, "translations", "extracted", "strings_pokedex.json")),
+]
+for _sp in sorted(_glob.glob(os.path.join(OUT_DIR, "translations", "strings_scripts_*_ru.json"))):
+    _ep = os.path.join(OUT_DIR, "translations", "extracted", os.path.basename(_sp).replace("_ru.json", ".json"))
+    if os.path.exists(_ep):
+        RU_SHARD_FILES.append((os.path.basename(_sp).replace(".json", ""), _sp, _ep))
+
+LOADED_SHARDS = []
 dte_corpus = [enc_bytes(txt, add_end=True) for _, txt, _ in MOM_DIALOGS]
+for _label, _rp, _ep in RU_SHARD_FILES:
+    if os.path.exists(_rp) and os.path.exists(_ep):
+        _ru_list = json.load(open(_rp, encoding="utf-8"))
+        _ext_map = {e["addr"]: e for e in json.load(open(_ep, encoding="utf-8"))}
+        _encoded = []
+        for _e in _ru_list:
+            try:
+                _bs = encode_pcs3_with_ctrl(_e["ru"], add_end=True)
+            except ValueError as _exc:
+                raise RuntimeError(f"Encode error in {_label} @ {_e['addr']}: {_exc} ({_e['ru']!r})")
+            _ext = _ext_map[_e["addr"]]
+            _encoded.append((int(_e["addr"], 16), int(_e["orig_len"]), _ext["refs"], _bs))
+            if len(_bs) >= 4:
+                dte_corpus.append(_bs)
+        LOADED_SHARDS.append((_label, _encoded))
+        print(f"Loaded shard {_label:24s}: {len(_encoded):5d} strings")
+
 dte_table: DteTable = build_dictionary(dte_corpus)
 dte_raw = serialize_dte_table(dte_table)
 
@@ -498,7 +532,7 @@ def repoint_all(old_rom_off, new_rom_off):
     return cnt
 
 def patch_str(addr, ru_text, label, use_dte=False):
-    end = rom.find(b"\xFF", addr)
+    end = ORIG_ROM_COPY.find(b"\xFF", addr)
     orig_len = (end - addr) + 1
     bs = enc_bytes(ru_text, add_end=True)
     if use_dte and dte_table.entries:
@@ -513,11 +547,180 @@ def patch_str(addr, ru_text, label, use_dte=False):
         print(f"  [REPOINT]  {label:22s} 0x{addr:07X} -> 0x{new_addr:07X} ({len(bs)} B, {refs} refs)")
 
 print("\nPatching core UI, naming screen, Mom's dialog, and battle strings:")
+
+# 12b-first: Apply all 11 localized core tables from translations/tables_ru.json BEFORE 12a shards
+# (uncompressed 1-byte Russian PCS3, full .sav compatibility, small ~2.4 KB overflow pool first!)
+TABLES_RU_PATH = os.path.join(OUT_DIR, "translations", "tables_ru.json")
+assert os.path.exists(TABLES_RU_PATH), f"Missing required {TABLES_RU_PATH}"
+with open(TABLES_RU_PATH, encoding="utf-8") as f:
+    tables_ru = json.load(f)
+
+FIXED_TABLE_NAMES = (
+    "gSpeciesNames",
+    "gMoveNames",
+    "gAbilityNames",
+    "gItems",
+    "gTypeNames",
+    "gTrainerClassNames",
+    "gTrainers",
+)
+PTR_TABLE_NAMES = (
+    "gNatureNames",
+    "gRegionMapEntries",
+    "gRegionMapEntriesJohto",
+    "gRegionMapSpecialAreas",
+)
+
+print("\nPatching core fixed-stride & pointer tables (translations/tables_ru.json):")
+for tbl_name in FIXED_TABLE_NAMES:
+    entries = tables_ru[tbl_name]["entries"]
+    for e in entries:
+        addr = int(e["addr"], 16)
+        max_len = int(e["max_len"])
+        bs = encode_pcs3_1byte(e["ru"], add_end=True)
+        assert len(bs) <= max_len, f"{tbl_name}[{e['index']}] overflow: {len(bs)} > {max_len} ({e['ru']!r})"
+        rom[addr:addr + len(bs)] = bs
+        if len(bs) < max_len:
+            rom[addr + len(bs):addr + max_len] = b"\x00" * (max_len - len(bs))
+    print(f"  [FIXED]    {tbl_name:24s}: {len(entries):4d} entries patched in-place")
+
+ptr_written = {}
+for tbl_name in PTR_TABLE_NAMES:
+    entries = tables_ru[tbl_name]["entries"]
+    inplace_cnt = 0
+    repoint_cnt = 0
+    for e in entries:
+        old_addr = int(e["addr"], 16)
+        ptr_addr = int(e["ptr_addr"], 16)
+        orig_len = int(e["orig_len"])
+        bs = encode_pcs3_with_ctrl(e["ru"], add_end=True)
+        if old_addr in ptr_written:
+            target, prev_bs = ptr_written[old_addr]
+            assert prev_bs == bs, f"Conflicting translations for shared addr 0x{old_addr:07X}"
+            struct.pack_into("<I", rom, ptr_addr, 0x08000000 + target)
+            continue
+        if len(bs) <= orig_len:
+            rom[old_addr:old_addr + len(bs)] = bs
+            if len(bs) < orig_len:
+                rom[old_addr + len(bs):old_addr + orig_len] = b"\xFF" * (orig_len - len(bs))
+            ptr_written[old_addr] = (old_addr, bs)
+            inplace_cnt += 1
+        else:
+            new_addr = alloc_overflow(bs)
+            struct.pack_into("<I", rom, ptr_addr, 0x08000000 + new_addr)
+            ptr_written[old_addr] = (new_addr, bs)
+            repoint_cnt += 1
+    print(f"  [PTR-TBL]  {tbl_name:24s}: {len(entries):4d} entries ({inplace_cnt} in-place, {repoint_cnt} repointed)")
+
+HARDCODED_OVERRIDE_ADDRS = {
+    0x1281E6B, 0x1281E74, 0x1281E7D, 0x19AA4C8, 0x19AA4D6,
+    0x1288F8A, 0x1288F95, 0x12875C4, 0x12875CA, 0x12875D0,
+    0x043DCA0, 0x043DD10,
+    0x12202D3, 0x121F72F, 0x122282C,
+    0x125F840, 0x125F8D1,
+}
+
+# 12a. Apply all loaded DTE-compressed Russian string shards using TWO-PASS packing:
+#      Pass 1: Write every string that fits in-place; collect verified-unreferenced slack gaps
+#              freed by DTE compression (leaving >= 1 byte 0xFF terminator safety margin).
+#      Pass 2: Deduplicate & pack ALL overflowed strings into trailing overflow_ptr first,
+#              then into verified-unreferenced in-place slack gaps!
+if LOADED_SHARDS:
+    print("\nPatching DTE-compressed translated string shards (2-pass with verified slack pool):")
+    # Collect all 4-byte aligned ROM pointer values (0x08xxxxxx..0x09xxxxxx) to guarantee zero interior hits
+    import array as _array
+    _words = _array.array("I")
+    _words.frombytes(ORIG_ROM_COPY[:len(ORIG_ROM_COPY) & ~3])
+    _all_ptrs = {w - 0x08000000 for w in _words if 0x08000000 <= w < 0x0A000000}
+
+    slack_blocks = []   # list of [start, end] writable slack ranges (no ROM pointers inside!)
+    overflow_queue = [] # list of (_label, _addr, _orig_len, _refs, _comp)
+    shard_totals = {}
+
+    for _label, _items in LOADED_SHARDS:
+        _ip = 0
+        _raw_b = _cmp_b = 0
+        for _addr, _orig_len, _refs, _bs in _items:
+            if _addr in HARDCODED_OVERRIDE_ADDRS:
+                continue
+            _comp = compress_pcs3(_bs, dte_table) if dte_table.entries else _bs
+            _raw_b += len(_bs)
+            _cmp_b += len(_comp)
+            if len(_comp) <= _orig_len:
+                rom[_addr:_addr + len(_comp)] = _comp
+                _rem = _orig_len - len(_comp)
+                if _rem > 0:
+                    rom[_addr + len(_comp):_addr + _orig_len] = b"\xFF" * _rem
+                # Only reclaim slack >= 6 bytes with zero ROM pointers anywhere in [_addr+len(_comp), _addr+_orig_len)
+                if _rem >= 6:
+                    _s0 = _addr + len(_comp)
+                    _s1 = _addr + _orig_len
+                    # Also ensure no interior byte hits _all_ptrs (skip first byte after 0xFF just in case)
+                    if not any(p in _all_ptrs for p in range(_s0, _s1)):
+                        slack_blocks.append([_s0, _s1])
+                _ip += 1
+            else:
+                overflow_queue.append((_label, _addr, _orig_len, _refs, _comp))
+        shard_totals[_label] = [_ip, 0, 0, _raw_b, _cmp_b]
+
+    # Sort slack blocks largest-first for tight packing
+    slack_blocks.sort(key=lambda b: -(b[1] - b[0]))
+    total_slack = sum(b[1] - b[0] for b in slack_blocks)
+    print(f"  [SLACK]    Verified {len(slack_blocks):,} unreferenced in-place slack gaps = {total_slack:,} B available")
+
+    def alloc_slack_or_overflow(bs):
+        # Try exact/first-fit in trailing overflow_ptr first (leaves big clean blocks), then slack gaps
+        if (overflow_ptr + 3 + len(bs)) <= FREE_END:
+            return alloc_overflow(bs)
+        for blk in slack_blocks:
+            if blk[1] - blk[0] >= len(bs):
+                addr = blk[0]
+                rom[addr:addr + len(bs)] = bs
+                blk[0] += len(bs)
+                return addr
+        return None
+
+    # Sort overflow queue longest-first + deduplicate identical compressed payloads
+    overflow_queue.sort(key=lambda item: -len(item[4]))
+    comp_dedup = {}
+    _dedup_hits = 0
+    _slack_used = 0
+    _ovf_before = overflow_ptr
+    for _label, _addr, _orig_len, _refs, _comp in overflow_queue:
+        _old_ptr = struct.pack("<I", 0x08000000 + _addr)
+        _valid_refs = [r for r in _refs if ORIG_ROM_COPY[r:r + 4] == _old_ptr]
+        if not _valid_refs:
+            shard_totals[_label][2] += 1
+            continue
+        if _comp in comp_dedup:
+            _new_addr = comp_dedup[_comp]
+            _dedup_hits += 1
+        else:
+            _before_ovf = overflow_ptr
+            _new_addr = alloc_slack_or_overflow(_comp)
+            if _new_addr is None:
+                shard_totals[_label][2] += 1
+                continue
+            if overflow_ptr == _before_ovf:
+                _slack_used += len(_comp)
+            comp_dedup[_comp] = _new_addr
+        _new_ptr = struct.pack("<I", 0x08000000 + _new_addr)
+        for r in _valid_refs:
+            rom[r:r + 4] = _new_ptr
+        shard_totals[_label][1] += 1
+
+    _tot_ip = _tot_rp = _tot_sk = _tot_raw = _tot_cmp = 0
+    for _label, (_ip, _rp, _sk, _raw_b, _cmp_b) in shard_totals.items():
+        _tot_ip += _ip; _tot_rp += _rp; _tot_sk += _sk; _tot_raw += _raw_b; _tot_cmp += _cmp_b
+        _pct = (1.0 - _cmp_b / max(1, _raw_b)) * 100.0
+        print(f"  [SHARD]    {_label:24s}: {_ip:5d} in-place, {_rp:4d} repointed, {_sk:3d} overflow ({_raw_b:,}->{_cmp_b:,} B, -{_pct:.1f}%)")
+    print(f"  [TOTAL]    in-place={_tot_ip}, repointed={_tot_rp} (dedup={_dedup_hits}, slack={_slack_used:,} B, trail={overflow_ptr - _ovf_before:,} B), overflow={_tot_sk}, DTE={_tot_raw:,}->{_tot_cmp:,} B")
+
 patch_str(0x1281E6B, "НОВАЯ ИГРА", "NEW GAME")
 patch_str(0x1281E74, "ДАЛЕЕ", "CONTINUE")
 patch_str(0x1281E7D, "ОПЦИИ", "OPTION")
 patch_str(0x19AA4C8, "ВЫБЕРИ РЕГИОН", "CHOOSE REGION")
-end_bar = rom.find(b"\xFF", 0x19AA4D6) + 1
+end_bar = ORIG_ROM_COPY.find(b"\xFF", 0x19AA4D6) + 1
 bar_bs = bytes([0xF8, 0x00]) + enc_bytes("  ВЫБОР   ", False) + bytes([0xF8, 0x01]) + enc_bytes(" НАЗАД", True)
 assert len(bar_bs) <= end_bar - 0x19AA4D6
 rom[0x19AA4D6:0x19AA4D6+len(bar_bs)] = bar_bs
@@ -536,74 +739,19 @@ for addr, txt, label in MOM_DIALOGS:
 patch_str(0x12202D3, "БОЙ", "FIGHT")
 patch_str(0x121F72F, "СУМКА", "BAG")
 patch_str(0x122282C, "ПОБЕГ", "RUN")
-patch_str(0x125F8EB, "Убежали успешно!", "Got away safely!")
-patch_str(0x125E096, "Не убежать!", "Can't escape! (1)")
-patch_str(0x125FA3F, "Не убежать!", "Can't escape! (2)")
 patch_str(0x125F840, "Крит. удар!", "A critical hit!")
 patch_str(0x125F8D1, "Суперэффективно!", "It's super effective!")
 
-# 12b. Apply all 11 localized core tables from translations/tables_ru.json (uncompressed 1-byte Russian PCS3)
-TABLES_RU_PATH = os.path.join(OUT_DIR, "translations", "tables_ru.json")
-if os.path.exists(TABLES_RU_PATH):
-    with open(TABLES_RU_PATH, encoding="utf-8") as f:
-        tables_ru = json.load(f)
+# 12c. Patch Naming Screen button graphics (СТЕР/КН. B, ОК/СТАРТ▶, ВЫБОР▶)
+gfx_report = patch_ui_graphics(rom, ORIG_ROM_COPY)
+print("\nPatched UI tile graphics:")
+for _gname, (_goff, _glen) in gfx_report.items():
+    print(f"  [GFX]      {_gname:24s} @ 0x{_goff:07X} ({_glen} B)")
 
-    FIXED_TABLE_NAMES = (
-        "gSpeciesNames",
-        "gMoveNames",
-        "gAbilityNames",
-        "gItems",
-        "gTypeNames",
-        "gTrainerClassNames",
-        "gTrainers",
-    )
-    PTR_TABLE_NAMES = (
-        "gNatureNames",
-        "gRegionMapEntries",
-        "gRegionMapEntriesJohto",
-        "gRegionMapSpecialAreas",
-    )
-
-    print("\nPatching core fixed-stride & pointer tables (translations/tables_ru.json):")
-    for tbl_name in FIXED_TABLE_NAMES:
-        entries = tables_ru[tbl_name]["entries"]
-        for e in entries:
-            addr = int(e["addr"], 16)
-            max_len = int(e["max_len"])
-            bs = encode_pcs3_1byte(e["ru"], add_end=True)
-            assert len(bs) <= max_len, f"{tbl_name}[{e['index']}] overflow: {len(bs)} > {max_len} ({e['ru']!r})"
-            rom[addr:addr + len(bs)] = bs
-            if len(bs) < max_len:
-                rom[addr + len(bs):addr + max_len] = b"\x00" * (max_len - len(bs))
-        print(f"  [FIXED]    {tbl_name:24s}: {len(entries):4d} entries patched in-place")
-
-    ptr_written = {}
-    for tbl_name in PTR_TABLE_NAMES:
-        entries = tables_ru[tbl_name]["entries"]
-        inplace_cnt = 0
-        repoint_cnt = 0
-        for e in entries:
-            old_addr = int(e["addr"], 16)
-            ptr_addr = int(e["ptr_addr"], 16)
-            orig_len = int(e["orig_len"])
-            bs = encode_pcs3_with_ctrl(e["ru"], add_end=True)
-            if old_addr in ptr_written:
-                target, prev_bs = ptr_written[old_addr]
-                assert prev_bs == bs, f"Conflicting translations for shared addr 0x{old_addr:07X}"
-                struct.pack_into("<I", rom, ptr_addr, 0x08000000 + target)
-                continue
-            if len(bs) <= orig_len:
-                rom[old_addr:old_addr + len(bs)] = bs
-                if len(bs) < orig_len:
-                    rom[old_addr + len(bs):old_addr + orig_len] = b"\xFF" * (orig_len - len(bs))
-                ptr_written[old_addr] = (old_addr, bs)
-                inplace_cnt += 1
-            else:
-                new_addr = alloc_overflow(bs)
-                struct.pack_into("<I", rom, ptr_addr, 0x08000000 + new_addr)
-                ptr_written[old_addr] = (new_addr, bs)
-                repoint_cnt += 1
-        print(f"  [PTR-TBL]  {tbl_name:24s}: {len(entries):4d} entries ({inplace_cnt} in-place, {repoint_cnt} repointed)")
+# 12d. Update GBA ROM header complement checksum @ 0xBD
+_chk = (-(sum(rom[0xA0:0xBD]) + 0x19)) & 0xFF
+rom[0xBD] = _chk
+print(f"  [CHECKSUM] GBA header 0xBD = 0x{_chk:02X}")
 
 # 13. Save ROM & report exact free space usage
 with open(OUT_ROM, "wb") as f:

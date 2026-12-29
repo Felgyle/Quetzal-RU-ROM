@@ -216,9 +216,9 @@ def measure_line_px(raw_bytes: bytes, f4_widths: Sequence[int]) -> int:
                 break
             sub = raw_bytes[i + 1]
             alen = FC_ARG_LENGTHS.get(sub, 0)
-            if sub in (0x11, 0x12) and i + 2 < n:
+            if sub == 0x11 and i + 2 < n:
                 cur_px += raw_bytes[i + 2]
-            elif sub == 0x13 and i + 2 < n:
+            elif sub in (0x12, 0x13) and i + 2 < n:
                 cur_px = max(cur_px, raw_bytes[i + 2])
             i += 2 + alen
             continue
