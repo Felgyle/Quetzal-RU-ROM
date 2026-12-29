@@ -227,6 +227,22 @@ class TestRomExtraction(unittest.TestCase):
         self.assertGreaterEqual(len(rm["entries"]), 200)
         self.assertTrue(any("LITTLEROOT" in e["text"].upper() for e in rm["entries"]))
 
+        # gRegionMapEntriesJohto & gRegionMapSpecialAreas
+        self.assertIn("gRegionMapEntriesJohto", self.tables)
+        rm_j = self.tables["gRegionMapEntriesJohto"]
+        self.assertEqual(int(rm_j["addr"], 16), 0x1234D70)
+        self.assertEqual(rm_j["stride"], 8)
+        self.assertGreaterEqual(len(rm_j["entries"]), 58)
+        rm_j_texts = {e["text"] for e in rm_j["entries"]}
+        self.assertIn("NEW BARK TOWN", rm_j_texts)
+        self.assertIn("GOLDENROD CITY", rm_j_texts)
+
+        self.assertIn("gRegionMapSpecialAreas", self.tables)
+        rm_sp = self.tables["gRegionMapSpecialAreas"]
+        rm_sp_texts = {e["text"] for e in rm_sp["entries"]}
+        for expected_area in ("POKéMON LEAGUE", "POKéMON CENTER", "FERRY", "SECRET BASE", "HIDEOUT"):
+            self.assertIn(expected_area, rm_sp_texts)
+
         # gTrainerClassNames & gTrainers
         tc = self.tables["gTrainerClassNames"]
         self.assertEqual(tc["stride"], 13)
@@ -280,10 +296,11 @@ class TestRomExtraction(unittest.TestCase):
 
         # Regression: blank tile graphic 0x1212307 and broken ligatures must NOT be extracted
         self.assertNotIn(0x1212307, self.by_addr)
+        self.assertNotIn(0x1190EEC, self.by_addr)
         self.assertNotIn(0x1115840, self.by_addr)
         self.assertNotIn(0x0542F98, self.by_addr)
         for s in self.all_strings:
-            self.assertNotIn(" " * 40, s["text"], f"Blank-tile false positive at {s['addr']}")
+            self.assertNotIn(" " * 64, s["text"], f"Blank-tile false positive at {s['addr']}")
 
         # Every non-null gItems description pointer must appear in descriptions category
         for item in self.tables["gItems"]["entries"]:
@@ -291,6 +308,91 @@ class TestRomExtraction(unittest.TestCase):
                 da = int(item["desc_addr"], 16)
                 self.assertIn(da, self.by_addr, f"Missing item desc {item['desc_addr']} for {item['text']}")
                 self.assertEqual(self.by_addr[da]["category"], "descriptions")
+
+    def test_elongated_exclamations_and_mossdeep_notice_extracted(self) -> None:
+        # Finding 1: 20 real English NPC/story/trainerbattle dialogs with >= 6 repeated letters
+        elongated_addrs = [
+            0x02D892A, 0x02E2FB1, 0x0307E9D, 0x0307F42, 0x0319596,
+            0x0328E27, 0x033F4C6, 0x03757AD, 0x03861EB, 0x03A62DC,
+            0x03BA0F1, 0x03D619C, 0x03DC3B0, 0x03DC414, 0x03DC496,
+            0x042BC2F, 0x042E0EB, 0x043292B, 0x0453E75, 0x0457E39,
+        ]
+        for addr in elongated_addrs:
+            self.assertIn(addr, self.by_addr, f"Missing elongated-exclamation dialog 0x{addr:07X}")
+            self.assertEqual(self.by_addr[addr]["category"], "scripts")
+
+        # Mossdeep Space Center Team Magma notice (42 spaces right-aligning TEAM MAGMA)
+        self.assertIn(0x030AB26, self.by_addr)
+        notice = self.by_addr[0x030AB26]
+        self.assertEqual(notice["category"], "scripts")
+        self.assertIn(0x030A0CC, notice["refs"])
+        self.assertIn("TEAM MAGMA", notice["text"])
+
+    def test_johto_and_special_area_noneng_siblings_excluded(self) -> None:
+        # Finding 2: Spanish/Portuguese sibling map/area names must NOT leak into strings_*.json
+        ui_texts = {s["text"] for s in self.shards["strings_ui_battle.json"]}
+        for forbidden in ("LIGA POKéMON", "CENTRO POKéMON", "BALSA", "BASE SECRETA", "GUARIDA", "ESCONDERIJO"):
+            self.assertNotIn(forbidden, ui_texts, f"Non-English special area leaked: {forbidden!r}")
+
+        # Verify every slot 1..3 string address from Johto table 0x1234D70 is excluded from strings_*.json
+        for entry in self.tables["gRegionMapEntriesJohto"]["entries"]:
+            nt = int(entry["name_table_addr"], 16)
+            for lang_slot in range(4):
+                p = struct.unpack_from("<I", self.rom, nt + lang_slot * 4)[0] - 0x08000000
+                self.assertNotIn(
+                    p,
+                    self.by_addr,
+                    f"Johto map string 0x{p:07X} (slot {lang_slot}) leaked into strings_*.json",
+                )
+
+    def test_decoration_desc_not_swallowed_by_symbol_table(self) -> None:
+        # Finding 3: 0x123826C ('A small desk built\nfor one.') must not be dropped for 0x1238238..0x123826A
+        for bad in (0x1238238, 0x123823A, 0x123825E, 0x1238264):
+            self.assertNotIn(bad, self.by_addr)
+        self.assertIn(0x123826C, self.by_addr)
+        desk = self.by_addr[0x123826C]
+        self.assertEqual(desk["text"], "A small desk built\\nfor one.")
+        self.assertIn(0x1239744, desk["refs"])
+        self.assertIn(0x1239764, desk["refs"])
+        # Ensure ellipsis-prefixed dialogs ('… … … … … …') were NOT rejected
+        self.assertIn(0x02C0AAF, self.by_addr)
+        self.assertIn(0x03C99D2, self.by_addr)
+
+    def test_script_bytecode_and_bad_ligature_false_positives_rejected(self) -> None:
+        # Finding 4: non-text script opcodes and stray 0x51/0x52/0x55..0x59 bytes must be rejected
+        false_positives = [
+            0x031F275, 0x02DD6C6, 0x03271CC, 0x03DAE43,
+            0x03E1CBF, 0x0410A5F, 0x0422746,
+            0x030FA42, 0x031060E, 0x04020CF, 0x04041F6,
+            0x0412A06, 0x0412AFE, 0x0412D76, 0x0412F16, 0x04130A6,
+            0x11CF848, 0x11CF868,
+        ]
+        for addr in false_positives:
+            self.assertNotIn(addr, self.by_addr, f"False positive 0x{addr:07X} should be rejected")
+
+        # Verify no extracted string contains 0x51/0x52 or standalone 0x55..0x59 outside POKéBLOCK
+        for s in self.all_strings:
+            raw = bytes.fromhex(s["raw_hex"])
+            i = 0
+            end = len(raw) - 1
+            while i < end:
+                b = raw[i]
+                if b == 0xFC:
+                    i += 2 + FC_ARG_LENGTHS.get(raw[i + 1], 0)
+                    continue
+                if b in (0xFD, 0xF8, 0xF9, 0xF7):
+                    i += 2
+                    continue
+                self.assertNotIn(b, (0x51, 0x52), f"Unexpected 0x{b:02X} in {s['addr']}")
+                if b in (0x55, 0x56, 0x57, 0x58, 0x59):
+                    off = b - 0x55
+                    st = i - off
+                    self.assertEqual(
+                        raw[st : st + 5],
+                        b"\x55\x56\x57\x58\x59",
+                        f"Standalone 0x{b:02X} outside POKéBLOCK in {s['addr']}",
+                    )
+                i += 1
 
     def test_string_schema_rom_integrity_and_refs(self) -> None:
         required_keys = {"addr", "orig_len", "refs", "raw_hex", "text", "ctrl_sig", "category", "max_line_px"}
@@ -363,13 +465,14 @@ class TestRomExtraction(unittest.TestCase):
                 seen_nt.add(a)
                 spans.append((a, a + e["orig_len"], f"table:gNatureNames:0x{a:07X}"))
 
-        # gRegionMapEntries unique string spans
+        # gRegionMapEntries, gRegionMapEntriesJohto, gRegionMapSpecialAreas unique string spans
         seen_rm = set()
-        for e in self.tables["gRegionMapEntries"]["entries"]:
-            a = int(e["addr"], 16)
-            if a not in seen_rm:
-                seen_rm.add(a)
-                spans.append((a, a + e["orig_len"], f"table:gRegionMapEntries:0x{a:07X}"))
+        for tname in ("gRegionMapEntries", "gRegionMapEntriesJohto", "gRegionMapSpecialAreas"):
+            for e in self.tables[tname]["entries"]:
+                a = int(e["addr"], 16)
+                if a not in seen_rm:
+                    seen_rm.add(a)
+                    spans.append((a, a + e["orig_len"], f"table:{tname}:0x{a:07X}"))
 
         spans.sort(key=lambda x: (x[0], x[1]))
         for idx in range(len(spans) - 1):

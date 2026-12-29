@@ -90,14 +90,17 @@ for _i in range(26):
     PCS3_TO_CHAR[0xD5 + _i] = chr(ord("a") + _i)
 
 # Strict printable English/UI byte set for pointer/script string validation
+# (Excludes 0x51 '¿' and 0x52 '¡' which never occur in English strings and cause script/data false positives.)
 ENGLISH_PRINTABLE_BYTES: frozenset[int] = frozenset(
     {
         0x00, 0x1B, 0x2A, 0x2D, 0x2E, 0x34, 0x35, 0x36,
-        0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59,
+        0x50, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59,
         0x5B, 0x5C, 0x5D, 0x79, 0x7A, 0x7B, 0x7C, 0x85, 0x86, 0xEF, 0xF0,
     }
     | set(range(0xA1, 0xEF))
 )
+DIGIT_BYTES: frozenset[int] = frozenset(range(0xA1, 0xAB))
+NON_STANDALONE_PUNCT_BYTES: frozenset[int] = frozenset({0x2D, 0x35, 0x36, 0x5B, 0x5C, 0x5D})
 UPPER_BYTES: frozenset[int] = frozenset(range(0xBB, 0xD5))
 LOWER_BYTES: frozenset[int] = frozenset(range(0xD5, 0xEF))
 ALPHA_BYTES: frozenset[int] = UPPER_BYTES | LOWER_BYTES
@@ -560,6 +563,76 @@ def _extract_tables(rom: bytes) -> tuple[dict[str, Any], list[tuple[int, int]], 
         "entries": rm_entries,
     }
 
+    # 7b. gRegionMapEntriesJohto (@ 0x1234D70, stride 8, 213 slots, 58 populated entries)
+    rm_j_base = 0x1234D70
+    rm_j_entries = []
+    for idx in range(len(rm_entries)):
+        ea = rm_j_base + idx * rm_stride
+        name_tbl = _read_ptr(rom, ea + 4)
+        if name_tbl is None:
+            continue
+        eng_ptr_addr = name_tbl
+        eng_addr = _read_ptr(rom, eng_ptr_addr)
+        if eng_addr is None:
+            continue
+        raw = _verify_fixed_entry(rom, eng_addr, 40, allow_controls=True)
+        for lang_slot in range(4):
+            la = _read_ptr(rom, name_tbl + lang_slot * 4)
+            if la is not None:
+                ff = rom.find(b"\xff", la, la + 64)
+                if ff != -1:
+                    excluded.append((la, ff + 1))
+        rm_j_entries.append({
+            "index": idx,
+            "entry_addr": _fmt_addr(ea),
+            "name_table_addr": _fmt_addr(name_tbl),
+            "ptr_addr": _fmt_addr(eng_ptr_addr),
+            "addr": _fmt_addr(eng_addr),
+            "orig_len": len(raw),
+            "max_len": len(raw),
+            "raw_hex": raw.hex(),
+            "text": decode_pcs3(raw),
+            "ctrl_sig": [list(t) for t in extract_ctrl_sig(raw)],
+        })
+    tables["gRegionMapEntriesJohto"] = {
+        "addr": _fmt_addr(rm_j_base),
+        "stride": rm_stride,
+        "slot_count": len(rm_entries),
+        "count": len(rm_j_entries),
+        "entries": rm_j_entries,
+    }
+
+    # 7c. gRegionMapSpecialAreas (5 four-language pointer arrays in 0x12358F8..0x12359C8)
+    special_area_tables = (0x1235934, 0x1235944, 0x1235960, 0x123598C, 0x12359B8)
+    rm_sp_entries = []
+    for idx, name_tbl in enumerate(special_area_tables):
+        eng_ptr_addr = name_tbl
+        eng_addr = _read_ptr(rom, eng_ptr_addr)
+        assert eng_addr is not None, f"Invalid special area ptr at {_fmt_addr(name_tbl)}"
+        raw = _verify_fixed_entry(rom, eng_addr, 40, allow_controls=True)
+        for lang_slot in range(4):
+            la = _read_ptr(rom, name_tbl + lang_slot * 4)
+            if la is not None:
+                ff = rom.find(b"\xff", la, la + 64)
+                if ff != -1:
+                    excluded.append((la, ff + 1))
+        rm_sp_entries.append({
+            "index": idx,
+            "name_table_addr": _fmt_addr(name_tbl),
+            "ptr_addr": _fmt_addr(eng_ptr_addr),
+            "addr": _fmt_addr(eng_addr),
+            "orig_len": len(raw),
+            "max_len": len(raw),
+            "raw_hex": raw.hex(),
+            "text": decode_pcs3(raw),
+            "ctrl_sig": [list(t) for t in extract_ctrl_sig(raw)],
+        })
+    tables["gRegionMapSpecialAreas"] = {
+        "is_pointer_table": True,
+        "count": len(rm_sp_entries),
+        "entries": rm_sp_entries,
+    }
+
     # 8. gTrainerClassNames (@ 0x0510404, stride 13, count 78)
     tc_base = 0x0510404
     tc_stride = 13
@@ -700,11 +773,35 @@ def _validate_pcs3_string(
 
     i = addr
     lim = min(n, addr + max_len)
+
+    # Reject entries inside an unterminated sequential u16 symbol table
+    # (e.g. 0x1238238..0x123826B: A1 00 A2 00 ... BA 00 immediately before 0x123826C),
+    # while preserving real ellipsis dialogs like '… … … … … …' (B0 00 B0 00 ...).
+    if addr + 2 <= lim and rom[addr] != 0x00 and rom[addr] not in ALPHA_BYTES and rom[addr + 1] == 0x00:
+        cur_b = rom[addr]
+        # Walk backwards across sequential (c-1, 0x00) pairs
+        back = 0
+        p = addr - 2
+        while p >= 0 and rom[p + 1] == 0x00 and rom[p] == cur_b - back - 1 and rom[p] not in ALPHA_BYTES:
+            back += 1
+            p -= 2
+        # Walk forwards across sequential (c+1, 0x00) pairs
+        fwd = 0
+        p = addr + 2
+        while p + 2 <= lim and rom[p + 1] == 0x00 and rom[p] == cur_b + fwd + 1 and rom[p] not in ALPHA_BYTES:
+            fwd += 1
+            p += 2
+        if back + 1 + fwd >= 5:
+            return None
+
     n_alpha = 0
+    n_digit = 0
     n_nonspace = 0
+    n_standalone_punct = 0
     n_space = 0
     n_placeholder = 0
-    n_low2up = 0
+    word_low2up = 0
+    max_word_low2up = 0
     prev_lower = False
     run_ch = -1
     run_len = 0
@@ -720,13 +817,20 @@ def _validate_pcs3_string(
                 return None
             if n_nonspace == 0 and n_placeholder == 0:
                 return None
-            if max_space_run >= 40:
+            # Reject stray script-bytecode punctuation-only runs like 5B FF ('%') or 5C 00 FF ('( ')
+            if n_alpha == 0 and n_digit == 0 and n_placeholder == 0 and n_standalone_punct == 0:
+                return None
+            # Reject blank-tile/sprite space floods while allowing aligned notices (e.g. 0x030AB26)
+            if max_space_run >= 64 and n_space > n_nonspace * 2:
                 return None
             if length >= 12 and n_space > n_nonspace * 3 and (n_alpha < 3 or length >= 100):
                 return None
-            if max_alpha_run >= 6:
+            # Reject graphics tile floods (e.g. 0x1190EEC with 137 'A's) without rejecting speech exclamations
+            if max_alpha_run >= 24:
                 return None
-            if n_alpha >= 8 and n_space == 0 and n_low2up >= 3:
+            if max_alpha_run >= 6 and n_space == 0 and n_alpha < max_alpha_run + 4:
+                return None
+            if max_word_low2up >= 4:
                 return None
             if _in_intervals(i, ex_merged, ex_starts):
                 return None
@@ -779,6 +883,7 @@ def _validate_pcs3_string(
                 return None
             i += 2
             n_nonspace += 1
+            n_standalone_punct += 1
             prev_lower = False
             run_ch = -1
             space_run = 0
@@ -792,6 +897,7 @@ def _validate_pcs3_string(
                 return None
             i += 2
             n_nonspace += 1
+            n_standalone_punct += 1
             prev_lower = False
             run_ch = -1
             space_run = 0
@@ -800,6 +906,7 @@ def _validate_pcs3_string(
         if b in (0xFA, 0xFB, 0xFE):
             i += 1
             prev_lower = False
+            word_low2up = 0
             run_ch = -1
             space_run = 0
             continue
@@ -815,8 +922,8 @@ def _validate_pcs3_string(
             elif b == 0x54:
                 if i == addr or rom[i - 1] != 0x53:
                     return None
-            elif b in (0x57, 0x58, 0x59):
-                # BL/OC/K only valid inside contiguous 55 56 57 58 59 (POKéBLOCK)
+            elif b in (0x55, 0x56, 0x57, 0x58, 0x59):
+                # PO/Ké/BL/OC/K only valid inside contiguous 55 56 57 58 59 (POKéBLOCK)
                 off_in_lig = b - 0x55
                 lig_start = i - off_in_lig
                 if lig_start < addr or lig_start + 5 > lim or rom[lig_start : lig_start + 5] != b"\x55\x56\x57\x58\x59":
@@ -828,6 +935,7 @@ def _validate_pcs3_string(
                 if space_run > max_space_run:
                     max_space_run = space_run
                 prev_lower = False
+                word_low2up = 0
                 run_ch = -1
             else:
                 space_run = 0
@@ -835,7 +943,9 @@ def _validate_pcs3_string(
                 if b in ALPHA_BYTES:
                     n_alpha += 1
                     if b in UPPER_BYTES and prev_lower:
-                        n_low2up += 1
+                        word_low2up += 1
+                        if word_low2up > max_word_low2up:
+                            max_word_low2up = word_low2up
                     prev_lower = b in LOWER_BYTES
                     if b == run_ch:
                         run_len += 1
@@ -845,7 +955,12 @@ def _validate_pcs3_string(
                         run_ch = b
                         run_len = 1
                 else:
+                    if b in DIGIT_BYTES:
+                        n_digit += 1
+                    elif b not in NON_STANDALONE_PUNCT_BYTES:
+                        n_standalone_punct += 1
                     prev_lower = False
+                    word_low2up = 0
                     run_ch = -1
             i += 1
             continue
