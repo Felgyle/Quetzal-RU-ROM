@@ -23,9 +23,25 @@ typedef struct {
     u32 f1_blob_addr;
     u32 kb_pages_addr;     /* u16[num_pages][32] */
     u32 kb_names_addr;     /* u8[num_pages][28]  */
+    u32 dte_offsets_addr;  /* u16[dte_num_entries] */
+    u32 dte_blob_addr;     /* compact 0xFF-terminated PCS3 entries */
+    u16 dte_num_entries;
+    u16 dte_reserved;
 } ExtHeader;
 
 #define EXT_HDR ((const ExtHeader *)EXT_DATA_BASE)
+
+/* Per-window DTE expansion state in verified unused EWRAM (0x0203FE00..0x0203FEFF, 256 B) */
+typedef struct {
+    const u8 *orig_next;
+    const u8 *dict_ptr;
+} DteWindowState;
+
+#define DTE_STATE_BASE       ((DteWindowState *)0x0203FE00u)
+#define DTE_1BYTE_COUNT      65u
+#define DTE_2BYTE_PER_PREFIX 241u /* args 0x01..0xF1 */
+#define PRINTER_CUR_PTR(p)   ((const u8 **)(p))
+#define PRINTER_WIN_ID(p)    (((const u8 *)(p))[4] & 31u)
 
 /* Quetzal ROM functions & globals */
 #define gGlyphInfo_pixels  ((u8 *)0x03003330u)
@@ -107,6 +123,107 @@ u32 ext_glyph_width_by_fn(u32 glyphId, u32 widthFn) {
     const u8 *rec = lookup_glyph_record(glyphId, is_small_width_fn(widthFn));
     if (!rec) return 5u;
     return rec[0];
+}
+
+/* ========================= DTE + 3-PREFIX COMPRESSION ENGINE ========================= */
+
+static inline int dte_1byte_idx(u8 b) {
+    if (b >= 0x01u && b <= 0x1Au) return (int)(b - 0x01u);
+    if (b >= 0x1Cu && b <= 0x29u) return (int)(b - 0x1Cu + 26u);
+    if (b >= 0x37u && b <= 0x4Fu) return (int)(b - 0x37u + 40u);
+    return -1;
+}
+
+static inline int dte_2byte_idx(u8 pfx, u8 arg) {
+    if (pfx < 0xF2u || pfx > 0xF4u) return -1;
+    if (arg < 0x01u || arg > 0xF1u) return -1;
+    return (int)(DTE_1BYTE_COUNT + (u32)(pfx - 0xF2u) * DTE_2BYTE_PER_PREFIX + (u32)(arg - 0x01u));
+}
+
+static const u8 *lookup_dte_entry(int idx) {
+    const ExtHeader *hdr = EXT_HDR;
+    if (idx < 0 || (u32)idx >= (u32)hdr->dte_num_entries)
+        return 0;
+    const u16 *offs = (const u16 *)hdr->dte_offsets_addr;
+    return ((const u8 *)hdr->dte_blob_addr) + offs[idx];
+}
+
+u32 ext_render_fetch_next(u8 *printer) {
+    const u8 **pCur = PRINTER_CUR_PTR(printer);
+    u8 winId = PRINTER_WIN_ID(printer);
+    DteWindowState *st = &DTE_STATE_BASE[winId];
+    const u8 *cur = *pCur;
+
+    /* Continue active DTE expansion only while printer->currentChar matches saved orig_next */
+    if (st->dict_ptr != 0 && st->orig_next == cur) {
+        u8 ch = *st->dict_ptr++;
+        if (*st->dict_ptr == 0xFFu)
+            st->dict_ptr = 0;
+        return (u32)ch;
+    }
+
+    st->dict_ptr = 0;
+
+    u8 b = *cur++;
+    *pCur = cur;
+
+    /* Extended 2-byte glyphs (0xF5 / 0xF6) */
+    if (b == 0xF5u || b == 0xF6u) {
+        u8 lo = *cur++;
+        *pCur = cur;
+        return ((u32)(b == 0xF5u ? 2u : 3u) << 8) | (u32)lo;
+    }
+
+    /* 2-byte DTE dictionary token (0xF2 / 0xF3 / 0xF4 + 0x01..0xF1) */
+    if (b >= 0xF2u && b <= 0xF4u) {
+        u8 arg = *cur;
+        int idx = dte_2byte_idx(b, arg);
+        const u8 *entry = lookup_dte_entry(idx);
+        if (entry && entry[0] != 0xFFu) {
+            cur++;
+            *pCur = cur;
+            if (entry[1] != 0xFFu) {
+                st->orig_next = cur;
+                st->dict_ptr = entry + 1;
+            }
+            return (u32)entry[0];
+        }
+        return (u32)b;
+    }
+
+    /* 1-byte DTE bigram/phrase token */
+    int idx = dte_1byte_idx(b);
+    if (idx >= 0) {
+        const u8 *entry = lookup_dte_entry(idx);
+        if (entry && entry[0] != 0xFFu) {
+            if (entry[1] != 0xFFu) {
+                st->orig_next = cur;
+                st->dict_ptr = entry + 1;
+            }
+            return (u32)entry[0];
+        }
+    }
+
+    return (u32)b;
+}
+
+u32 ext_measure_dte_width(u32 token, u32 widthFn) {
+    int idx;
+    if (token >= 0x100u)
+        idx = dte_2byte_idx((u8)(token >> 8), (u8)(token & 0xFFu));
+    else
+        idx = dte_1byte_idx((u8)token);
+    const u8 *entry = lookup_dte_entry(idx);
+    u32 (*fn)(u32, u32) = (u32 (*)(u32, u32))widthFn;
+    if (!entry) {
+        u8 raw = (token >= 0x100u) ? (u8)(token >> 8) : (u8)token;
+        return fn((u32)raw, 0u);
+    }
+    u32 total = 0u;
+    while (*entry != 0xFFu) {
+        total += fn((u32)(*entry++), 0u);
+    }
+    return total;
 }
 
 static u32 ext_glyph_adv_f4(u16 code) {

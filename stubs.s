@@ -6,42 +6,28 @@
 @ ---------------------------------------------------------------------------
 @ 1. RenderText char fetch hook (replaces 0x08005A4C..0x08005A57)
 @    Entry: r6 = struct TextPrinter *
-@    Exit:  if 0xF5/0xF6 -> r2 = 0x200|b2 or 0x300|b2, jump 0x08005D49
-@           else          -> r0 = r2 - 0xF8, jump 0x08005A59
+@    Calls: ext_render_fetch_next(r6) -> handles sDte[32] DTE + 0xF5/0xF6
+@    Exit:  if ret >= 0x200 -> r2 = ret, jump 0x08005D49 (extended glyph)
+@           else            -> r2 = ret, r0 = ret - 0xF8, jump 0x08005A59
 @ ---------------------------------------------------------------------------
 .global hook_render_fetch
 .thumb_func
 hook_render_fetch:
-    ldr  r0, [r6]
-    ldrb r2, [r0]
-    adds r0, #1
-    str  r0, [r6]
-    cmp  r2, #0xF5
-    beq  .Lfetch_f5
-    cmp  r2, #0xF6
-    beq  .Lfetch_f6
-    adds r0, r2, #0
+    mov  r2, lr
+    push {r2}
+    adds r0, r6, #0
+    bl   ext_render_fetch_next
+    pop  {r3}
+    mov  lr, r3
+    adds r2, r0, #0
+    movs r1, #2
+    lsls r1, r1, #8       @ 0x200
+    cmp  r2, r1
+    bhs  .Lfetch_ext
     subs r0, #0xF8
     ldr  r3, =0x08005A59
     bx   r3
-.Lfetch_f5:
-    ldrb r3, [r0]
-    adds r0, #1
-    str  r0, [r6]
-    movs r0, #2
-    lsls r0, r0, #8
-    movs r2, r3
-    orrs r2, r0
-    ldr  r3, =0x08005D49
-    bx   r3
-.Lfetch_f6:
-    ldrb r3, [r0]
-    adds r0, #1
-    str  r0, [r6]
-    movs r0, #3
-    lsls r0, r0, #8
-    movs r2, r3
-    orrs r2, r0
+.Lfetch_ext:
     ldr  r3, =0x08005D49
     bx   r3
 
@@ -83,6 +69,7 @@ hook_render_decomp:
 @ ---------------------------------------------------------------------------
 @ 3. GetStringWidth main loop hook (replaces 0x0800617C..0x08006183)
 @    Entry: r4 = const u8 *str, r8 = GetGlyphWidth_* fn ptr
+@    Handles: 0xF5/0xF6 extended glyphs, 0xF2..0xF4 2-byte DTE, 1-byte DTE
 @ ---------------------------------------------------------------------------
 .global hook_width_loop
 .thumb_func
@@ -92,14 +79,51 @@ hook_width_loop:
     beq  .Lwl_f5
     cmp  r1, #0xF6
     beq  .Lwl_f6
+    cmp  r1, #0xF2
+    blo  .Lwl_not_pfx
+    cmp  r1, #0xF4
+    bls  .Lwl_dte2
+.Lwl_not_pfx:
     adds r0, r1, #0
     subs r0, #0xF7
     cmp  r0, #7
     bls  .Lwl_ctrl
+    cmp  r1, #0x50
+    bhs  .Lwl_normal
+    cmp  r1, #0x00
+    beq  .Lwl_normal
+    cmp  r1, #0x1B
+    beq  .Lwl_normal
+    cmp  r1, #0x2A
+    blo  .Lwl_dte1
+    cmp  r1, #0x37
+    bhs  .Lwl_dte1
+.Lwl_normal:
     ldr  r3, =0x08006345
     bx   r3
 .Lwl_ctrl:
     ldr  r3, =0x08006189
+    bx   r3
+.Lwl_dte2:
+    ldrb r0, [r4, #1]
+    cmp  r0, #0x01
+    blo  .Lwl_normal
+    cmp  r0, #0xF1
+    bhi  .Lwl_normal
+    adds r4, #1
+    lsls r1, r1, #8
+    orrs r0, r1
+    b    .Lwl_dte_call
+.Lwl_dte1:
+    adds r0, r1, #0
+.Lwl_dte_call:
+    mov  r2, lr
+    push {r2}
+    mov  r1, r8
+    bl   ext_measure_dte_width
+    pop  {r2}
+    mov  lr, r2
+    ldr  r3, =0x0800632F
     bx   r3
 .Lwl_f5:
     adds r4, #1
@@ -127,6 +151,7 @@ hook_width_loop:
 @ ---------------------------------------------------------------------------
 @ 4. GetStringWidth 0xFD placeholder loop hook (replaces 0x08006204..0x0800620D)
 @    Entry: r6 = placeholder str, r8 = widthFn, r9 = isJapanese
+@    Handles: 0xF5/0xF6 extended glyphs, 0xF2..0xF4 2-byte DTE, 1-byte DTE
 @ ---------------------------------------------------------------------------
 .global hook_width_fd
 .thumb_func
@@ -137,10 +162,44 @@ hook_width_fd:
     beq  .Lwfd_f5
     cmp  r0, #0xF6
     beq  .Lwfd_f6
+    cmp  r0, #0xF2
+    blo  .Lwfd_chk1
+    cmp  r0, #0xF4
+    bls  .Lwfd_dte2
+.Lwfd_chk1:
+    cmp  r0, #0x50
+    bhs  .Lwfd_normal
+    cmp  r0, #0x00
+    beq  .Lwfd_normal
+    cmp  r0, #0x1B
+    beq  .Lwfd_normal
+    cmp  r0, #0x2A
+    blo  .Lwfd_dte1
+    cmp  r0, #0x37
+    bhs  .Lwfd_dte1
+.Lwfd_normal:
     mov  r2, lr
     push {r2}
     mov  r1, r9
     bl   .Lcall_r8
+    pop  {r2}
+    mov  lr, r2
+    ldr  r3, =0x0800620F
+    bx   r3
+.Lwfd_dte2:
+    ldrb r1, [r6]
+    cmp  r1, #0x01
+    blo  .Lwfd_normal
+    cmp  r1, #0xF1
+    bhi  .Lwfd_normal
+    adds r6, #1
+    lsls r0, r0, #8
+    orrs r0, r1
+.Lwfd_dte1:
+    mov  r2, lr
+    push {r2}
+    mov  r1, r8
+    bl   ext_measure_dte_width
     pop  {r2}
     mov  lr, r2
     ldr  r3, =0x0800620F

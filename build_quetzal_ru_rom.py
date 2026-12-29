@@ -25,6 +25,7 @@ Features:
 """
 import zipfile, struct, subprocess, os, sys
 from extra_glyphs import EXTRA_F9_GLYPHS, EXTRA_F1_GLYPHS
+from tools.dte_codec import DteTable, build_dictionary, compress_pcs3, serialize_dte_table
 
 ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
 OUT_DIR  = "/home/felgyle/Рабочий стол/Quetzal-RU-ROM"
@@ -308,6 +309,7 @@ def build_hook_bin():
 hook_bin, syms = build_hook_bin()
 for req in [
     "hook_render_fetch", "hook_render_decomp", "hook_width_loop", "hook_width_fd",
+    "ext_render_fetch_next", "ext_measure_dte_width",
     "hook_ns_col_x", "ext_ns_get_page", "ext_ns_get_col_count", "ext_ns_get_char_at",
     "ext_ns_get_caret_pos", "ext_ns_add_char", "ext_ns_del_char", "ext_ns_print_buf", "ext_ns_draw_kb_page",
     "ext_ns_trigger_swap", "ext_ns_select_page_swap", "ext_ns_state2_input", "ext_ns_print_top_bar",
@@ -365,10 +367,18 @@ print(f"Injected 48 unique Russian 1-byte glyphs into ALL 9 ROM font tables!")
 # 9. Write compiled Thumb hook code @ 0x1FF5300
 rom[CODE_BASE:CODE_BASE + len(hook_bin)] = hook_bin
 
-# 10. Serialize ExtHeader + 1bpp blobs + kb_pages + kb_names @ 0x1FF6000
+# 10. Build DTE dictionary for compressible dialog strings & serialize ExtHeader + data @ DATA_BASE
+MOM_DIALOGS = [
+    (0x043DCA0, "МАМА: …Верно.\nВсе мальчики уходят из дома.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (boy)"),
+    (0x043DD10, "МАМА: …Верно.\nВсе девочки мечтают о пути.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (girl)"),
+]
+dte_corpus = [enc_bytes(txt, add_end=True) for _, txt, _ in MOM_DIALOGS]
+dte_table: DteTable = build_dictionary(dte_corpus)
+dte_raw = serialize_dte_table(dte_table)
+
 def align4(x): return (x + 3) & ~3
 
-cur = DATA_BASE + 28  # sizeof(ExtHeader) = 28 bytes (2+2 + 6*4)
+cur = DATA_BASE + 40  # sizeof(ExtHeader) = 40 bytes (2+2 + 8*4 + 2+2)
 
 f9_offsets_off = align4(cur)
 f9_offsets_bytes = struct.pack(f"<{len(f9_offsets)}H", *f9_offsets)
@@ -403,11 +413,15 @@ for idx, (lbl, _) in enumerate(raw_pages):
     kb_names_bytes.extend(bs + b"\xFF" * (28 - len(bs)))
 cur = kb_names_off + len(kb_names_bytes)
 
+dte_offsets_off = align4(cur)
+dte_blob_off = dte_offsets_off + 2 * len(dte_table.entries)
+cur = dte_offsets_off + len(dte_raw)
+
 assert cur <= FREE_END, f"Overflowed 0x2000000! end=0x{cur:07X}"
 
 # Write header + sections
 hdr = struct.pack(
-    "<HHIIIIII",
+    "<HHIIIIIIIIHH",
     len(ext_cps), NUM_PAGES,
     0x08000000 + f9_offsets_off,
     0x08000000 + f9_blob_off,
@@ -415,16 +429,22 @@ hdr = struct.pack(
     0x08000000 + f1_blob_off,
     0x08000000 + kb_pages_off,
     0x08000000 + kb_names_off,
+    (0x08000000 + dte_offsets_off) if dte_table.entries else 0,
+    (0x08000000 + dte_blob_off) if dte_table.entries else 0,
+    len(dte_table.entries),
+    0,
 )
-rom[DATA_BASE:DATA_BASE+28] = hdr
+rom[DATA_BASE:DATA_BASE+40] = hdr
 rom[f9_offsets_off:f9_offsets_off+len(f9_offsets_bytes)] = f9_offsets_bytes
 rom[f9_blob_off:f9_blob_off+len(f9_blob)] = f9_blob
 rom[f1_map_off:f1_map_off+len(f1_map)] = f1_map
 rom[f1_blob_off:f1_blob_off+len(f1_blob)] = f1_blob
 rom[kb_pages_off:kb_pages_off+len(kb_pages_bytes)] = kb_pages_bytes
 rom[kb_names_off:kb_names_off+len(kb_names_bytes)] = kb_names_bytes
+if dte_raw:
+    rom[dte_offsets_off:dte_offsets_off+len(dte_raw)] = dte_raw
 
-print(f"Wrote ExtData @ 0x{DATA_BASE:07X}..0x{cur:07X} ({cur - DATA_BASE:,} bytes)")
+print(f"Wrote ExtData @ 0x{DATA_BASE:07X}..0x{cur:07X} ({cur - DATA_BASE:,} bytes; DTE={len(dte_table.entries)} entries, {len(dte_raw):,} B)")
 
 # 11. Install clean Thumb trampoline hooks (ldr r3, [pc, #0]; bx r3; .word target|1)
 def write_jump_hook(rom_off, target_addr, total_bytes, label):
@@ -490,10 +510,12 @@ def repoint_all(old_rom_off, new_rom_off):
         pos = idx + 4
     return cnt
 
-def patch_str(addr, ru_text, label):
+def patch_str(addr, ru_text, label, use_dte=False):
     end = rom.find(b"\xFF", addr)
     orig_len = (end - addr) + 1
     bs = enc_bytes(ru_text, add_end=True)
+    if use_dte and dte_table.entries:
+        bs = compress_pcs3(bs, dte_table)
     if len(bs) <= orig_len:
         rom[addr:addr+len(bs)] = bs
         for i in range(addr+len(bs), end+1): rom[i] = 0xFF
@@ -521,8 +543,8 @@ patch_str(0x12875C4, "АБВГ", "UPPER")
 patch_str(0x12875CA, "абвг", "lower")
 patch_str(0x12875D0, "123+Ё", "OTHERS")
 
-patch_str(0x043DCA0, "МАМА: …Верно.\nВсе мальчики уходят из дома.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (boy)")
-patch_str(0x043DD10, "МАМА: …Верно.\nВсе девочки мечтают о пути.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (girl)")
+for addr, txt, label in MOM_DIALOGS:
+    patch_str(addr, txt, label, use_dte=True)
 
 patch_str(0x12202D3, "БОЙ", "FIGHT")
 patch_str(0x121F72F, "СУМКА", "BAG")
