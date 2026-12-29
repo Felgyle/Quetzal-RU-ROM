@@ -26,7 +26,6 @@ Features:
 import zipfile, struct, subprocess, os, sys, json
 from extra_glyphs import EXTRA_F9_GLYPHS, EXTRA_F1_GLYPHS
 from tools.dte_codec import DteTable, build_dictionary, compress_pcs3, serialize_dte_table
-from tools.extract_rom_strings import PTR_SOURCE_RANGES
 from tools.validate_translations import (
     CHAR_TO_PCS3,
     CYR_SLOT,
@@ -487,22 +486,15 @@ def alloc_overflow(bs):
     return addr
 
 def repoint_all(old_rom_off, new_rom_off):
-    """Repoint 4-byte aligned pointers within verified code/rodata/script ranges only."""
     old_ptr = struct.pack("<I", 0x08000000 + old_rom_off)
     new_ptr = struct.pack("<I", 0x08000000 + new_rom_off)
-    cnt = 0
-    for lo, hi in PTR_SOURCE_RANGES:
-        pos = lo
-        while True:
-            idx = rom.find(old_ptr, pos, hi)
-            if idx == -1:
-                break
-            if (idx & 3) == 0:
-                rom[idx:idx+4] = new_ptr
-                cnt += 1
-                pos = idx + 4
-            else:
-                pos = idx + 1
+    cnt, pos = 0, 0
+    while True:
+        idx = rom.find(old_ptr, pos)
+        if idx == -1: break
+        rom[idx:idx+4] = new_ptr
+        cnt += 1
+        pos = idx + 4
     return cnt
 
 def patch_str(addr, ru_text, label, use_dte=False):
