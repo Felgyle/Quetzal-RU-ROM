@@ -294,11 +294,9 @@ class TestRomExtraction(unittest.TestCase):
         for expected in ("NEW GAME", "CONTINUE", "OPTION", "FIGHT", "BAG", "RUN", "CHOOSE REGION"):
             self.assertIn(expected, texts, f"Missing key UI/menu string: {expected!r}")
 
-        # Regression: blank tile graphic 0x1212307 and broken ligatures must NOT be extracted
-        self.assertNotIn(0x1212307, self.by_addr)
-        self.assertNotIn(0x1190EEC, self.by_addr)
-        self.assertNotIn(0x1115840, self.by_addr)
-        self.assertNotIn(0x0542F98, self.by_addr)
+        # Regression: blank/tile graphics and broken ligatures must NOT be extracted
+        for bad_tile in (0x1212307, 0x1190EEC, 0x1127A0A, 0x198C8FC, 0x1115840, 0x0542F98):
+            self.assertNotIn(bad_tile, self.by_addr, f"Tile/binary false positive 0x{bad_tile:07X} should be rejected")
         for s in self.all_strings:
             self.assertNotIn(" " * 64, s["text"], f"Blank-tile false positive at {s['addr']}")
 

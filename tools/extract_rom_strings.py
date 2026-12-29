@@ -795,6 +795,7 @@ def _validate_pcs3_string(
             return None
 
     n_alpha = 0
+    distinct_alpha: set[int] = set()
     n_digit = 0
     n_nonspace = 0
     n_standalone_punct = 0
@@ -825,10 +826,10 @@ def _validate_pcs3_string(
                 return None
             if length >= 12 and n_space > n_nonspace * 3 and (n_alpha < 3 or length >= 100):
                 return None
-            # Reject graphics tile floods (e.g. 0x1190EEC with 137 'A's) without rejecting speech exclamations
+            # Reject graphics tile floods (e.g. 0x1190EEC, 0x1127A0A, 0x198C8FC) without rejecting speech exclamations
             if max_alpha_run >= 24:
                 return None
-            if max_alpha_run >= 6 and n_space == 0 and n_alpha < max_alpha_run + 4:
+            if max_alpha_run >= 6 and (len(distinct_alpha) <= 3 or n_space > n_nonspace):
                 return None
             if max_word_low2up >= 4:
                 return None
@@ -942,6 +943,7 @@ def _validate_pcs3_string(
                 n_nonspace += 1
                 if b in ALPHA_BYTES:
                     n_alpha += 1
+                    distinct_alpha.add(b)
                     if b in UPPER_BYTES and prev_lower:
                         word_low2up += 1
                         if word_low2up > max_word_low2up:
