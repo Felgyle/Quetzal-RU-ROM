@@ -19,7 +19,8 @@ The goal is a clean, playable, grammatically natural Russian ROM where menus fit
    - Reclaim sufficient ROM space strictly via DTE dictionary re-optimization (bigram/phrase scoring tuned over the cleaned corpus), tighter deduplication & verified-unreferenced slack-gap packing, rebalancing `CODE_BASE`/`DATA_BASE`, and—if still needed—identifying and **proving** genuinely unreferenced base-ROM regions (zero pointers/code references) before claiming them, never blind-overwriting `0x00` blocks.
 3. **Menu Layout & Wrapping Fixes (No Overlaps / No Clipping):**
    - **New Game Setup Menus** (`РАНДОМИЗАТОР`, `НУЗЛОК`, `Покемон`, `РАЗНОЕ`, strings around `0x197F01E..0x197F400` and descriptions): enforce pixel-width budgets in `apply_translations.py` / `validate_translations.py` (no longer disabling wrapping/limits for `ui_battle`), shorten verbose Russian labels/option values to fit fixed columns cleanly, and shift X column positions in ROM code where shortening alone would hurt readability.
-   - **Start Menu (PAUSE)**: eliminate `СОХРАНИТ|` clipping (tighten label to `СОХР.` or widen window template in ROM code), unify capitalization across all Start Menu items (`Покедекс`, `Декснав`, `Покемон`, `Сумка`, `Квесты`, `Сохр.`, `Опции`, `МПлеер`, `Прочее` — or consistent ALL CAPS matching the player card), and fix cursor/dash spacing (`ОПЦИИ`, `МПЛЕЕР`, `ОТМЕНА`).
+   - **Start Menu (PAUSE)**: eliminate `СОХРАНИТ|` clipping and tight right margin on `Покедекс` (see uploaded screenshot: tighten `Сохранить` or widen Start Menu window template in ROM code), normalize ALL Start Menu items to natural consistent casing (`Покедекс`, `Декснав`, `Покемон`, `Сумка`, `Квесты`, `Сохр.` or widened `Сохранить`, `Опции`, `МПлеер`, `Прочее` — matching the player card labels `Имя`, `Время`, `Деньги`, `Предел ур.`), and fix cursor/dash spacing so the arrow/dash never crowds the text.
+   - **All Buttons & Short Labels Audit**: systematically check every button/menu label string in `ui_battle` against its actual window/button pixel width so no word overflows or clips inside buttons (setup menus, battle menu, Start Menu, DexNav `R ДЛЯ РЕГИСТРАЦИИ!`, Naming Screen, etc.).
    - **DexNav Banner**: ensure `R ДЛЯ РЕГИСТРАЦИИ!` (`0x1978B74`) does not overlap the `R` button icon.
    - **Dialog Box Wrapping**: diagnose and fix why the `SELECT` quick-use tip (`10:40`, `0x0361611` / `0x0456C9E`) clipped at `быстрого использов` despite measuring 195 px vs `max_line_px=208` (verify exact runtime window width and font width table used for dialogs), then re-wrap all affected strings against the true limit.
 4. **Naming Screen Fixes:**
@@ -34,7 +35,13 @@ The goal is a clean, playable, grammatically natural Russian ROM where menus fit
    - Preserve intentional leading/trailing spaces on prefix/suffix strings (e.g., `Foe ` `0x1260226` -> `'Вражеский '`, `The opposing ` `0x1264CEE`, etc.) and fix dropped spaces around `{FD:..}` placeholders.
    - Re-translate all **26** broken Pokédex entries where English text leaked before Russian (`... tЕго способность...`) and any remaining English leaks in descriptions/scripts.
    - Clean all LLM thought-process leaks and typos in `strings_scripts_*_ru.json` (e.g., `(Wait, near MOSSDEEP...)`, `fixed: Ох…`, `This верно?`, `- Wait, let's look closer...`, `нужнобираться`, `ПАЛАЩИХ`, `Дугаю`, `пожаловаться`, `Бцж!`).
-   - Unify terminology & names: `BLUE` -> `БЛЮ`, `MAY` -> `МЭЙ` (fix `БУРУН`), `OAK` -> `ОУК` (fix `ОАК`/`OAK`), `EXP` -> `ОПЫТ` vs `PP` -> `ОЧ` or `ПП`/`ОД` (stop both being `ОП`), `FIGHT` -> `БОЙ` (consistent with `БИТВА` usage), `RADIANT` -> one consistent Russian term (`СИЯЮЩИЙ`), `NUZLOCKE` -> `НУЗЛОК` (remove `Назлок`), natural move names (fix `В панцирь!`).
+   - Unify terminology, spelling & casing (drop leftover English GBA ALL-CAPS convention!):
+     - `OAK` / `ОАК` / `ОАКА` → **`Оук`** / **`Оука`** (never `ОАК`/`ОАКА`/`OAK`).
+     - `NUZLOCKE` / `Нузлок` / `НУЗЛОК` → **`Назлок`** (never `Нузлок`).
+     - `BLUE` → **`Блю`**, `MAY` → **`Мэй`** (fix `БУРУН`).
+     - `EXP` → **`Опыт`** vs `PP` → **`ОД`** or **`ПП`**/**`Оч`** (never both `ОП`).
+     - `FIGHT` → **`Бой`** (consistent with `БИТВА` usage), `RADIANT` → **`Сияющий`** (drop `Лучезарные`), natural move names (fix `В панцирь!`).
+     - Replace random mixed ALL-CAPS (`ПОКЕМОНЫ`, `ПРОФ. ОУК`, `ПОКЕБОЛ`, `ДЕКСНАВ`, `СУМКА`, `ОАКА` vs `Покедекс`, `Покемон`, `Оука`) with consistent natural Russian casing (normal capitalization for proper nouns/terms in dialogue, clean consistent Title Case in menus/player card; keep uppercase only where appropriate such as short toggle pills `ВКЛ`/`ВЫКЛ` or tiny graphic badges).
    - Separate genuine untranslated UI strings from system identifiers (`MUS-*`, `SE-*`, 478 entries) and extractor false positives inside the 699 pure-Latin entries of `strings_ui_battle_ru.json`, translating all genuine player-visible UI strings while leaving IDs untouched.
 7. **Automated Quality Gates (`tests/test_e2e_rom_audit.py` & `validate_translations.py`):**
    - Reject entries mixing long English sentences into Russian translations (not just checking "contains >=1 Cyrillic char").
@@ -88,7 +95,7 @@ The goal is a clean, playable, grammatically natural Russian ROM where menus fit
 2. **ROM Preservation Policy:** Strictly preserve all **587 glyphs** and all **21 Naming Screen keyboard pages** (no script trimming).
 3. **Menu Layout & Wrapping:** Shorten labels and enforce line-width budgets first, and adjust X column offsets / Start Menu width in ROM code where needed.
 4. **Baked-In UI Graphics:** Localize Naming Screen `UPPER`/`lower`/`others`, DexNav (`WATER`, `LAND`, `BEACH`, `HIDDEN`, `SEARCH`, `SEARCH LEVEL`, `HIDDEN ABILITY`, `ITEMS`, `?? MYST`), and Starter Select type badges.
-5. **Full Translation & Second Trainer Table Audit:** Clean all broken Pokédex/script/UI entries, restore missing spaces, unify terminology (`EXP`/`PP`, `БОЙ`, `БЛЮ`, `МЭЙ`, `ОУК`, `СИЯЮЩИЙ`, `НУЗЛОК`, Start Menu casing), and translate Quetzal's second trainer table (`0x199xxxx`).
+5. **Full Translation & Second Trainer Table Audit:** Clean all broken Pokédex/script/UI entries, restore missing spaces, unify terminology & natural casing (eliminating random ALL-CAPS; `EXP`/`PP`, `Бой`, `Блю`, `Мэй`, `Оук`/`Оука` — never `ОАК`/`ОАКА`, `Сияющий`, **`Назлок`** — never `Нузлок`, Start Menu & button fit/casing), and translate Quetzal's second trainer table (`0x199xxxx`).
 
 ## Builder Calls (Documented Assumptions You Can Override)
 
