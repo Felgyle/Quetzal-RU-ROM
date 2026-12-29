@@ -696,6 +696,186 @@ int host_win_active(u8 winId) {{
             self.assertEqual(target & 1, 1, f"{label}: missing Thumb bit")
             self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF6400, f"{label}: target out of hook range")
 
+    def test_full_788_entry_all_three_prefix_banks_python_and_c(self):
+        """Verify full 788-entry dictionary across 1-byte and 0xF2/0xF3/0xF4 banks in Python & compiled C."""
+        # 788 unique, non-overlapping 3-byte PCS3 phrases: [A-Z][a-z][0-9]
+        entries = [
+            bytes((0xBB + (i // 260), 0xD5 + ((i // 10) % 26), 0xA1 + (i % 10)))
+            for i in range(788)
+        ]
+        tbl = DteTable(entries=entries)
+        self.assertEqual(len(tbl.entries), 788)
+
+        boundary_cases = [
+            (0, b"\x01"),
+            (64, b"\x4F"),
+            (65, b"\xF2\x01"),
+            (305, b"\xF2\xF1"),
+            (306, b"\xF3\x01"),
+            (546, b"\xF3\xF1"),
+            (547, b"\xF4\x01"),
+            (787, b"\xF4\xF1"),
+        ]
+        for idx, expected_tok in boundary_cases:
+            self.assertEqual(tbl.token_for_index(idx), expected_tok, f"Token mismatch at index {idx}")
+            if len(expected_tok) == 1:
+                self.assertEqual(tbl.index_for_1byte(expected_tok[0]), idx)
+            else:
+                self.assertEqual(tbl.index_for_2byte(expected_tok[0], expected_tok[1]), idx)
+
+        # Compose message containing all 8 boundary entries + control codes + extended glyphs
+        raw = (
+            b"\x00".join(entries[idx] for idx, _ in boundary_cases)
+            + b"\xFC\x01\x02"
+            + entries[306]
+            + b"\xFD\x01"
+            + entries[547]
+            + b"\xF5\x22\xF6\x37"
+            + entries[787]
+            + b"\xFF"
+        )
+        comp = compress_pcs3(raw, tbl)
+        self.assertLess(len(comp), len(raw))
+        for idx, expected_tok in boundary_cases:
+            self.assertIn(expected_tok, comp, f"Boundary token for idx={idx} ({expected_tok.hex()}) not emitted")
+        self.assertEqual(decompress_pcs3(comp, tbl), raw)
+
+        # Compile and run real C ext_render_fetch_next + ext_measure_dte_width on full 788-entry binary!
+        dte_bin = serialize_dte_table(tbl)
+        with open(EXT_C_PATH, "r", encoding="utf-8") as f:
+            src = f.read()
+
+        def extract_fn(prefix: str) -> str:
+            m = re.search(re.escape(prefix) + r"\s*\{", src)
+            self.assertIsNotNone(m)
+            depth = 0
+            for pos in range(m.end() - 1, len(src)):
+                if src[pos] == "{":
+                    depth += 1
+                elif src[pos] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        return src[m.start() : pos + 1]
+            raise AssertionError(f"Unclosed braces for `{prefix}`")
+
+        host_c = f"""
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+typedef uint8_t u8;
+typedef uint16_t u16;
+typedef uint32_t u32;
+
+typedef struct {{
+    uintptr_t dte_offsets_addr;
+    uintptr_t dte_blob_addr;
+    u16 dte_num_entries;
+}} ExtHeader;
+
+typedef struct {{
+    const u8 *orig_next;
+    const u8 *dict_ptr;
+}} DteWindowState;
+
+typedef struct {{
+    const u8 *currentChar;
+    u8 windowId;
+}} HostPrinter;
+
+static ExtHeader g_hdr;
+static DteWindowState g_dte_state[32];
+
+#define EXT_HDR (&g_hdr)
+#define DTE_STATE_BASE (g_dte_state)
+#define DTE_1BYTE_COUNT 65u
+#define DTE_2BYTE_PER_PREFIX 241u
+#define PRINTER_CUR_PTR(p) (&((HostPrinter *)(p))->currentChar)
+#define PRINTER_WIN_ID(p)  (((const HostPrinter *)(p))->windowId & 31u)
+
+static u32 dummy_width_fn(u32 ch, u32 isJpn) {{
+    (void)isJpn;
+    return (ch == 0x00u) ? 3u : (4u + (ch & 3u));
+}}
+#define CALL_WIDTH_FN(fn, ch, jpn) ((void)(fn), dummy_width_fn((ch), (jpn)))
+
+{extract_fn("static inline int dte_1byte_idx(u8 b)")}
+{extract_fn("static inline int dte_2byte_idx(u8 pfx, u8 arg)")}
+{extract_fn("static const u8 *lookup_dte_entry(int idx)")}
+{extract_fn("u32 ext_render_fetch_next(u8 *printer)")}
+{extract_fn("u32 ext_measure_dte_width(u32 token, u32 widthFn)")}
+
+void host_init(const u8 *bin, u16 num_entries) {{
+    memset(g_dte_state, 0, sizeof(g_dte_state));
+    g_hdr.dte_offsets_addr = (uintptr_t)bin;
+    g_hdr.dte_blob_addr = (uintptr_t)(bin + (size_t)num_entries * 2u);
+    g_hdr.dte_num_entries = num_entries;
+}}
+"""
+        class HostPrinter(ctypes.Structure):
+            _fields_ = [("currentChar", ctypes.c_void_p), ("windowId", ctypes.c_uint8)]
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            c_path = os.path.join(tmpdir, "dte_788.c")
+            so_path = os.path.join(tmpdir, "dte_788.so")
+            with open(c_path, "w", encoding="utf-8") as f:
+                f.write(host_c)
+            subprocess.check_call(["clang", "-shared", "-fPIC", "-O2", c_path, "-o", so_path])
+            lib = ctypes.CDLL(so_path)
+            lib.host_init.argtypes = [ctypes.c_char_p, ctypes.c_uint16]
+            lib.ext_render_fetch_next.argtypes = [ctypes.POINTER(HostPrinter)]
+            lib.ext_render_fetch_next.restype = ctypes.c_uint32
+            lib.ext_measure_dte_width.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
+            lib.ext_measure_dte_width.restype = ctypes.c_uint32
+
+            bin_buf = ctypes.create_string_buffer(dte_bin, len(dte_bin))
+            lib.host_init(bin_buf, 788)
+
+            def py_w(ch: int) -> int:
+                return 3 if ch == 0x00 else (4 + (ch & 3))
+
+            # Verify ext_measure_dte_width across ALL 788 entries (including 0xF2, 0xF3, 0xF4 banks!)
+            for idx, entry in enumerate(entries):
+                tok = tbl.token_for_index(idx)
+                tok_val = tok[0] if len(tok) == 1 else ((tok[0] << 8) | tok[1])
+                self.assertEqual(
+                    int(lib.ext_measure_dte_width(tok_val, 0)),
+                    sum(py_w(b) for b in entry),
+                    f"C width mismatch at idx={idx} (tok=0x{tok_val:X})",
+                )
+
+            # Verify ext_render_fetch_next decodes the boundary message across all 3 prefix banks
+            # (modeling real RenderText, which consumes 0xFC/0xFD arg bytes directly from printer->currentChar)
+            comp_buf = ctypes.create_string_buffer(comp, len(comp))
+            p3 = HostPrinter(ctypes.addressof(comp_buf), 3)
+            got = []
+            while True:
+                ch = int(lib.ext_render_fetch_next(ctypes.byref(p3)))
+                got.append(ch)
+                if ch == 0xFF:
+                    break
+                if ch == 0xFC:
+                    sub = ctypes.c_uint8.from_address(p3.currentChar).value
+                    p3.currentChar += 1
+                    got.append(sub)
+                    arg_cnt = 1 if sub == 0x01 else 0
+                    for _ in range(arg_cnt):
+                        got.append(ctypes.c_uint8.from_address(p3.currentChar).value)
+                        p3.currentChar += 1
+                elif ch in (0xFD, 0xF8, 0xF9):
+                    got.append(ctypes.c_uint8.from_address(p3.currentChar).value)
+                    p3.currentChar += 1
+
+            expected = []
+            i = 0
+            while i < len(raw):
+                if raw[i] in (0xF5, 0xF6):
+                    expected.append(((2 if raw[i] == 0xF5 else 3) << 8) | raw[i + 1])
+                    i += 2
+                else:
+                    expected.append(raw[i])
+                    i += 1
+            self.assertEqual(got, expected)
+
 
 if __name__ == "__main__":
     unittest.main()

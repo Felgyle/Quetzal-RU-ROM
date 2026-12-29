@@ -7,7 +7,6 @@ All dictionary entries are flat uncompressed 1-byte PCS3 byte sequences
 """
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass, field
 import heapq
 import struct
@@ -162,19 +161,50 @@ class DteTable:
         return DTE_1BYTE_COUNT + bank * DTE_2BYTE_PER_PREFIX + (arg - 0x01)
 
 
-def _count_non_overlapping_ngrams(span: bytes, max_len: int) -> Counter[bytes]:
-    """Count exact non-overlapping occurrences of all n-grams (len 2..max_len) in a single span."""
-    counts: Counter[bytes] = Counter()
-    n = len(span)
-    upper = min(max_len, n)
-    for k in range(2, upper + 1):
-        last_end: dict[bytes, int] = {}
-        for i in range(0, n - k + 1):
-            sub = span[i : i + k]
-            if i >= last_end.get(sub, 0):
-                counts[sub] += 1
-                last_end[sub] = i + k
-    return counts
+def _collect_initial_candidates(
+    spans: dict[bytes, int], max_len: int
+) -> dict[bytes, int]:
+    """Compute upper-bound frequencies of all n-grams (2..max_len) with freq >= 2.
+
+    Uses length-by-length Apriori pruning: a k-gram can only have freq >= 2 if both its
+    (k-1)-prefix and (k-1)-suffix have freq >= 2. Overlapping raw counts are admissible
+    upper bounds; exact non-overlapping counts are verified lazily via `bytes.count`.
+    """
+    candidates: dict[bytes, int] = {}
+    if max_len < 2 or not spans:
+        return candidates
+
+    # Length 2 (all bigrams)
+    prev_freq: dict[bytes, int] = {}
+    get_prev = prev_freq.get
+    for sp, mult in spans.items():
+        n = len(sp)
+        for i in range(n - 1):
+            bg = sp[i : i + 2]
+            prev_freq[bg] = get_prev(bg, 0) + mult
+
+    prev_valid = {sub: f for sub, f in prev_freq.items() if f >= 2}
+    candidates.update(prev_valid)
+
+    # Lengths 3..max_len with Apriori prefix + suffix pruning
+    for k in range(3, max_len + 1):
+        if not prev_valid:
+            break
+        cur_freq: dict[bytes, int] = {}
+        get_cur = cur_freq.get
+        km1 = k - 1
+        for sp, mult in spans.items():
+            n = len(sp)
+            if n < k:
+                continue
+            for i in range(n - k + 1):
+                if sp[i : i + km1] in prev_valid and sp[i + 1 : i + k] in prev_valid:
+                    sub = sp[i : i + k]
+                    cur_freq[sub] = get_cur(sub, 0) + mult
+        prev_valid = {sub: f for sub, f in cur_freq.items() if f >= 2}
+        candidates.update(prev_valid)
+
+    return candidates
 
 
 def build_dictionary(
@@ -189,47 +219,111 @@ def build_dictionary(
     Phase 1 fills up to `max_1byte` (65) 1-byte slots using `(len - 1) * freq` gain.
     Phase 2 fills up to `max_2byte` (723) 2-byte slots (`0xF2`/`0xF3`/`0xF4` + `0x01..0xF1`)
     using `(len - 2) * freq` gain on remaining uncompressed spans.
+
+    Uses a bigram inverted index + lazy upper-bound max-heap evaluation so each
+    greedy pick is mathematically exact while avoiding O(entries * spans) rescans.
     """
     max_1byte = min(max_1byte, DTE_1BYTE_COUNT)
     max_2byte = min(max_2byte, DTE_2BYTE_COUNT)
     max_n = max(max_1byte_len, max_2byte_len)
 
     # Extract plain compressible runs with multiplicity
-    spans: Counter[bytes] = Counter()
+    spans: dict[bytes, int] = {}
     for raw in strings_bytes:
         for is_plain, chunk in tokenize_pcs3(raw):
             if is_plain and len(chunk) >= 2:
-                spans[chunk] += 1
+                spans[chunk] = spans.get(chunk, 0) + 1
 
     if not spans:
         return DteTable(entries=[])
 
-    # Build initial non-overlapping n-gram frequency table
-    ngram_freq: Counter[bytes] = Counter()
-    for sp, mult in spans.items():
-        local = _count_non_overlapping_ngrams(sp, max_n)
-        for sub, c in local.items():
-            ngram_freq[sub] += c * mult
+    # Inverted index: 2-byte window -> set of unique spans containing that bigram
+    bigram_to_spans: dict[bytes, set[bytes]] = {}
+
+    def _index_add_span(sp: bytes) -> None:
+        for i in range(len(sp) - 1):
+            bg = sp[i : i + 2]
+            bucket = bigram_to_spans.get(bg)
+            if bucket is None:
+                bigram_to_spans[bg] = {sp}
+            else:
+                bucket.add(sp)
+
+    def _index_remove_span(sp: bytes) -> None:
+        for i in range(len(sp) - 1):
+            bg = sp[i : i + 2]
+            bucket = bigram_to_spans.get(bg)
+            if bucket is not None:
+                bucket.discard(sp)
+                if not bucket:
+                    del bigram_to_spans[bg]
+
+    for sp in spans:
+        _index_add_span(sp)
+
+    initial_freq = _collect_initial_candidates(spans, max_n)
+    if not initial_freq:
+        return DteTable(entries=[])
+
+    def _candidate_bucket(phrase: bytes) -> set[bytes] | None:
+        b0 = bigram_to_spans.get(phrase[:2])
+        if not b0:
+            return None
+        plen = len(phrase)
+        if plen >= 4:
+            b1 = bigram_to_spans.get(phrase[-2:])
+            if not b1:
+                return None
+            if len(b1) < len(b0):
+                b0 = b1
+            if plen >= 6:
+                mid = plen // 2 - 1
+                bm = bigram_to_spans.get(phrase[mid : mid + 2])
+                if not bm:
+                    return None
+                if len(bm) < len(b0):
+                    b0 = bm
+        return b0
+
+    def _exact_freq(phrase: bytes) -> int:
+        bucket = _candidate_bucket(phrase)
+        if not bucket:
+            return 0
+        total = 0
+        get_mult = spans.__getitem__
+        for sp in bucket:
+            c = sp.count(phrase)
+            if c:
+                total += c * get_mult(sp)
+        return total
 
     def _split_spans_with_phrase(phrase: bytes) -> None:
-        affected = [(sp, mult) for sp, mult in spans.items() if phrase in sp]
-        for sp, mult in affected:
-            del spans[sp]
-            old_local = _count_non_overlapping_ngrams(sp, max_n)
-            for sub, c in old_local.items():
-                ngram_freq[sub] -= c * mult
-                if ngram_freq[sub] <= 0:
-                    del ngram_freq[sub]
+        bucket = _candidate_bucket(phrase)
+        if not bucket:
+            return
+        affected = [sp for sp in bucket if phrase in sp]
+        if not affected:
+            return
+        for sp in affected:
+            mult = spans.pop(sp)
+            _index_remove_span(sp)
             for part in sp.split(phrase):
                 if len(part) >= 2:
-                    spans[part] += mult
-                    new_local = _count_non_overlapping_ngrams(part, max_n)
-                    for sub, c in new_local.items():
-                        ngram_freq[sub] += c * mult
+                    if part not in spans:
+                        spans[part] = mult
+                        _index_add_span(part)
+                    else:
+                        spans[part] += mult
 
-    def _select_phase(limit: int, token_cost: int, max_len: int, chosen_set: set[bytes]) -> list[bytes]:
+    def _select_phase(
+        limit: int,
+        token_cost: int,
+        max_len: int,
+        chosen_set: set[bytes],
+        upper_freq: dict[bytes, int],
+    ) -> list[bytes]:
         heap: list[tuple[int, int, bytes]] = []
-        for sub, freq in ngram_freq.items():
+        for sub, freq in upper_freq.items():
             k = len(sub)
             if freq >= 2 and token_cost < k <= max_len and sub not in chosen_set:
                 gain = (k - token_cost) * freq
@@ -239,31 +333,38 @@ def build_dictionary(
 
         picked: list[bytes] = []
         while len(picked) < limit and heap:
-            neg_gain, k, sub = heapq.heappop(heap)
+            neg_est, k, sub = heapq.heappop(heap)
             if sub in chosen_set:
                 continue
-            cur_freq = ngram_freq.get(sub, 0)
+            cur_freq = _exact_freq(sub)
+            upper_freq[sub] = cur_freq
             if cur_freq < 2:
                 continue
             cur_gain = (k - token_cost) * cur_freq
             if cur_gain <= 0:
                 continue
-            if cur_gain != -neg_gain:
-                heapq.heappush(heap, (-cur_gain, k, sub))
-                continue
+            # If true gain is still >= next best upper bound (respecting tie-breaker),
+            # sub is guaranteed to be the exact global optimum!
+            if heap:
+                next_neg, next_k, next_sub = heap[0]
+                if (-cur_gain, k, sub) > (next_neg, next_k, next_sub):
+                    heapq.heappush(heap, (-cur_gain, k, sub))
+                    continue
             picked.append(sub)
             chosen_set.add(sub)
             _split_spans_with_phrase(sub)
         return picked
 
     chosen_set: set[bytes] = set()
-    entries_1byte = _select_phase(max_1byte, token_cost=1, max_len=max_1byte_len, chosen_set=chosen_set)
+    entries_1byte = _select_phase(
+        max_1byte, token_cost=1, max_len=max_1byte_len, chosen_set=chosen_set, upper_freq=initial_freq
+    )
 
-    # Phase 2 only makes sense if all 1-byte slots are occupied (otherwise Phase 1 already
-    # exhausted every phrase with freq >= 2 and len >= 2).
     entries_2byte: list[bytes] = []
     if len(entries_1byte) == DTE_1BYTE_COUNT and max_2byte > 0:
-        entries_2byte = _select_phase(max_2byte, token_cost=2, max_len=max_2byte_len, chosen_set=chosen_set)
+        entries_2byte = _select_phase(
+            max_2byte, token_cost=2, max_len=max_2byte_len, chosen_set=chosen_set, upper_freq=initial_freq
+        )
 
     return DteTable(entries=entries_1byte + entries_2byte)
 
