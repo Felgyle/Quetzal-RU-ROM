@@ -24,6 +24,7 @@ Features:
 6. Patches core UI, start/region menu, naming screen labels, Mom's dialog, and battle strings.
 """
 import zipfile, struct, subprocess, os, sys
+from extra_glyphs import EXTRA_F9_GLYPHS, EXTRA_F1_GLYPHS
 
 ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
 OUT_DIR  = "/home/felgyle/Рабочий стол/Quetzal-RU-ROM"
@@ -64,6 +65,8 @@ end
 
 F9 = load_lua_font(LUA_F9)
 F1 = load_lua_font(LUA_F1)
+F9.update(EXTRA_F9_GLYPHS)
+F1.update(EXTRA_F1_GLYPHS)
 print(f"Loaded F9={len(F9)} glyphs, F1={len(F1)} glyphs")
 
 # 2. Single-byte PCS3 mapping (ASCII core + 48 unique Russian + 18 Russian homoglyphs + core icons)
@@ -203,15 +206,15 @@ for i, ch in enumerate(chunk32(cyr_extra)):
 
 # Remaining ASCII punct + Symbols (skip space ' ' since padding/space is already on every page!)
 ascii_sym = [c for c in remaining(lambda cp: 0x20 <= cp <= 0x7E) if c != " "]
-gen_sym   = remaining(lambda cp: not (0x20 <= cp <= 0x7E or 0x00A0 <= cp <= 0x024F or 0x0370 <= cp <= 0x03FF or 0x0400 <= cp <= 0x04FF or 0x1100 <= cp <= 0x11FF or 0x2160 <= cp <= 0x217F or 0x3040 <= cp <= 0x30FF))
+gen_sym   = remaining(lambda cp: not (0x20 <= cp <= 0x7E or 0x00A0 <= cp <= 0x024F or 0x1E00 <= cp <= 0x1EFF or 0x0370 <= cp <= 0x03FF or 0x0400 <= cp <= 0x04FF or 0x1100 <= cp <= 0x11FF or 0x2160 <= cp <= 0x217F or 0x3040 <= cp <= 0x30FF))
 sym_all = ascii_sym + gen_sym
 placed.add(" ")
 for i, ch in enumerate(chunk32(sym_all)):
     add_page("СИМ" if len(sym_all) <= 32 else f"СИМ{i+1}", ch)
     placed.update(ch)
 
-# Latin Extended (accented European letters, ¡¢£¤¥§©®«»°±²³ etc.)
-lat_ext = remaining(lambda cp: 0x00A0 <= cp <= 0x024F)
+# Latin Extended (accented European letters, ¡¢£¤¥§©®«»°±²³, ß/ẞ, etc.)
+lat_ext = remaining(lambda cp: 0x00A0 <= cp <= 0x024F or 0x1E00 <= cp <= 0x1EFF)
 for i, ch in enumerate(chunk32(lat_ext)):
     add_page(f"LAT{i+1}", ch)
     placed.update(ch)
