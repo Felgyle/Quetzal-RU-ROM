@@ -3,6 +3,7 @@ import json
 import os
 import struct
 import sys
+import tempfile
 import unittest
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -12,7 +13,6 @@ if REPO_ROOT not in sys.path:
 from tools.dte_codec import FC_ARG_LENGTHS
 from tools.extract_rom_strings import (
     ORIG_ZIP,
-    OUT_DIR,
     extract_all,
     extract_ctrl_sig,
     load_english_rom,
@@ -115,29 +115,39 @@ class TestRomExtraction(unittest.TestCase):
     all_strings: list[dict]
     by_addr: dict[int, dict]
     shards: dict[str, list[dict]]
+    _tmpdir: tempfile.TemporaryDirectory
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.rom = load_english_rom(ORIG_ZIP)
-        tables_path = os.path.join(OUT_DIR, "tables.json")
-        if not os.path.exists(tables_path):
-            extract_all(ORIG_ZIP, OUT_DIR)
+        cls._tmpdir = tempfile.TemporaryDirectory()
+        try:
+            out_dir = cls._tmpdir.name
+            cls.rom = load_english_rom(ORIG_ZIP)
+            extract_all(ORIG_ZIP, out_dir)
 
-        with open(tables_path, "r", encoding="utf-8") as f:
-            cls.tables = json.load(f)
+            tables_path = os.path.join(out_dir, "tables.json")
+            with open(tables_path, "r", encoding="utf-8") as f:
+                cls.tables = json.load(f)
 
-        cls.shards = {}
-        cls.all_strings = []
-        cls.by_addr = {}
-        for fname in sorted(os.listdir(OUT_DIR)):
-            if fname.startswith("strings_") and fname.endswith(".json"):
-                with open(os.path.join(OUT_DIR, fname), "r", encoding="utf-8") as f:
-                    items = json.load(f)
-                cls.shards[fname] = items
-                cls.all_strings.extend(items)
-                for item in items:
-                    addr_int = int(item["addr"], 16)
-                    cls.by_addr[addr_int] = item
+            cls.shards = {}
+            cls.all_strings = []
+            cls.by_addr = {}
+            for fname in sorted(os.listdir(out_dir)):
+                if fname.startswith("strings_") and fname.endswith(".json"):
+                    with open(os.path.join(out_dir, fname), "r", encoding="utf-8") as f:
+                        items = json.load(f)
+                    cls.shards[fname] = items
+                    cls.all_strings.extend(items)
+                    for item in items:
+                        addr_int = int(item["addr"], 16)
+                        cls.by_addr[addr_int] = item
+        except Exception:
+            cls._tmpdir.cleanup()
+            raise
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._tmpdir.cleanup()
 
     def test_required_output_shards_exist(self) -> None:
         self.assertIn("strings_ui_battle.json", self.shards)
