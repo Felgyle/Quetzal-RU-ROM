@@ -88,7 +88,12 @@ class TestRomAnchors(unittest.TestCase):
             for entry in data:
                 sig = entry.get("ctrl_sig", [])
                 for tok in sig:
-                    self.assertNotIn(tok, targets, f"Tag collision in {p} @ {entry.get('addr')}: {tok}")
+                    if len(tok) >= 2:
+                        self.assertNotIn(
+                            tok[:2],
+                            targets,
+                            f"Tag prefix collision in {p} @ {entry.get('addr')}: {tok}",
+                        )
 
     def test_trainer_table_bounds_valid(self) -> None:
         from tools.rom_anchors import SECOND_TRAINER_TABLES
@@ -149,8 +154,16 @@ class TestRomAnchors(unittest.TestCase):
                 self.assertGreater(decomp_sz, 0, name)
                 self.assertEqual(decomp_sz % 32, 0, f"{name} decomp size {decomp_sz} not tile-aligned")
                 self.assertEqual(decomp_sz, info["decomp_size"], name)
+                expected_bytes = decomp_sz
             else:
                 self.assertEqual(size % 32, 0, f"{name} raw 4bpp size {size} not tile-aligned")
+                expected_bytes = size
+
+            self.assertEqual(
+                info["width"] * info["height"],
+                expected_bytes * 2,
+                f"{name} dimensions {info['width']}x{info['height']} != 4bpp {expected_bytes} B ({expected_bytes * 2} px)",
+            )
 
             if tbl_ptr is not None:
                 ptr_val = struct.unpack_from("<I", rom, tbl_ptr)[0]
