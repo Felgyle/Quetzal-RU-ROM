@@ -196,7 +196,13 @@ class TestRomAnchors(unittest.TestCase):
                     pos = hit + 1
 
     def test_hook_addrs_match_expected_opcodes(self) -> None:
-        from tools.rom_anchors import BATTLE_RAM, DIALOG_MAX_PX, HOOK_ADDRS, HOOK_OPCODES
+        from tools.rom_anchors import (
+            BATTLE_RAM,
+            DIALOG_MAX_PX,
+            HOOK_ADDRS,
+            HOOK_OPCODES,
+            START_MENU_WIN_FIELDS,
+        )
 
         rom = load_orig_rom()
         required_hooks = {
@@ -219,6 +225,49 @@ class TestRomAnchors(unittest.TestCase):
                 expected,
                 f"Opcode drift at {key} @ 0x{addr:07X}: got {actual.hex()}, expected {expected.hex()}",
             )
+
+        # Function hooks must begin with a genuine Thumb push {..., lr} prologue (0xB5xx), never literal pool data.
+        for fn_key in (
+            "str_expand",
+            "battle_str_expand",
+            "battle_str_expand_wrap",
+            "legacy_apos_fn",
+            "ns_title_fn",
+            "ns_swap_kb_page",
+            "start_menu_win_tmpl",
+            "get_trainer_struct",
+        ):
+            hw = struct.unpack_from("<H", rom, HOOK_ADDRS[fn_key])[0]
+            self.assertEqual(
+                hw & 0xFF00,
+                0xB500,
+                f"{fn_key} @ 0x{HOOK_ADDRS[fn_key]:07X} does not start with Thumb push {{..., lr}}: 0x{hw:04X}",
+            )
+
+        # Verify ns_title_fn actually loads template->title (+0x08 -> ldr r1, [r0, #8] = 0x6881)
+        # and calls StringCopy (0x009C4C) + StringAppendN (0x009CAC).
+        ns_fn = HOOK_ADDRS["ns_title_fn"]
+        ns_chunk = rom[ns_fn : ns_fn + 0x2C]
+        self.assertIn(struct.pack("<H", 0x6881), ns_chunk, "ns_title_fn missing ldr r1, [r0, #8] (template->title)")
+
+        # Verify AddStartMenuWindow inline WindowTemplate immediates are valid screen geometry.
+        sm = HOOK_ADDRS["start_menu_win_tmpl"]
+        bg = rom[sm + 0x1E]
+        left = rom[sm + 0x20]
+        top = rom[sm + 0x22]
+        width = rom[sm + 0x24]
+        pal = rom[sm + 0x16]
+        base_block = struct.unpack_from("<I", rom, sm + 0x3C)[0]
+        self.assertEqual(bg, START_MENU_WIN_FIELDS["bg"])
+        self.assertEqual(left, START_MENU_WIN_FIELDS["left"])
+        self.assertEqual(top, START_MENU_WIN_FIELDS["top"])
+        self.assertEqual(width, START_MENU_WIN_FIELDS["width"])
+        self.assertEqual(pal, START_MENU_WIN_FIELDS["pal"])
+        self.assertEqual(base_block, START_MENU_WIN_FIELDS["base_block"])
+        self.assertLess(bg, 4)
+        self.assertLessEqual(left + width, 30)
+        self.assertLess(top, 20)
+        self.assertLess(pal, 16)
 
         required_ram = {
             "gBattleMons",

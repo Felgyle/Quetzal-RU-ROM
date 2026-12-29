@@ -24,18 +24,24 @@ HOOK_ADDRS: dict[str, int] = {
     "battle_str_expand_wrap": 0x1D5CE4, # Wrapper outputting to gDisplayedStringBattle
     "legacy_apos_fn": 0x1D6FC8,         # Legacy species 's / 'is' appender helper
     "legacy_apos_str": 0x126454D,       # PCS3 "’s\xFF" string referenced at 0x1D701C
-    "ns_title_fn": 0x1585E4,            # Naming Screen init/title routine (tmpl[2] -> 0x1288F9F)
+    # Real NamingScreen_PrintPokemonTitle: StringCopy(buf, GetSpeciesName(...)) then
+    # StringAppendN(buf, template->title /* 0x1288F9F */, 15) WITHOUT StringExpandPlaceholders!
+    # That is why RU 0x1288F9F ("Кличка {FD:02}?") rendered as "РиолуКличка ?".
+    "ns_title_fn": 0x159F3C,
     "ns_page_swap": 0x158CFE,           # Old (currentPage + 1) % 3 block in HandlePageSwap
     "ns_swap_kb_page": 0x15A4C0,        # Naming Screen SwapKeyboardPage (dual BG1/BG2 priority flip)
     "ns_swap_bg_byte": 0x15A508,        # Tilemap selector byte patched to movs r0, #0
-    "start_menu_win_tmpl": 0x156954,    # SAVE string ref (0x092854BE) in Start Menu code
+    # AddStartMenuWindow(u8 numActions): builds inline WindowTemplate on stack:
+    # bg=0 (@+0x1E), left=22 (@+0x20), top=1 (@+0x22), width=7 (@+0x24 = 56px),
+    # height=numActions*2, pal=15 (@+0x16), baseBlock=0x0139 (@+0x3C).
+    "start_menu_win_tmpl": 0x218120,
     "setup_menu_cols": 0x28B9E8,        # New Game Setup left-column AddTextPrinterParameterized4 (x=8)
     "dexnav_banner_ref": 0x2747A4,      # Code literal pool ptr to 0x09978B74 ("R TO REGISTER!")
     "dexnav_banner_str": 0x1978B74,     # PCS3 "R TO REGISTER!\xFF"
     "std_dialog_wt": 0x04E3294,         # Standard dialog WindowTemplate (bg=0 l=2 t=15 w=26 h=4)
     "std_dialog_wt_alt": 0x1115DD4,     # Alt standard dialog WindowTemplate (bg=0 l=2 t=15 w=26 h=4)
     "dexnav_wt": 0x1978BF0,             # DexNav WindowTemplates ([0] w=9 72px, [1] w=26 208px)
-    "get_trainer_struct": 0x2A1CD8,     # GetTrainerStruct(u16 trainerId) dispatching 3 tables
+    "get_trainer_struct": 0x2A1CE0,     # GetTrainerStruct(u16 trainerId) dispatching 3 tables
 }
 
 # Exact original bytes at each HOOK_ADDRS entry so hooks never drift silently.
@@ -45,18 +51,28 @@ HOOK_OPCODES: dict[str, bytes] = {
     "battle_str_expand_wrap": bytes.fromhex("00b5024900f020fa"),
     "legacy_apos_fn": bytes.fromhex("30b5041c00220b4d"),
     "legacy_apos_str": bytes.fromhex("b4e7ffd500c8c9cc"),
-    "ns_title_fn": bytes.fromhex("30b500230d4c0525"),
+    "ns_title_fn": bytes.fromhex("30b58bb0184d2868"),
     "ns_page_swap": bytes.fromhex("11680b4bc9180878"),
     "ns_swap_kb_page": bytes.fromhex("70b50a20a6f6d8fe"),
     "ns_swap_bg_byte": bytes.fromhex("0078800040180168"),
-    "start_menu_win_tmpl": bytes.fromhex("be542809c3542809"),
+    "start_menu_win_tmpl": bytes.fromhex("10b583b00006010e"),
     "setup_menu_cols": bytes.fromhex("0391049001200121"),
     "dexnav_banner_ref": bytes.fromhex("748b97090f4c281c"),
     "dexnav_banner_str": bytes.fromhex("cc00cec900ccbfc1"),
     "std_dialog_wt": bytes.fromhex("00020f1a040f6d01"),
     "std_dialog_wt_alt": bytes.fromhex("00020f1a040f9401"),
     "dexnav_wt": bytes.fromhex("00150409100f0100"),
-    "get_trainer_struct": bytes.fromhex("e4249a0900e0ffff"),
+    "get_trainer_struct": bytes.fromhex("00b50004020c0348"),
+}
+
+# Inline stack-constructed WindowTemplate immediates inside AddStartMenuWindow @ 0x218120.
+START_MENU_WIN_FIELDS: dict[str, int] = {
+    "bg": 0,            # 0x21813E: movs r0, #0
+    "left": 22,         # 0x218140: movs r1, #22
+    "top": 1,           # 0x218142: movs r2, #1
+    "width": 7,         # 0x218144: movs r3, #7 (56 px)
+    "pal": 15,          # 0x218136: movs r0, #15
+    "base_block": 0x139, # 0x21815C: .word 0x00000139
 }
 
 # Verified runtime RAM globals, struct strides/offsets, and ROM helper addresses.
@@ -93,7 +109,7 @@ BATTLE_RAM: dict[str, int] = {
 # Verified from GetTrainerStruct @ 0x2A1CD8:
 # - Johto table (trainerId 0x1000..0x1380): 0x1991270..0x1998290 (897 entries, 311 nonempty), valid flags @ 0x1998290
 # - Kanto table (trainerId 0x2000..0x22E8): 0x199C7C4..0x19A24E4 (745 entries, 482 nonempty), valid flags @ 0x19A24E4
-SECOND_TRAINER_TABLES: list[dict[str, int]] = [
+SECOND_TRAINER_TABLES: list[dict[str, int | str]] = [
     {
         "name": "gTrainers_Johto",
         "start": 0x1991270,
@@ -115,8 +131,6 @@ SECOND_TRAINER_TABLES: list[dict[str, int]] = [
 ]
 
 # Verified UI tile graphics anchors (raw 4bpp or LZ77 0x10).
-# Note: Starter Select type badge sheet offset is not yet verified in static ROM scan;
-# Task 5 should locate it via mGBA VRAM dump before adding it here.
 GFX_ANCHORS: dict[str, dict] = {
     "ns_btn_back": {
         "off": 0x1FE4D24,
@@ -193,6 +207,63 @@ GFX_ANCHORS: dict[str, dict] = {
         "height": 16,
         "tbl_ptr": 0x275B0C,
     },
+    # Non-text DexNav sprite sheets adjacent to dexnav_radar_icon:
+    "dexnav_circle_icon": {
+        "off": 0x19788A8,
+        "size": 106,
+        "decomp_size": 512,
+        "compressed": True,
+        "width": 64,
+        "height": 16,
+        "tbl_ptr": 0x2730B0,
+    },
+    "dexnav_x_icon": {
+        "off": 0x1978958,
+        "size": 92,
+        "decomp_size": 512,
+        "compressed": True,
+        "width": 64,
+        "height": 16,
+        "tbl_ptr": 0x1978D28,
+    },
+    # Starter Select / global 25-badge type icon sheets (18 types + contest/???, 32x16 each = 6400 B).
+    # Referenced from CHOOSE STARTER code @ 0x2B2E50..0x2B2ED8 (tag=0x7532); 4 language/variant sheets.
+    "starter_type_badges_0": {
+        "off": 0x1F86330,
+        "size": 2848,
+        "decomp_size": 6400,
+        "compressed": True,
+        "width": 32,
+        "height": 400,
+        "tbl_ptr": 0x198D3B8,
+    },
+    "starter_type_badges_1": {
+        "off": 0x1F86E50,
+        "size": 2854,
+        "decomp_size": 6400,
+        "compressed": True,
+        "width": 32,
+        "height": 400,
+        "tbl_ptr": 0x198D3C0,
+    },
+    "starter_type_badges_2": {
+        "off": 0x1F87978,
+        "size": 2859,
+        "decomp_size": 6400,
+        "compressed": True,
+        "width": 32,
+        "height": 400,
+        "tbl_ptr": 0x198D3C8,
+    },
+    "starter_type_badges_3": {
+        "off": 0x1F884A4,
+        "size": 2867,
+        "decomp_size": 6400,
+        "compressed": True,
+        "width": 32,
+        "height": 400,
+        "tbl_ptr": 0x198D3D0,
+    },
 }
 
 # True runtime pixel width budgets (F4_NORM_DLG 0x1325BD0 metrics).
@@ -217,6 +288,15 @@ DIALOG_MAX_PX: dict[str, int] = {
 # Base-ROM trailing 0xFF region (used by build_quetzal_ru_rom.py).
 TRAILING_FREE_START: int = 0x1FF5190
 TRAILING_FREE_END: int = 0x02000000
+
+# Measured DTE dictionary sweep across current 26,300 shard strings (raw=1,674,165 B).
+# Shrinking dte_num below 788 increases net (tbl + ovf); keeping n=788 and packing
+# more overflow into the 547 KB verified-unreferenced in-place slack pool is strictly better.
+DTE_TUNING_BASELINE: list[dict[str, int]] = [
+    {"entries": 256, "tbl_bytes": 1782, "cmp_bytes": 1179051, "ovf_count": 2266, "ovf_bytes": 39508, "slack_bytes": 501275},
+    {"entries": 512, "tbl_bytes": 3586, "cmp_bytes": 1148389, "ovf_count": 1862, "ovf_bytes": 32169, "slack_bytes": 530192},
+    {"entries": 788, "tbl_bytes": 5499, "cmp_bytes": 1130218, "ovf_count": 1622, "ovf_bytes": 27987, "slack_bytes": 547314},
+]
 
 # Provably zero-ref (both 4-byte aligned and unaligned 32-bit ROM pointer scan) base-ROM gaps.
 # NOTE: 0x04CF200..0x04CF8F0 sits immediately after a 7-entry pointer table @ 0x04CF1E0..0x04CF1FF
