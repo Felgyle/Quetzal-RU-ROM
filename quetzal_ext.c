@@ -48,6 +48,7 @@ typedef struct {
 #define NS_BG1_WIN(ns)     (*(u8 *)((ns) + 0x1E12u))
 #define NS_INPUT_WIN(ns)   (*(u8 *)((ns) + 0x1E13u))
 #define NS_TOPBAR_WIN(ns)  (*(u8 *)((ns) + 0x1E15u))
+#define NS_NAME_LEFT_OFF(ns) (*(const u16 *)((ns) + 0x1E16u))
 #define NS_CUR_PAGE(ns)    (*(u8 *)((ns) + 0x1E22u))
 #define NS_TEMPLATE(ns)    (*(const u8 **)((ns) + 0x1E28u))
 #define NS_MAX_CHARS(ns)   (NS_TEMPLATE(ns)[1])
@@ -232,16 +233,35 @@ void ext_ns_print_top_bar(void) {
     draw_top_bar_for_page(NS_CUR_PAGE(sNamingScreen));
 }
 
+u8 ext_ns_get_caret_pos(void) {
+    u8 *ns = sNamingScreen;
+    u8 maxChars = NS_MAX_CHARS(ns);
+    const u8 *buf = NS_TEXT_BUF(ns);
+    u8 i = 0u;
+    u8 glyphs = 0u;
+    while (i < maxChars && buf[i] != 0xFFu) {
+        u8 b = buf[i];
+        if ((b == 0xF5u || b == 0xF6u) && (i + 1u < maxChars) && buf[i + 1u] != 0xFFu)
+            i += 2u;
+        else
+            i += 1u;
+        glyphs++;
+    }
+    if (maxChars == 0u) return 0u;
+    if (glyphs >= maxChars) return (u8)(maxChars - 1u);
+    return glyphs;
+}
+
 void ext_ns_print_buf(void) {
     u8 *ns = sNamingScreen;
     u8 win = NS_INPUT_WIN(ns);
     u8 maxChars = NS_MAX_CHARS(ns);
     const u8 *buf = NS_TEXT_BUF(ns);
-    static const u8 dark_col[3] = { 0u, 2u, 3u }; /* transparent bg, dark gray fg, light shadow */
+    static const u8 dark_col[3] = { 1u, 2u, 3u }; /* white bg, dark gray fg, light shadow */
 
-    FillWindowPixelBuffer(win, 0x00u);
+    FillWindowPixelBuffer(win, 0x11u);
 
-    int x = 0;
+    int x = (int)(NS_NAME_LEFT_OFF(ns) - 64u);
     int i = 0;
     u8 tmp[4];
     while (i < maxChars && buf[i] != 0xFFu) {
@@ -259,14 +279,14 @@ void ext_ns_print_buf(void) {
             code = b;
             i += 1;
         }
-        AddTextPrinterParameterized3(win, 1u, (u8)x, 1u, dark_col, 0, tmp);
         u32 adv = ext_glyph_adv_f4(code);
-        if (adv < 8u) adv = 8u;
-        x += (int)adv;
+        int pad = (adv <= 4u) ? 2 : ((adv <= 6u) ? 1 : 0);
+        AddTextPrinterParameterized3(win, 1u, (u8)(x + pad), 1u, dark_col, 0, tmp);
+        x += (adv > 8u) ? (int)adv : 8;
     }
     NS_PrintUnderscores();
+    CopyWindowToVram(win, 2u);
     PutWindowTilemap(win);
-    CopyWindowToVram(win, 3u);
     ScheduleBgCopyTilemapToVram(3u);
 }
 

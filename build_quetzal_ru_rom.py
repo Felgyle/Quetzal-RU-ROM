@@ -306,7 +306,7 @@ hook_bin, syms = build_hook_bin()
 for req in [
     "hook_render_fetch", "hook_render_decomp", "hook_width_loop", "hook_width_fd",
     "hook_ns_col_x", "ext_ns_get_page", "ext_ns_get_col_count", "ext_ns_get_char_at",
-    "ext_ns_add_char", "ext_ns_del_char", "ext_ns_print_buf", "ext_ns_draw_kb_page",
+    "ext_ns_get_caret_pos", "ext_ns_add_char", "ext_ns_del_char", "ext_ns_print_buf", "ext_ns_draw_kb_page",
     "ext_ns_trigger_swap", "ext_ns_select_page_swap", "ext_ns_state2_input", "ext_ns_print_top_bar",
 ]:
     assert req in syms, f"Missing symbol: {req}"
@@ -448,6 +448,7 @@ write_jump_hook(0x159468, syms["ext_ns_trigger_swap"],     12, "NS_TriggerSwap")
 write_jump_hook(0x1595B0, syms["ext_ns_get_col_count"],    12, "NS_GetColCount")
 write_jump_hook(0x159C34, syms["ext_ns_select_page_swap"], 16, "NS_SelectSwap")
 write_jump_hook(0x15A07C, syms["ext_ns_get_char_at"],      12, "NS_GetCharAt")
+write_jump_hook(0x15A0B0, syms["ext_ns_get_caret_pos"],    12, "NS_GetCaretPos")
 write_jump_hook(0x15A148, syms["ext_ns_del_char"],         12, "NS_DelTextChar")
 write_jump_hook(0x15A1A4, syms["ext_ns_add_char"],         12, "NS_AddTextChar")
 write_jump_hook(0x15A374, syms["ext_ns_print_buf"],        12, "NS_PrintBuf")
