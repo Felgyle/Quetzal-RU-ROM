@@ -23,9 +23,18 @@ Features:
    - Full 2-byte add/delete/render support respecting .sav byte limits!
 6. Patches core UI, start/region menu, naming screen labels, Mom's dialog, and battle strings.
 """
-import zipfile, struct, subprocess, os, sys
+import zipfile, struct, subprocess, os, sys, json
 from extra_glyphs import EXTRA_F9_GLYPHS, EXTRA_F1_GLYPHS
 from tools.dte_codec import DteTable, build_dictionary, compress_pcs3, serialize_dte_table
+from tools.extract_rom_strings import PTR_SOURCE_RANGES
+from tools.validate_translations import (
+    CHAR_TO_PCS3,
+    CYR_SLOT,
+    SLOTS,
+    UNIQUE_CYR,
+    encode_pcs3_1byte,
+    encode_pcs3_with_ctrl,
+)
 
 ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
 OUT_DIR  = "/home/felgyle/Рабочий стол/Quetzal-RU-ROM"
@@ -71,42 +80,8 @@ F9.update(EXTRA_F9_GLYPHS)
 F1.update(EXTRA_F1_GLYPHS)
 print(f"Loaded F9={len(F9)} glyphs, F1={len(F1)} glyphs")
 
-# 2. Single-byte PCS3 mapping (ASCII core + 48 unique Russian + 18 Russian homoglyphs + core icons)
-SLOTS = (
-    list(range(0x5E, 0x68)) +  # 10 slots
-    list(range(0x69, 0x6F)) +  # 6 slots
-    list(range(0x70, 0x77)) +  # 7 slots
-    [0x78] +                   # 1 slot (replaces 0x87 which was non-empty in F1_SMNARROW)
-    list(range(0x88, 0xA0))    # 24 slots
-)
-UNIQUE_UP = list("БГДЁЖЗИЙЛПУФЦЧШЩЪЫЬЭЮЯ")
-UNIQUE_LO = [ch for ch in "абвгдеёжзийклмнопрстуфхцчшщъыьэюя" if ch not in "аеорсух"]
-UNIQUE_CYR = UNIQUE_UP + UNIQUE_LO
+# 2. Single-byte PCS3 mapping imported from tools.validate_translations (single source of truth)
 assert len(SLOTS) == 48 and len(UNIQUE_CYR) == 48
-
-CHAR_TO_PCS3 = {
-    " ":0x00, "!":0xAB, "?":0xAC, ".":0xAD, "-":0xAE, "…":0xB0,
-    "“":0xB1, "”":0xB2, "‘":0xB3, "'":0xB4, "’":0xB4,
-    "♂":0xB5, "♀":0xB6, "¥":0xB7, ",":0xB8, "×":0xB9, "/":0xBA,
-    "+":0x2E, "=":0x35, ";":0x36, ":":0xF0, "(":0x5C, ")":0x5D,
-    "%":0x5B, "&":0x2D,
-}
-for i in range(10): CHAR_TO_PCS3[chr(ord("0")+i)] = 0xA1 + i
-for i in range(26):
-    CHAR_TO_PCS3[chr(ord("A")+i)] = 0xBB + i
-    CHAR_TO_PCS3[chr(ord("a")+i)] = 0xD5 + i
-
-HOMO = {
-    "А":"A","В":"B","Е":"E","К":"K","М":"M","Н":"H","О":"O","Р":"P","С":"C","Т":"T","Х":"X",
-    "а":"a","е":"e","о":"o","р":"p","с":"c","у":"y","х":"x",
-}
-for cyr, lat in HOMO.items():
-    CHAR_TO_PCS3[cyr] = CHAR_TO_PCS3[lat]
-
-CYR_SLOT = {}
-for ch, code in zip(UNIQUE_CYR, SLOTS):
-    CHAR_TO_PCS3[ch] = code
-    CYR_SLOT[ch] = code
 
 # 3. Assign ALL remaining glyphs from F9 (not in verified 1-byte CHAR_TO_PCS3) to 0xF5/0xF6!
 #    NOTE: We intentionally encode ASCII punct not in native PCS3 ("#$*@<>[\]^_`{|}~) via 0xF5/0xF6 too!
@@ -488,8 +463,11 @@ assert rom[0x15A508:0x15A50A] == b"\x00\x78", f"Unexpected bytes at 0x15A508: {r
 rom[0x15A508:0x15A50A] = b"\x00\x20"
 print("  [PATCH] NS_SwapPage_bg      @ 0x15A508 (movs r0, #0 -> always clean blue tilemap)")
 
-# 12. Patch core UI, start/region menu, naming screen labels, Mom's dialog, and battle strings
+# 12. Patch core UI, start/region menu, naming screen labels, Mom's dialog, battle strings, and all 11 core tables
 free_ptr = 0x1FF5190
+overflow_start = align4(cur)
+overflow_ptr = overflow_start
+
 def alloc_small(bs):
     global free_ptr
     if free_ptr & 3: free_ptr = (free_ptr + 3) & ~3
@@ -499,16 +477,32 @@ def alloc_small(bs):
     free_ptr += len(bs)
     return addr
 
+def alloc_overflow(bs):
+    global overflow_ptr
+    if overflow_ptr & 3: overflow_ptr = (overflow_ptr + 3) & ~3
+    assert overflow_ptr + len(bs) <= FREE_END, f"Overflow string pool exceeded 0x{FREE_END:07X}!"
+    addr = overflow_ptr
+    rom[addr:addr+len(bs)] = bs
+    overflow_ptr += len(bs)
+    return addr
+
 def repoint_all(old_rom_off, new_rom_off):
+    """Repoint 4-byte aligned pointers within verified code/rodata/script ranges only."""
     old_ptr = struct.pack("<I", 0x08000000 + old_rom_off)
     new_ptr = struct.pack("<I", 0x08000000 + new_rom_off)
-    cnt, pos = 0, 0
-    while True:
-        idx = rom.find(old_ptr, pos)
-        if idx == -1: break
-        rom[idx:idx+4] = new_ptr
-        cnt += 1
-        pos = idx + 4
+    cnt = 0
+    for lo, hi in PTR_SOURCE_RANGES:
+        pos = lo
+        while True:
+            idx = rom.find(old_ptr, pos, hi)
+            if idx == -1:
+                break
+            if (idx & 3) == 0:
+                rom[idx:idx+4] = new_ptr
+                cnt += 1
+                pos = idx + 4
+            else:
+                pos = idx + 1
     return cnt
 
 def patch_str(addr, ru_text, label, use_dte=False):
@@ -556,14 +550,78 @@ patch_str(0x125FA3F, "Не убежать!", "Can't escape! (2)")
 patch_str(0x125F840, "Крит. удар!", "A critical hit!")
 patch_str(0x125F8D1, "Суперэффективно!", "It's super effective!")
 
+# 12b. Apply all 11 localized core tables from translations/tables_ru.json (uncompressed 1-byte Russian PCS3)
+TABLES_RU_PATH = os.path.join(OUT_DIR, "translations", "tables_ru.json")
+if os.path.exists(TABLES_RU_PATH):
+    with open(TABLES_RU_PATH, encoding="utf-8") as f:
+        tables_ru = json.load(f)
+
+    FIXED_TABLE_NAMES = (
+        "gSpeciesNames",
+        "gMoveNames",
+        "gAbilityNames",
+        "gItems",
+        "gTypeNames",
+        "gTrainerClassNames",
+        "gTrainers",
+    )
+    PTR_TABLE_NAMES = (
+        "gNatureNames",
+        "gRegionMapEntries",
+        "gRegionMapEntriesJohto",
+        "gRegionMapSpecialAreas",
+    )
+
+    print("\nPatching core fixed-stride & pointer tables (translations/tables_ru.json):")
+    for tbl_name in FIXED_TABLE_NAMES:
+        entries = tables_ru[tbl_name]["entries"]
+        for e in entries:
+            addr = int(e["addr"], 16)
+            max_len = int(e["max_len"])
+            bs = encode_pcs3_1byte(e["ru"], add_end=True)
+            assert len(bs) <= max_len, f"{tbl_name}[{e['index']}] overflow: {len(bs)} > {max_len} ({e['ru']!r})"
+            rom[addr:addr + len(bs)] = bs
+            if len(bs) < max_len:
+                rom[addr + len(bs):addr + max_len] = b"\x00" * (max_len - len(bs))
+        print(f"  [FIXED]    {tbl_name:24s}: {len(entries):4d} entries patched in-place")
+
+    ptr_written = {}
+    for tbl_name in PTR_TABLE_NAMES:
+        entries = tables_ru[tbl_name]["entries"]
+        inplace_cnt = 0
+        repoint_cnt = 0
+        for e in entries:
+            old_addr = int(e["addr"], 16)
+            ptr_addr = int(e["ptr_addr"], 16)
+            orig_len = int(e["orig_len"])
+            bs = encode_pcs3_with_ctrl(e["ru"], add_end=True)
+            if old_addr in ptr_written:
+                target, prev_bs = ptr_written[old_addr]
+                assert prev_bs == bs, f"Conflicting translations for shared addr 0x{old_addr:07X}"
+                struct.pack_into("<I", rom, ptr_addr, 0x08000000 + target)
+                continue
+            if len(bs) <= orig_len:
+                rom[old_addr:old_addr + len(bs)] = bs
+                if len(bs) < orig_len:
+                    rom[old_addr + len(bs):old_addr + orig_len] = b"\xFF" * (orig_len - len(bs))
+                ptr_written[old_addr] = (old_addr, bs)
+                inplace_cnt += 1
+            else:
+                new_addr = alloc_overflow(bs)
+                struct.pack_into("<I", rom, ptr_addr, 0x08000000 + new_addr)
+                ptr_written[old_addr] = (new_addr, bs)
+                repoint_cnt += 1
+        print(f"  [PTR-TBL]  {tbl_name:24s}: {len(entries):4d} entries ({inplace_cnt} in-place, {repoint_cnt} repointed)")
+
 # 13. Save ROM & report exact free space usage
 with open(OUT_ROM, "wb") as f:
     f.write(rom)
 
-used_total = (free_ptr - 0x1FF5190) + len(hook_bin) + (cur - DATA_BASE)
+used_total = (free_ptr - 0x1FF5190) + len(hook_bin) + (cur - DATA_BASE) + (overflow_ptr - overflow_start)
 total_free = FREE_END - 0x1FF5190
 print(f"\nDONE! Saved: {OUT_ROM} ({len(rom):,} bytes)")
-print(f"Trailing 0xFF usage: {used_total:,} / {total_free:,} B ({used_total*100.0/total_free:.1f}%) — {FREE_END - cur:,} B STILL FREE after ExtData!")
+print(f"Trailing 0xFF usage: {used_total:,} / {total_free:,} B ({used_total*100.0/total_free:.1f}%) — {FREE_END - overflow_ptr:,} B STILL FREE after overflow pool!")
 print(f"  Small strings : {free_ptr - 0x1FF5190:,} B @ 0x1FF5190..0x{free_ptr:07X}")
 print(f"  Thumb C hooks : {len(hook_bin):,} B @ 0x{CODE_BASE:07X}..0x{CODE_BASE+len(hook_bin):07X}")
 print(f"  1bpp + KB data: {cur - DATA_BASE:,} B @ 0x{DATA_BASE:07X}..0x{cur:07X}")
+print(f"  Overflow pool : {overflow_ptr - overflow_start:,} B @ 0x{overflow_start:07X}..0x{overflow_ptr:07X}")
