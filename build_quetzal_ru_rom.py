@@ -33,9 +33,10 @@ OUT_ROM  = os.path.join(OUT_DIR, "Pokemon_Quetzal_RU.gba")
 LUA_F9   = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_extended.lua"
 LUA_F1   = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_hp_f1.lua"
 
-CODE_BASE = 0x1FF5300
-DATA_BASE = 0x1FF6000
-FREE_END  = 0x2000000
+CODE_BASE   = 0x1FF5300
+DATA_BASE   = 0x1FF6400
+CODE_BUDGET = DATA_BASE - CODE_BASE
+FREE_END    = 0x2000000
 
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -302,8 +303,8 @@ def build_hook_bin():
                 pass
     with open(binp, "rb") as f:
         code = f.read()
-    print(f"Compiled Thumb hook binary: {len(code):,} bytes (fits in 0x0D00={0x0D00:,} B)")
-    assert len(code) <= 0x0D00, f"Hook code too big ({len(code)} > 0x0D00)"
+    print(f"Compiled Thumb hook binary: {len(code):,} bytes (fits in 0x{CODE_BUDGET:04X}={CODE_BUDGET:,} B)")
+    assert len(code) <= CODE_BUDGET, f"Hook code too big ({len(code)} > 0x{CODE_BUDGET:04X})"
     return code, syms
 
 hook_bin, syms = build_hook_bin()

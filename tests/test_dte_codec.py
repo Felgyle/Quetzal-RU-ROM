@@ -514,15 +514,18 @@ static DteWindowState g_dte_state[32];
 #define PRINTER_CUR_PTR(p) (&((HostPrinter *)(p))->currentChar)
 #define PRINTER_WIN_ID(p)  (((const HostPrinter *)(p))->windowId & 31u)
 
-{fn_1idx}
-{fn_2idx}
-{fn_lookup}
-{fn_fetch}
-
 static u32 dummy_width_fn(u32 ch, u32 isJpn) {{
     (void)isJpn;
     return (ch == 0x00u) ? 3u : (4u + (ch & 3u));
 }}
+
+#define CALL_WIDTH_FN(fn, ch, jpn) ((void)(fn), dummy_width_fn((ch), (jpn)))
+
+{fn_1idx}
+{fn_2idx}
+{fn_lookup}
+{fn_fetch}
+{fn_width}
 
 void host_init(const u8 *dte_bin, u16 num_entries) {{
     memset(g_dte_state, 0, sizeof(g_dte_state));
@@ -533,24 +536,6 @@ void host_init(const u8 *dte_bin, u16 num_entries) {{
 
 int host_win_active(u8 winId) {{
     return g_dte_state[winId & 31u].dict_ptr != NULL ? 1 : 0;
-}}
-
-u32 host_measure_dte_width(u32 token) {{
-    int idx;
-    if (token >= 0x100u)
-        idx = dte_2byte_idx((u8)(token >> 8), (u8)(token & 0xFFu));
-    else
-        idx = dte_1byte_idx((u8)token);
-    const u8 *entry = lookup_dte_entry(idx);
-    if (!entry) {{
-        u8 raw = (token >= 0x100u) ? (u8)(token >> 8) : (u8)token;
-        return dummy_width_fn((u32)raw, 0u);
-    }}
-    u32 total = 0u;
-    while (*entry != 0xFFu) {{
-        total += dummy_width_fn((u32)(*entry++), 0u);
-    }}
-    return total;
 }}
 """
         class HostPrinter(ctypes.Structure):
@@ -568,8 +553,8 @@ u32 host_measure_dte_width(u32 token) {{
             lib.host_win_active.restype = ctypes.c_int
             lib.ext_render_fetch_next.argtypes = [ctypes.POINTER(HostPrinter)]
             lib.ext_render_fetch_next.restype = ctypes.c_uint32
-            lib.host_measure_dte_width.argtypes = [ctypes.c_uint32]
-            lib.host_measure_dte_width.restype = ctypes.c_uint32
+            lib.ext_measure_dte_width.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
+            lib.ext_measure_dte_width.restype = ctypes.c_uint32
 
             buf = ctypes.create_string_buffer(dte_bin, len(dte_bin))
             lib.host_init(buf, n_entries)
@@ -582,8 +567,21 @@ u32 host_measure_dte_width(u32 token) {{
                 tok_bytes = tbl.token_for_index(idx)
                 tok_val = tok_bytes[0] if len(tok_bytes) == 1 else ((tok_bytes[0] << 8) | tok_bytes[1])
                 expected_w = sum(py_dummy_w(b) for b in entry)
-                got_w = int(lib.host_measure_dte_width(tok_val))
+                got_w = int(lib.ext_measure_dte_width(tok_val, 0))
                 self.assertEqual(got_w, expected_w, f"Width mismatch for entry {idx} (tok=0x{tok_val:X})")
+
+            # 1b. Verify unallocated 2-byte and 1-byte fallback matches ext_render_fetch_next!
+            unalloc_2b = (0xF4 << 8) | 0xF0
+            self.assertEqual(
+                int(lib.ext_measure_dte_width(unalloc_2b, 0)),
+                py_dummy_w(0xF4) + py_dummy_w(0xF0),
+                "Unallocated 2-byte token width must sum both raw bytes",
+            )
+            self.assertEqual(
+                int(lib.ext_measure_dte_width(0xBB, 0)),
+                py_dummy_w(0xBB),
+                "Non-DTE 1-byte fallback width must equal raw byte width",
+            )
 
             # 2. Run REAL compiled C ext_render_fetch_next concurrently on two windows + mid-token restart!
             raw_a = enc_ru("Добро пожаловать в мир покемонов! Покебол и Пикачу с ß и ẞ!")
@@ -659,8 +657,8 @@ u32 host_measure_dte_width(u32 token) {{
             rom = f.read()
         self.assertEqual(len(rom), 33_554_432)
 
-        # Verify ExtHeader @ 0x1FF6000 (40 bytes)
-        DATA_BASE = 0x1FF6000
+        # Verify ExtHeader @ 0x1FF6400 (40 bytes)
+        DATA_BASE = 0x1FF6400
         GBA_ROM_BASE = 0x08000000
         _, _, _, _, _, _, _, _, dte_off_a, dte_blob_a, dte_num, _ = struct.unpack_from(
             "<HHIIIIIIIIHH", rom, DATA_BASE
@@ -696,7 +694,7 @@ u32 host_measure_dte_width(u32 token) {{
             self.assertEqual(op0, 0x4B00, f"{label}: expected ldr r3,[pc,#0]")
             self.assertEqual(op1, 0x4718, f"{label}: expected bx r3")
             self.assertEqual(target & 1, 1, f"{label}: missing Thumb bit")
-            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF6000, f"{label}: target out of hook range")
+            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF6400, f"{label}: target out of hook range")
 
 
 if __name__ == "__main__":

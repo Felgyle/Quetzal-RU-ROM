@@ -7,7 +7,7 @@ typedef int8_t   s8;
 typedef int16_t  s16;
 
 /* Fixed ROM address of our generated extended font & keyboard header */
-#define EXT_DATA_BASE  0x09FF6000u
+#define EXT_DATA_BASE  0x09FF6400u
 
 typedef struct {
     u16 idx;
@@ -42,6 +42,7 @@ typedef struct {
 #define DTE_2BYTE_PER_PREFIX 241u /* args 0x01..0xF1 */
 #define PRINTER_CUR_PTR(p)   ((const u8 **)(p))
 #define PRINTER_WIN_ID(p)    (((const u8 *)(p))[4] & 31u)
+#define CALL_WIDTH_FN(fn, ch, jpn) (((u32 (*)(u32, u32))(fn))((ch), (jpn)))
 
 /* Quetzal ROM functions & globals */
 #define gGlyphInfo_pixels  ((u8 *)0x03003330u)
@@ -214,14 +215,15 @@ u32 ext_measure_dte_width(u32 token, u32 widthFn) {
     else
         idx = dte_1byte_idx((u8)token);
     const u8 *entry = lookup_dte_entry(idx);
-    u32 (*fn)(u32, u32) = (u32 (*)(u32, u32))widthFn;
     if (!entry) {
-        u8 raw = (token >= 0x100u) ? (u8)(token >> 8) : (u8)token;
-        return fn((u32)raw, 0u);
+        if (token >= 0x100u)
+            return CALL_WIDTH_FN(widthFn, (token >> 8) & 0xFFu, 0u)
+                 + CALL_WIDTH_FN(widthFn, token & 0xFFu, 0u);
+        return CALL_WIDTH_FN(widthFn, token & 0xFFu, 0u);
     }
     u32 total = 0u;
     while (*entry != 0xFFu) {
-        total += fn((u32)(*entry++), 0u);
+        total += CALL_WIDTH_FN(widthFn, (u32)(*entry++), 0u);
     }
     return total;
 }

@@ -18,8 +18,8 @@ ROM_PATH = os.path.join(REPO_ROOT, "Pokemon_Quetzal_RU.gba")
 LUA_F9_PATH = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_extended.lua"
 
 CODE_BASE = 0x09FF5300
-CODE_END = 0x09FF6000
-DATA_BASE = 0x01FF6000
+CODE_END = 0x09FF6400
+DATA_BASE = 0x01FF6400
 GBA_ROM_BASE = 0x08000000
 
 ESZETT_LO = 0x00DF  # ß
