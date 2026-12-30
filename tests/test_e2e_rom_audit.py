@@ -9,6 +9,7 @@ import struct
 import unittest
 import zipfile
 
+from tools.apply_translations import is_skip_ui_entry
 from tools.dte_codec import DteTable, decompress_pcs3
 from tools.extract_rom_strings import extract_ctrl_sig
 from tools.patch_ui_graphics import (
@@ -33,8 +34,6 @@ HARDCODED_OVERRIDE_ADDRS = {
     0x1281E6B, 0x1281E74, 0x1281E7D, 0x19AA4C8, 0x19AA4D6,
     0x1288F8A, 0x1288F95, 0x12875C4, 0x12875CA, 0x12875D0,
     0x043DCA0, 0x043DD10,
-    0x12202D3, 0x121F72F, 0x122282C,
-    0x125F840, 0x125F8D1,
 }
 
 
@@ -145,6 +144,15 @@ class TestE2ERomAudit(unittest.TestCase):
             for e in ru_list:
                 addr = int(e["addr"], 16)
                 if addr in HARDCODED_OVERRIDE_ADDRS:
+                    continue
+                if ru_name == "strings_ui_battle_ru.json" and is_skip_ui_entry(addr, e["en"]):
+                    orig_len = int(e["orig_len"])
+                    self.assertEqual(
+                        self.rom[addr : addr + orig_len],
+                        self.orig[addr : addr + orig_len],
+                        f"Skipped binary/ID entry @ 0x{addr:07X} was modified!",
+                    )
+                    verified += 1
                     continue
                 expected_raw = encode_pcs3_with_ctrl(e["ru"], add_end=True)
                 ext_e = ext_map[e["addr"]]

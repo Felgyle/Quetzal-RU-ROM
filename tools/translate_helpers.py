@@ -17,6 +17,7 @@ from typing import Any
 
 from tools.validate_translations import (
     CHAR_TO_PCS3,
+    CYR_SLOT,
     encode_pcs3_with_ctrl,
     measure_line_px,
 )
@@ -28,7 +29,7 @@ TRANS_DIR = os.path.join(ROOT_DIR, "translations")
 
 CTRL_RE = re.compile(r"\{(?:FC|FD|F7|F8|F9):[0-9A-F:]+\}")
 SANITIZE_KEEP_RE = re.compile(
-    r"\{(?:FC|FD|F7|F8|F9):[0-9A-F:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}"
+    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}"
 )
 HAS_LATIN_WORD_RE = re.compile(r"[A-Za-z]{2,}")
 SAFE_CYR_SUBS = {
@@ -73,11 +74,24 @@ SAFE_CYR_SUBS = {
 }
 
 
+# Exact F4_NORM_DLG (F9) advance widths injected by build_quetzal_ru_rom.py for the 48 unique Russian 1-byte slots.
+RU_CYR_F4_WIDTHS: dict[str, int] = {
+    "Б": 5, "Г": 5, "Д": 6, "Ё": 5, "Ж": 6, "З": 5, "И": 5, "Й": 5, "Л": 5, "П": 5, "У": 5,
+    "Ф": 6, "Ц": 6, "Ч": 5, "Ш": 6, "Щ": 7, "Ъ": 5, "Ы": 6, "Ь": 5, "Э": 5, "Ю": 7, "Я": 5,
+    "б": 5, "в": 5, "г": 5, "д": 6, "ё": 5, "ж": 6, "з": 5, "и": 5, "й": 5, "к": 5, "л": 5,
+    "м": 6, "н": 5, "п": 5, "т": 6, "ф": 6, "ц": 6, "ч": 5, "ш": 6, "щ": 7, "ъ": 5, "ы": 6,
+    "ь": 5, "э": 5, "ю": 7, "я": 5,
+}
+
+
 def load_f4_widths() -> list[int]:
     with zipfile.ZipFile(ORIG_ZIP, "r") as z:
         name = [n for n in z.namelist() if n.lower().endswith(".gba")][0]
         rom = z.read(name)
-    return list(rom[0x1325BD0 : 0x1325BD0 + 256])
+    widths = list(rom[0x1325BD0 : 0x1325BD0 + 256])
+    for ch, slot in CYR_SLOT.items():
+        widths[slot] = RU_CYR_F4_WIDTHS[ch]
+    return widths
 
 
 def sanitize_ru_text(text: str) -> str:

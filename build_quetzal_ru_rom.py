@@ -25,8 +25,9 @@ Features:
 """
 import zipfile, struct, subprocess, os, sys, json
 from extra_glyphs import EXTRA_F9_GLYPHS, EXTRA_F1_GLYPHS
+from tools.apply_translations import is_skip_ui_entry
 from tools.dte_codec import DteTable, build_dictionary, compress_pcs3, serialize_dte_table
-from tools.rom_anchors import HOOK_ADDRS
+from tools.rom_anchors import FREE_SPACE_CANDIDATES, HOOK_ADDRS, SECOND_TRAINER_TABLES
 from tools.validate_translations import (
     CHAR_TO_PCS3,
     CYR_SLOT,
@@ -354,8 +355,8 @@ from tools.patch_ui_graphics import patch_ui_graphics
 ORIG_ROM_COPY = bytes(rom)
 
 MOM_DIALOGS = [
-    (0x043DCA0, "МАМА: …Верно.\nВсе мальчики уходят из дома.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (boy)"),
-    (0x043DD10, "МАМА: …Верно.\nВсе девочки мечтают о пути.\vТак говорили по ТВ.\fАх да, ПРОФ. ОУК рядом\nискал тебя.", "MOM (girl)"),
+    (0x043DCA0, "Мама: …Верно.\nВсе мальчики уходят из дома.\vТак говорили по ТВ.\fАх да, проф. Оук рядом\nискал тебя.", "MOM (boy)"),
+    (0x043DD10, "Мама: …Верно.\nВсе девочки мечтают о пути.\vТак говорили по ТВ.\fАх да, проф. Оук рядом\nискал тебя.", "MOM (girl)"),
 ]
 
 RU_SHARD_FILES = [
@@ -368,6 +369,8 @@ for _sp in sorted(_glob.glob(os.path.join(OUT_DIR, "translations", "strings_scri
     if os.path.exists(_ep):
         RU_SHARD_FILES.append((os.path.basename(_sp).replace(".json", ""), _sp, _ep))
 
+_SECOND_TRAINER_RANGES = tuple((int(s["start"]), int(s["end"])) for s in SECOND_TRAINER_TABLES)
+
 LOADED_SHARDS = []
 dte_corpus = [enc_bytes(txt, add_end=True) for _, txt, _ in MOM_DIALOGS]
 for _label, _rp, _ep in RU_SHARD_FILES:
@@ -375,17 +378,26 @@ for _label, _rp, _ep in RU_SHARD_FILES:
         _ru_list = json.load(open(_rp, encoding="utf-8"))
         _ext_map = {e["addr"]: e for e in json.load(open(_ep, encoding="utf-8"))}
         _encoded = []
+        _skipped_bin = 0
         for _e in _ru_list:
+            _addr_int = int(_e["addr"], 16)
+            if _label == "ui_battle" and is_skip_ui_entry(_addr_int, _e["en"]):
+                _skipped_bin += 1
+                continue
+            if any(lo <= _addr_int < hi for lo, hi in _SECOND_TRAINER_RANGES):
+                _skipped_bin += 1
+                continue
             try:
                 _bs = encode_pcs3_with_ctrl(_e["ru"], add_end=True)
             except ValueError as _exc:
                 raise RuntimeError(f"Encode error in {_label} @ {_e['addr']}: {_exc} ({_e['ru']!r})")
             _ext = _ext_map[_e["addr"]]
-            _encoded.append((int(_e["addr"], 16), int(_e["orig_len"]), _ext["refs"], _bs))
+            _encoded.append((_addr_int, int(_e["orig_len"]), _ext["refs"], _bs))
             if len(_bs) >= 4:
                 dte_corpus.append(_bs)
         LOADED_SHARDS.append((_label, _encoded))
-        print(f"Loaded shard {_label:24s}: {len(_encoded):5d} strings")
+        _extra_note = f" (skipped {_skipped_bin} binary/ID entries)" if _skipped_bin else ""
+        print(f"Loaded shard {_label:24s}: {len(_encoded):5d} strings{_extra_note}")
 
 dte_table: DteTable = build_dictionary(dte_corpus)
 dte_raw = serialize_dte_table(dte_table)
@@ -612,6 +624,24 @@ for tbl_name in FIXED_TABLE_NAMES:
             rom[addr + len(bs):addr + max_len] = b"\x00" * (max_len - len(bs))
     print(f"  [FIXED]    {tbl_name:24s}: {len(entries):4d} entries patched in-place")
 
+# Patch Quetzal's second trainer tables (gTrainers_Johto & gTrainers_Kanto, fixed-stride 1-byte PCS3)
+_sec_tbls = tables_ru.get("second_trainer_tables", {})
+for _spec in SECOND_TRAINER_TABLES:
+    _tname = str(_spec["name"])
+    _max_len = int(_spec["max_len"])
+    _entries = _sec_tbls[_tname]["entries"]
+    _patched_cnt = 0
+    for _e in _entries:
+        _addr = int(_e["addr"], 16)
+        _bs = encode_pcs3_1byte(_e["ru"], add_end=True)
+        assert len(_bs) <= _max_len, f"{_tname}[{_e['index']}] overflow: {len(_bs)} > {_max_len} ({_e['ru']!r})"
+        rom[_addr:_addr + len(_bs)] = _bs
+        if len(_bs) < _max_len:
+            rom[_addr + len(_bs):_addr + _max_len] = b"\x00" * (_max_len - len(_bs))
+        if _e["ru"]:
+            _patched_cnt += 1
+    print(f"  [2ND-TRN]  {_tname:24s}: {_patched_cnt:4d} nonempty / {len(_entries):4d} total patched in-place")
+
 ptr_written = {}
 for tbl_name in PTR_TABLE_NAMES:
     entries = tables_ru[tbl_name]["entries"]
@@ -644,8 +674,6 @@ HARDCODED_OVERRIDE_ADDRS = {
     0x1281E6B, 0x1281E74, 0x1281E7D, 0x19AA4C8, 0x19AA4D6,
     0x1288F8A, 0x1288F95, 0x12875C4, 0x12875CA, 0x12875D0,
     0x043DCA0, 0x043DD10,
-    0x12202D3, 0x121F72F, 0x122282C,
-    0x125F840, 0x125F8D1,
 }
 
 # 12a. Apply all loaded DTE-compressed Russian string shards using TWO-PASS packing:
@@ -691,21 +719,23 @@ if LOADED_SHARDS:
                 overflow_queue.append((_label, _addr, _orig_len, _refs, _comp))
         shard_totals[_label] = [_ip, 0, 0, _raw_b, _cmp_b]
 
-    # Sort slack blocks largest-first for tight packing
+    # Sort slack blocks largest-first for tight packing; append verified zero-ref FREE_SPACE_CANDIDATES last
     slack_blocks.sort(key=lambda b: -(b[1] - b[0]))
+    for _cand in FREE_SPACE_CANDIDATES:
+        slack_blocks.append([int(_cand["start"]), int(_cand["end"])])
     total_slack = sum(b[1] - b[0] for b in slack_blocks)
     print(f"  [SLACK]    Verified {len(slack_blocks):,} unreferenced in-place slack gaps = {total_slack:,} B available")
 
     def alloc_slack_or_overflow(bs):
-        # Try exact/first-fit in trailing overflow_ptr first (leaves big clean blocks), then slack gaps
-        if (overflow_ptr + 3 + len(bs)) <= FREE_END:
-            return alloc_overflow(bs)
+        # Pack into verified in-place slack gaps first so trailing 0xFF headroom stays positive!
         for blk in slack_blocks:
             if blk[1] - blk[0] >= len(bs):
                 addr = blk[0]
                 rom[addr:addr + len(bs)] = bs
                 blk[0] += len(bs)
                 return addr
+        if (overflow_ptr + 3 + len(bs)) <= FREE_END:
+            return alloc_overflow(bs)
         return None
 
     # Sort overflow queue longest-first + deduplicate identical compressed payloads
@@ -763,12 +793,6 @@ patch_str(0x12875D0, "123+Ё", "OTHERS")
 
 for addr, txt, label in MOM_DIALOGS:
     patch_str(addr, txt, label, use_dte=True)
-
-patch_str(0x12202D3, "БОЙ", "FIGHT")
-patch_str(0x121F72F, "СУМКА", "BAG")
-patch_str(0x122282C, "ПОБЕГ", "RUN")
-patch_str(0x125F840, "Крит. удар!", "A critical hit!")
-patch_str(0x125F8D1, "Суперэффективно!", "It's super effective!")
 
 # 12c. Patch Naming Screen button graphics (СТЕР/КН. B, ОК/СТАРТ▶, ВЫБОР▶)
 gfx_report = patch_ui_graphics(rom, ORIG_ROM_COPY)

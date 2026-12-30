@@ -533,15 +533,25 @@ class TestTablesRuCoverageAndEncoding(unittest.TestCase):
             orig, ru = match
             addr = int(orig["addr"], 16)
             expected = encode_pcs3_1byte(ru["ru"], add_end=True)
-            allowed = {expected}
-            if tbl_name in ("gTrainerClassNames", "gTrainers"):
-                # Pre-Task-6 ROM may still carry the pre-normalization ALL-CAPS Russian bytes.
-                allowed.add(encode_pcs3_1byte(ru["ru"].upper(), add_end=True))
-            self.assertIn(
+            self.assertEqual(
                 rom[addr : addr + len(expected)],
-                allowed,
+                expected,
                 f"ROM mismatch for {tbl_name} {check_en!r} -> {ru['ru']!r} @ 0x{addr:07X}",
             )
+
+        # Verify second_trainer_tables (gTrainers_Johto & gTrainers_Kanto) entries directly in built ROM
+        sec = self.tables_ru["second_trainer_tables"]
+        for tname in ("gTrainers_Johto", "gTrainers_Kanto"):
+            for e in sec[tname]["entries"]:
+                if not e["ru"]:
+                    continue
+                addr = int(e["addr"], 16)
+                expected = encode_pcs3_1byte(e["ru"], add_end=True)
+                self.assertEqual(
+                    rom[addr : addr + len(expected)],
+                    expected,
+                    f"ROM mismatch for {tname}[{e['index']}] {e['ru']!r} @ 0x{addr:07X}",
+                )
 
         # Verify pointer tables resolve to exact Russian strings in ROM
         for tbl_name in POINTER_TABLES:

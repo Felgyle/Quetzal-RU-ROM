@@ -1,0 +1,417 @@
+"""Task 6 regression & audit suite for all 26,300 translated strings and built ROM.
+
+Verifies:
+- Zero mixed English+Russian Pokédex leaks or LLM commentary leaks
+- Zero forbidden terminology (ОАК/OAK, Нузлок, БУРУН, ЛУЧЕЗАРН, literal 's/’s)
+- Zero (а)/(о)/(ы)/(-а)/(-лась)/(ась)/(ла) gender-hedge strings (all converted to {G:m|f})
+- All originally possessive {FD:xx}’s templates + 0x125F7BB..0x125F7F6 + 0x1288F9F use {CASE:gen}
+- Boundary space parity on prefix/suffix strings & zero glued {FD:..} placeholders (Review Focus #5)
+- Distinct EXP (Опыт/ОПЫТ) vs PP (ОД) labels, Battle FIGHT -> БОЙ / ПОБЕГ
+- Consistent ALL-CAPS in menus/tabs/HUD and normal Russian casing in prose/dialogue/Pokédex
+- Real patched Russian F4 pixel-width compliance across Start Menu, Setup Menu, DexNav,
+  Battle Menu, and all dialog/Pokédex/description lines (Review Focus #5)
+- Zero genuine untranslated English UI strings in strings_ui_battle_ru.json
+- Zero overwritten binary/AnimCmd false positives in Pokemon_Quetzal_RU.gba (incl. 0x198D280..0x198D3B8)
+- Second trainer tables (Johto + Kanto) patched in-place and 587 glyphs / 21 KB pages preserved
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import re
+import struct
+import unittest
+import zipfile
+
+from tools.apply_translations import BINARY_SKIP_ADDRS, SOUND_ID_RE
+from tools.rom_anchors import (
+    DIALOG_MAX_PX,
+    SECOND_TRAINER_TABLES,
+    TRAILING_FREE_END,
+)
+from tools.translate_helpers import CTRL_RE, load_f4_widths
+from tools.validate_translations import (
+    encode_pcs3_1byte,
+    encode_pcs3_with_ctrl,
+    measure_line_px,
+)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TRANS_DIR = os.path.join(ROOT, "translations")
+EXT_DIR = os.path.join(TRANS_DIR, "extracted")
+ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
+ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+EXT_DATA_BASE = 0x1FF7A00
+
+TAG_STRIP_RE = re.compile(
+    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}"
+)
+GENDER_HEDGE_RE = re.compile(
+    r"\((?:-?[аоыияюА-ЯЁ]|-?ла|-?лась|-?ась|-?ось|-?ся|-?ая|-?ое|-?ий|-?ой|-?ый|-?а/-?о|-?о/-?а)\)"
+)
+LLM_LEAK_RE = re.compile(
+    r"(?i)(?:Wait,|fixed:|This верно|let['’]s check|sic /|Pokepedia style|opcion!)"
+)
+TYPO_RE = re.compile(r"(?i)(?:нужнобираться|ПАЛАЩИХ|Дугаю|Бцж!|Один поимка|МСТЕНИ|\bОУХ\b)")
+
+
+def _load_shards() -> list[tuple[str, list[dict]]]:
+    files = [
+        ("ui_battle", "strings_ui_battle_ru.json"),
+        ("descriptions", "strings_descriptions_ru.json"),
+        ("pokedex", "strings_pokedex_ru.json"),
+    ]
+    for p in sorted(glob.glob(os.path.join(TRANS_DIR, "strings_scripts_*_ru.json"))):
+        bn = os.path.basename(p)
+        files.append((bn.replace("_ru.json", ""), bn))
+    out = []
+    for name, fn in files:
+        with open(os.path.join(TRANS_DIR, fn), encoding="utf-8") as f:
+            out.append((name, json.load(f)))
+    return out
+
+
+class TestTranslationCleanup(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.shards = _load_shards()
+        cls.by_name = dict(cls.shards)
+        cls.f4_widths = load_f4_widths()
+        with open(ROM_PATH, "rb") as f:
+            cls.rom = f.read()
+        with zipfile.ZipFile(ORIG_ZIP, "r") as z:
+            gba = [n for n in z.namelist() if n.lower().endswith(".gba")][0]
+            cls.orig_rom = z.read(gba)
+
+    def test_total_shard_count_is_26300(self) -> None:
+        total = sum(len(entries) for _, entries in self.shards)
+        self.assertEqual(total, 26_300)
+
+    def test_zero_pokedex_mixed_english_russian_leaks(self) -> None:
+        bad = []
+        for e in self.by_name["pokedex"]:
+            ru = TAG_STRIP_RE.sub(" ", e["ru"]).replace("\\n", " ").replace("\\l", " ").replace("\\p", " ")
+            if re.search(r"\bt[А-ЯЁ]", ru):
+                bad.append((e["addr"], "t+Cyrillic leak", e["ru"][:80]))
+            en_words = [w for w in re.findall(r"[A-Za-z]{2,}", ru) if w not in ("RKS", "DNA", "IQ", "HP", "TM", "HM")]
+            if len(en_words) >= 2:
+                bad.append((e["addr"], f"Latin words {en_words[:5]}", e["ru"][:80]))
+        self.assertEqual(bad, [], f"Found {len(bad)} broken Pokédex entries: {bad[:10]}")
+
+    def test_zero_llm_commentary_leaks_and_known_typos(self) -> None:
+        leaks = []
+        typos = []
+        for name, entries in self.shards:
+            for e in entries:
+                if int(e["addr"], 16) in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
+                    continue
+                if LLM_LEAK_RE.search(e["ru"]):
+                    leaks.append((name, e["addr"], e["ru"][:90]))
+                if TYPO_RE.search(e["ru"]):
+                    typos.append((name, e["addr"], e["ru"][:90]))
+        self.assertEqual(leaks, [], f"LLM leaks: {leaks[:10]}")
+        self.assertEqual(typos, [], f"Known typos: {typos[:10]}")
+
+    def test_zero_forbidden_terms_and_literal_possessive_s(self) -> None:
+        bad = []
+        for name, entries in self.shards:
+            for e in entries:
+                addr = int(e["addr"], 16)
+                if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
+                    continue
+                ru = e["ru"]
+                if re.search(r"(?i)\bоак[ауеом]?\b", ru) or re.search(r"\bOAK\b|\bOak\b", ru):
+                    bad.append((name, e["addr"], "OAK", ru[:80]))
+                if re.search(r"(?i)нузлок", ru):
+                    bad.append((name, e["addr"], "NUZLOCKE_U", ru[:80]))
+                if re.search(r"(?i)бурун", ru):
+                    bad.append((name, e["addr"], "BURUN", ru[:80]))
+                if re.search(r"(?i)лучезарн", ru):
+                    bad.append((name, e["addr"], "LUCHEZARN", ru[:80]))
+                if re.search(r"['’]s\b", ru):
+                    bad.append((name, e["addr"], "LITERAL_S", ru[:80]))
+        self.assertEqual(bad, [], f"Found {len(bad)} forbidden terms: {bad[:15]}")
+
+    def test_zero_gender_hedge_parentheses(self) -> None:
+        bad = []
+        for name, entries in self.shards:
+            for e in entries:
+                addr = int(e["addr"], 16)
+                if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
+                    continue
+                if GENDER_HEDGE_RE.search(e["ru"]):
+                    bad.append((name, e["addr"], e["ru"][:90]))
+        self.assertEqual(bad, [], f"Found {len(bad)} gender-hedge strings: {bad[:15]}")
+
+    def test_possessive_fd_templates_use_case_gen(self) -> None:
+        missing_gen = []
+        poss_count = 0
+        for name, entries in self.shards:
+            for e in entries:
+                if re.search(r"\{FD:[0-9A-F]{2}\}['’]s\b", e["en"]):
+                    poss_count += 1
+                    if "{CASE:gen}" not in e["ru"]:
+                        missing_gen.append((name, e["addr"], e["en"][:50], e["ru"][:60]))
+        self.assertEqual(poss_count, 355)
+        self.assertEqual(
+            missing_gen,
+            [],
+            f"{len(missing_gen)} possessive templates missing {{CASE:gen}}: {missing_gen[:15]}",
+        )
+
+        ui_map = {e["addr"]: e["ru"] for e in self.by_name["ui_battle"]}
+        for hx in ("0x125F7BB", "0x125F7C6", "0x125F7D1", "0x125F7EB", "0x125F7F6", "0x1288F9F"):
+            self.assertIn("{CASE:gen}", ui_map[hx], f"{hx} missing {{CASE:gen}}: {ui_map[hx]!r}")
+            self.assertNotIn("’s", ui_map[hx])
+            self.assertNotIn("'s", ui_map[hx])
+        self.assertEqual(ui_map["0x1288F9F"], "Кличка {CASE:gen}{FD:02}?")
+        self.assertEqual(ui_map["0x126454D"], "")
+
+    def test_boundary_space_parity_and_no_glued_placeholders(self) -> None:
+        ui_map = {e["addr"]: e for e in self.by_name["ui_battle"]}
+        # Shared battle prefixes must carry {G6:...} and exact original boundary spaces
+        self.assertEqual(ui_map["0x1260220"]["ru"], "{G6:Дикий|Дикая} ")
+        self.assertEqual(ui_map["0x1260226"]["ru"], "{G6:Вражеский|Вражеская} ")
+        self.assertEqual(ui_map["0x1264CEE"]["ru"], "{G6:Вражеский|Вражеская}")
+
+        # Check leading/trailing single-space parity across key prefix/suffix strings
+        space_bad = []
+        for name, entries in self.shards:
+            for e in entries:
+                addr = int(e["addr"], 16)
+                if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
+                    continue
+                en, ru = e["en"], e["ru"]
+                if not ru:
+                    continue
+                # Single-space boundary parity (ignore fixed-column multi-space padding tables)
+                if en.startswith(" ") and not en.startswith("  ") and not ru.startswith(" "):
+                    space_bad.append((name, e["addr"], "lead", en, ru))
+                if en.endswith(" ") and not en.endswith("  ") and not ru.endswith(" "):
+                    space_bad.append((name, e["addr"], "trail", en, ru))
+        self.assertEqual(space_bad, [], f"{len(space_bad)} edge-space drops: {space_bad[:15]}")
+
+        # Check zero glued {FD:..} placeholders (a letter immediately adjacent to {FD:..} without \n/\l/\p)
+        glued = []
+        for name, entries in self.shards:
+            for e in entries:
+                addr = int(e["addr"], 16)
+                if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
+                    continue
+                en, ru = e["en"], e["ru"]
+                # Replace literal \n \l \p with newline so 'n'/'l'/'p' aren't mistaken for letters
+                ru_norm = ru.replace("\\n", "\n").replace("\\l", "\v").replace("\\p", "\f")
+                en_norm = en.replace("\\n", "\n").replace("\\l", "\v").replace("\\p", "\f")
+                for m in re.finditer(r"\{FD:[0-9A-F]{2}\}", en_norm):
+                    tok = m.group(0)
+                    en_pre_sp = m.start() > 0 and en_norm[m.start() - 1] == " "
+                    en_post_sp = m.end() < len(en_norm) and en_norm[m.end()] == " "
+                    for rm in re.finditer(re.escape(tok), ru_norm):
+                        if en_pre_sp and rm.start() > 0 and ru_norm[rm.start() - 1].isalpha():
+                            glued.append((name, e["addr"], "pre", en[:50], ru[:60]))
+                            break
+                        if en_post_sp and rm.end() < len(ru_norm) and ru_norm[rm.end()].isalpha():
+                            glued.append((name, e["addr"], "post", en[:50], ru[:60]))
+                            break
+        self.assertEqual(glued, [], f"{len(glued)} glued {{FD:..}} placeholders: {glued[:15]}")
+
+    def test_exp_pp_battle_menu_and_start_setup_casing(self) -> None:
+        ui_map = {e["addr"]: e["ru"] for e in self.by_name["ui_battle"]}
+        # Battle Menu FIGHT -> БОЙ, RUN -> ПОБЕГ
+        self.assertEqual(ui_map["0x12643F0"], "БОЙ{FC:13:38}СУМКА\\nПОКЕМОН{FC:13:38}ПОБЕГ")
+        # PP -> ОД (never ОП or ПП), EXP -> ОПЫТ / Опыт (never ОП)
+        self.assertEqual(ui_map["0x054340B"], "ОД")
+        self.assertEqual(ui_map["0x1264425"], "ОД ")
+        self.assertEqual(ui_map["0x1289F58"], "ОД/")
+        self.assertEqual(ui_map["0x198DA4F"], "ОД")
+        self.assertIn("ОПЫТ", ui_map["0x12842F3"])
+        self.assertIsNone(re.search(r"\bОП\b", ui_map["0x197F393"]))
+        self.assertIsNone(re.search(r"\bОП\b", ui_map["0x197F39D"]))
+        self.assertIsNone(re.search(r"\bОП\b", ui_map["0x128A3FC"]))
+
+        # Start Menu ALL-CAPS consistency
+        start_expected = {
+            "0x1288B7B": "ПОКЕДЕКС",
+            "0x1288BC4": "ДЕКСНАВ",
+            "0x1288B83": "ПОКЕМОН",
+            "0x1288B90": "СУМКА",
+            "0x1115D16": "КВЕСТЫ",
+            "0x1288BA7": "СОХРАНИТЬ",
+            "0x1288BAC": "ОПЦИИ",
+            "0x1288B9F": "МПЛЕЕР",
+            "0x1288B8B": "ПРОЧЕЕ",
+            "0x1288B94": "ПОКЕНАВ",
+            "0x12854A1": "ПОКЕДЕКС",
+            "0x12854A9": "ПОКЕМОН",
+            "0x12854B5": "ПОКЕНАВ",
+        }
+        for hx, exp in start_expected.items():
+            self.assertEqual(ui_map[hx], exp, f"Start menu {hx} mismatch")
+
+        # Setup tab headers ALL-CAPS
+        self.assertEqual(ui_map["0x197F01E"], "РАНДОМИЗАТОР")
+        self.assertEqual(ui_map["0x197F12C"], "НАЗЛОК")
+        self.assertEqual(ui_map["0x1981CC3"], "НАЗЛОК")
+        self.assertEqual(ui_map["0x1981CD7"], "ПОКЕМОН")
+        self.assertEqual(ui_map["0x19ACC84"], "НАЗЛОК")
+
+        # Prose / dialogue must NOT contain jarring ALL-CAPS words like ПРОФЕССОР, ПОКЕМОНЫ, ПОКЕБОЛ, СУМКИ
+        jarring_re = re.compile(
+            r"\b(?:ПРОФЕССОР[АУЕ]?|ПРОФ\.\s+ОУК[АУЕ]?|ПОКЕМОН[А-ЯЁ]*|ПОКЕБОЛ[А-ЯЁ]*|ПОКЕДЕКС[А-ЯЁ]*|СУМК[АИУЕ]|ТРЕНЕР[А-ЯЁ]*)\b"
+        )
+        prose_bad = []
+        for name, entries in self.shards:
+            if name == "ui_battle":
+                continue
+            for e in entries:
+                if jarring_re.search(e["ru"]):
+                    prose_bad.append((name, e["addr"], e["ru"][:80]))
+        self.assertEqual(prose_bad, [], f"{len(prose_bad)} jarring ALL-CAPS prose strings: {prose_bad[:15]}")
+
+    def test_pixel_widths_start_setup_dexnav_battle_and_dialogs(self) -> None:
+        ui_map = {e["addr"]: e for e in self.by_name["ui_battle"]}
+
+        def px(txt: str) -> int:
+            return measure_line_px(encode_pcs3_with_ctrl(txt, add_end=True), self.f4_widths)
+
+        # 1. Start Menu items fit widened 56 px text budget
+        for hx in (
+            "0x1288B7B", "0x1288BC4", "0x1288B83", "0x1288B90", "0x1115D16",
+            "0x1288BA7", "0x1288BAC", "0x1288B9F", "0x1288B8B", "0x1288BB3",
+            "0x1288BB8", "0x1288BBF",
+        ):
+            w = px(ui_map[hx]["ru"])
+            self.assertLessEqual(w, 56, f"Start Menu {hx} {ui_map[hx]['ru']!r} = {w}px > 56px")
+
+        # 2. DexNav banner fits <= 184px and has no redundant leading "R "
+        dexnav = ui_map["0x1978B74"]["ru"]
+        self.assertFalse(dexnav.startswith("R "), f"DexNav banner duplicates R icon: {dexnav!r}")
+        self.assertLessEqual(px(dexnav), DIALOG_MAX_PX["dexnav_banner_text"])
+
+        # 3. Battle Menu buttons fit <= 48 px each
+        for btn in ("БОЙ", "СУМКА", "ПОКЕМОН", "ПОБЕГ"):
+            self.assertLessEqual(px(btn), DIALOG_MAX_PX["battle_menu_btn"])
+
+        # 4. Setup Menu left-column labels (x=4 .. choice1 x=104 -> <= 96px max)
+        setup_label_over = []
+        for e in self.by_name["ui_battle"]:
+            a = int(e["addr"], 16)
+            if 0x197F01E <= a <= 0x197F42B:
+                w = px(e["ru"])
+                if w > 96:
+                    setup_label_over.append((e["addr"], w, e["ru"]))
+        self.assertEqual(setup_label_over, [], f"Setup labels > 96px: {setup_label_over}")
+
+        # 5. Setup Menu 2-choice & 3-choice value rows fit in 94px (x=104..198)
+        choice_rows = [
+            ("STD/RND", ["0x1982408", "0x1982411"], 90),
+            ("OFF/NORM/HARD", ["0x19823FB", "0x198233C", "0x1982343"], 86),
+            ("OFF/SET/VARY", ["0x19823FB", "0x1982418", "0x198241C"], 86),
+            ("BOX/RELEASE", ["0x1982352", "0x1982356"], 90),
+            ("BASE/AUTO/FREE", ["0x198238D", "0x1982388", "0x1982383"], 86),
+            ("HIDDEN/VISIBLE", ["0x198244B", "0x1982452"], 90),
+            ("ORIGINAL/PERMA", ["0x19823EC", "0x19823F5"], 90),
+        ]
+        for label, addrs, budget in choice_rows:
+            total_w = sum(px(ui_map[hx]["ru"]) for hx in addrs)
+            self.assertLessEqual(
+                total_w,
+                budget,
+                f"Setup choice row {label} ({[ui_map[hx]['ru'] for hx in addrs]}) = {total_w}px > {budget}px",
+            )
+
+        # 6. Setup Menu descriptions fit <= 200px safe
+        setup_desc_over = []
+        for e in self.by_name["ui_battle"]:
+            a = int(e["addr"], 16)
+            if 0x197F470 <= a <= 0x1981E50:
+                if "{FC:11" in e["ru"] or "{FC:12" in e["ru"] or "{FC:13" in e["ru"]:
+                    continue
+                w = px(e["ru"])
+                if w > DIALOG_MAX_PX["dialog_box_safe"]:
+                    setup_desc_over.append((e["addr"], w, e["ru"][:70]))
+        self.assertEqual(setup_desc_over, [], f"Setup descs > 200px: {setup_desc_over[:15]}")
+
+        # 7. All script, description, and Pokédex lines (including SELECT tip) fit <= 200px safe
+        dialog_over = []
+        for name, entries in self.shards:
+            if name == "ui_battle":
+                continue
+            for e in entries:
+                if "{FC:11" in e["ru"] or "{FC:12" in e["ru"] or "{FC:13" in e["ru"]:
+                    continue
+                w = px(e["ru"])
+                if w > DIALOG_MAX_PX["dialog_box_safe"]:
+                    dialog_over.append((name, e["addr"], w, e["ru"][:70]))
+        self.assertEqual(dialog_over, [], f"{len(dialog_over)} prose/dialog strings > 200px: {dialog_over[:15]}")
+
+    def test_zero_untranslated_player_visible_ui_strings(self) -> None:
+        allow_ascii = {"OK", "IV", "EV", "HP", "LV", "ID", "VS", "PC", "TV", "TM", "HM", "URL", "BGM", "FPS", "FPS:", "A-Z", "Z-A", "1/256", "1/32", "1/8", "PKMN", "EX", "II", "III", "NO.", "MAX", "MIN", "BP", "RNG", "SOS", "DLC"}
+        untrans = []
+        for e in self.by_name["ui_battle"]:
+            addr = int(e["addr"], 16)
+            if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
+                continue
+            ru_c = TAG_STRIP_RE.sub(" ", e["ru"]).replace("\\n", " ").replace("\\l", " ").replace("\\p", " ").strip()
+            if not ru_c or re.search(r"[А-Яа-яЁё]", ru_c):
+                continue
+            words = re.findall(r"[A-Za-z]{3,}", ru_c)
+            if any(w.upper() not in allow_ascii for w in words):
+                untrans.append((e["addr"], e["en"], e["ru"]))
+        self.assertEqual(untrans, [], f"{len(untrans)} untranslated UI strings: {untrans[:15]}")
+
+    def test_built_rom_preserves_binary_animcmd_and_587_glyphs_and_second_trainers(self) -> None:
+        self.assertEqual(len(self.rom), 33_554_432)
+        expected_chk = (-(sum(self.rom[0xA0:0xBD]) + 0x19)) & 0xFF
+        self.assertEqual(self.rom[0xBD], expected_chk)
+
+        # All 25 type-badge AnimCmd frames (incl. Fire @ 0x198D2DC & #23 @ 0x198D344) 100% byte-identical!
+        self.assertEqual(
+            self.rom[0x198D280:0x198D3B8],
+            self.orig_rom[0x198D280:0x198D3B8],
+            "Starter/type-badge AnimCmd region 0x198D280..0x198D3B8 was corrupted!",
+        )
+
+        # Every verified binary false positive in ui_battle 100% byte-identical to untouched English ROM
+        with open(os.path.join(EXT_DIR, "strings_ui_battle.json"), encoding="utf-8") as f:
+            ui_ext = {int(e["addr"], 16): e for e in json.load(f)}
+        for addr in sorted(BINARY_SKIP_ADDRS):
+            length = int(ui_ext[addr]["orig_len"])
+            self.assertEqual(
+                self.rom[addr : addr + length],
+                self.orig_rom[addr : addr + length],
+                f"Binary false positive @ 0x{addr:07X} ({length} B) was overwritten!",
+            )
+
+        # 587 glyphs / 21 Naming Screen keyboard pages intact & positive trailing 0xFF headroom
+        num_f9, num_pages = struct.unpack_from("<HH", self.rom, EXT_DATA_BASE)
+        self.assertGreaterEqual(num_f9, 433)
+        self.assertEqual(num_pages, 21)
+        self.assertEqual(self.rom[TRAILING_FREE_END - 16 : TRAILING_FREE_END], b"\xFF" * 16)
+
+        # Second trainer tables (Johto + Kanto) patched in-place
+        with open(os.path.join(TRANS_DIR, "tables_ru.json"), encoding="utf-8") as f:
+            sec = json.load(f)["second_trainer_tables"]
+        for spec in SECOND_TRAINER_TABLES:
+            tname = str(spec["name"])
+            max_len = int(spec["max_len"])
+            for e in sec[tname]["entries"]:
+                if not e["ru"]:
+                    continue
+                addr = int(e["addr"], 16)
+                expected = encode_pcs3_1byte(e["ru"], add_end=True)
+                self.assertEqual(
+                    self.rom[addr : addr + len(expected)],
+                    expected,
+                    f"{tname}[{e['index']}] {e['ru']!r} not patched in ROM @ 0x{addr:07X}",
+                )
+                if len(expected) < max_len:
+                    self.assertEqual(
+                        self.rom[addr + len(expected) : addr + max_len],
+                        b"\x00" * (max_len - len(expected)),
+                    )
+
+
+if __name__ == "__main__":
+    unittest.main()
