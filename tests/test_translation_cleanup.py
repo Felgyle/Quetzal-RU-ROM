@@ -45,7 +45,7 @@ ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
 EXT_DATA_BASE = 0x1FF7A00
 
 TAG_STRIP_RE = re.compile(
-    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
+    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:(?:gen|dat|acc|ins|pre)\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
 )
 GENDER_HEDGE_RE = re.compile(
     r"\((?:-?[аоыияюА-ЯЁ]|-?ла|-?лась|-?ась|-?ось|-?ся|-?ая|-?ое|-?ий|-?ой|-?ый|-?а/-?о|-?о/-?а|[а-яё-]{1,6})\)"
@@ -597,6 +597,57 @@ class TestTranslationCleanup(unittest.TestCase):
         self.assertEqual(res[0]["ru"], "BIN_SPRITE")
         self.assertEqual(res[1]["ru"], "MUS_TEST_BGM")
         self.assertEqual(res[2]["ru"], "Привет")
+
+    def test_oblique_nickname_cases_clean_categories_and_no_dumb_abbreviations(self) -> None:
+        by_addr = {e["addr"]: e for entries in self.by_name.values() for e in entries}
+
+        # 1. Battle & script oblique cases for Pokémon nicknames and player names
+        self.assertEqual(by_addr["0x12643A9"]["ru"], "Что же делать\\n{CASE:dat}{FD:00}?")
+        self.assertEqual(by_addr["0x12643BA"]["ru"], "Что же делать\\n{CASE:dat}{FD:23}?")
+        self.assertIn("{CASE:gen}{FD:23}", by_addr["0x125DFB5"]["ru"])
+        self.assertIn("{CASE:gen}{FD:23}", by_addr["0x125E028"]["ru"])
+        self.assertIn("{CASE:gen}{FD:10}", by_addr["0x125E19E"]["ru"])
+        self.assertIn("{CASE:gen}{FD:0F}", by_addr["0x125EAE6"]["ru"])
+        self.assertIn("{CASE:dat}{FD:01}", by_addr["0x043F92F"]["ru"])
+        self.assertIn("{CASE:pre}{FD:02}", by_addr["0x0370B12"]["ru"])
+        self.assertIn("{CASE:ins}{FD:02}", by_addr["0x04CDFE4"]["ru"])
+
+        # 2. Pokédex categories & unknown metric placeholders
+        self.assertEqual(by_addr["0x1195433"]["ru"], "Покемон-Эманация")
+        self.assertEqual(by_addr["0x1194765"]["ru"], "Царапающийся Кот")
+        self.assertEqual(by_addr["0x12822A4"]["ru"], "?????")
+        self.assertEqual(by_addr["0x12822B2"]["ru"], "{FC:13:0C}??.? м")
+        self.assertEqual(by_addr["0x12822BC"]["ru"], "???.? кг")
+
+        # 3. Fixed mangled dialogues & typos
+        for forbidden_rx in (r"Ильтимн", r"\bговы\b", r"всех вызовов", r"растборбор", r"бизум", r"заббрел", r"разсоединиться", r"Зверинный", r"напарника\\nпо Покемону"):
+            rx = re.compile(forbidden_rx)
+            for fname, entries in self.by_name.items():
+                for e in entries:
+                    self.assertIsNone(
+                        rx.search(e["ru"]),
+                        f"Forbidden garbled text {forbidden_rx!r} in {fname} @ {e['addr']}: {e['ru']!r}",
+                    )
+
+        # 4. Zero dumb abbreviations or mid-word hyphen splits across scripts, UI & descriptions
+        dumb_abbr_re = re.compile(
+            r"\b(?:Держ|держ|Упал|Повыш|Усил|Восст|Ус|заблок|запрещ|исп|оч|Оч|след|След|крит|Крит|критич|доп|Доп|изм|электр|Эл|Электрич|Психич|норм|огн|водн|земл|псих|Псих|насек|кам|призр|темн|стальн|волшеб|Десид|Инсин|Пром|суперэффект|Баз|Распр)\."
+            r"|\b(?:яд|боев|трав)\.(?=\s+тип)"
+        )
+        hyph_split_re = re.compile(r"[а-яё]-\\n[а-яё]")
+        bad_abbr = []
+        bad_hyph = []
+        for fname, entries in self.by_name.items():
+            for e in entries:
+                if e["addr"] in ("0x0543BA5", "0x0543CD6"):
+                    continue
+                ru = e["ru"]
+                if dumb_abbr_re.search(ru):
+                    bad_abbr.append((fname, e["addr"], ru))
+                if hyph_split_re.search(ru):
+                    bad_hyph.append((fname, e["addr"], ru))
+        self.assertEqual(bad_abbr, [], f"Dumb abbreviations remaining ({len(bad_abbr)}): {bad_abbr[:8]}")
+        self.assertEqual(bad_hyph, [], f"Mid-word hyphen line splits remaining ({len(bad_hyph)}): {bad_hyph[:8]}")
 
 
 if __name__ == "__main__":
