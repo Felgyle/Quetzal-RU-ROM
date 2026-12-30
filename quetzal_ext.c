@@ -782,9 +782,37 @@ u8 ext_get_context_gender(u8 context) {
     }
 }
 
+static inline int is_2byte_token(u8 b) {
+    return (b >= 0xF2u && b <= 0xF9u);
+}
+
+/* Collect a literal TAG_CASE_GEN phrase up to 0xFF or control byte >= 0xFA into buf (0xFF-terminated).
+ * Checks 2-byte token fit BEFORE advancing *psrc so truncation never orphans a 2nd byte. */
+static void collect_case_gen_phrase(const u8 **psrc, u8 *buf, u32 cap) {
+    if (cap == 0u) return;
+    const u8 *s = *psrc;
+    u32 rpos = 0u;
+    u32 max_len = cap - 1u;
+    while (*s != 0xFFu && *s < 0xFAu && rpos < max_len) {
+        u8 c = *s;
+        if (is_2byte_token(c)) {
+            if (s[1] == 0xFFu) break;
+            if (rpos + 2u > max_len) break;
+            buf[rpos++] = s[0];
+            buf[rpos++] = s[1];
+            s += 2;
+        } else {
+            buf[rpos++] = c;
+            s += 1;
+        }
+    }
+    buf[rpos] = 0xFFu;
+    *psrc = s;
+}
+
 /* Parse TAG_GENDER_MF payload (<ctx> <mlen> <flen> <male...> <female...>),
  * advance *psrc safely without reading past 0xFF, and write selected branch to dst. */
-static u32 emit_gender_tag(const u8 **psrc, u8 *dst, u32 rem_cap, u8 active_ctx) {
+static __attribute__((noinline)) u32 emit_gender_tag(const u8 **psrc, u8 *dst, u32 rem_cap, u8 active_ctx) {
     const u8 *s = *psrc;
     if (*s == 0xFFu) return 0u;
     u8 ctx = *s++;
@@ -812,8 +840,9 @@ static u32 emit_gender_tag(const u8 **psrc, u8 *dst, u32 rem_cap, u8 active_ctx)
 }
 
 /* Map a BattleStringExpandPlaceholders 0xFD placeholder ID to its biological-sex/trainer context.
- * Verified against Quetzal ROM jump table @ 0x1D6190. */
-static u8 battle_pid_to_gender_ctx(u8 pid) {
+ * Verified against Quetzal ROM jump table @ 0x1D6190.
+ * Returns fallback_ctx for non-battler placeholders (moves, items, buffers) to preserve last_ctx. */
+static u8 battle_pid_to_gender_ctx(u8 pid, u8 fallback_ctx) {
     switch (pid) {
     case 0x0Eu:
     case 0x0Fu:
@@ -829,14 +858,21 @@ static u8 battle_pid_to_gender_ctx(u8 pid) {
     case 0x16u:
     case 0x1Au:
     case 0x22u:
+    case 0x26u:
         return RU_GENDER_CTX_SCRIPTING;
-    case 0x01u:
+    case 0x23u:
         return RU_GENDER_CTX_PLAYER;
-    case 0x06u:
-        return RU_GENDER_CTX_RIVAL;
     default:
-        return RU_GENDER_CTX_ATTACKER;
+        return fallback_ctx;
     }
+}
+
+static __attribute__((noinline)) u32 resolve_nested_case_gen(const u8 **psrc, u8 *dst, u32 rem_cap) {
+    u8 seg_raw[96];
+    u8 seg_plain[96];
+    collect_case_gen_phrase(psrc, seg_raw, sizeof(seg_raw));
+    u32 plen = ext_expand_dte_to_plain(seg_raw, seg_plain, sizeof(seg_plain));
+    return ru_decline_gen(seg_plain, plen, dst, rem_cap);
 }
 
 /* Resolve nested TAG_GENDER_MF / TAG_CASE_GEN (and optionally DTE tokens when expand_dte != 0)
@@ -882,22 +918,7 @@ static u32 resolve_nested_tags_and_dte(const u8 *src, u8 *dst, u32 dst_cap, u8 a
                 continue;
             }
             if (sub == RU_TAG_CASE_GEN) {
-                u8 seg_raw[96];
-                u8 seg_plain[96];
-                u32 rpos = 0u;
-                while (*src != 0xFFu && *src < 0xFAu && rpos < sizeof(seg_raw) - 1u) {
-                    u8 c = *src++;
-                    if ((c == 0xF5u || c == 0xF6u || (c >= 0xF2u && c <= 0xF4u)) && *src != 0xFFu) {
-                        if (rpos + 2u >= sizeof(seg_raw)) break;
-                        seg_raw[rpos++] = c;
-                        seg_raw[rpos++] = *src++;
-                    } else {
-                        seg_raw[rpos++] = c;
-                    }
-                }
-                seg_raw[rpos] = 0xFFu;
-                u32 plen = ext_expand_dte_to_plain(seg_raw, seg_plain, sizeof(seg_plain));
-                out += ru_decline_gen(seg_plain, plen, dst + out, max_out - out + 1u);
+                out += resolve_nested_case_gen(&src, dst + out, max_out - out + 1u);
                 continue;
             }
             u32 nargs = fc_arg_count(sub);
@@ -933,6 +954,36 @@ static u32 resolve_nested_tags_and_dte(const u8 *src, u8 *dst, u32 dst_cap, u8 a
     return out;
 }
 
+u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth);
+
+/* Isolated noinline helper keeps recursive ext_str_expand_cap stack frames tiny (~32 B). */
+static __attribute__((noinline)) u32 str_expand_case_gen(
+    const u8 **psrc, u8 *out, u32 rem, u8 *p_last_ctx, u8 depth
+) {
+    u8 raw_tmp[96];
+    u8 plain_tmp[128];
+    const u8 *src = *psrc;
+    u8 pctx = *p_last_ctx;
+    if (*src == 0xFDu && src[1] != 0xFFu) {
+        src++;
+        u8 pid = *src++;
+        if (pid == 0x01u) pctx = RU_GENDER_CTX_PLAYER;
+        else if (pid == 0x06u) pctx = RU_GENDER_CTX_RIVAL;
+        *p_last_ctx = pctx;
+        if (depth < 4u) {
+            const u8 *pstr = GetExpandedPlaceholder((u32)pid);
+            ext_str_expand_cap(raw_tmp, pstr, sizeof(raw_tmp), (u8)(depth + 1u));
+        } else {
+            raw_tmp[0] = 0xFFu;
+        }
+        *psrc = src;
+    } else {
+        collect_case_gen_phrase(psrc, raw_tmp, sizeof(raw_tmp));
+    }
+    u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
+    return ru_decline_gen(plain_tmp, plen, out, rem);
+}
+
 /* Bounded StringExpandPlaceholders supporting TAG_CASE_GEN (0xFC 0x19) and TAG_GENDER_MF (0xFC 0x1A).
  * Returns pointer to the terminating 0xFF byte written inside dest. */
 u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth) {
@@ -943,7 +994,7 @@ u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth) {
 
     while (*src != 0xFFu && out < limit) {
         u8 b = *src++;
-        if (b == 0xF5u || b == 0xF6u || (b >= 0xF2u && b <= 0xF4u)) {
+        if (is_2byte_token(b)) {
             if (*src == 0xFFu) break;
             if ((u32)(limit - out) < 2u) break;
             *out++ = b;
@@ -954,44 +1005,13 @@ u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth) {
             if (*src == 0xFFu) break;
             u8 sub = *src++;
             if (sub == RU_TAG_CASE_GEN) {
-                u8 raw_tmp[96];
-                u8 plain_tmp[128];
-                u8 pctx = last_ctx;
-                if (*src == 0xFDu && src[1] != 0xFFu) {
-                    src++;
-                    u8 pid = *src++;
-                    pctx = (pid == 0x06u) ? RU_GENDER_CTX_RIVAL : RU_GENDER_CTX_PLAYER;
-                    last_ctx = pctx;
-                    if (depth < 4u) {
-                        const u8 *pstr = GetExpandedPlaceholder((u32)pid);
-                        ext_str_expand_cap(raw_tmp, pstr, sizeof(raw_tmp), (u8)(depth + 1u));
-                    } else {
-                        raw_tmp[0] = 0xFFu;
-                    }
-                } else {
-                    u32 rpos = 0u;
-                    while (*src != 0xFFu && *src < 0xFAu && rpos < sizeof(raw_tmp) - 1u) {
-                        u8 c = *src++;
-                        if ((c == 0xF5u || c == 0xF6u || (c >= 0xF2u && c <= 0xF4u)) && *src != 0xFFu) {
-                            if (rpos + 2u >= sizeof(raw_tmp)) break;
-                            raw_tmp[rpos++] = c;
-                            raw_tmp[rpos++] = *src++;
-                        } else {
-                            raw_tmp[rpos++] = c;
-                        }
-                    }
-                    raw_tmp[rpos] = 0xFFu;
-                }
-                u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
                 u32 rem = (u32)(limit - out) + 1u;
-                u32 w = ru_decline_gen(plain_tmp, plen, out, rem);
-                out += w;
+                out += str_expand_case_gen(&src, out, rem, &last_ctx, depth);
                 continue;
             }
             if (sub == RU_TAG_GENDER_MF) {
                 u32 rem = (u32)(limit - out) + 1u;
-                u32 w = emit_gender_tag(&src, out, rem, last_ctx);
-                out += w;
+                out += emit_gender_tag(&src, out, rem, last_ctx);
                 continue;
             }
             u32 nargs = fc_arg_count(sub);
@@ -1045,7 +1065,7 @@ u8 *ext_str_expand(u8 *dest, const u8 *src) {
 static int src_needs_battle_hook(const u8 *src) {
     while (*src != 0xFFu) {
         u8 b = *src++;
-        if (b == 0xF5u || b == 0xF6u || (b >= 0xF2u && b <= 0xF4u)) {
+        if (is_2byte_token(b)) {
             if (*src == 0xFFu) break;
             src++;
             continue;
@@ -1062,6 +1082,47 @@ static int src_needs_battle_hook(const u8 *src) {
         }
     }
     return 0;
+}
+
+/* Isolated noinline helpers keep ext_battle_str_expand stack frame minimal and prevent
+ * scratch buffers for TAG_CASE_GEN and plain 0xFD from coexisting on GBA IWRAM stack. */
+static __attribute__((noinline)) u32 battle_expand_case_gen(
+    const u8 **psrc, u8 *out, u32 rem, u8 *p_last_ctx
+) {
+    u8 raw_tmp[128];
+    u8 plain_tmp[128];
+    const u8 *src = *psrc;
+    u8 pctx = *p_last_ctx;
+    if (*src == 0xFDu && src[1] != 0xFFu) {
+        u8 mini[3];
+        src++;
+        u8 pid = *src++;
+        pctx = battle_pid_to_gender_ctx(pid, *p_last_ctx);
+        *p_last_ctx = pctx;
+        mini[0] = 0xFDu;
+        mini[1] = pid;
+        mini[2] = 0xFFu;
+        call_orig_battle_str_expand(mini, raw_tmp);
+        *psrc = src;
+    } else {
+        collect_case_gen_phrase(psrc, raw_tmp, sizeof(raw_tmp));
+    }
+    u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
+    return ru_decline_gen(plain_tmp, plen, out, rem);
+}
+
+static __attribute__((noinline)) u32 battle_expand_plain_fd(
+    u8 pid, u8 *out, u32 rem, u8 *p_last_ctx
+) {
+    u8 mini[3];
+    u8 raw_tmp[192];
+    u8 pctx = battle_pid_to_gender_ctx(pid, *p_last_ctx);
+    *p_last_ctx = pctx;
+    mini[0] = 0xFDu;
+    mini[1] = pid;
+    mini[2] = 0xFFu;
+    call_orig_battle_str_expand(mini, raw_tmp);
+    return resolve_nested_tags_and_dte(raw_tmp, out, rem, pctx, 0);
 }
 
 /* Hook for BattleStringExpandPlaceholdersToDisplayedString(const u8 *src, u8 *dst).
@@ -1082,7 +1143,7 @@ u32 ext_battle_str_expand(const u8 *src, u8 *dst) {
 
     while (*src != 0xFFu && out < limit) {
         u8 b = *src++;
-        if (b == 0xF5u || b == 0xF6u || (b >= 0xF2u && b <= 0xF4u)) {
+        if (is_2byte_token(b)) {
             if (*src == 0xFFu) break;
             if ((u32)(limit - out) < 2u) break;
             *out++ = b;
@@ -1093,43 +1154,13 @@ u32 ext_battle_str_expand(const u8 *src, u8 *dst) {
             if (*src == 0xFFu) break;
             u8 sub = *src++;
             if (sub == RU_TAG_CASE_GEN) {
-                u8 raw_tmp[200];
-                u8 plain_tmp[200];
-                u8 pctx = last_ctx;
-                if (*src == 0xFDu && src[1] != 0xFFu) {
-                    u8 mini[3];
-                    src++;
-                    u8 pid = *src++;
-                    pctx = battle_pid_to_gender_ctx(pid);
-                    last_ctx = pctx;
-                    mini[0] = 0xFDu;
-                    mini[1] = pid;
-                    mini[2] = 0xFFu;
-                    call_orig_battle_str_expand(mini, raw_tmp);
-                } else {
-                    u32 rpos = 0u;
-                    while (*src != 0xFFu && *src < 0xFAu && rpos < sizeof(raw_tmp) - 1u) {
-                        u8 c = *src++;
-                        if ((c == 0xF5u || c == 0xF6u || (c >= 0xF2u && c <= 0xF4u)) && *src != 0xFFu) {
-                            if (rpos + 2u >= sizeof(raw_tmp)) break;
-                            raw_tmp[rpos++] = c;
-                            raw_tmp[rpos++] = *src++;
-                        } else {
-                            raw_tmp[rpos++] = c;
-                        }
-                    }
-                    raw_tmp[rpos] = 0xFFu;
-                }
-                u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
                 u32 rem = (u32)(limit - out) + 1u;
-                u32 w = ru_decline_gen(plain_tmp, plen, out, rem);
-                out += w;
+                out += battle_expand_case_gen(&src, out, rem, &last_ctx);
                 continue;
             }
             if (sub == RU_TAG_GENDER_MF) {
                 u32 rem = (u32)(limit - out) + 1u;
-                u32 w = emit_gender_tag(&src, out, rem, last_ctx);
-                out += w;
+                out += emit_gender_tag(&src, out, rem, last_ctx);
                 continue;
             }
             u32 nargs = fc_arg_count(sub);
@@ -1143,17 +1174,9 @@ u32 ext_battle_str_expand(const u8 *src, u8 *dst) {
         }
         if (b == 0xFDu) {
             if (*src == 0xFFu) break;
-            u8 mini[3];
-            u8 raw_tmp[200];
             u8 pid = *src++;
-            u8 pctx = battle_pid_to_gender_ctx(pid);
-            last_ctx = pctx;
-            mini[0] = 0xFDu;
-            mini[1] = pid;
-            mini[2] = 0xFFu;
-            call_orig_battle_str_expand(mini, raw_tmp);
             u32 rem = (u32)(limit - out) + 1u;
-            out += resolve_nested_tags_and_dte(raw_tmp, out, rem, pctx, 0);
+            out += battle_expand_plain_fd(pid, out, rem, &last_ctx);
             continue;
         }
         *out++ = b;

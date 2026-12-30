@@ -653,6 +653,59 @@ class TestPhase2Hooks(unittest.TestCase):
         self.assertNotIn(bytes(TAG_GENDER_MF), raw_mm)
         self.assertEqual(_decode_pcs3_plain(raw_mm), "Вражеский Сквиртл использовал толчок!")
 
+        # 4. {FD:10} (female target) + {FD:14} (move name) + {G6:...} preserves last_ctx == TARGET
+        lib.host_set_battle_mon(0, 1, 0)  # attacker = male
+        lib.host_set_battle_mon(1, 2, 0)  # target = female
+        lib.host_set_battlers(0, 1, 0, 0)
+        move_b = encode_pcs3_1byte("Толчок", add_end=False)
+        lib.host_set_placeholder(0x14, move_b, len(move_b))
+        src_keep_ctx = (
+            b"\xFD\x10"
+            + encode_pcs3_1byte(" от ", add_end=False)
+            + b"\xFD\x14"
+            + encode_pcs3_1byte(" ", add_end=False)
+            + mk_gender_tag(6, "увернулся", "увернулась")
+            + encode_pcs3_1byte("!", add_end=False)
+            + b"\xFF"
+        )
+        n_kc = lib.host_run_battle_expand(src_keep_ctx, dst)
+        raw_kc = dst.raw[:n_kc]
+        self.assertNotIn(bytes(TAG_GENDER_MF), raw_kc)
+        self.assertEqual(_decode_pcs3_plain(raw_kc), "Вражеская Чикорита от Толчок увернулась!")
+
+        # 5. {FD:26} (exp-getter mon) resolves to RU_GENDER_CTX_SCRIPTING
+        lib.host_set_battle_mon(0, 1, 0)  # attacker = male
+        lib.host_set_battle_mon(3, 2, 0)  # scripting = female
+        lib.host_set_battlers(0, 0, 0, 3)
+        ph_26 = mk_gender_tag(6, "Дикий", "Дикая") + encode_pcs3_1byte(" Пикачу", add_end=False)
+        lib.host_set_placeholder(0x26, ph_26, len(ph_26))
+        src_26 = (
+            b"\xFD\x26"
+            + encode_pcs3_1byte(" ", add_end=False)
+            + mk_gender_tag(6, "получил", "получила")
+            + encode_pcs3_1byte(" опыт!", add_end=False)
+            + b"\xFF"
+        )
+        n_26 = lib.host_run_battle_expand(src_26, dst)
+        raw_26 = dst.raw[:n_26]
+        self.assertNotIn(bytes(TAG_GENDER_MF), raw_26)
+        self.assertEqual(_decode_pcs3_plain(raw_26), "Дикая Пикачу получила опыт!")
+
+        # 6. TAG_CASE_GEN literal truncation at 2-byte 0xF5 boundary must NOT orphan the 2nd byte
+        #    str_expand_case_gen has raw_tmp[96] -> max_len = 95; place 0xF5 0x10 at offset 94.
+        pad94 = encode_pcs3_1byte("a" * 94, add_end=False)
+        src_trunc = bytes(TAG_CASE_GEN) + pad94 + b"\xF5\x10" + encode_pcs3_1byte("!", add_end=False) + b"\xFF"
+        dst_trunc = ctypes.create_string_buffer(256)
+        w_tr = lib.host_run_str_expand_cap(src_trunc, dst_trunc, 256)
+        out_tr = dst_trunc.raw[:w_tr]
+        # Intact 0xF5 0x10 pair must survive immediately after the 94-byte prefix (never lone 0x10!)
+        self.assertEqual(out_tr, pad94 + b"\xF5\x10" + encode_pcs3_1byte("!", add_end=False))
+
+        # 7. Atomic 2-byte 0xF8/0xF9 control codes with high/special arg bytes are not misparsed
+        src_f8 = b"\xF8\xFD\xFF"
+        w_f8 = lib.host_run_str_expand_cap(src_f8, dst_trunc, 64)
+        self.assertEqual(dst_trunc.raw[: w_f8 + 1], b"\xF8\xFD\xFF")
+
     def test_start_menu_and_setup_menu_layout_patches(self) -> None:
         """Verify ROM trampolines for str_expand/battle_str_expand and Start/Setup menu coords."""
         self.assertEqual(len(self.rom), 33_554_432)
