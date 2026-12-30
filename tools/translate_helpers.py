@@ -316,11 +316,33 @@ def _line_px_str(s: str, f4_widths: list[int]) -> int:
     return measure_line_px(bs, f4_widths)
 
 
+def _split_words_preserving_braces(line: str) -> list[str]:
+    """Split on spaces outside `{...}` spans so multi-word `{G:...|...}` tags stay atomic."""
+    words: list[str] = []
+    cur: list[str] = []
+    depth = 0
+    for ch in line:
+        if ch == "{":
+            depth += 1
+            cur.append(ch)
+        elif ch == "}":
+            if depth > 0:
+                depth -= 1
+            cur.append(ch)
+        elif ch == " " and depth == 0:
+            words.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    words.append("".join(cur))
+    return words
+
+
 def wrap_line_px(line: str, max_px: int, f4_widths: list[int], sep: str = "\\n") -> str:
     """Wrap a single line (no \\n/\\l/\\p inside) by spaces to stay within max_px."""
     if max_px <= 0 or _line_px_str(line, f4_widths) <= max_px:
         return line
-    words = line.split(" ")
+    words = _split_words_preserving_braces(line)
     if len(words) <= 1:
         return line
     out_lines: list[str] = []

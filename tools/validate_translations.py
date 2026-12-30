@@ -132,6 +132,9 @@ def encode_pcs3_with_ctrl(
             m_gender = _GENDER_TAG_RE.match(text, i)
             if m_gender:
                 ctx_str, male_txt, female_txt = m_gender.group(1), m_gender.group(2), m_gender.group(3)
+                for branch in (male_txt, female_txt):
+                    if any(brk in branch for brk in ("\n", "\v", "\f", "\\n", "\\l", "\\p")):
+                        raise ValueError(f"Line break not allowed inside gender tag at pos {i} in {text!r}")
                 ctx = int(ctx_str) if ctx_str else 0
                 male_bytes = encode_pcs3_1byte(male_txt, add_end=False)
                 female_bytes = encode_pcs3_1byte(female_txt, add_end=False)

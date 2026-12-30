@@ -170,7 +170,7 @@ class TestValidatorModule(unittest.TestCase):
         self.assertEqual(measure_line_px(encode_pcs3_with_ctrl("{G:он|она}", add_end=True), widths), 18)
         self.assertEqual(measure_line_px(encode_pcs3_with_ctrl("{G4:переехал|переехала}", add_end=True), widths), 54)
 
-        # 5. Malformed tags must be rejected
+        # 5. Malformed tags (including line breaks inside {G:...|...}) must be rejected
         for bad in (
             "{CASE:dat}",
             "{CASE:}",
@@ -181,9 +181,52 @@ class TestValidatorModule(unittest.TestCase):
             "{G99:он|она}",
             "{G:unclosed",
             "{CASE:gen",
+            "{G:он\nпошёл|она пошла}",
+            "{G:он\\nпошёл|она пошла}",
+            "{G:он\\lпошёл|она пошла}",
+            "{G:он\\pпошёл|она пошла}",
+            "{G:он|она\fпошла}",
         ):
             with self.assertRaises(ValueError, msg=f"Expected ValueError for malformed tag {bad!r}"):
                 encode_pcs3_with_ctrl(bad, add_end=True)
+
+        # 6. validate_entry(..., allow_dte=False) must not misflag {G4:|а} (flen=1 == 0x01) as a DTE byte
+        orig_plain = {"text": "You moved!", "ctrl_sig": []}
+        self.assertEqual(
+            validate_entry(orig_plain, "Ты переехал{G4:|а}!", max_bytes=32, allow_dte=False),
+            [],
+        )
+
+        # 7. sanitize_ru_text preserves {CASE:gen} and multi-word {G:...|...}, and wrap_line_px / wrap_ru_text
+        #    never split spaces inside {G:...|...} tags!
+        from tools.translate_helpers import sanitize_ru_text, wrap_line_px, wrap_ru_text
+
+        multi_tag = "{G:был поражён|была поражена}"
+        raw_sentence = f"У {{CASE:gen}}{{FD:0F}} соперник {multi_tag} сильной атакой!"
+        self.assertEqual(sanitize_ru_text(raw_sentence), raw_sentence)
+
+        wrapped_line = wrap_line_px(f"Соперник {multi_tag} сильной атакой!", 108, list(widths))
+        self.assertIn(multi_tag, wrapped_line)
+        for seg in wrapped_line.split("\\n"):
+            self.assertLessEqual(
+                measure_line_px(encode_pcs3_with_ctrl(seg, add_end=True), widths),
+                108,
+                f"Wrapped segment exceeded 108px: {seg!r}",
+            )
+
+        wrapped_dlg = wrap_ru_text(
+            f"Покемон {multi_tag} внезапной атакой противника!",
+            108,
+            list(widths),
+            dialog_paginate=True,
+        )
+        self.assertIn(multi_tag, wrapped_dlg)
+        for seg in re.split(r"\\n|\\l|\\p", wrapped_dlg):
+            self.assertLessEqual(
+                measure_line_px(encode_pcs3_with_ctrl(seg, add_end=True), widths),
+                108,
+                f"Wrapped dialog line exceeded 108px: {seg!r}",
+            )
 
 
 class TestGlossaryRu(unittest.TestCase):
