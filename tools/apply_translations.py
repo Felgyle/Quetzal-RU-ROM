@@ -203,6 +203,16 @@ def finalize_group(
         for e in entries:
             total += 1
             orig_text = e["text"]
+            if group_name == "ui_battle" and is_skip_ui_entry(int(e["addr"], 16), orig_text):
+                out_entries.append({
+                    "addr": e["addr"],
+                    "orig_len": e["orig_len"],
+                    "max_line_px": e["max_line_px"],
+                    "ctrl_sig": e["ctrl_sig"],
+                    "en": orig_text,
+                    "ru": orig_text,
+                })
+                continue
             ru_raw = cache.get(orig_text)
             if ru_raw is None:
                 missing += 1
@@ -289,7 +299,6 @@ MANUAL_ADDR_OVERRIDES: dict[str, str] = {
     "0x035F5DF": "{FC:13:0A}Нужный предмет{FC:13:7C}На обмен\\n{FC:13:0F}Красный осколок{FC:13:59}{RAW:7B}{RAW:7C}{FC:13:7B}Огненный камень{FC:13:C8}\\p{FC:13:0A}Нужный предмет{FC:13:7C}На обмен\\n{FC:13:06}Жёлтый осколок{FC:13:59}{RAW:7B}{RAW:7C}{FC:13:73}Громовой камень{FC:13:C8}\\p{FC:13:0A}Нужный предмет{FC:13:7C}На обмен\\n{FC:13:0C}Синий осколок{FC:13:59}{RAW:7B}{RAW:7C}{FC:13:79}Водный камень{FC:13:C8}\\p{FC:13:0A}Нужный предмет{FC:13:7C}На обмен\\n{FC:13:08}Зелёный осколок{FC:13:59}{RAW:7B}{RAW:7C}{FC:13:7B}Лиственный камень",
     "0x03985C5": "Ой, ура!\\nОн безумно рад!\\pДумаю, у {CASE:gen}{FD:02} заметно\\nулучшилось качество {FD:03}!\\pОгромное спасибо!",
     "0x125F0E4": "У {CASE:gen}{FD:0F} ({FD:00}) закончились\\nвсе ОД из-за Обиды!",
-    "0x197FBDF": "Одна поимка на маршрут! Потерявших\\nсознание покемонов нельзя использовать.",
 
     # --- Battle prefixes, legacy 's, Naming Screen, stat possessive templates ---
     "0x1260220": "{G6:Дикий|Дикая} ",

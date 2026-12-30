@@ -515,6 +515,77 @@ class TestTranslationCleanup(unittest.TestCase):
                         b"\x00" * (max_len - len(expected)),
                     )
 
+    def test_manual_addr_overrides_has_no_duplicate_keys_and_finalize_skips_binary_ui(self) -> None:
+        import ast
+        import tempfile
+        from tools.apply_translations import finalize_group
+
+        src_path = os.path.join(ROOT, "tools", "apply_translations.py")
+        with open(src_path, encoding="utf-8") as f:
+            tree = ast.parse(f.read())
+        dups = []
+        found = False
+        for node in tree.body:
+            if (
+                isinstance(node, ast.AnnAssign)
+                and isinstance(node.target, ast.Name)
+                and node.target.id == "MANUAL_ADDR_OVERRIDES"
+                and isinstance(node.value, ast.Dict)
+            ):
+                found = True
+                seen = set()
+                for k in node.value.keys:
+                    val = ast.literal_eval(k)
+                    if val in seen:
+                        dups.append(val)
+                    seen.add(val)
+        self.assertTrue(found)
+        self.assertEqual(dups, [], f"Duplicate MANUAL_ADDR_OVERRIDES keys: {dups}")
+
+        with tempfile.TemporaryDirectory() as td:
+            ext_p = os.path.join(td, "ext.json")
+            cache_p = os.path.join(td, "cache.json")
+            out_p = os.path.join(td, "out.json")
+            with open(ext_p, "w", encoding="utf-8") as f:
+                json.dump([
+                    {
+                        "addr": "0x198D2DC",
+                        "orig_len": 8,
+                        "max_line_px": 100,
+                        "ctrl_sig": [],
+                        "raw_hex": "bbff",
+                        "text": "BIN_SPRITE",
+                    },
+                    {
+                        "addr": "0x1280000",
+                        "orig_len": 8,
+                        "max_line_px": 100,
+                        "ctrl_sig": [],
+                        "raw_hex": "bbff",
+                        "text": "MUS_TEST_BGM",
+                    },
+                    {
+                        "addr": "0x1280010",
+                        "orig_len": 8,
+                        "max_line_px": 100,
+                        "ctrl_sig": [],
+                        "raw_hex": "bbff",
+                        "text": "Hello",
+                    },
+                ], f)
+            with open(cache_p, "w", encoding="utf-8") as f:
+                json.dump({
+                    "BIN_SPRITE": "ПЕРЕЗАПИСАНО",
+                    "MUS_TEST_BGM": "ПЕРЕЗАПИСАНО",
+                    "Hello": "Привет",
+                }, f, ensure_ascii=False)
+            finalize_group("ui_battle", [ext_p], cache_p, [out_p], self.f4_widths, wrap_lines=False)
+            with open(out_p, encoding="utf-8") as f:
+                res = json.load(f)
+        self.assertEqual(res[0]["ru"], "BIN_SPRITE")
+        self.assertEqual(res[1]["ru"], "MUS_TEST_BGM")
+        self.assertEqual(res[2]["ru"], "Привет")
+
 
 if __name__ == "__main__":
     unittest.main()
