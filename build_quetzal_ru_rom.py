@@ -350,7 +350,7 @@ rom[CODE_BASE:CODE_BASE + len(hook_bin)] = hook_bin
 
 # 10. Load all translated shard JSONs (if present), build shared DTE dictionary across entire Russian prose corpus!
 import glob as _glob
-from tools.patch_ui_graphics import patch_ui_graphics
+from tools.patch_ui_graphics import patch_extended_ui_graphics, patch_ui_graphics
 
 ORIG_ROM_COPY = bytes(rom)
 
@@ -817,8 +817,10 @@ patch_str(0x12875D0, "123+Ё", "OTHERS")
 for addr, txt, label in MOM_DIALOGS:
     patch_str(addr, txt, label, use_dte=True)
 
-# 12c. Patch Naming Screen button graphics (СТЕР/КН. B, ОК/СТАРТ▶, ВЫБОР▶)
+# 12c. Patch Naming Screen, DexNav, Type Badges, Poké Mart Кошелёк, Summary ribbon & Pokédex UI graphics
 gfx_report = patch_ui_graphics(rom, ORIG_ROM_COPY)
+ext_gfx_report = patch_extended_ui_graphics(rom, ORIG_ROM_COPY, alloc_overflow)
+gfx_report.update(ext_gfx_report)
 print("\nPatched UI tile graphics:")
 for _gname, (_goff, _glen) in gfx_report.items():
     print(f"  [GFX]      {_gname:24s} @ 0x{_goff:07X} ({_glen} B)")

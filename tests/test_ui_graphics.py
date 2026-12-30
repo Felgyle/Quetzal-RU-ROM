@@ -377,6 +377,65 @@ class TestUiGraphicsPatching(unittest.TestCase):
                     f"{key} badge {badge_idx} text area unchanged from English",
                 )
 
+    def test_money_koshelek_summary_ribbon_and_pokedex_ui_graphics(self) -> None:
+        from tools.patch_ui_graphics import (
+            build_money_koshelek_sprite,
+            build_pokedex_list_sprites,
+            build_pokedex_main_tileset,
+            build_pokedex_stat_labels_raw,
+            build_pokedex_top_tab_tilesets,
+            build_summary_ribbon_tilemap,
+            lz77_decompress,
+            lz77_validate_vram_safe,
+        )
+
+        # 1. Poké Mart Кошелёк 64x32 golden pixel sprite
+        comp_money = build_money_koshelek_sprite(self.orig)
+        self.assertTrue(lz77_validate_vram_safe(comp_money, 0))
+        dec_money, _ = lz77_decompress(comp_money, 0)
+        self.assertEqual(len(dec_money), 1024)
+        self.assertTrue(_nibble_set(dec_money).issubset({0, 2, 5, 13, 14, 15}))
+
+        # 2. Summary Screen START ДЕКС / SELECT ЭВО ribbon tilemap (0x1989028)
+        comp_rib = build_summary_ribbon_tilemap(self.orig)
+        self.assertTrue(lz77_validate_vram_safe(comp_rib, 0))
+        self.assertLessEqual(len(comp_rib), 310)
+        dec_rib, _ = lz77_decompress(comp_rib, 0)
+        self.assertEqual(len(dec_rib), 1280)
+        r0 = [struct.unpack_from("<H", dec_rib, c * 2)[0] for c in range(18)]
+        self.assertEqual(r0[:7], [1] * 7)
+        self.assertEqual(r0[7:9], [2, 3])
+        self.assertEqual(r0[9:15], [4] * 6)
+        self.assertEqual(r0[15], 5)
+
+        # 3. Pokédex HP..SP raw 4bpp stat labels (0x197DB9C)
+        raw_stats = build_pokedex_stat_labels_raw(self.orig)
+        self.assertEqual(len(raw_stats), 2048)
+        self.assertNotEqual(raw_stats, self.orig[0x197DB9C : 0x197DB9C + 2048])
+        self.assertTrue(_nibble_set(raw_stats).issubset({0, 14, 15}))
+
+        # 4. Pokédex main tileset (0x1FCFDA8), sprite sheets (0x1FD0D48/0x1FD13D4), and 3 tab tilesets
+        comp_dex = build_pokedex_main_tileset(self.orig)
+        self.assertTrue(lz77_validate_vram_safe(comp_dex, 0))
+        dec_dex, _ = lz77_decompress(comp_dex, 0)
+        self.assertEqual(len(dec_dex), 6656)
+
+        spr0, spr1 = build_pokedex_list_sprites(self.orig)
+        for comp_s in (spr0, spr1):
+            self.assertTrue(lz77_validate_vram_safe(comp_s, 0))
+            ds, _ = lz77_decompress(comp_s, 0)
+            self.assertEqual(len(ds), 8192)
+
+        tab_blobs = build_pokedex_top_tab_tilesets(self.orig)
+        self.assertEqual(set(tab_blobs.keys()), {0x1FD1A60, 0x1FD2184, 0x1FD2504})
+        for addr, comp_t in tab_blobs.items():
+            self.assertTrue(lz77_validate_vram_safe(comp_t, 0))
+            orig_t, _ = lz77_decompress(self.orig, addr)
+            new_t, _ = lz77_decompress(comp_t, 0)
+            self.assertEqual(len(new_t), len(orig_t))
+            self.assertNotEqual(new_t, orig_t)
+            self.assertTrue(_nibble_set(new_t).issubset(_nibble_set(orig_t)))
+
 
 if __name__ == "__main__":
     unittest.main()

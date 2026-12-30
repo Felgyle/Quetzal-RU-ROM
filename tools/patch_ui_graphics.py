@@ -204,11 +204,79 @@ FONT_7_NARROW = {
     "У": ["101", "101", "101", "011", "001", "001", "110"],
     "Ф": ["00100", "01110", "10101", "10101", "01110", "00100", "00100"],
     "Х": ["101", "101", "101", "010", "101", "101", "101"],
+    "Ц": ["1010", "1010", "1010", "1010", "1010", "1111", "0001"],
     "Ш": ["10101", "10101", "10101", "10101", "10101", "10101", "11111"],
+    "Щ": ["101010", "101010", "101010", "101010", "101010", "111111", "000001"],
+    "Ы": ["1001", "1001", "1001", "1101", "1011", "1011", "1101"],
     "Ь": ["100", "100", "100", "110", "101", "101", "110"],
     "Э": ["110", "001", "001", "011", "001", "001", "110"],
+    "Ю": ["10010", "10101", "10101", "11101", "10101", "10101", "10010"],
     "Я": ["011", "101", "101", "011", "101", "101", "101"],
     ".": ["0", "0", "0", "0", "0", "0", "1"],
+    " ": ["00", "00", "00", "00", "00", "00", "00"],
+}
+
+# 7-row Title-Case golden pixel font matching Poké Mart MONEY sprite ("Кошелёк")
+FONT_7_MONEY = {
+    "К": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+    "о": ["0000", "0000", "0110", "1001", "1001", "1001", "0110"],
+    "ш": ["00000", "00000", "10101", "10101", "10101", "10101", "11111"],
+    "е": ["0000", "0000", "0110", "1001", "1111", "1000", "0111"],
+    "л": ["0000", "0000", "0111", "0101", "0101", "0101", "1001"],
+    "ё": ["1001", "0000", "0110", "1001", "1111", "1000", "0111"],
+    "к": ["0000", "0000", "1001", "1010", "1100", "1010", "1001"],
+}
+
+# 6-row bold 2px-thick Cyrillic logo font matching Pokédex red header badge ("ПОКЕ / ДЕКС")
+FONT_6_LOGO = {
+    "П": [
+        "11111111",
+        "11111111",
+        "11000011",
+        "11000011",
+        "11000011",
+        "11000011",
+    ],
+    "О": [
+        "01111110",
+        "11111111",
+        "11000011",
+        "11000011",
+        "11111111",
+        "01111110",
+    ],
+    "К": [
+        "11000111",
+        "11001110",
+        "11111100",
+        "11111100",
+        "11001110",
+        "11000111",
+    ],
+    "Е": [
+        "11111111",
+        "11111111",
+        "11111100",
+        "11000000",
+        "11111111",
+        "11111111",
+    ],
+    "Д": [
+        "001111100",
+        "011000110",
+        "011000110",
+        "011000110",
+        "111111111",
+        "110000011",
+    ],
+    "С": [
+        "01111110",
+        "11111111",
+        "11000000",
+        "11000000",
+        "11111111",
+        "01111110",
+    ],
 }
 
 # 8-row 2px-thick bold Cyrillic matching DexNav green "SEARCH" button -> "ПОИСК"
@@ -982,6 +1050,336 @@ def patch_ui_graphics(rom: bytearray, orig_rom: bytes | bytearray | None = None)
     for i in range(4):
         key = f"starter_type_badges_{i}"
         report[key] = _write_lz77_in_place(rom, key, comp_badges)
+
+    return report
+
+
+# ---------------------------------------------------------------------------
+# 5. Extended UI graphics: Poké Mart Кошелёк, Summary ribbon & Pokédex UI/tabs
+# ---------------------------------------------------------------------------
+
+def build_money_koshelek_sprite(rom: bytes | bytearray) -> bytes:
+    """Build 64x32 (1024 B) Title-Case 'Кошелёк' sprite matching MONEY golden-yellow palette.
+
+    Draws starting at (x=18, y=10) so when OamData @ 0x120D040 switches 32x16 -> 64x32,
+    the left edge of 'К' lands at the exact original screen X/Y of 'M' in MONEY.
+    """
+    _ = rom
+    grid = [[0] * 64 for _ in range(32)]
+    label = "Кошелёк"
+    x = 18
+    y0 = 10
+    # Gradient matching original MONEY @ 0x1F8CC3C: 15 (top yellow), 13 (mid gold), 14 (bottom orange),
+    # 5 (dark outline), 2 (subtle bottom drop shadow).
+    coords: dict[tuple[int, int], int] = {}
+    for ch in label:
+        bmp = FONT_7_MONEY[ch]
+        w = len(bmp[0])
+        for dy, row in enumerate(bmp):
+            if dy <= 2:
+                col = 15
+            elif dy <= 4:
+                col = 13
+            else:
+                col = 14
+            for dx, bit in enumerate(row):
+                if bit == "1":
+                    coords[(x + dx, y0 + dy)] = col
+        x += w + 1
+
+    # Draw 1px dark outline (5) + subtle drop shadow (2)
+    for px, py in coords:
+        for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)):
+            nx, ny = px + ox, py + oy
+            if 0 <= nx < 64 and 0 <= ny < 32 and (nx, ny) not in coords:
+                grid[ny][nx] = 5
+    for px, py in coords:
+        ny = py + 2
+        if 0 <= px < 64 and 0 <= ny < 32 and grid[ny][px] == 0:
+            grid[ny][px] = 2
+    for (px, py), col in coords.items():
+        grid[py][px] = col
+
+    raw = encode_4bpp_grid(grid, 1024, 8)
+    return lz77_compress_vram(raw)
+
+
+def build_summary_ribbon_tilemap(rom: bytes | bytearray) -> bytes:
+    """Extend Summary Screen red ДЕКС ribbon 2 tiles right & shift blue ЭВО ribbon 2 tiles right."""
+    orig_tm, _ = lz77_decompress(rom, 0x1989028)
+    tm = bytearray(orig_tm)
+    # Row 0: cols 0..6 red (1), cols 7..8 seam (2,3), cols 9..14 blue (4), col 15 cap (5), cols 16..18 empty (0)
+    r0 = [1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 4, 4, 4, 4, 4, 5, 0, 0, 0]
+    # Row 1: cols 0..7 red (6), col 8 seam (7), cols 9..14 blue (8), col 15 cap (9), cols 16..18 empty (0)
+    r1 = [6, 6, 6, 6, 6, 6, 6, 6, 7, 8, 8, 8, 8, 8, 8, 9, 0, 0, 0]
+    for c, v in enumerate(r0):
+        struct.pack_into("<H", tm, c * 2, v)
+    for c, v in enumerate(r1):
+        struct.pack_into("<H", tm, (32 + c) * 2, v)
+    return lz77_compress_vram(tm)
+
+
+def build_pokedex_stat_labels_raw(rom: bytes | bytearray) -> bytes:
+    """Redraw Pokédex list stat labels HP/AT/DE/SA/SD/SP -> ОЗ/АТ/ЗЩ/СА/СЗ/СК in 0x197DB9C (2048 B raw 4bpp)."""
+    grid = decode_4bpp_grid(rom, 0x197DB9C, 2048, 8)
+    # Clear only the left 16px label strip (cols 0..15, y=0..63); leave remaining tiles untouched
+    _clear_button_face(grid, 0, 0, 15, 63, 0)
+    labels = ("ОЗ", "АТ", "ЗЩ", "СА", "СЗ", "СК")
+    ys = (1, 11, 21, 31, 41, 51)
+    for lbl, y in zip(labels, ys):
+        _draw_shadowed_text(grid, lbl, FONT_7_NARROW, x_start=1, y_start=y, fg=14, shadow=15, gap=1)
+    return encode_4bpp_grid(grid, 2048, 8)
+
+
+def _render_tilemap_to_screen(tiles: bytes | bytearray, tmap: bytes | bytearray, rows: int = 20) -> list[list[int]]:
+    screen = [[0] * 240 for _ in range(rows * 8)]
+    for ty in range(rows):
+        for tx in range(30):
+            entry = struct.unpack_from("<H", tmap, (ty * 32 + tx) * 2)[0]
+            tid = entry & 0x3FF
+            hf = (entry >> 10) & 1
+            vf = (entry >> 11) & 1
+            tg = _decode_single_tile(tiles, tid)
+            for py in range(8):
+                sy = 7 - py if vf else py
+                for px in range(8):
+                    sx = 7 - px if hf else px
+                    screen[ty * 8 + py][tx * 8 + px] = tg[sy][sx]
+    return screen
+
+
+def _write_back_tile_rect(
+    tiles: bytearray,
+    tmap: bytes | bytearray,
+    screen: list[list[int]],
+    coords: list[tuple[int, int]],
+    skip_tids: set[int] | None = None,
+) -> None:
+    skip = skip_tids or set()
+    for tx, ty in coords:
+        entry = struct.unpack_from("<H", tmap, (ty * 32 + tx) * 2)[0]
+        tid = entry & 0x3FF
+        if tid in skip or (entry & 0x0C00):
+            continue
+        tg = [[screen[ty * 8 + py][tx * 8 + px] for px in range(8)] for py in range(8)]
+        tiles[tid * 32 : (tid + 1) * 32] = _encode_single_tile(tg)
+
+
+def build_pokedex_main_tileset(rom: bytes | bytearray) -> bytes:
+    """Localize Pokédex main list BG tileset 0x1FCFDA8 (POKéDEX -> ПОКЕ/ДЕКС, MENU -> МЕНЮ, SEARCH -> ПОИСК)."""
+    orig_tiles, _ = lz77_decompress(rom, 0x1FCFDA8)
+    tmap, _ = lz77_decompress(rom, 0x1FD3BBC)
+    tiles = bytearray(orig_tiles)
+    screen = _render_tilemap_to_screen(tiles, tmap, rows=20)
+
+    # 1. POKéDEX red header badge (cols 14..21 -> screen x=112..175, y=0..23; red interior x=118..170, y=5..19)
+    _clear_button_face(screen, 118, 5, 170, 19, 7)
+    w_top = _text_width("ПОКЕ", FONT_6_LOGO, gap=2)
+    w_bot = _text_width("ДЕКС", FONT_6_LOGO, gap=2)
+    _draw_shadowed_text(screen, "ПОКЕ", FONT_6_LOGO, 118 + (53 - w_top) // 2, 6, fg=1, shadow=None, gap=2)
+    _draw_shadowed_text(screen, "ДЕКС", FONT_6_LOGO, 118 + (53 - w_bot) // 2, 13, fg=1, shadow=None, gap=2)
+
+    # 2. Bottom START MENU / SELECT SEARCH labels (y=150..159; START pill x=116..140, SELECT pill x=152..176)
+    # Restore clean white bg (1) + subtle horizontal grid line (4) on y=152, keeping right border at x=182..183!
+    for y in range(150, 160):
+        for x in range(114, 181):
+            screen[y][x] = 4 if y == 152 else 1
+    w_menu = _text_width("МЕНЮ", FONT_7_NARROW, gap=1)
+    _draw_shadowed_text(screen, "МЕНЮ", FONT_7_NARROW, 116 + (24 - w_menu) // 2, 151, fg=15, shadow=4, gap=1)
+    w_srch = _text_width("ПОИСК", FONT_7_NARROW, gap=1)
+    _draw_shadowed_text(screen, "ПОИСК", FONT_7_NARROW, 152 + (24 - w_srch) // 2, 151, fg=15, shadow=4, gap=1)
+
+    logo_coords = [(tx, ty) for ty in range(0, 3) for tx in range(14, 22)]
+    bot_coords = [(tx, ty) for ty in (18, 19) for tx in range(14, 23)]
+    _write_back_tile_rect(tiles, tmap, screen, logo_coords + bot_coords)
+    return lz77_compress_vram(tiles)
+
+
+def _patch_1d_sprite_region(
+    sheet: bytearray,
+    start_tid: int,
+    w_tiles: int,
+    h_tiles: int,
+    label: str,
+    x_start: int,
+    y_start: int,
+    underline_y: int | None = None,
+) -> None:
+    w_px = w_tiles * 8
+    h_px = h_tiles * 8
+    grid = [[0] * w_px for _ in range(h_px)]
+    _draw_shadowed_text(grid, label, FONT_7_NARROW, x_start=x_start, y_start=y_start, fg=15, shadow=4, gap=1)
+    if underline_y is not None:
+        for x in range(w_px):
+            grid[underline_y][x] = 15
+            if underline_y + 1 < h_px:
+                grid[underline_y + 1][x] = 4
+    raw = encode_4bpp_grid(grid, w_tiles * h_tiles * 32, w_tiles)
+    sheet[start_tid * 32 : (start_tid + w_tiles * h_tiles) * 32] = raw
+
+
+def build_pokedex_list_sprites(rom: bytes | bytearray) -> tuple[bytes, bytes]:
+    """Localize SEEN/OWN/HOENN/NATIONAL in both Pokédex sprite sheets (0x1FD0D48 & 0x1FD13D4)."""
+    out: list[bytes] = []
+    for addr in (0x1FD0D48, 0x1FD13D4):
+        orig_s, _ = lz77_decompress(rom, addr)
+        s = bytearray(orig_s)
+        # SEEN (64x16 @ tiles 64..79) -> ВИДЕНО, OWN (64x16 @ tiles 96..111) -> ПОЙМАНО
+        _patch_1d_sprite_region(s, 64, 8, 2, "ВИДЕНО", x_start=16, y_start=6)
+        _patch_1d_sprite_region(s, 96, 8, 2, "ПОЙМАНО", x_start=16, y_start=6)
+        # HOENN (32x16 @ tiles 160..167) -> ХОЭНН, NATIONAL (32x16 @ tiles 168..175) -> НАЦИОН.
+        _patch_1d_sprite_region(s, 160, 4, 2, "ХОЭНН", x_start=2, y_start=4, underline_y=12)
+        _patch_1d_sprite_region(s, 168, 4, 2, "НАЦИОН.", x_start=1, y_start=4, underline_y=12)
+        out.append(lz77_compress_vram(s))
+    return out[0], out[1]
+
+
+_POKEDEX_TABS: tuple[tuple[str, int, int], ...] = (
+    ("ИНФО", 21, 47),
+    ("ЗОНЫ", 56, 84),
+    ("СТАТЫ", 92, 127),
+    ("ЭВО", 136, 157),
+    ("КРИК", 165, 186),
+    ("РОСТ", 194, 220),
+)
+
+
+def _draw_tab_word(grid: list[list[int]], label: str, x0: int, x1: int, y0: int, active: bool) -> None:
+    _clear_button_face(grid, x0, y0 - 1, x1, y0 + 7, 7)
+    tw = _text_width(label, FONT_7_NARROW, gap=1)
+    avail = x1 - x0 + 1
+    sx = x0 + max(1, (avail - tw) // 2)
+    fg = 1 if active else 6
+    outline = 15 if active else 9
+    _draw_outlined_text(grid, label, FONT_7_NARROW, sx, y0, fg=fg, outline=outline, shadow=None, gap=1)
+
+
+def _patch_tab_bar_in_tileset(tiles: bytearray, tmap: bytes | bytearray) -> None:
+    screen = _render_tilemap_to_screen(tiles, tmap, rows=2)
+    for label, x0, x1 in _POKEDEX_TABS:
+        # Detect active (contains white=1 or black=15) vs inactive (pink=6 / maroon=9)
+        sample_cols = {screen[y][x] for y in range(3, 12) for x in range(x0, x1 + 1)}
+        active = bool(sample_cols & {1, 15})
+        _draw_tab_word(screen, label, x0, x1, y0=4, active=active)
+    coords = [(tx, ty) for ty in (0, 1) for tx in range(2, 28)]
+    # Never overwrite pure-red separator tile 7 or arrow tiles at cols 0..1 / 28..29
+    _write_back_tile_rect(tiles, tmap, screen, coords, skip_tids={7})
+
+
+def build_pokedex_top_tab_tilesets(rom: bytes | bytearray) -> dict[int, bytes]:
+    """Localize top tab bar (ИНФО/ЗОНЫ/СТАТЫ/ЭВО/КРИК/РОСТ) across all 3 Pokédex subscreen tilesets."""
+    specs = [
+        (0x1FD1A60, [0x1FD3E08, 0x1FD3FAC]),
+        (0x1FD2184, [0x1FD4308]),
+        (0x1FD2504, [0x1FD45D4, 0x1FD475C]),
+    ]
+    result: dict[int, bytes] = {}
+    for t_addr, map_addrs in specs:
+        orig_t, _ = lz77_decompress(rom, t_addr)
+        tiles = bytearray(orig_t)
+        for m_addr in map_addrs:
+            tmap, _ = lz77_decompress(rom, m_addr)
+            _patch_tab_bar_in_tileset(tiles, tmap)
+        if t_addr == 0x1FD1A60:
+            # Also patch AREA active tab alt tiles (top 117..120, bot 125..128) in 0x1FD1A60
+            area_g = [[7] * 32 for _ in range(16)]
+            for tx in range(4):
+                top_t = _decode_single_tile(tiles, 117 + tx)
+                bot_t = _decode_single_tile(tiles, 125 + tx)
+                for py in range(8):
+                    for px in range(8):
+                        area_g[py][tx * 8 + px] = top_t[py][px]
+                        area_g[8 + py][tx * 8 + px] = bot_t[py][px]
+            _draw_tab_word(area_g, "ЗОНЫ", 0, 29, y0=4, active=True)
+            for tx in range(4):
+                t_top = [[area_g[py][tx * 8 + px] for px in range(8)] for py in range(8)]
+                t_bot = [[area_g[8 + py][tx * 8 + px] for px in range(8)] for py in range(8)]
+                tiles[(117 + tx) * 32 : (118 + tx) * 32] = _encode_single_tile(t_top)
+                tiles[(125 + tx) * 32 : (126 + tx) * 32] = _encode_single_tile(t_bot)
+        result[t_addr] = lz77_compress_vram(tiles)
+    return result
+
+
+def _write_or_repoint_lz77(
+    rom: bytearray,
+    orig_rom: bytes | bytearray,
+    orig_off: int,
+    comp: bytes,
+    ptr_refs: list[int],
+    alloc_fn,
+) -> tuple[int, int]:
+    if not lz77_validate_vram_safe(comp, 0):
+        raise ValueError(f"LZ77 @ 0x{orig_off:07X} failed VRAM-safety check")
+    _, orig_clen = lz77_decompress(orig_rom, orig_off)
+    if len(comp) <= orig_clen:
+        rom[orig_off : orig_off + len(comp)] = comp
+        if len(comp) < orig_clen:
+            rom[orig_off + len(comp) : orig_off + orig_clen] = b"\x00" * (orig_clen - len(comp))
+        return (orig_off, len(comp))
+    new_off = alloc_fn(comp)
+    new_ptr = struct.pack("<I", 0x08000000 + new_off)
+    old_ptr = struct.pack("<I", 0x08000000 + orig_off)
+    for r in ptr_refs:
+        if orig_rom[r : r + 4] != old_ptr:
+            raise ValueError(f"Pointer mismatch at 0x{r:06X}: expected 0x{0x08000000 + orig_off:08X}")
+        rom[r : r + 4] = new_ptr
+    return (new_off, len(comp))
+
+
+def patch_extended_ui_graphics(
+    rom: bytearray,
+    orig_rom: bytes | bytearray,
+    alloc_fn,
+) -> dict[str, tuple[int, int]]:
+    """Patch Poké Mart Кошелёк, Summary ribbon + EVO X, and Pokédex main UI & top tabs."""
+    report: dict[str, tuple[int, int]] = {}
+
+    # 1. Poké Mart MONEY -> Кошелёк (64x32 OamData @ 0x120D040, SpriteSheet @ 0x120D06C)
+    comp_money = build_money_koshelek_sprite(orig_rom)
+    # Switch OamData attr1 size 2 (32x16 = 0x8000) -> 3 (64x32 = 0xC000) and sheet size 0x100 -> 0x400
+    assert orig_rom[0x120D040 : 0x120D044] == b"\x00\x40\x00\x80", "Unexpected MONEY OamData"
+    rom[0x120D042 : 0x120D044] = b"\x00\xC0"
+    struct.pack_into("<H", rom, 0x120D070, 0x0400)
+    report["mart_money_koshelek"] = _write_or_repoint_lz77(
+        rom, orig_rom, 0x1F8CC3C, comp_money, [0x120D06C], alloc_fn
+    )
+
+    # 2. Summary Screen START ДЕКС / SELECT ЭВО ribbon (0x1989028) + X offset (0x29741E: 54 -> 70)
+    comp_rib = build_summary_ribbon_tilemap(orig_rom)
+    report["summary_ribbon_map"] = _write_or_repoint_lz77(
+        rom, orig_rom, 0x1989028, comp_rib, [0x296E98], alloc_fn
+    )
+    assert orig_rom[0x29741E : 0x297420] == b"\x36\x22", "Unexpected Summary EVO X opcode"
+    rom[0x29741E] = 0x46  # movs r2, #70 (+16 px right)
+
+    # 3. Pokédex HP/AT/DE/SA/SD/SP raw 4bpp labels @ 0x197DB9C
+    raw_stats = build_pokedex_stat_labels_raw(orig_rom)
+    rom[0x197DB9C : 0x197DB9C + len(raw_stats)] = raw_stats
+    report["pokedex_stat_labels"] = (0x197DB9C, len(raw_stats))
+
+    # 4. Pokédex main list tileset (0x1FCFDA8) & sprite sheets (0x1FD0D48 / 0x1FD13D4)
+    comp_dex = build_pokedex_main_tileset(orig_rom)
+    report["pokedex_main_tiles"] = _write_or_repoint_lz77(
+        rom, orig_rom, 0x1FCFDA8, comp_dex, [0x27DDA0], alloc_fn
+    )
+    spr0, spr1 = build_pokedex_list_sprites(orig_rom)
+    report["pokedex_list_spr0"] = _write_or_repoint_lz77(
+        rom, orig_rom, 0x1FD0D48, spr0, [0x197E65C], alloc_fn
+    )
+    report["pokedex_list_spr1"] = _write_or_repoint_lz77(
+        rom, orig_rom, 0x1FD13D4, spr1, [0x197E664], alloc_fn
+    )
+
+    # 5. Pokédex 3 subscreen top-tab tilesets (INFO/AREA, STATS/EVO, CRY/SIZE)
+    tab_refs = {
+        0x1FD1A60: [0x282720, 0x282740],
+        0x1FD2184: [0x282760, 0x282780],
+        0x1FD2504: [0x2827A8, 0x2827D4],
+    }
+    for t_addr, comp_t in build_pokedex_top_tab_tilesets(orig_rom).items():
+        report[f"pokedex_tabs_{t_addr:07X}"] = _write_or_repoint_lz77(
+            rom, orig_rom, t_addr, comp_t, tab_refs[t_addr], alloc_fn
+        )
 
     return report
 
