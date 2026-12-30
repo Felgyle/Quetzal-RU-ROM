@@ -303,7 +303,11 @@ class TestUiGraphicsPatching(unittest.TestCase):
             self.assertTrue(changed, f"DexNav label region {label} was not updated")
 
     def test_all_four_starter_type_badge_sheets_preserve_icons_and_palettes(self) -> None:
-        from tools.patch_ui_graphics import lz77_decompress
+        from tools.patch_ui_graphics import TYPE_BADGE_LABELS_RU, lz77_decompress
+
+        # Zero trailing abbreviation dots on any of the 25 type badges
+        for idx, lbl in enumerate(TYPE_BADGE_LABELS_RU):
+            self.assertFalse(lbl.endswith("."), f"Badge #{idx} ({lbl!r}) must not have a trailing dot")
 
         orig_sheet0, _ = lz77_decompress(self.orig, GFX_ANCHORS["starter_type_badges_0"]["off"])
 
@@ -316,6 +320,7 @@ class TestUiGraphicsPatching(unittest.TestCase):
             for badge_idx in range(25):
                 orig_g = _decode_badge_grid(orig_sheet0, badge_idx)
                 new_g = _decode_badge_grid(new_sheet, badge_idx)
+                bg = orig_g[3][15]
 
                 # Per-badge palette preservation
                 orig_pal = {v for row in orig_g for v in row}
@@ -325,28 +330,47 @@ class TestUiGraphicsPatching(unittest.TestCase):
                     f"{key} badge {badge_idx} used illegal palette indices {new_pal - orig_pal}",
                 )
 
-                # Left icon artwork (x=0..10) and top/bottom/right outer frame MUST be identical
+                # Outer rounded border frame MUST be identical (top/bottom rows 0..3 & 13..15, cols 0 & 31)
                 for y in range(16):
+                    self.assertEqual(new_g[y][0], orig_g[y][0], f"{key} badge {badge_idx} left border row {y}")
+                    self.assertEqual(new_g[y][31], orig_g[y][31], f"{key} badge {badge_idx} right border row {y}")
+                for y in (0, 1, 2, 3, 13, 14, 15):
+                    self.assertEqual(new_g[y], orig_g[y], f"{key} badge {badge_idx} outer frame row {y}")
+                # Corners at y=4 and y=12 (cols 0..1 and 30..31) untouched
+                for y in (4, 12):
+                    self.assertEqual(new_g[y][:2], orig_g[y][:2], f"{key} badge {badge_idx} corner left row {y}")
+                    self.assertEqual(new_g[y][30:], orig_g[y][30:], f"{key} badge {badge_idx} corner right row {y}")
+
+                # Right inner padding: col 30 MUST stay pure background on all text rows (y=5..11)
+                for y in range(5, 12):
                     self.assertEqual(
-                        new_g[y][:11],
-                        orig_g[y][:11],
-                        f"{key} badge {badge_idx} corrupted left icon on row {y}",
-                    )
-                    self.assertEqual(
-                        new_g[y][31],
-                        orig_g[y][31],
-                        f"{key} badge {badge_idx} corrupted right border on row {y}",
-                    )
-                for y in (0, 1, 2, 3, 4, 12, 13, 14, 15):
-                    self.assertEqual(
-                        new_g[y],
-                        orig_g[y],
-                        f"{key} badge {badge_idx} corrupted outer frame on row {y}",
+                        new_g[y][30],
+                        bg,
+                        f"{key} badge {badge_idx} ({TYPE_BADGE_LABELS_RU[badge_idx]}) text touches right edge at row {y}",
                     )
 
-                # Right text area (x=11..30, y=5..11) MUST be updated from English sheet 0
-                orig_txt = [orig_g[y][11:31] for y in range(5, 12)]
-                new_txt = [new_g[y][11:31] for y in range(5, 12)]
+                # Left icon artwork preserved (either in-place or cleanly shifted 1px left)
+                orig_icon = {(x, y, orig_g[y][x]) for y in range(4, 13) for x in range(2, 12) if orig_g[y][x] != bg}
+                exact_match = all(new_g[y][x] == v for x, y, v in orig_icon)
+                shift1_match = all(x >= 2 and new_g[y][x - 1] == v for x, y, v in orig_icon)
+                self.assertTrue(
+                    exact_match or shift1_match,
+                    f"{key} badge {badge_idx} left icon pixels neither preserved nor cleanly shifted 1px left",
+                )
+
+                # At least 1px pure-bg vertical separator column between shifted icon and text on y=5..11
+                icon_max_x = max(x for x, _, _ in orig_icon) - (1 if (shift1_match and not exact_match) else 0)
+                gap_x = icon_max_x + 1
+                for y in range(5, 12):
+                    self.assertEqual(
+                        new_g[y][gap_x],
+                        bg,
+                        f"{key} badge {badge_idx} ({TYPE_BADGE_LABELS_RU[badge_idx]}) missing 1px gap at x={gap_x}, y={y}",
+                    )
+
+                # Right text area MUST be updated from English sheet 0
+                orig_txt = [orig_g[y][10:31] for y in range(5, 12)]
+                new_txt = [new_g[y][10:31] for y in range(5, 12)]
                 self.assertNotEqual(
                     new_txt,
                     orig_txt,

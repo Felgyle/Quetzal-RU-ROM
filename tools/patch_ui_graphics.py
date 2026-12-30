@@ -266,31 +266,32 @@ FONT_8_BOLD = {
 }
 
 # All 25 badges in starter_type_badges_0..3 (0..18 standard types + 9 ???/MYST + 19 Stellar + 20..24 Contest)
+# No trailing abbreviation dots; every badge fits with >= 1px icon gap and >= 1px right inner margin.
 TYPE_BADGE_LABELS_RU: tuple[str, ...] = (
     "НОРМ",   # 0: NORM
-    "БОЕВ.",  # 1: FIGHT
+    "БОЕВ",   # 1: FIGHT
     "ПОЛЕТ",  # 2: FLYIN
-    "ЯДОВ.",  # 3: POISO
-    "ЗЕМЛ.",  # 4: GROUN
-    "КАМН.",  # 5: ROCK
+    "ЯДОВ",   # 3: POISO
+    "ЗЕМЛ",   # 4: GROUN
+    "КАМН",   # 5: ROCK
     "ЖУК",    # 6: BUG
-    "ПРИЗ.",  # 7: GHOST
+    "ПРИЗ",   # 7: GHOST
     "СТАЛЬ",  # 8: STEEL
-    "ТАЙН.",  # 9: ?? MYST (left icon has ??)
+    "ТАЙН",   # 9: ?? MYST (left icon has ??)
     "ОГОНЬ",  # 10: FIRE
     "ВОДА",   # 11: WATER
     "ТРАВА",  # 12: GRAS
     "ЭЛЕКТ",  # 13: ELECT
-    "ПСИХ.",  # 14: PSYCH
+    "ПСИХ",   # 14: PSYCH
     "ЛЕД",    # 15: ICE
-    "ДРАК.",  # 16: DRAGO
+    "ДРАК",   # 16: DRAGO
     "ТЬМА",   # 17: DARK
     "ФЕЯ",    # 18: FAIRY
-    "ЗВЕЗ.",  # 19: STELL
-    "КРУТ.",  # 20: COOL
-    "КРАС.",  # 21: BEAUT
-    "МИЛ.",   # 22: CUTE
-    "УМН.",   # 23: SMART
+    "ЗВЕЗ",   # 19: STELL
+    "КРУТ",   # 20: COOL
+    "КРАС",   # 21: BEAUT
+    "МИЛ",    # 22: CUTE
+    "УМН",    # 23: SMART
     "СИЛА",   # 24: TOUGH
 )
 
@@ -841,12 +842,46 @@ def build_starter_type_badges_sheet(rom: bytes | bytearray) -> bytes:
             raise ValueError(f"Badge {badge_idx} ({label}) expected 1 text fg color, got {sorted(fg_set)}")
         fg = next(iter(fg_set))
 
-        # Clear x=11..30, y=5..11 and center text in x=12..30 (19px) so x=11 always separates text from icon
-        _clear_button_face(grid, 11, 5, 30, 11, bg)
+        # Clear old English text first (x=12..30, y=5..11)
+        _clear_button_face(grid, 12, 5, 30, 11, bg)
+
+        # Extract left icon pixels (y=4..12, x=2..11; outer border corners stay untouched)
+        icon_pts = [
+            (x, y, grid[y][x])
+            for y in range(4, 13)
+            for x in range(2, 12)
+            if grid[y][x] != bg
+        ]
+        icon_coords = {(x, y) for x, y, _ in icon_pts}
+        min_ix = min(x for x, _, _ in icon_pts)
+        max_ix = max(x for x, _, _ in icon_pts)
+
         tw = _text_width(label, FONT_7_NARROW, gap=1)
-        if tw > 19:
-            raise ValueError(f"Type badge {badge_idx} label {label!r} width {tw}px > 19px budget")
-        x0 = 12 + (19 - tw) // 2
+        # Shift icon 1px left when it has left margin (min_ix >= 3) or text needs the room,
+        # provided every shifted pixel lands strictly inside the badge interior.
+        can_shift = all(
+            (x >= 3 if y in (4, 12) else x >= 2)
+            and ((x - 1, y) in icon_coords or grid[y][x - 1] == bg)
+            for x, y, _ in icon_pts
+        )
+        if can_shift and (min_ix >= 3 or max_ix + 2 + tw > 30):
+            for x, y, _ in icon_pts:
+                grid[y][x] = bg
+            for x, y, v in icon_pts:
+                grid[y][x - 1] = v
+            max_ix -= 1
+
+        # Keep >= 1px pure-bg gap after icon (col max_ix + 1) and >= 1px right inner margin (col 30)
+        text_min_x = max_ix + 2
+        text_max_x = 29
+        avail = text_max_x - text_min_x + 1
+        if tw > avail:
+            raise ValueError(
+                f"Type badge {badge_idx} label {label!r} width {tw}px > available {avail}px "
+                f"(x={text_min_x}..{text_max_x})"
+            )
+        _clear_button_face(grid, max_ix + 1, 5, 30, 11, bg)
+        x0 = text_min_x + (avail - tw) // 2
         _draw_shadowed_text(grid, label, FONT_7_NARROW, x_start=x0, y_start=5, fg=fg, shadow=None, gap=1)
 
         out_sheet[base : base + 256] = encode_4bpp_grid(grid, 256, 4)
