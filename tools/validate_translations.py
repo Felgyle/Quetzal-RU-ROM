@@ -17,8 +17,10 @@ from tools.dte_codec import (
     FC_ARG_LENGTHS,
     DteTable,
     compress_pcs3,
+    fc_token_len,
 )
 from tools.extract_rom_strings import extract_ctrl_sig
+from tools.rom_anchors import TAG_CASE_GEN, TAG_GENDER_MF
 
 # Exact 48 free 1-byte slots matching build_quetzal_ru_rom.py
 SLOTS: list[int] = (
@@ -61,6 +63,8 @@ for _ch, _code in zip(UNIQUE_CYR, SLOTS):
 _FORBIDDEN_PLAIN_BYTES: frozenset[int] = frozenset(DTE_1BYTE_CODES) | frozenset(DTE_PREFIXES) | frozenset({0xF5, 0xF6})
 
 _CTRL_RE = re.compile(r"\{(FC|FD|F8|F9|F7|RAW):([0-9A-Fa-f]+)(?::([0-9A-Fa-f]+))?\}")
+_CASE_TAG_RE = re.compile(r"\{CASE:(gen)\}")
+_GENDER_TAG_RE = re.compile(r"\{G([0-6]?):([^|{}]*)\|([^|{}]*)\}")
 
 
 def encode_pcs3_1byte(text: str, add_end: bool = True) -> bytes:
@@ -120,6 +124,27 @@ def encode_pcs3_with_ctrl(
     while i < n:
         ch = text[i]
         if ch == "{":
+            m_case = _CASE_TAG_RE.match(text, i)
+            if m_case:
+                out.extend(TAG_CASE_GEN)
+                i = m_case.end()
+                continue
+            m_gender = _GENDER_TAG_RE.match(text, i)
+            if m_gender:
+                ctx_str, male_txt, female_txt = m_gender.group(1), m_gender.group(2), m_gender.group(3)
+                ctx = int(ctx_str) if ctx_str else 0
+                male_bytes = encode_pcs3_1byte(male_txt, add_end=False)
+                female_bytes = encode_pcs3_1byte(female_txt, add_end=False)
+                if len(male_bytes) > 255 or len(female_bytes) > 255:
+                    raise ValueError(f"Gender tag branch exceeds 255 bytes at pos {i} in {text!r}")
+                out.extend(TAG_GENDER_MF)
+                out.append(ctx)
+                out.append(len(male_bytes))
+                out.append(len(female_bytes))
+                out.extend(male_bytes)
+                out.extend(female_bytes)
+                i = m_gender.end()
+                continue
             m = _CTRL_RE.match(text, i)
             if not m:
                 raise ValueError(f"Malformed control token at pos {i} in {text!r}")
@@ -215,6 +240,26 @@ def measure_line_px(raw_bytes: bytes, f4_widths: Sequence[int]) -> int:
             if i + 1 >= n:
                 break
             sub = raw_bytes[i + 1]
+            if sub == TAG_CASE_GEN[1]:
+                i += 2
+                continue
+            if sub == TAG_GENDER_MF[1]:
+                if i + 5 <= n:
+                    mlen = raw_bytes[i + 3]
+                    flen = raw_bytes[i + 4]
+                    m_slice = raw_bytes[i + 5 : min(n, i + 5 + mlen)]
+                    f_slice = raw_bytes[i + 5 + mlen : min(n, i + 5 + mlen + flen)]
+                    m_px = sum(
+                        (f4_widths[c] if c < len(f4_widths) and f4_widths[c] != 0 else 6)
+                        for c in m_slice
+                    )
+                    f_px = sum(
+                        (f4_widths[c] if c < len(f4_widths) and f4_widths[c] != 0 else 6)
+                        for c in f_slice
+                    )
+                    cur_px += max(m_px, f_px)
+                i += fc_token_len(raw_bytes, i)
+                continue
             alen = FC_ARG_LENGTHS.get(sub, 0)
             if sub == 0x11 and i + 2 < n:
                 cur_px += raw_bytes[i + 2]
@@ -295,7 +340,7 @@ def validate_entry(
         while i < end:
             b = raw[i]
             if b == 0xFC and i + 1 < end:
-                i += 2 + FC_ARG_LENGTHS.get(raw[i + 1], 0)
+                i += fc_token_len(raw, i)
                 continue
             if b in (0xFD, 0xF8, 0xF9, 0xF7):
                 i += 2

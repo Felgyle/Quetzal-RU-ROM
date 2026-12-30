@@ -31,7 +31,8 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from tools.dte_codec import FC_ARG_LENGTHS
+from tools.dte_codec import FC_ARG_LENGTHS, fc_token_len
+from tools.rom_anchors import SECOND_TRAINER_TABLES, TAG_CASE_GEN, TAG_GENDER_MF
 
 ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
 OUT_DIR = os.path.join(REPO_ROOT, "translations", "extracted")
@@ -119,8 +120,9 @@ def extract_ctrl_sig(raw_bytes: bytes) -> list[tuple[int, ...]]:
     """Extract ordered control-code signature from raw PCS3 bytes (stopping at 0xFF).
 
     Uses verified `FC_ARG_LENGTHS` from `tools.dte_codec`.
-    Skips 2-byte extended glyphs (`0xF5`/`0xF6`) so their argument bytes are never
-    misinterpreted as control commands during build-time validation of Russian text.
+    Skips 2-byte extended glyphs (`0xF5`/`0xF6`) and Russian runtime declension/gender
+    inline tags (`0xFC 0x19`, `0xFC 0x1A ...`) so they never break native control-code
+    parity checks against untouched English originals.
     """
     sig: list[tuple[int, ...]] = []
     n = len(raw_bytes)
@@ -134,6 +136,9 @@ def extract_ctrl_sig(raw_bytes: bytes) -> list[tuple[int, ...]]:
                 sig.append((0xFC,))
                 break
             sub = raw_bytes[i + 1]
+            if sub in (TAG_CASE_GEN[1], TAG_GENDER_MF[1]):
+                i += fc_token_len(raw_bytes, i)
+                continue
             alen = FC_ARG_LENGTHS.get(sub, 0)
             end = min(n, i + 2 + alen)
             sig.append((0xFC, sub, *raw_bytes[i + 2 : end]))
@@ -305,6 +310,49 @@ def _verify_fixed_entry(rom: bytes, addr: int, max_len: int, allow_controls: boo
             raise ValueError(f"Invalid PCS3 byte 0x{b:02X} in fixed entry at {_fmt_addr(addr)}")
         i += 1
     return raw
+
+
+def extract_second_trainer_tables(rom: bytes) -> dict[str, Any]:
+    """Extract Quetzal's additional fixed-stride trainer tables (Johto + Kanto).
+
+    Uses verified bounds from `tools.rom_anchors.SECOND_TRAINER_TABLES`.
+    Skips all-zero unused slots, matching `gMoveNames` and `gItems`.
+    """
+    result: dict[str, Any] = {}
+    for spec in SECOND_TRAINER_TABLES:
+        name = str(spec["name"])
+        start = int(spec["start"])
+        stride = int(spec["stride"])
+        name_off = int(spec["name_off"])
+        count = int(spec["count"])
+        max_len = int(spec["max_len"])
+        entries: list[dict[str, Any]] = []
+        for idx in range(count):
+            sa = start + idx * stride
+            na = sa + name_off
+            chunk = rom[na : na + max_len]
+            if all(b == 0x00 for b in chunk):
+                continue
+            raw = _verify_fixed_entry(rom, na, max_len)
+            entries.append({
+                "index": idx,
+                "struct_addr": _fmt_addr(sa),
+                "addr": _fmt_addr(na),
+                "orig_len": len(raw),
+                "max_len": max_len,
+                "raw_hex": raw.hex(),
+                "text": decode_pcs3(raw),
+            })
+        result[name] = {
+            "addr": _fmt_addr(start),
+            "struct_stride": stride,
+            "name_offset": name_off,
+            "max_len": max_len,
+            "count": count,
+            "populated_count": len(entries),
+            "entries": entries,
+        }
+    return result
 
 
 def _extract_tables(rom: bytes) -> tuple[dict[str, Any], list[tuple[int, int]], dict[str, dict[int, set[int]]]]:
@@ -694,6 +742,11 @@ def _extract_tables(rom: bytes) -> tuple[dict[str, Any], list[tuple[int, int]], 
         "entries": tr_entries,
     }
     excluded.append((tr_base, tr_base + tr_count * tr_stride))
+
+    # 9b. Additional Quetzal trainer tables (Johto + Kanto, from SECOND_TRAINER_TABLES)
+    tables["second_trainer_tables"] = extract_second_trainer_tables(rom)
+    for spec in SECOND_TRAINER_TABLES:
+        excluded.append((int(spec["start"]), int(spec["end"])))
 
     # Seed categorization tables (not in tables.json, owned by strings_pokedex / strings_descriptions):
     # A. gPokedexEntries (@ 0x11C5BA8, stride 12: +0 categoryName ptr, +8 description ptr)
@@ -1186,7 +1239,14 @@ def extract_all(zip_path: str = ORIG_ZIP, out_dir: str = OUT_DIR) -> dict[str, A
         script_shards.append({"file": shard_name, "count": len(chunk)})
 
     summary = {
-        "tables": {k: len(v["entries"]) for k, v in tables.items()},
+        "tables": {
+            k: (
+                len(v["entries"])
+                if "entries" in v
+                else sum(len(sv["entries"]) for sv in v.values())
+            )
+            for k, v in tables.items()
+        },
         "strings": {k: len(v) for k, v in categorized.items()},
         "total_strings": sum(len(v) for v in categorized.values()),
         "script_shards": script_shards,

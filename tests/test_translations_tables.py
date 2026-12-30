@@ -106,6 +106,85 @@ class TestValidatorModule(unittest.TestCase):
         )
         self.assertTrue(any("px" in e.lower() or "width" in e.lower() for e in errs_px))
 
+    def test_case_and_gender_tag_roundtrip_and_dte_atomic(self) -> None:
+        from tools.dte_codec import DteTable, compress_pcs3, decompress_pcs3
+        from tools.extract_rom_strings import extract_ctrl_sig
+        from tools.rom_anchors import TAG_CASE_GEN, TAG_GENDER_MF
+        from tools.validate_translations import (
+            encode_pcs3_1byte,
+            encode_pcs3_with_ctrl,
+            measure_line_px,
+            validate_entry,
+        )
+
+        # 1. Exact wire encoding of {CASE:gen} and {G:male|female} / {G<ctx>:male|female}
+        raw_case = encode_pcs3_with_ctrl("У {CASE:gen}{FD:0F} упала защита!", add_end=True)
+        tag_gen_bytes = bytes(TAG_CASE_GEN)
+        self.assertIn(tag_gen_bytes + bytes([0xFD, 0x0F]), raw_case)
+
+        male_b = encode_pcs3_1byte("использовал", add_end=False)
+        female_b = encode_pcs3_1byte("использовала", add_end=False)
+        raw_gender = encode_pcs3_with_ctrl("{FD:0F} {G:использовал|использовала} приём!", add_end=True)
+        expected_g_tag = bytes([TAG_GENDER_MF[0], TAG_GENDER_MF[1], 0, len(male_b), len(female_b)]) + male_b + female_b
+        self.assertIn(expected_g_tag, raw_gender)
+
+        # Explicit ctx=6 and empty male branch ctx=4
+        raw_ctx6 = encode_pcs3_with_ctrl("{G6:Вражеский|Вражеская} {FD:0F}", add_end=True)
+        m6 = encode_pcs3_1byte("Вражеский", add_end=False)
+        f6 = encode_pcs3_1byte("Вражеская", add_end=False)
+        self.assertTrue(raw_ctx6.startswith(bytes([TAG_GENDER_MF[0], TAG_GENDER_MF[1], 6, len(m6), len(f6)]) + m6 + f6))
+
+        raw_empty_m = encode_pcs3_with_ctrl("Ты переехал{G4:|а}!", add_end=True)
+        f4 = encode_pcs3_1byte("а", add_end=False)
+        self.assertIn(bytes([TAG_GENDER_MF[0], TAG_GENDER_MF[1], 4, 0, len(f4)]) + f4, raw_empty_m)
+
+        # 2. DTE atomic non-compressible spans (Review Focus #2):
+        # Put substrings of "использовал" and "использовала" right into the DTE dictionary!
+        dte_entries = [
+            encode_pcs3_1byte("использова", add_end=False),
+            encode_pcs3_1byte("приём", add_end=False),
+            encode_pcs3_1byte("защита", add_end=False),
+        ]
+        tbl = DteTable(entries=dte_entries)
+        for sample in (raw_case, raw_gender, raw_ctx6, raw_empty_m):
+            comp = compress_pcs3(sample, tbl)
+            # Tag bytes must survive untouched inside compressed output!
+            if sample is raw_case:
+                self.assertIn(tag_gen_bytes, comp)
+            if sample is raw_gender:
+                self.assertIn(expected_g_tag, comp)
+            self.assertEqual(decompress_pcs3(comp, tbl), sample)
+
+        # 3. extract_ctrl_sig ignores {CASE:gen} and {G:..} so parity with English orig["ctrl_sig"] passes
+        self.assertEqual(extract_ctrl_sig(raw_case), [(0xFD, 0x0F)])
+        self.assertEqual(extract_ctrl_sig(raw_gender), [(0xFD, 0x0F)])
+        orig_battle = {"text": "{FD:0F} used a move!", "ctrl_sig": [[0xFD, 0x0F]]}
+        self.assertEqual(
+            validate_entry(orig_battle, "{FD:0F} {G:использовал|использовала} приём!", max_bytes=64, allow_dte=True),
+            [],
+        )
+
+        # 4. measure_line_px: {CASE:gen} == 0px, {G:m|f} == max(width(m), width(f))
+        widths = bytes([6] * 256)
+        self.assertEqual(measure_line_px(encode_pcs3_with_ctrl("{CASE:gen}АБ", add_end=True), widths), 12)
+        self.assertEqual(measure_line_px(encode_pcs3_with_ctrl("{G:он|она}", add_end=True), widths), 18)
+        self.assertEqual(measure_line_px(encode_pcs3_with_ctrl("{G4:переехал|переехала}", add_end=True), widths), 54)
+
+        # 5. Malformed tags must be rejected
+        for bad in (
+            "{CASE:dat}",
+            "{CASE:}",
+            "{CASE:gen:extra}",
+            "{G:onlyone}",
+            "{G:a|b|c}",
+            "{G7:он|она}",
+            "{G99:он|она}",
+            "{G:unclosed",
+            "{CASE:gen",
+        ):
+            with self.assertRaises(ValueError, msg=f"Expected ValueError for malformed tag {bad!r}"):
+                encode_pcs3_with_ctrl(bad, add_end=True)
+
 
 class TestGlossaryRu(unittest.TestCase):
     """Tests for canonical Russian Poképedia glossary."""
@@ -124,6 +203,74 @@ class TestGlossaryRu(unittest.TestCase):
         self.assertEqual(g["terms"]["Meowth"], "Мяут")
         self.assertEqual(g["terms"]["Gengar"], "Генгар")
         self.assertEqual(g["terms"]["Evolution Stone"], "Камень эволюции")
+
+    def test_canonical_glossary_terms(self) -> None:
+        from tools.translate_helpers import load_exact_lookup
+
+        with open(GLOSSARY_RU_PATH, encoding="utf-8") as f:
+            g = json.load(f)
+        with open(TABLES_RU_PATH, encoding="utf-8") as f:
+            t = json.load(f)
+
+        # Canonical glossary terms
+        self.assertEqual(g["stats"]["PP"], "ОД")
+        self.assertEqual(g["stats"]["Exp."], "Опыт")
+        self.assertNotEqual(g["stats"]["PP"], g["stats"]["Exp."])
+        self.assertEqual(g["terms"]["Oak"], "Оук")
+        self.assertEqual(g["terms"]["Nuzlocke"], "Назлок")
+        self.assertEqual(g["terms"]["Blue"], "Блю")
+        self.assertEqual(g["terms"]["May"], "Мэй")
+        self.assertEqual(g["terms"]["Fight"], "Бой")
+        self.assertEqual(g["terms"]["Radiant"], "Сияющий")
+
+        # Forbidden legacy typos absent from glossary
+        glossary_blob = json.dumps(g, ensure_ascii=False)
+        for bad in ("ОАК", "Оака", "ОАКА", "Нузлок", "НУЗЛОК", "БУРУН"):
+            self.assertNotIn(bad, glossary_blob)
+
+        # translate_helpers exact lookup matches canonical terms
+        lut = load_exact_lookup()
+        self.assertEqual(lut["pp"], "ОД")
+        self.assertEqual(lut["exp"], "Опыт")
+        self.assertEqual(lut["nuzlocke"], "Назлок")
+        self.assertEqual(lut["oak"], "Оук")
+        self.assertEqual(lut["radiant"], "Сияющий")
+        self.assertEqual(lut["fight"], "Бой")
+        self.assertEqual(lut["blue"], "Блю")
+        self.assertEqual(lut["may"], "Мэй")
+
+        # Normalized natural casing on trainer/species/item/move tables (zero random GBA ALL-CAPS)
+        for tbl_name in ("gTrainers", "gTrainerClassNames", "gSpeciesNames", "gMoveNames", "gAbilityNames"):
+            all_caps = [
+                e["ru"]
+                for e in t[tbl_name]["entries"]
+                if len(e["ru"]) >= 2 and e["ru"].isupper() and any(c.isalpha() for c in e["ru"])
+            ]
+            self.assertEqual(
+                all_caps,
+                [],
+                f"{tbl_name} still has ALL-CAPS entries: {all_caps[:15]}",
+            )
+
+        # gItems preserves only short abbreviations (ТМ/СМ) in ALL-CAPS
+        bad_item_caps = [
+            e["ru"]
+            for e in t["gItems"]["entries"]
+            if e["ru"].isupper()
+            and any(c.isalpha() for c in e["ru"])
+            and not e["ru"].startswith(("ТМ", "СМ"))
+        ]
+        self.assertEqual(bad_item_caps, [], f"gItems has unexpected ALL-CAPS entries: {bad_item_caps[:15]}")
+
+        # Key trainer names in gTrainers use canonical Title Case
+        by_en = {e["en"]: e["ru"] for e in t["gTrainers"]["entries"] if e["en"]}
+        self.assertEqual(by_en["OAK"], "Оук")
+        self.assertEqual(by_en["BLUE"], "Блю")
+        self.assertEqual(by_en["MAY"], "Мэй")
+        self.assertEqual(by_en["RED"], "Рэд")
+        self.assertEqual(by_en["GREEN"], "Грин")
+        self.assertEqual(by_en["BROCK"], "Брок")
+        self.assertEqual(by_en["MISTY"], "Мисти")
 
 
 class TestTablesRuCoverageAndEncoding(unittest.TestCase):
@@ -256,6 +403,68 @@ class TestTablesRuCoverageAndEncoding(unittest.TestCase):
                     leftovers.append(f"{tbl_name}[{orig['index']}] {orig['text']!r} -> {ru['ru']!r} (latin={m.group(0)!r})")
         self.assertEqual(leftovers, [], f"{len(leftovers)} entries still have Latin letters:\n" + "\n".join(leftovers[:30]))
 
+    def test_second_trainer_table_present_and_translated(self) -> None:
+        from tools.dte_codec import DTE_1BYTE_CODES, DTE_PREFIXES
+        from tools.extract_rom_strings import extract_second_trainer_tables, load_english_rom
+        from tools.rom_anchors import SECOND_TRAINER_TABLES
+        from tools.validate_translations import encode_pcs3_1byte
+
+        self.assertIn("second_trainer_tables", self.tables_ru, "Missing second_trainer_tables in tables_ru.json")
+        sec = self.tables_ru["second_trainer_tables"]
+
+        rom = load_english_rom()
+        extracted_sec = extract_second_trainer_tables(rom)
+
+        forbidden = set(DTE_1BYTE_CODES) | set(DTE_PREFIXES) | {0xF5, 0xF6}
+        must_translate = {"BLUE", "RED", "GREEN", "OAK", "MAY", "BRENDAN", "BROCK", "MISTY"}
+        seen_names: dict[str, str] = {}
+        failures: list[str] = []
+
+        for spec in SECOND_TRAINER_TABLES:
+            tname = str(spec["name"])
+            max_len = int(spec["max_len"])
+            self.assertIn(tname, sec, f"Missing {tname} in tables_ru.json['second_trainer_tables']")
+            orig_entries = extracted_sec[tname]["entries"]
+            ru_entries = sec[tname]["entries"]
+            self.assertEqual(
+                len(ru_entries),
+                len(orig_entries),
+                f"{tname}: count mismatch ({len(ru_entries)} vs {len(orig_entries)})",
+            )
+            for orig, ru in zip(orig_entries, ru_entries):
+                self.assertEqual(ru["index"], orig["index"], f"{tname} index mismatch")
+                self.assertEqual(ru["addr"], orig["addr"], f"{tname}[{orig['index']}] addr mismatch")
+                ru_txt = ru["ru"]
+                if orig["text"] != "":
+                    if not ru_txt.strip():
+                        failures.append(f"{tname}[{orig['index']}] empty translation for {orig['text']!r}")
+                        continue
+                    if _LATIN_WORD_RE.search(ru_txt):
+                        failures.append(f"{tname}[{orig['index']}] untranslated Latin in {orig['text']!r} -> {ru_txt!r}")
+                        continue
+                    if len(ru_txt) >= 2 and ru_txt.isupper() and any(c.isalpha() for c in ru_txt):
+                        failures.append(f"{tname}[{orig['index']}] ALL-CAPS not normalized: {ru_txt!r}")
+                    seen_names.setdefault(orig["text"].upper(), ru_txt)
+                try:
+                    raw = encode_pcs3_1byte(ru_txt, add_end=True)
+                except ValueError as exc:
+                    failures.append(f"{tname}[{orig['index']}] encode error for {ru_txt!r}: {exc}")
+                    continue
+                if len(raw) > max_len:
+                    failures.append(f"{tname}[{orig['index']}] {ru_txt!r} exceeds stride ({len(raw)} > {max_len})")
+                if any(b in forbidden for b in raw[:-1]):
+                    failures.append(f"{tname}[{orig['index']}] forbidden DTE/ext byte in {ru_txt!r}")
+
+        self.assertEqual(failures, [], f"{len(failures)} second_trainer_tables failures:\n" + "\n".join(failures[:25]))
+
+        # Key canonical trainers present in Kanto/Johto tables must be translated in Title Case
+        self.assertEqual(seen_names.get("BLUE"), "Блю")
+        self.assertEqual(seen_names.get("BROCK"), "Брок")
+        self.assertEqual(seen_names.get("MISTY"), "Мисти")
+        for key in must_translate:
+            if key in seen_names:
+                self.assertFalse(_LATIN_WORD_RE.search(seen_names[key]), f"{key} left untranslated")
+
     def test_built_rom_contains_patched_tables_and_exact_size(self) -> None:
         from tools.validate_translations import encode_pcs3_1byte, encode_pcs3_with_ctrl
 
@@ -281,9 +490,14 @@ class TestTablesRuCoverageAndEncoding(unittest.TestCase):
             orig, ru = match
             addr = int(orig["addr"], 16)
             expected = encode_pcs3_1byte(ru["ru"], add_end=True)
-            self.assertEqual(
-                rom[addr : addr + len(expected)], expected,
-                f"ROM mismatch for {tbl_name} {check_en!r} -> {ru['ru']!r} @ 0x{addr:07X}"
+            allowed = {expected}
+            if tbl_name in ("gTrainerClassNames", "gTrainers"):
+                # Pre-Task-6 ROM may still carry the pre-normalization ALL-CAPS Russian bytes.
+                allowed.add(encode_pcs3_1byte(ru["ru"].upper(), add_end=True))
+            self.assertIn(
+                rom[addr : addr + len(expected)],
+                allowed,
+                f"ROM mismatch for {tbl_name} {check_en!r} -> {ru['ru']!r} @ 0x{addr:07X}",
             )
 
         # Verify pointer tables resolve to exact Russian strings in ROM

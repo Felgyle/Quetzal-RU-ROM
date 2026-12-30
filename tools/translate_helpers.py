@@ -27,6 +27,9 @@ EXT_DIR = os.path.join(ROOT_DIR, "translations", "extracted")
 TRANS_DIR = os.path.join(ROOT_DIR, "translations")
 
 CTRL_RE = re.compile(r"\{(?:FC|FD|F7|F8|F9):[0-9A-F:]+\}")
+SANITIZE_KEEP_RE = re.compile(
+    r"\{(?:FC|FD|F7|F8|F9):[0-9A-F:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}"
+)
 HAS_LATIN_WORD_RE = re.compile(r"[A-Za-z]{2,}")
 SAFE_CYR_SUBS = {
     "«": "“",
@@ -79,8 +82,8 @@ def load_f4_widths() -> list[int]:
 
 def sanitize_ru_text(text: str) -> str:
     """Normalize punctuation/symbols into 1-byte PCS3-compatible Russian characters."""
-    parts = CTRL_RE.split(text)
-    tokens = CTRL_RE.findall(text)
+    parts = SANITIZE_KEEP_RE.split(text)
+    tokens = SANITIZE_KEEP_RE.findall(text)
     out: list[str] = []
     for idx, p in enumerate(parts):
         # Preserve literal escape sequences \n, \l, \p
@@ -138,13 +141,15 @@ def load_exact_lookup() -> dict[str, str]:
     tbl_path = os.path.join(TRANS_DIR, "tables_ru.json")
     gls_path = os.path.join(TRANS_DIR, "glossary_ru.json")
     if os.path.exists(gls_path):
-        gls = json.load(open(gls_path, encoding="utf-8"))
+        with open(gls_path, encoding="utf-8") as f:
+            gls = json.load(f)
         for sec in ("types_full", "types", "stats", "statuses", "regions", "terms"):
             for en, ru in gls.get(sec, {}).items():
                 if HAS_LATIN_WORD_RE.search(en) and not CTRL_RE.search(en):
                     lut.setdefault(en.strip().lower(), ru.strip())
     if os.path.exists(tbl_path):
-        tbl = json.load(open(tbl_path, encoding="utf-8"))
+        with open(tbl_path, encoding="utf-8") as f:
+            tbl = json.load(f)
         for tname in (
             "gSpeciesNames",
             "gMoveNames",
@@ -159,6 +164,12 @@ def load_exact_lookup() -> dict[str, str]:
             "gTrainers",
         ):
             for e in tbl.get(tname, {}).get("entries", []):
+                en = e.get("en", "").strip()
+                ru = e.get("ru", "").strip()
+                if en and ru and HAS_LATIN_WORD_RE.search(en) and not CTRL_RE.search(en) and "\\" not in en:
+                    lut.setdefault(en.lower(), ru)
+        for sec_tbl in tbl.get("second_trainer_tables", {}).values():
+            for e in sec_tbl.get("entries", []):
                 en = e.get("en", "").strip()
                 ru = e.get("ru", "").strip()
                 if en and ru and HAS_LATIN_WORD_RE.search(en) and not CTRL_RE.search(en) and "\\" not in en:
@@ -231,14 +242,21 @@ def load_exact_lookup() -> dict[str, str]:
         "name": "Имя",
         "type": "Тип",
         "power": "Сила",
-        "pp": "ОП",
+        "pp": "ОД",
         "hp": "ОЗ",
         "atk": "АТК",
         "def": "ЗАЩ",
         "sp. atk": "СП.АТК",
         "sp. def": "СП.ЗАЩ",
         "spd": "СКР",
-        "exp": "ОПЫТ",
+        "exp": "Опыт",
+        "nuzlocke": "Назлок",
+        "oak": "Оук",
+        "prof. oak": "Проф. Оук",
+        "professor oak": "Профессор Оук",
+        "radiant": "Сияющий",
+        "blue": "Блю",
+        "may": "Мэй",
         "money": "Деньги",
         "badges": "Значки",
         "time": "Время",

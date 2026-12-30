@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 import heapq
 import struct
 
+from tools.rom_anchors import TAG_CASE_GEN, TAG_GENDER_MF
+
 # 65 verified collision-free 1-byte DTE codes:
 # Excludes 0x00 (space), 0x1B ('é'), 0x2A ('°' in Magmortar/etc. Dex),
 # 0x2B..0x36 (ª, super_er, &, +, blank, Lv, =, ;), 0x50 (CHAR_BLOCK '▯'),
@@ -67,15 +69,34 @@ FC_ARG_LENGTHS: dict[int, int] = {
 }
 
 
+def fc_token_len(raw: bytes, pos: int) -> int:
+    """Return exact byte length of a 0xFC control token starting at raw[pos].
+
+    Treats TAG_CASE_GEN (0xFC 0x19, 2 B) and variable-length TAG_GENDER_MF
+    (0xFC 0x1A <ctx> <mlen> <flen> <male...> <female...>, 5 + mlen + flen B)
+    as atomic non-compressible control spans.
+    """
+    n = len(raw)
+    if pos + 1 >= n:
+        return 1
+    sub = raw[pos + 1]
+    if sub == TAG_CASE_GEN[1]:
+        return 2
+    if sub == TAG_GENDER_MF[1]:
+        if pos + 5 <= n:
+            mlen = raw[pos + 3]
+            flen = raw[pos + 4]
+            return min(n - pos, 5 + mlen + flen)
+        return n - pos
+    return min(n - pos, 2 + FC_ARG_LENGTHS.get(sub, 0))
+
+
 def _control_token_len(raw: bytes, pos: int) -> int:
     """Return byte length of a non-plain token starting at raw[pos], or 0 if plain compressible byte."""
     b = raw[pos]
     n = len(raw)
     if b == 0xFC:
-        if pos + 1 >= n:
-            return 1
-        sub = raw[pos + 1]
-        return min(n - pos, 2 + FC_ARG_LENGTHS.get(sub, 0))
+        return fc_token_len(raw, pos)
     if b in (0xFD, 0xF9, 0xF8, 0xF7, 0xF6, 0xF5):
         return min(n - pos, 2)
     if b in (0xFA, 0xFB, 0xFE, 0xFF):
@@ -433,10 +454,7 @@ def decompress_pcs3(comp: bytes, table: DteTable) -> bytes:
     while i < n:
         b = comp[i]
         if b == 0xFC:
-            if i + 1 < n:
-                clen = min(n - i, 2 + FC_ARG_LENGTHS.get(comp[i + 1], 0))
-            else:
-                clen = 1
+            clen = fc_token_len(comp, i)
             out.extend(comp[i : i + clen])
             i += clen
             continue
