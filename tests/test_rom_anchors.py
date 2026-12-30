@@ -268,6 +268,7 @@ class TestRomAnchors(unittest.TestCase):
             "pokedex_stats_task",
             "pokedex_stats_move_desc",
             "pokedex_stats_abilities",
+            "task_buy_menu",
         ):
             hw = struct.unpack_from("<H", rom, HOOK_ADDRS[fn_key])[0]
             self.assertEqual(
@@ -275,6 +276,8 @@ class TestRomAnchors(unittest.TestCase):
                 0xB500,
                 f"{fn_key} @ 0x{HOOK_ADDRS[fn_key]:07X} does not start with Thumb push {{..., lr}}: 0x{hw:04X}",
             )
+        self.assertEqual(HOOK_ADDRS["buy_menu_print_desc"], 0x153138)
+        self.assertEqual(HOOK_ADDRS["summary_evo_x"], 0x29741E)
 
         # Verify ns_title_fn actually loads template->title (+0x08 -> ldr r1, [r0, #8] = 0x6881)
         # and calls StringCopy (0x009C4C) + StringAppendN (0x009CAC).

@@ -2,7 +2,7 @@
 #include "quetzal_declension.h"
 
 /* Fixed ROM address of our generated extended font & keyboard header */
-#define EXT_DATA_BASE  0x09FF8C00u
+#define EXT_DATA_BASE  0x09FF9000u
 
 typedef struct {
     u16 idx;
@@ -121,6 +121,7 @@ static u8 host_kb_col[3];
 #else
 extern u32 call_orig_battle_str_expand(const u8 *src, u8 *dst);
 extern void call_orig_pokedex_stats_task(u8 taskId);
+extern void call_orig_buy_menu_task(u8 taskId);
 
 #define gGlyphInfo_pixels  ((u8 *)0x03003330u)
 #define gGlyphInfo_width   (*(volatile u8 *)0x030033B0u)
@@ -151,6 +152,7 @@ extern void call_orig_pokedex_stats_task(u8 taskId);
 #define DexStats_PrintAbilName    ((void (*)(u8, const u8 *, u8, u8))0x08281B3Du)
 #define GetAbilityName_fn         ((const u8 *(*)(u16))0x080A564Du)
 #define DexStats_PrepSpecies_fn   ((u16 (*)(u16))0x08282699u)
+#define BuyMenuPrint              ((void (*)(u8, const u8 *, u8, u8, s8, u8))0x081535D1u)
 
 #define NS_STATE(ns)       (*(u8 *)((ns) + 0x1E10u))
 #define NS_BG0_WIN(ns)     (*(u8 *)((ns) + 0x1E11u))
@@ -1478,7 +1480,7 @@ u8 ext_wrap_and_slice_page(
         return 1u;
     }
 
-    u32 lines2 = wrap_lines_pass(plain_src, font_widths, max_line_px, 24u, lines_per_page, 0u, 0u, (u8 *)0, 0u);
+    u32 lines2 = wrap_lines_pass(plain_src, font_widths, max_line_px, 36u, lines_per_page, 0u, 0u, (u8 *)0, 0u);
     u32 pages = 0u;
     u32 rem_ln = lines2;
     while (rem_ln > 0u) {
@@ -1491,7 +1493,7 @@ u8 ext_wrap_and_slice_page(
     u32 eff_page = ((u32)page_idx < pages) ? (u32)page_idx : 0u;
     u32 first_ln = eff_page * (u32)lines_per_page;
     wrap_lines_pass(
-        plain_src, font_widths, max_line_px, 24u, lines_per_page,
+        plain_src, font_widths, max_line_px, 36u, lines_per_page,
         first_ln, first_ln + (u32)lines_per_page, out_buf, out_cap
     );
     return (u8)pages;
@@ -1528,15 +1530,21 @@ void ext_pokedex_print_weight_v(u16 hg, u8 x, u8 y) {
     DexScreen_PrintInfoText_V(buf, ext_pokedex_metric_x(x), y);
 }
 
-static void draw_page_indicator(u8 winId, u32 win_px, u8 y, u8 cur_page, u8 total_pages) {
+static void format_r_page_ind(u8 *ind, u8 cur_page, u8 total_pages) {
     u8 p = (cur_page < 9u) ? (u8)(cur_page + 1u) : 9u;
     u8 t = (total_pages <= 9u) ? total_pages : 9u;
-    u8 ind[4];
-    ind[0] = (u8)(0xA1u + p);
-    ind[1] = 0xBAu; /* '/' */
-    ind[2] = (u8)(0xA1u + t);
-    ind[3] = 0xFFu;
-    u8 x = (win_px > 24u) ? (u8)(win_px - 22u) : 0u;
+    ind[0] = 0xF8u; /* GBA keypad button icon prefix */
+    ind[1] = 0x03u; /* [R] button glyph */
+    ind[2] = (u8)(0xA1u + p);
+    ind[3] = 0xBAu; /* '/' */
+    ind[4] = (u8)(0xA1u + t);
+    ind[5] = 0xFFu;
+}
+
+static void draw_page_indicator(u8 winId, u32 win_px, u8 y, u8 cur_page, u8 total_pages) {
+    u8 ind[6];
+    format_r_page_ind(ind, cur_page, total_pages);
+    u8 x = (win_px > 36u) ? (u8)(win_px - 34u) : 0u;
     DexStats_PrintText(winId, ind, x, y);
 }
 
@@ -1691,5 +1699,77 @@ void ext_pokedex_stats_task(u8 taskId) {
     }
 
     call_orig_pokedex_stats_task(taskId);
+}
+
+/* ========================= POKÉ MART ITEM DESCRIPTION WRAP & PAGING ========================= */
+
+typedef struct {
+    const u8 *cur_desc;
+    u8 cur_page;
+    u8 total_pages;
+    u16 pad;
+} BuyMenuScrollState;
+
+#define BUY_MENU_SCROLL ((BuyMenuScrollState *)0x0203FDF0u)
+
+static void buy_menu_render_current_page(void) {
+    BuyMenuScrollState *st = BUY_MENU_SCROLL;
+    if (!st->cur_desc) return;
+
+    u8 plain[256];
+    ext_expand_dte_to_plain(st->cur_desc, plain, sizeof(plain));
+
+    u32 win_px = get_window_px(2u);
+    u32 max_px = (win_px > 8u) ? (win_px - 8u) : 104u;
+    u8 total = ext_wrap_and_slice_page(plain, F4_WIDTH_TABLE, max_px, 3u, st->cur_page, gStringVar4, 256u);
+    if (st->cur_page >= total) st->cur_page = 0u;
+    st->total_pages = total;
+
+    FillWindowPixelBuffer(2u, 0u);
+    BuyMenuPrint(2u, gStringVar4, 3u, 1u, 0, 0u);
+    if (total > 1u) {
+        u8 ind[6];
+        format_r_page_ind(ind, st->cur_page, total);
+        u8 ix = (win_px > 38u) ? (u8)(win_px - 36u) : 0u;
+        BuyMenuPrint(2u, ind, ix, 33u, 0, 0u);
+    }
+    CopyWindowToVram(2u, 2u);
+}
+
+void ext_buy_menu_print_desc(const u8 *raw_desc) {
+    BuyMenuScrollState *st = BUY_MENU_SCROLL;
+    if (st->cur_desc != raw_desc) {
+        st->cur_desc = raw_desc;
+        st->cur_page = 0u;
+    }
+    buy_menu_render_current_page();
+}
+
+void ext_task_buy_menu(u8 taskId) {
+    BuyMenuScrollState *st = BUY_MENU_SCROLL;
+    u16 nk = gMain_newKeys;
+
+    /* Reset scroll state when exiting buy menu (B); preserve on A so cancelling quantity keeps paging */
+    if (nk & 0x0002u) {
+        st->cur_desc = (const u8 *)0;
+        st->cur_page = 0u;
+        st->total_pages = 0u;
+        call_orig_buy_menu_task(taskId);
+        return;
+    }
+
+    /* L (0x200) / R (0x100) / SELECT (0x004) flip pages on multi-page item descriptions */
+    if ((nk & 0x0304u) && st->cur_desc != (const u8 *)0 && st->total_pages > 1u) {
+        int back = (nk & 0x0200u) != 0u;
+        u8 cur = st->cur_page;
+        u8 tot = st->total_pages;
+        st->cur_page = back ? (u8)((cur == 0u) ? (tot - 1u) : (cur - 1u))
+                            : (u8)((cur + 1u < tot) ? (cur + 1u) : 0u);
+        buy_menu_render_current_page();
+        PlaySE(5u);
+        return;
+    }
+
+    call_orig_buy_menu_task(taskId);
 }
 #endif

@@ -44,7 +44,7 @@ LUA_F9   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_extended.l
 LUA_F1   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_hp_f1.lua")
 
 CODE_BASE   = 0x1FF5300
-DATA_BASE   = 0x1FF8C00
+DATA_BASE   = 0x1FF9000
 CODE_BUDGET = DATA_BASE - CODE_BASE
 FREE_END    = 0x2000000
 
@@ -551,6 +551,8 @@ write_jump_hook(HOOK_ADDRS["pokedex_vanilla_weight"], syms["ext_pokedex_print_we
 write_jump_hook(HOOK_ADDRS["pokedex_stats_task"],     syms["ext_pokedex_stats_task"],           8, "DexStats_Task")
 write_jump_hook(HOOK_ADDRS["pokedex_stats_move_desc"], syms["ext_pokedex_stats_print_move_desc"], 12, "DexStats_MoveDesc")
 write_jump_hook(HOOK_ADDRS["pokedex_stats_abilities"], syms["ext_pokedex_stats_print_abilities"], 12, "DexStats_Abilities")
+write_jump_hook(HOOK_ADDRS["buy_menu_print_desc"],     syms["hook_buy_menu_print_desc"],          24, "BuyMenu_PrintDesc")
+write_jump_hook(HOOK_ADDRS["task_buy_menu"],           syms["ext_task_buy_menu"],                 12, "BuyMenu_Task")
 
 _cat_off = HOOK_ADDRS["pokedex_copy_category"] + 0x1A  # 0x25F8E2
 assert rom[_cat_off:_cat_off + 4] == b"\x00\x21\x01\x70", f"Unexpected bytes at CopyMonCategoryText+0x1A: {rom[_cat_off:_cat_off + 4].hex()}"

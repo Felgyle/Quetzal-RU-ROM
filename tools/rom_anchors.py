@@ -51,6 +51,9 @@ HOOK_ADDRS: dict[str, int] = {
     "pokedex_stats_task": 0x282FA8,     # Quetzal Pokédex STATS per-frame input task (A/B/DPAD; L/R/SELECT free)
     "pokedex_stats_move_desc": 0x283668,# Quetzal Pokédex STATS move description printer (winId=7)
     "pokedex_stats_abilities": 0x2847F8,# Quetzal Pokédex STATS ability descriptions printer (winId=9)
+    "buy_menu_print_desc": 0x153138,    # BuyMenuPrintItemDescriptionAndShowItemIcon tail (winId=2, r4=desc)
+    "task_buy_menu": 0x153D7C,          # Task_BuyMenu(u8 taskId) main input loop (L/R/SELECT free)
+    "summary_evo_x": 0x29741E,          # Summary screen SELECT EVO print X immediate (movs r2, #54 -> #70)
 }
 
 # Exact original bytes at each HOOK_ADDRS entry so hooks never drift silently.
@@ -80,6 +83,9 @@ HOOK_OPCODES: dict[str, bytes] = {
     "pokedex_stats_task": bytes.fromhex("70b582b00006060e"),
     "pokedex_stats_move_desc": bytes.fromhex("10b50006000e1149"),
     "pokedex_stats_abilities": bytes.fromhex("70b5041c2406240e"),
+    "buy_menu_print_desc": bytes.fromhex("0021b0f6e5fd0020"),
+    "task_buy_menu": bytes.fromhex("f0b557464e464546"),
+    "summary_evo_x": bytes.fromhex("36220623"),
 }
 
 # Inline stack-constructed WindowTemplate immediates inside AddStartMenuWindow @ 0x218120.

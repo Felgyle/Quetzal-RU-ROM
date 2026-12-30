@@ -387,6 +387,9 @@ class TestPhase2Hooks(unittest.TestCase):
                 "ext_ns_print_title",
                 "ru_decline_gen",
                 "ru_select_gender_branch",
+                "hook_buy_menu_print_desc",
+                "ext_buy_menu_print_desc",
+                "ext_task_buy_menu",
             ):
                 self.assertIn(req, syms, f"Missing required Thumb symbol: {req}")
 
@@ -930,7 +933,8 @@ class TestPhase2Hooks(unittest.TestCase):
         lines0 = out0.split(b"\xFE")
         self.assertEqual(len(lines0), 2)
         self.assertLessEqual(len(lines0[0]) * 5, 120)
-        self.assertLessEqual(len(lines0[1]) * 5, 120 - 24)
+        # Bottom line reserves 36 px for native [R]1/2 page button indicator
+        self.assertLessEqual(len(lines0[1]) * 5, 120 - 36)
 
         p1 = lib.host_wrap_page(long_txt, widths, 120, 2, 1, dst, 256)
         self.assertEqual(p1, p0)
@@ -938,6 +942,19 @@ class TestPhase2Hooks(unittest.TestCase):
         self.assertNotEqual(out0, out1)
         for line in out1.split(b"\xFE"):
             self.assertLessEqual(len(line) * 5, 120)
+
+        # Poké Mart 104 px 3-line wrap & paging check
+        mart_txt = encode_pcs3_1byte(
+            "Редкий шар, созданный в ознаменование какого-то важного памятного события и особых торжеств.",
+            add_end=True,
+        )
+        mp0 = lib.host_wrap_page(mart_txt, widths, 104, 3, 0, dst, 256)
+        self.assertGreaterEqual(mp0, 2)
+        mlines0 = dst.raw[: dst.raw.index(0xFF)].split(b"\xFE")
+        self.assertEqual(len(mlines0), 3)
+        self.assertLessEqual(len(mlines0[0]) * 5, 104)
+        self.assertLessEqual(len(mlines0[1]) * 5, 104)
+        self.assertLessEqual(len(mlines0[2]) * 5, 104 - 36)
 
         giant = encode_pcs3_1byte("Абвгдежзийклмнопрстуфхцчшщъыьэюя", add_end=True)
         pg = lib.host_wrap_page(giant, widths, 60, 2, 0, dst, 256)
