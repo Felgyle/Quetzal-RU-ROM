@@ -396,7 +396,9 @@ class TestTranslationCleanup(unittest.TestCase):
             )
 
         # 6. ALL ui_battle prose/dialog/battle/berry strings (excl. binary/sound/FC:11-13/keyboard/{F8:}) <= 200px safe
+        #    AND every page's line count <= its English original page line count (no vertical overflow / orphan lines!)
         ui_over = []
+        ui_line_over = []
         berry_nl = []
         for e in self.by_name["ui_battle"]:
             a = int(e["addr"], 16)
@@ -407,10 +409,22 @@ class TestTranslationCleanup(unittest.TestCase):
             w = px(e["ru"])
             if w > DIALOG_MAX_PX["dialog_box_safe"]:
                 ui_over.append((e["addr"], w, e["ru"][:70]))
+            en_max_ln = max(len(re.split(r"\\n|\\l", pg)) for pg in e["en"].split("\\p"))
+            for pg in e["ru"].split("\\p"):
+                ru_ln = len(re.split(r"\\n|\\l", pg))
+                if ru_ln > en_max_ln:
+                    ui_line_over.append((e["addr"], en_max_ln, ru_ln, e["ru"][:70]))
             if 0x1205E00 <= a <= 0x1207000 and ("\\n" in e["ru"] or "\\l" in e["ru"] or "\\p" in e["ru"]):
                 berry_nl.append((e["addr"], e["ru"]))
         self.assertEqual(ui_over, [], f"{len(ui_over)} ui_battle strings > 200px: {ui_over[:15]}")
+        self.assertEqual(ui_line_over, [], f"{len(ui_line_over)} ui_battle pages taller than EN: {ui_line_over[:15]}")
         self.assertEqual(berry_nl, [], f"1-line berry descriptions wrapped to multi-line: {berry_nl[:10]}")
+        self.assertNotIn("Мегы:", ui_map["0x19821A9"]["ru"])
+        self.assertIn("Меги:", ui_map["0x19821A9"]["ru"])
+        self.assertFalse(ui_map["0x04D307C"]["ru"].endswith("\\n"))
+        pdx_map = {e["addr"]: e["ru"] for e in self.by_name["pokedex"]}
+        self.assertNotIn("в вращении", pdx_map["0x119F604"])
+        self.assertIn("во вращении", pdx_map["0x119F604"])
 
         # 7. Script lines fit <= 200px (F4_RU); Pokédex (<=4L) & Descriptions (<=3L) fit <= 200px (F5_RU)
         dialog_over = []
