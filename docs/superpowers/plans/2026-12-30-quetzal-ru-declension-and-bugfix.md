@@ -37,7 +37,7 @@ graph TD
 - Inline case tags are scoped strictly to the **originally possessive `'s`/`’s` templates** (~355–391 occurrences) plus disabling `0x126454D` (`’s`) and replacing the `141` `(а)`/`(о)`/`(ы)` gender-hedge strings; do **not** speculatively rewrite non-possessive `{FD:xx}` strings into 5 cases.
 - Biological sex agreement for Pokémon in battle (`gBattleMons`/party structs) + player/trainer gender; fallback = **masculine** when genderless or unknown.
 - Canonical copy rules: `Оук`/`Оука` (never `ОАК`/`ОАКА`/`OAK`), **`Назлок`** (never `Нузлок`), `Блю`, `Мэй` (never `БУРУН`), `Бой`/`БОЙ`, `Сияющий`, `Опыт` (`EXP`) vs `ОД` (`PP`, never both `ОП`). **Casing rule:** keep **consistent ALL-CAPS in menus, tabs, buttons, HUD, and player card** (`ПОКЕДЕКС`, `ДЕКСНАВ`, `ПОКЕМОН`, `СУМКА`, `КВЕСТЫ`, `СОХР.`/`СОХРАНИТЬ`, `ОПЦИИ`, `МПЛЕЕР`, `ПРОЧЕЕ`, `БОЙ`, `ПОБЕГ`, `НАЗЛОК`, `ПОКЕМОН` tab header, `ВКЛ`/`ВЫКЛ`), and use **normal Russian sentence casing in NPC dialogue, signs, prose, Pokédex, and descriptions** (never jarring ALL-CAPS like `ПРОФЕССОР Оук`, `ПОКЕМОНЫ`, `ПОКЕБОЛ`, `ОАКА`).
-- Never translate internal engine IDs (`MUS-*`, `SE-*`, 478 entries) or overwrite referenced base-ROM `0x00` blocks blindly.
+- Never translate internal engine IDs (`MUS-*`, `SE-*`, 478 entries), **never overwrite binary/sprite `AnimCmd` false positives** (such as `0x198D2DC` Fire type badge frame, `0x198D344` badge #23, and all other non-text binary entries falsely extracted into `strings_ui_battle.json`), and never overwrite referenced base-ROM `0x00` blocks blindly.
 
 ## Review Focus
 
@@ -327,7 +327,8 @@ Assert across all 26,300 shard entries:
 - Leading/trailing space parity on prefix/suffix strings (`Foe ` `0x1260226` has trailing space, `The opposing ` `0x1264CEE`, etc.) and zero dropped spaces adjacent to `{FD:..}` (**Review Focus #5**).
 - Distinct `EXP` (`Опыт`/`ОПЫТ`) vs `PP` (`ОД`) labels and consistent **ALL-CAPS** Start Menu (`ПОКЕДЕКС`, `ДЕКСНАВ`, `ПОКЕМОН`, `СУМКА`, `КВЕСТЫ`, `СОХР.` or widened `СОХРАНИТЬ`, `ОПЦИИ`, `МПЛЕЕР`, `ПРОЧЕЕ`) and Setup tab headers (`РАНДОМИЗАТОР`, `НАЗЛОК`, `ПОКЕМОН`, `РАЗНОЕ`).
 - Every `ui_battle` menu/button/description line and dialog line (`SELECT` tip) passes true `DIALOG_MAX_PX` width limits (**Review Focus #5**).
-- Zero genuine untranslated player-visible English UI strings in `strings_ui_battle_ru.json` (excluding `MUS-*`/`SE-*` IDs and verified extractor tile false positives).
+- Zero genuine untranslated player-visible English UI strings in `strings_ui_battle_ru.json` (excluding `MUS-*`/`SE-*` IDs and verified extractor binary/AnimCmd false positives).
+- Zero overwritten binary/`AnimCmd` false positives: specifically assert `0x198D280..0x198D3B8` (all 25 type-badge `AnimCmd` frames including Fire @ `0x198D2DC` and #23 @ `0x198D344`) and every other non-text binary entry in `strings_ui_battle.json` remain **byte-identical** to untouched `Quetzal English Alpha 9v1.zip` in `Pokemon_Quetzal_RU.gba`!
 
 - [ ] **Step 2: Run test to verify it fails**
 
@@ -336,7 +337,7 @@ Expected: FAIL (listing every defect currently present in `translations/strings_
 
 - [ ] **Step 3: Clean translations, enable `ui_battle` wrapping/limits, apply second trainer table & optimize ROM space in `build_quetzal_ru_rom.py`**
 
-- Fix all **26** broken Pokédex entries, all LLM thought leaks, typos (`нужнобираться`, `ПАЛАЩИХ`, `Дугаю`, `пожаловаться`, `Бцж!`), move name (`В панцирь!` → crisp natural Russian), and genuine untranslated UI strings in `strings_ui_battle_ru.json` (leaving `MUS-*`/`SE-*` and extractor noise untouched).
+- Fix all **26** broken Pokédex entries, all LLM thought leaks, typos (`нужнобираться`, `ПАЛАЩИХ`, `Дугаю`, `пожаловаться`, `Бцж!`), move name (`В панцирь!` → crisp natural Russian), and genuine untranslated UI strings in `strings_ui_battle_ru.json`. **Audit and skip/restore every non-text binary/`AnimCmd` false positive** in `strings_ui_battle.json` (such as `0x198D2DC` Fire badge frame, `0x198D344`, `0x04E2934`, `0x05DC17C`, `0x05DD1B0`, `0x05DD1B8`, `0x112AC9C`, `0x1219F80`, and any entry whose original bytes are binary `AnimCmd` / `u16 imageValue, u16 flags, 0xFFFF` or tile noise) so `build_quetzal_ru_rom.py` NEVER modifies them, leaving `MUS-*`/`SE-*` and all binary structs byte-identical to original ROM.
 - Replace all `ОАК`/`ОАКА`/`OAK` → `Оук`/`Оука`, `Нузлок`/`НУЗЛОК` → `Назлок` (or `НАЗЛОК` inside ALL-CAPS menus), `БУРУН` → `Мэй`, `ОП` collision (`EXP` → `Опыт`/`ОПЫТ`, `PP` → `ОД`), `БИТВА` → `БОЙ` (menu) / `бой` (prose), `ЛУЧЕЗАРНЫХ` → `Сияющий`/`СИЯЮЩИЙ`. Keep **consistent ALL-CAPS in menus, tabs, buttons, HUD & player card** (fixing mixed-case `Покедекс`/`Покемон` in Start/Setup menus!), and normalize random ALL-CAPS to **normal Russian casing in NPC dialogue, signs, Pokédex, and descriptions** (no `ПРОФЕССОР Оук`, `ПОКЕМОНЫ`, `ПОКЕБОЛ`, `СУМКИ`).
 - Restore trailing/leading spaces on `Foe ` (`0x1260226` → `{G:Вражеский|Вражеская} `), `The opposing ` (`0x1264CEE`), and every other prefix/suffix string where `en` has boundary whitespace and `ru` lost it; restore dropped spaces adjacent to `{FD:..}`.
 - Rewrite all `355+` originally possessive `'s`/`’s` templates (`0x125F7BB..0x125F7F6`, `0x1288F9F`, etc.) using `{CASE:gen}` and natural Russian word order.
@@ -389,7 +390,7 @@ Expected: ALL tests across `test_rom_anchors`, `test_declension_c`, `test_phase1
 Capture and inspect screenshots in mGBA (using existing `Pokemon_Quetzal_RU.sav` copy in scratch + fresh new-game flow — never destroying the user's save file!):
 1. New Game setup menus: `РАНДОМИЗАТОР`, `НАЗЛОК`, `ПОКЕМОН`, `РАЗНОЕ` (consistent ALL-CAPS, zero overlapping options, zero clipped bottom descriptions).
 2. Naming Screen: `Кличка` prompt spacing/declension, `АБВ`/`абв`/`123+Ё` buttons replacing `UPPER`/`lower`/`others`, switching pages cleanly with zero vertical double-draw glitch, `21` pages still present.
-3. Starter Select: Russian type badges (`ЭЛ.`, `НОРМ.`, `ВОДА`, `ЯД`, `ТРАВ.`, `ЛЁД`, `БОЕВ.`, `ФЕЯ`, etc.).
+3. Starter Select: Russian type badges (`ОГОНЬ`, `ЭЛ.`, `НОРМ.`, `ВОДА`, `ЯД`, `ТРАВ.`, `ЛЁД`, `БОЕВ.`, `ФЕЯ`, etc.) — verify Charmander's Fire badge and every other colored type card render cleanly with zero corrupted tiles!
 4. Start Menu: consistent ALL-CAPS (`ПОКЕДЕКС`, `ДЕКСНАВ`, `ПОКЕМОН`, `СУМКА`, `КВЕСТЫ`, `СОХР.`/`СОХРАНИТЬ`, `ОПЦИИ`, `МПЛЕЕР`, `ПРОЧЕЕ`), zero `СОХРАНИТ|` clipping, comfortable margin on `ПОКЕДЕКС` and dash/cursor.
 5. DexNav: Russian labels (`ВОДА`, `СУША`, `БЕРЕГ`, `СКРЫТ.`, `ПОИСК`, `УР. ПОИСКА`, `СКР. СПОС.`, `ПРЕДМ.`, `?? ТАЙН.`) and non-overlapping `R` registration banner.
 6. First Rival battle (`Блю`): `СОПЕРНИК Блю` or `СОПЕРНИК БЛЮ` (consistent menu/intro casing, zero `BLUE`!), `Вражеский Сквиртл` (space preserved, male/female agreement verified!), `ОД` (distinct from `ОПЫТ`/`Опыт`), `БОЙ` menu, natural move name, `GEN` declension in action/stat-change messages (no `’s`!).

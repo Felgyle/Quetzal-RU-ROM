@@ -29,7 +29,9 @@ The goal is a clean, playable, grammatically natural Russian ROM where menus fit
 5. **Baked-In UI Graphics Localization:**
    - **Naming Screen mode button**: locate and localize `UPPER` / `lower` / `others` (verify whether sprites in `0x120CF90` tags 3–7 or separate tiles/strings render them, while keeping `СТЕР`/`КН. B`, `ОК`/`СТАРТ ▶`, `ВЫБОР ▶`).
    - **DexNav screen**: locate and localize `WATER`, `LAND`, `BEACH`, `HIDDEN`, `SEARCH`, `SEARCH LEVEL`, `HIDDEN ABILITY`, `ITEMS`, `?? MYST` (likely compressed/uncompressed 4bpp tile graphics).
-   - **Starter Selection type badges**: locate and localize type icon badges (`ELECT`, `NORM`, `WATER`, `POISO`, `GRAS`, `ICE`, `FIGHT`, `FAIRY`, and all other type badges in the same sheet).
+   - **Starter Selection type badges & binary sprite-table corruption fix**:
+     - Fix the **broken colored type badges** (e.g. Charmander's corrupted Fire badge): `extract_rom_strings.py` falsely extracted 5-byte `AnimCmd` binary entries (like `0x198D2DC` `50 00 00 00 FF` = Fire badge frame tile 80, `0x198D344` `B8 00 00 00 FF` = badge #23, plus other binary false positives in `strings_ui_battle.json`) as strings and `build_quetzal_ru_rom.py` overwrote them in-place! Restore EVERY binary/AnimCmd false positive in `strings_ui_battle` byte-for-byte to original ROM bytes and exclude non-text binary entries from patching and DTE.
+     - Locate and localize all 4 Starter Select / global type badge sheets (`starter_type_badges_0..3`, all 18 types: `ELECT`, `NORM`, `FIRE`, `WATER`, `POISO`, `GRAS`, `ICE`, `FIGHT`, `FAIRY`, etc.).
 6. **Deep Translation Audit, Second Trainer Table & Terminology Cleanup:**
    - Locate and translate Quetzal's **second fixed-stride trainer table** around `0x199C957` / `0x199F097` (stride `0x20`, containing untranslated `BLUE`, etc. missed by `extract_rom_strings.py`), plus any sibling tables found in that region.
    - Preserve intentional leading/trailing spaces on prefix/suffix strings (e.g., `Foe ` `0x1260226` -> `'Вражеский '`, `The opposing ` `0x1264CEE`, etc.) and fix dropped spaces around `{FD:..}` placeholders.
