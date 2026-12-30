@@ -7667,7 +7667,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Even we could not identify the\\nwayward ghosts.\\pA SILPH SCOPE might be able to\\nunmask them.",
-  "ru": "Даже мы не смогли опознать\\nэтих бродячих призраков.\\nПП-Искатель (силф-скоп) мог бы\\nсорвать с них маски."
+  "ru": "Даже мы не смогли опознать\\nэтих бродячих призраков.\\pСильф-скоп мог бы сорвать с них маски."
  },
  {
   "addr": "0x042AC90",
@@ -7675,7 +7675,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The ghosts can be identified by\\nthe SILPH SCOPE.",
-  "ru": "Призраков можно опознать\\nс помощью ПП-искателя."
+  "ru": "Призраков можно опознать\\nс помощью Сильф-скопа."
  },
  {
   "addr": "0x042ACE7",
@@ -7920,7 +7920,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. FUJI: Heh?\\nYou came to save me?\\pThank you. But, I came here of my\\nown free will.\\pI came to calm the spirit of\\nCUBONE’s mother.\\pI think MAROWAK’s spirit has\\nfinally left us.\\pI must thank you for your kind\\nconcern.\\pFollow me to my home, POKéMON\\nHOUSE, at the foot of this tower.",
-  "ru": "Мистер фуджи: А?\\nТы пришёл спасти меня?\\pСпасибо. Но я пришёл сюда по\\nсобственной воле.\\pЯ пришёл успокоить дух матери\\nкьюбона.\\pДумаю, дух маровака наконец\\nпокинул нас.\\pБлагодарю тебя за твою добрую\\nзаботу.\\pСледуй за мной ко мне домой, в дом\\nпокемонов у подножия башни."
+  "ru": "Мистер Фуджи: А?\\nТы пришёл спасти меня?\\pСпасибо. Но я пришёл сюда по\\nсобственной воле.\\pЯ пришёл успокоить дух матери\\nкьюбона.\\pДумаю, дух маровака наконец\\nпокинул нас.\\pБлагодарю тебя за твою добрую\\nзаботу.\\pСледуй за мной ко мне домой, в дом\\nпокемонов у подножия башни."
  },
  {
   "addr": "0x042B5CB",
@@ -8638,7 +8638,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Here at TRAINER TOWER, there is an\\nevent called TIME ATTACK.\\pYou will be timed on how quickly\\nyou can get from the reception\\lcounter to the OWNER on the roof.\\pThe best times will be recorded on\\nthe Time Board.\\pTry competing with friends to see\\nwho can beat it the fastest.\\pYou will not earn any EXP. Points\\nor money by beating TRAINERS here.",
-  "ru": "Здесь, в башне тренеров,\\nпроводится состязание на время.\\pЗамеряется, как быстро ты сможешь\\nдобраться от стойки регистрации\\nдо владельца на крыше.\\nЛучшие результаты будут записаны\\nна Доске Рекордов.\\pПопробуй посоревноваться с друзьями,\\nчтобы узнать, кто быстрее всех.\\pЗа победу над тренерами здесь\\nне дают ОП и денег."
+  "ru": "Здесь, в Башне тренеров,\\nпроводится состязание на время.\\pЗамеряется, как быстро ты сможешь\\nдобраться от стойки регистрации\\lдо владельца на крыше.\\pЛучшие результаты будут записаны\\nна Доске Рекордов.\\pПопробуй посоревноваться с друзьями,\\nчтобы узнать, кто быстрее всех.\\pЗа победу над тренерами здесь\\nне дают ни опыта, ни денег."
  },
  {
   "addr": "0x042DBC0",
@@ -9164,7 +9164,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "TRAINER TIPS\\pAll POKéMON that appear in battle,\\nhowever briefly, earn EXP Points.",
-  "ru": "Советы тренерам\\pВсе покемоны, появившиеся в бою,\\nпусть даже на миг, зарабатывают ОП."
+  "ru": "Советы тренерам\\pВсе покемоны, появившиеся в бою,\\nпусть даже на миг, получают опыт."
  },
  {
   "addr": "0x042F0F8",
@@ -9245,7 +9245,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Have a POKéMON hold it to gain\\nmore EXP. Don’t fall behind!\\pAll right, smell ya!",
-  "ru": "Дай его покемону, чтобы получать\\nбольше ОП. Не отставай!\\nЛадно, ещё увидимся!"
+  "ru": "Дай его покемону, чтобы получать\\nбольше опыта. Не отставай!\\pЛадно, ещё увидимся!"
  },
  {
   "addr": "0x042F56C",

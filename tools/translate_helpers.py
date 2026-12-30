@@ -94,6 +94,17 @@ def load_f4_widths() -> list[int]:
     return widths
 
 
+def load_f5_widths() -> list[int]:
+    """Load patched F5_NARROW (0x132DDD0) advance widths matching build_quetzal_ru_rom.py."""
+    with zipfile.ZipFile(ORIG_ZIP, "r") as z:
+        name = [n for n in z.namelist() if n.lower().endswith(".gba")][0]
+        rom = z.read(name)
+    widths = list(rom[0x132DDD0 : 0x132DDD0 + 256])
+    for ch, slot in CYR_SLOT.items():
+        widths[slot] = RU_CYR_F4_WIDTHS[ch]
+    return widths
+
+
 def sanitize_ru_text(text: str) -> str:
     """Normalize punctuation/symbols into 1-byte PCS3-compatible Russian characters."""
     parts = SANITIZE_KEEP_RE.split(text)

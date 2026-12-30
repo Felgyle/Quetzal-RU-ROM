@@ -82,7 +82,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The WIRELESS COMMUNICATION\\nSYSTEM search has been canceled.",
-  "ru": "Поиск СИСТЕМЫ БЕСПРОВОДНОЙ СВЯЗИ отменён."
+  "ru": "Поиск системы беспроводной связи\\nотменён."
  },
  {
   "addr": "0x04CD8AC",
@@ -250,7 +250,7 @@
    ]
   ],
   "en": "Cancel {FD:02} MODE\\nwith these members?",
-  "ru": "Отменить {FD:02} РЕЖИМ\\nс этими участниками?"
+  "ru": "Отменить {FD:02} режим\\nс этими участниками?"
  },
  {
   "addr": "0x04CDBE8",
@@ -271,7 +271,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER doesn’t appear\\nto be available now…\\p",
-  "ru": "Другой ТРЕНЕР сейчас недоступен…\\p"
+  "ru": "Другой тренер сейчас недоступен…\\p"
  },
  {
   "addr": "0x04CDC38",
@@ -279,7 +279,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You can’t transmit with a TRAINER\\nwho is too far away.\\p",
-  "ru": "Нельзя передавать данные с ТРЕНЕРОМ,\\nкоторый находится слишком далеко.\\p"
+  "ru": "Нельзя передавать данные с тренером,\\nкоторый находится слишком далеко.\\p"
  },
  {
   "addr": "0x04CDC70",
@@ -305,7 +305,7 @@
    ]
   ],
   "en": "The {FD:02} MODE with\\nthese members will be canceled.{FC:08:3C}",
-  "ru": "РЕЖИМ {FD:02} с\\nэтими участниками будет отменён.{FC:08:3C}"
+  "ru": "Режим {FD:02} с\\nэтими участниками будет отменён.{FC:08:3C}"
  },
  {
   "addr": "0x04CDCD8",
@@ -321,7 +321,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER appears\\nunavailable…\\p",
-  "ru": "Другой ТРЕНЕР недоступен…\\p"
+  "ru": "Другой тренер недоступен…\\p"
  },
  {
   "addr": "0x04CDD40",
@@ -397,7 +397,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The WIRELESS COMMUNICATION\\nSYSTEM link has been established.",
-  "ru": "Связь СИСТЕМЫ БЕСПРОВОДНОЙ СВЯЗИ\\nустановлена."
+  "ru": "Связь системы беспроводной связи\\nустановлена."
  },
  {
   "addr": "0x04CDE50",
@@ -405,7 +405,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The WIRELESS COMMUNICATION\\nSYSTEM link has been dropped…",
-  "ru": "Связь СИСТЕМЫ БЕСПРОВОДНОЙ СВЯЗИ\\nразорвана…"
+  "ru": "Связь системы беспроводной связи\\nразорвана…"
  },
  {
   "addr": "0x04CDE8C",
@@ -439,7 +439,7 @@
    ]
   ],
   "en": "Do you want the {FD:03}\\nMODE?",
-  "ru": "Хотите {FD:03}\\nРЕЖИМ?"
+  "ru": "Хотите {FD:03}\\nрежим?"
  },
  {
   "addr": "0x04CDF10",
@@ -452,7 +452,7 @@
    ]
   ],
   "en": "Do you want the {FD:03}\\nMODE?",
-  "ru": "Хотите {FD:03}\\nРЕЖИМ?"
+  "ru": "Хотите {FD:03}\\nрежим?"
  },
  {
   "addr": "0x04CDF50",
@@ -951,7 +951,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Awaiting a response from\\nthe other TRAINER…",
-  "ru": "Ожидание ответа от\\nдругого ТРЕНЕРА…"
+  "ru": "Ожидание ответа от\\nдругого тренера…"
  },
  {
   "addr": "0x04CE994",
@@ -972,7 +972,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER showed\\nyou their TRAINER CARD.\\pWould you like to show your\\nTRAINER CARD?",
-  "ru": "Другой ТРЕНЕР показал вам\\nсвою КАРТУ ТРЕНЕРА.\\pХотите показать свою\\nКАРТУ ТРЕНЕРА?"
+  "ru": "Другой тренер показал вам\\nсвою карту тренера.\\pХотите показать свою\\nкарту тренера?"
  },
  {
   "addr": "0x04CEA18",
@@ -980,7 +980,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER challenges you\\nto battle.\\pWill you accept the battle\\nchallenge?",
-  "ru": "Другой ТРЕНЕР вызывает вас\\nна бой.\\pПринять вызов на бой?"
+  "ru": "Другой тренер вызывает вас\\nна бой.\\pПринять вызов на бой?"
  },
  {
   "addr": "0x04CEA6C",
@@ -988,7 +988,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER invites you\\nto chat.\\pWill you accept the chat\\ninvitation?",
-  "ru": "Другой ТРЕНЕР приглашает вас\\nв чат.\\pПринять приглашение в чат?"
+  "ru": "Другой тренер приглашает вас\\nв чат.\\pПринять приглашение в чат?"
  },
  {
   "addr": "0x04CEAB8",
@@ -1021,7 +1021,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "There is an offer to trade your\\nregistered EGG.\\lWill you accept this trade offer?",
-  "ru": "Поступило предложение обменять ваше\\nзарегистрированное ЯЙЦО.\\lПринять это предложение обмена?"
+  "ru": "Поступило предложение обменять ваше\\nзарегистрированное яйцо.\\lПринять это предложение обмена?"
  },
  {
   "addr": "0x04CEB80",
@@ -1111,7 +1111,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "……\\nThe TRAINER appears to be busy…\\p",
-  "ru": "……\\nТРЕНЕР, похоже, {G6:занят|занята}…\\p"
+  "ru": "……\\nТренер, похоже, {G6:занят|занята}…\\p"
  },
  {
   "addr": "0x04CF0A0",
@@ -1135,7 +1135,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Sure thing! As my “Greetings,”\\nhere’s my TRAINER CARD.",
-  "ru": "Конечно! В знак приветствия\\nвот моя КАРТА ТРЕНЕРА."
+  "ru": "Конечно! В знак приветствия\\nвот моя карта тренера."
  },
  {
   "addr": "0x04CF140",
@@ -1159,7 +1159,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "As my introduction, I’ll show you\\nmy TRAINER CARD.",
-  "ru": "В качестве представления я покажу вам\\nсвою КАРТУ ТРЕНЕРА."
+  "ru": "В качестве представления я покажу вам\\nсвою карту тренера."
  },
  {
   "addr": "0x04CF924",
@@ -1265,7 +1265,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Sorry! My POKéMON don’t seem to\\nbe feeling too well right now.\\lLet me battle you another time.\\p",
-  "ru": "Прости! Мои ПОКЕМОНЫ сейчас\\nчувствуют себя не очень хорошо.\\lДавай сразимся в другой раз.\\p"
+  "ru": "Прости! Мои покемоны сейчас\\nчувствуют себя не очень хорошо.\\lДавай сразимся в другой раз.\\p"
  },
  {
   "addr": "0x04D0520",
@@ -1273,7 +1273,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "I’m terribly sorry, but my POKéMON\\naren’t feeling well…\\pLet’s battle another time.\\p",
-  "ru": "Мне очень жаль, но мои ПОКЕМОНЫ\\nчувствуют себя неважно…\\pДавайте сразимся в другой раз.\\p"
+  "ru": "Мне очень жаль, но мои покемоны\\nчувствуют себя неважно…\\pДавайте сразимся в другой раз.\\p"
  },
  {
   "addr": "0x04D0738",
@@ -1281,7 +1281,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Huh? My TRAINER CARD…\\nWhere’d it go now?\\lSorry! I’ll show you another time!\\p",
-  "ru": "А? Моя КАРТА ТРЕНЕРА…\\nКуда же она подевалась?\\lПрости! Я покажу тебе в другой раз!\\p"
+  "ru": "А? Моя карта тренера…\\nКуда же она подевалась?\\lПрости! Я покажу тебе в другой раз!\\p"
  },
  {
   "addr": "0x04D0788",
@@ -1289,7 +1289,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Oh? Now where did I put my\\nTRAINER CARD?…\\lSorry! I’ll show you later!\\p",
-  "ru": "Ой? Куда же я запропастил\\nКАРТУ ТРЕНЕРА?…\\lПрости! Я покажу тебе позже!\\p"
+  "ru": "Ой? Куда же я запропастил\\nкарту тренера?…\\lПрости! Я покажу тебе позже!\\p"
  },
  {
   "addr": "0x04D0994",
@@ -1321,7 +1321,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "If you want to battle, you need\\ntwo POKéMON that are below\\lLv. 30.\\p",
-  "ru": "Чтобы сражаться, вам нужно\\nдва ПОКЕМОНА ниже\\nУр. 30.\\p"
+  "ru": "Чтобы сражаться, вам нужно\\nдва покемона ниже\\nУр. 30.\\p"
  },
  {
   "addr": "0x04D0C54",
@@ -1329,7 +1329,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "For a battle, you need two\\nPOKéMON that are below Lv. 30.\\p",
-  "ru": "Для боя нужны два\\nПОКЕМОНА ниже Ур. 30.\\p"
+  "ru": "Для боя нужны два\\nпокемона ниже Ур. 30.\\p"
  },
  {
   "addr": "0x04D0C90",
@@ -1393,7 +1393,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Oh! How could you use that\\nPOKéMON in that situation?\\p",
-  "ru": "О! Как ты мог использовать этого\\nПОКЕМОНА в такой ситуации?\\p"
+  "ru": "О! Как ты мог использовать этого\\nпокемона в такой ситуации?\\p"
  },
  {
   "addr": "0x04D11AC",
@@ -1401,7 +1401,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That POKéMON…\\nIt’s been raised really well!\\p",
-  "ru": "Этот ПОКЕМОН…\\nЕго отлично вырастили!\\p"
+  "ru": "Этот покемон…\\nЕго отлично вырастили!\\p"
  },
  {
   "addr": "0x04D11DC",
@@ -1425,7 +1425,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You have exquisite timing for\\nswitching POKéMON!\\p",
-  "ru": "У тебя потрясающее чувство времени\\nдля замены ПОКЕМОНОВ!\\p"
+  "ru": "У тебя потрясающее чувство времени\\nдля замены покемонов!\\p"
  },
  {
   "addr": "0x04D1974",
@@ -1497,7 +1497,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "I’m just showing my TRAINER CARD\\nas my way of greeting.\\p",
-  "ru": "Я просто показываю КАРТУ ТРЕНЕРА\\nв знак приветствия.\\p"
+  "ru": "Я просто показываю карту тренера\\nв знак приветствия.\\p"
  },
  {
   "addr": "0x04D2204",
@@ -1505,7 +1505,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "I hope I get to know you better!\\p",
-  "ru": "Надеюсь, мы узнаем друг друга получше!\\p"
+  "ru": "Надеюсь, мы узнаем друг друга\\nполучше!\\p"
  },
  {
   "addr": "0x04D2228",
@@ -1513,7 +1513,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "We’re showing each other our\\nTRAINER CARDS to get acquainted.\\p",
-  "ru": "Мы показываем друг другу КАРТЫ ТРЕНЕРА,\\nчтобы познакомиться поближе.\\p"
+  "ru": "Мы показываем друг другу карты\\nтренера, чтобы познакомиться поближе.\\p"
  },
  {
   "addr": "0x04D2268",
@@ -1529,7 +1529,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Yeahah!\\nI really wanted this POKéMON!\\p",
-  "ru": "Йеху!\\nЯ так {G6:хотел|хотела} этого ПОКЕМОНА!\\p"
+  "ru": "Йеху!\\nЯ так {G6:хотел|хотела} этого покемона!\\p"
  },
  {
   "addr": "0x04D2648",
@@ -1537,7 +1537,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Finally, a trade got me that\\nPOKéMON I’d wanted a long time.\\p",
-  "ru": "Наконец-то обмен принёс мне\\nэтого желанного ПОКЕМОНА.\\p"
+  "ru": "Наконец-то обмен принёс мне\\nэтого желанного покемона.\\p"
  },
  {
   "addr": "0x04D2688",
@@ -1545,7 +1545,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "I’m trading POKéMON right now.\\p",
-  "ru": "Я сейчас обмениваю ПОКЕМОНОВ.\\p"
+  "ru": "Я сейчас обмениваю покемонов.\\p"
  },
  {
   "addr": "0x04D26A8",
@@ -1553,7 +1553,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "I finally got that POKéMON I\\nwanted in a trade!\\p",
-  "ru": "Я наконец-то {G4:заполучил|заполучила}\\nжелаемого ПОКЕМОНА по обмену!\\p"
+  "ru": "Я наконец-то {G4:заполучил|заполучила}\\nжелаемого покемона по обмену!\\p"
  },
  {
   "addr": "0x04D2DEC",
@@ -1566,7 +1566,7 @@
    ]
   ],
   "en": "{FD:02} checked the\\nTRADING BOARD.\\p",
-  "ru": "{FD:02} {G6:проверил|проверила}\\nДОСКУ ОБМЕНА.\\p"
+  "ru": "{FD:02} {G6:проверил|проверила}\\nДоску обмена.\\p"
  },
  {
   "addr": "0x04D2E0C",
@@ -1574,7 +1574,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Welcome to the TRADING BOARD.\\pYou may register your POKéMON\\nand offer it up for a trade.\\pWould you like to register one of\\nyour POKéMON?",
-  "ru": "Добро пожаловать на ДОСКУ ОБМЕНА.\\pВы можете зарегистрировать своего ПОКЕМОНА\\nи выставить его на обмен.\\pХотите зарегистрировать одного\\nиз своих ПОКЕМОНОВ?"
+  "ru": "Добро пожаловать на доску обмена.\\pВы можете зарегистрировать своего\\nпокемона и выставить его на обмен.\\pХотите зарегистрировать одного из\\nсвоих покемонов?"
  },
  {
   "addr": "0x04D2E98",
@@ -1582,7 +1582,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "This TRADING BOARD is used for\\noffering a POKéMON for a trade.\\pAll you need to do is register a\\nPOKéMON for a trade.\\pAnother TRAINER may offer a party\\nPOKéMON in return for the trade.\\pWe hope you will register POKéMON\\nand trade them with many, many\\lother TRAINERS.\\pWould you like to register one of\\nyour POKéMON?",
-  "ru": "Эта ДОСКА ОБМЕНА используется для\\nпредложения ПОКЕМОНА на обмен.\\pВсё, что нужно - зарегистрировать\\nПОКЕМОНА для обмена.\\pДругой ТРЕНЕР может предложить ПОКЕМОНА\\nиз команды в ответ на обмен.\\pМы надеемся, вы зарегистрируете ПОКЕМОНОВ\\nи будете меняться ими со множеством\\lдругих ТРЕНЕРОВ.\\pХотите зарегистрировать одного\\nиз своих ПОКЕМОНОВ?"
+  "ru": "Эта доска обмена используется для\\nпредложения покемона на обмен.\\pВсё, что нужно - зарегистрировать\\nпокемона для обмена.\\pДругой тренер может предложить\\nпокемона из команды в ответ на обмен.\\pМы надеемся, вы зарегистрируете\\nпокемонов и будете меняться ими со\\lмножеством других тренеров.\\pХотите зарегистрировать одного из\\nсвоих покемонов?"
  },
  {
   "addr": "0x04D307C",
@@ -1590,7 +1590,7 @@
   "max_line_px": 181,
   "ctrl_sig": [],
   "en": "Please choose the type of POKéMON\\nthat you would like in the trade.\\n",
-  "ru": "Пожалуйста, выберите тип ПОКЕМОНА,\\nкоторого вы бы хотели получить по обмену.\\n"
+  "ru": "Пожалуйста, выберите тип покемона,\\nкоторого вы бы хотели получить по\\nобмену.\\n"
  },
  {
   "addr": "0x04D30C4",
@@ -1598,7 +1598,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Which of your party POKéMON will\\nyou offer in trade?\\p",
-  "ru": "Какого ПОКЕМОНА из вашей команды вы\\nпредложите для обмена?\\p"
+  "ru": "Какого покемона из вашей команды вы\\nпредложите для обмена?\\p"
  },
  {
   "addr": "0x04D30FC",
@@ -1647,7 +1647,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Cancel the registration of your\\nEGG?",
-  "ru": "Отменить регистрацию ЯЙЦА?"
+  "ru": "Отменить регистрацию яйца?"
  },
  {
   "addr": "0x04D31B8",
@@ -1685,7 +1685,7 @@
    ]
   ],
   "en": "You don’t have a {FD:03}-type\\nPOKéMON that {FD:02} wants.\\p",
-  "ru": "У вас нет ПОКЕМОНА типа “{FD:03}”,\\nкоторого хочет {FD:02}.\\p"
+  "ru": "У вас нет покемона типа “{FD:03}”,\\nкоторого хочет {FD:02}.\\p"
  },
  {
   "addr": "0x04D3318",
@@ -1698,7 +1698,7 @@
    ]
   ],
   "en": "You don’t have an EGG that\\n{FD:02} wants.\\p",
-  "ru": "У вас нет ЯЙЦА,\\nкоторого хочет {FD:02}.\\p"
+  "ru": "У вас нет яйца,\\nкоторого хочет {FD:02}.\\p"
  },
  {
   "addr": "0x04D3340",
@@ -1711,7 +1711,7 @@
    ]
   ],
   "en": "{FD:02} can’t make a trade for\\nyour POKéMON right now.\\p",
-  "ru": "{FD:02} пока не может совершить обмен\\nна вашего ПОКЕМОНА.\\p"
+  "ru": "{FD:02} пока не может совершить обмен\\nна вашего покемона.\\p"
  },
  {
   "addr": "0x04D3374",
@@ -1724,7 +1724,7 @@
    ]
   ],
   "en": "You can’t make a trade for\\n{FD:02}’s POKéMON right now.\\p",
-  "ru": "Вы сейчас не можете совершить обмен\\nна ПОКЕМОНА игрока {CASE:gen}{FD:02}.\\p"
+  "ru": "Вы сейчас не можете совершить обмен\\nна покемона игрока {CASE:gen}{FD:02}.\\p"
  },
  {
   "addr": "0x04D33B0",
@@ -1769,7 +1769,7 @@
   "max_line_px": 130,
   "ctrl_sig": [],
   "en": "Please choose a TRAINER.",
-  "ru": "Пожалуйста, выберите ТРЕНЕРА."
+  "ru": "Пожалуйста, выберите тренера."
  },
  {
   "addr": "0x04D3414",
@@ -1777,7 +1777,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Please choose a TRAINER for\\na SINGLE BATTLE.",
-  "ru": "Пожалуйста, выберите ТРЕНЕРА для\\nОДИНОЧНОГО БОЯ."
+  "ru": "Пожалуйста, выберите тренера для\\nодиночного боя."
  },
  {
   "addr": "0x04D3444",
@@ -1785,7 +1785,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Please choose a TRAINER for\\na DOUBLE BATTLE.",
-  "ru": "Пожалуйста, выберите ТРЕНЕРА для\\nПАРНОГО БОЯ."
+  "ru": "Пожалуйста, выберите тренера для\\nпарного боя."
  },
  {
   "addr": "0x04D3474",
@@ -1793,7 +1793,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Please choose the LEADER\\nfor a MULTI BATTLE.",
-  "ru": "Пожалуйста, выберите ЛИДЕРА\\nдля МУЛЬТИБОЯ."
+  "ru": "Пожалуйста, выберите лидера\\nдля мультибоя."
  },
  {
   "addr": "0x04D34A4",
@@ -1801,7 +1801,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Please choose the TRAINER to\\ntrade with.",
-  "ru": "Пожалуйста, выберите ТРЕНЕРА для\\nобмена."
+  "ru": "Пожалуйста, выберите тренера для\\nобмена."
  },
  {
   "addr": "0x04D34D0",
@@ -1809,7 +1809,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Please choose the TRAINER who is\\nsharing WONDER CARDS.",
-  "ru": "Пожалуйста, выберите ТРЕНЕРА,\\nкоторый делится КАРТАМИ-ЗАГАДКАМИ."
+  "ru": "Пожалуйста, выберите тренера,\\nкоторый делится картами-загадками."
  },
  {
   "addr": "0x04D3508",
@@ -1817,7 +1817,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Please choose the TRAINER who is\\nsharing WONDER NEWS.",
-  "ru": "Пожалуйста, выберите ТРЕНЕРА,\\nкоторый делится НОВОСТЯМИ-ЗАГАДКАМИ."
+  "ru": "Пожалуйста, выберите тренера,\\nкоторый делится новостями-загадками."
  },
  {
   "addr": "0x04D3540",
@@ -1825,7 +1825,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Jump with mini POKéMON!\\nPlease choose the LEADER.",
-  "ru": "Прыжки с мини-ПОКЕМОНАМИ!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Прыжки с мини-Покемонами!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D3574",
@@ -1833,7 +1833,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "BERRY CRUSH!\\nPlease choose the LEADER.",
-  "ru": "ДАВКА ЯГОД!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Давка ягод!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D359C",
@@ -1841,7 +1841,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "DODRIO BERRY-PICKING!\\nPlease choose the LEADER.",
-  "ru": "СБОР ЯГОД С ДОДРИО!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Сбор ягод С додрио!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D35CC",
@@ -1849,7 +1849,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "BERRY BLENDER!\\nPlease choose the LEADER.",
-  "ru": "БЛЕНДЕР ЯГОД!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Блендер ягод!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D35F8",
@@ -1857,7 +1857,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "RECORD CORNER!\\nPlease choose the LEADER.",
-  "ru": "УГОЛОК ЗАПИСЕЙ!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Уголок записей!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D3624",
@@ -1865,7 +1865,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "COOLNESS CONTEST!\\nPlease choose the LEADER.",
-  "ru": "КОНКУРС КРУТИЗНЫ!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Конкурс крутизны!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D3650",
@@ -1873,7 +1873,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "BEAUTY CONTEST!\\nPlease choose the LEADER.",
-  "ru": "КОНКУРС КРАСОТЫ!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Конкурс красоты!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D367C",
@@ -1881,7 +1881,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "CUTENESS CONTEST!\\nPlease choose the LEADER.",
-  "ru": "КОНКУРС МИЛОВИДНОСТИ!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Конкурс миловидности!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D36A8",
@@ -1889,7 +1889,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "SMARTNESS CONTEST!\\nPlease choose the LEADER.",
-  "ru": "КОНКУРС УМА!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Конкурс ума!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D36D8",
@@ -1897,7 +1897,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "TOUGHNESS CONTEST!\\nPlease choose the LEADER.",
-  "ru": "КОНКУРС СИЛЫ!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Конкурс силы!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D3708",
@@ -1905,7 +1905,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "BATTLE TOWER LEVEL 50!\\nPlease choose the LEADER.",
-  "ru": "БОЕВАЯ БАШНЯ, УРОВЕНЬ 50!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Боевая башня, уровень 50!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D373C",
@@ -1913,7 +1913,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "BATTLE TOWER OPEN LEVEL!\\nPlease choose the LEADER.",
-  "ru": "БОЕВАЯ БАШНЯ, ОТКРЫТЫЙ УРОВЕНЬ!\\nПожалуйста, выберите ЛИДЕРА."
+  "ru": "Боевая башня, открытый уровень!\\nПожалуйста, выберите лидера."
  },
  {
   "addr": "0x04D37C8",
@@ -1921,7 +1921,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Searching for a WIRELESS\\nCOMMUNICATION SYSTEM. Wait...",
-  "ru": "Поиск СИСТЕМЫ БЕСПРОВОДНОЙ СВЯЗИ. Подождите…"
+  "ru": "Поиск системы беспроводной связи.\\nПодождите…"
  },
  {
   "addr": "0x04D383C",
@@ -1955,7 +1955,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Awaiting a response from the\\nWIRELESS COMMUNICATION SYSTEM.",
-  "ru": "Ожидание ответа от\\nБЕСПРОВОДНОЙ СИСТЕМЫ СВЯЗИ."
+  "ru": "Ожидание ответа от\\nбеспроводной системы связи."
  },
  {
   "addr": "0x04D3904",
@@ -1963,7 +1963,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "No CARDS appear to be shared \\nright now.",
-  "ru": "Сейчас нет доступных\\nКАРТ."
+  "ru": "Сейчас нет доступных\\nкарт."
  },
  {
   "addr": "0x04D3930",
@@ -1971,7 +1971,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "No NEWS appears to be shared\\nright now.",
-  "ru": "Сейчас нет доступных\\nНОВОСТЕЙ."
+  "ru": "Сейчас нет доступных\\nновостей."
  },
  {
   "addr": "0x04D3960",
@@ -1979,7 +1979,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "BATTLE",
-  "ru": "БИТВА"
+  "ru": "БОЙ"
  },
  {
   "addr": "0x04D3968",
@@ -2219,7 +2219,7 @@
   "max_line_px": 99,
   "ctrl_sig": [],
   "en": "It’s a NORMAL CARD.",
-  "ru": "Это ОБЫЧНАЯ КАРТА."
+  "ru": "Это обычная карта."
  },
  {
   "addr": "0x04D3B00",
@@ -2227,7 +2227,7 @@
   "max_line_px": 100,
   "ctrl_sig": [],
   "en": "It’s a BRONZE CARD!",
-  "ru": "Это БРОНЗОВАЯ КАРТА!"
+  "ru": "Это бронзовая карта!"
  },
  {
   "addr": "0x04D3B14",
@@ -2235,7 +2235,7 @@
   "max_line_px": 100,
   "ctrl_sig": [],
   "en": "It’s a COPPER CARD!",
-  "ru": "Это МЕДНАЯ КАРТА!"
+  "ru": "Это медная карта!"
  },
  {
   "addr": "0x04D3B28",
@@ -2243,7 +2243,7 @@
   "max_line_px": 100,
   "ctrl_sig": [],
   "en": "It’s a SILVER CARD!",
-  "ru": "Это СЕРЕБРЯНАЯ КАРТА!"
+  "ru": "Это серебряная карта!"
  },
  {
   "addr": "0x04D3B3C",
@@ -2251,7 +2251,7 @@
   "max_line_px": 88,
   "ctrl_sig": [],
   "en": "It’s a GOLD CARD!",
-  "ru": "Это ЗОЛОТАЯ КАРТА!"
+  "ru": "Это золотая карта!"
  },
  {
   "addr": "0x04D3B64",
@@ -2284,7 +2284,7 @@
    ]
   ],
   "en": "This is {F7:00} {F7:01}’s\\nTRAINER CARD…\\l{F7:02}\\pPOKéDEX: {F7:03}\\nTIME:    {F7:04}:{F7:05}\\p",
-  "ru": "Это КАРТА ТРЕНЕРА\\n{F7:00} {F7:01}…\\l{F7:02}\\pПОКЕДЕКС: {F7:03}\\nВРЕМЯ:   {F7:04}:{F7:05}\\p"
+  "ru": "Это карта тренера\\n{F7:00} {F7:01}…\\l{F7:02}\\pПокедекс: {F7:03}\\nвремя:   {F7:04}:{F7:05}\\p"
  },
  {
   "addr": "0x04D3BA4",
@@ -2375,7 +2375,7 @@
    ]
   ],
   "en": "Finished checking {F7:01}’s\\nTRAINER CARD.{FC:08:3C}",
-  "ru": "Проверка КАРТЫ ТРЕНЕРА\\n{F7:01} завершена.{FC:08:3C}"
+  "ru": "Проверка карты тренера\\n{F7:01} завершена.{FC:08:3C}"
  },
  {
   "addr": "0x04D4298",
@@ -5991,7 +5991,7 @@
   "max_line_px": 93,
   "ctrl_sig": [],
   "en": "Choose a POKéMON.",
-  "ru": "Выберите ПОКЕМОНА."
+  "ru": "Выберите покемона."
  },
  {
   "addr": "0x05D0F2E",
@@ -6087,7 +6087,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That’s your only\\nPOKéMON for battle.",
-  "ru": "Это ваш единственный\\nПОКЕМОН для боя."
+  "ru": "Это ваш единственный\\nпокемон для боя."
  },
  {
   "addr": "0x05D0FDD",
@@ -6119,7 +6119,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Your friend wants\\nto trade POKéMON.",
-  "ru": "Ваш друг хочет\\nобменяться ПОКЕМОНАМИ."
+  "ru": "Ваш друг хочет\\nобменяться покемонами."
  },
  {
   "addr": "0x05DC17C",
@@ -6151,7 +6151,7 @@
   "max_line_px": 186,
   "ctrl_sig": [],
   "en": "Starting up the BERRY BLENDER.\\pPlease select a BERRY from your BAG\\nto put in the BERRY BLENDER.\\p",
-  "ru": "Запуск БЛЕНДЕРА ЯГОД.\\pПожалуйста, выберите ЯГОДУ из СУМКИ\\nдля помещения в БЛЕНДЕР ЯГОД.\\p"
+  "ru": "Запуск блендера ягод.\\pПожалуйста, выберите ягоду из сумки\\nдля помещения в блендер ягод.\\p"
  },
  {
   "addr": "0x05DCEDD",
@@ -6223,7 +6223,7 @@
   "max_line_px": 201,
   "ctrl_sig": [],
   "en": "Would you like to blend another BERRY?",
-  "ru": "Хотите смешать другую ЯГОДУ?"
+  "ru": "Хотите смешать другую ягоду?"
  },
  {
   "addr": "0x05DCF98",
@@ -6231,7 +6231,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You’ve run out of BERRIES for\\nblending in the BERRY BLENDER.\\p",
-  "ru": "У вас закончились ЯГОДЫ для\\nсмешивания в БЛЕНДЕРЕ ЯГОД.\\p"
+  "ru": "У вас закончились ягоды для\\nсмешивания в блендере ягод.\\p"
  },
  {
   "addr": "0x05DCFD6",
@@ -6239,7 +6239,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Your POKéBLOCK CASE is full.\\p",
-  "ru": "Ваш ПАК С ПОКЕБЛОКАМИ заполнено.\\p"
+  "ru": "Ваш пак С покеблоками заполнено.\\p"
  },
  {
   "addr": "0x05DCFF0",
@@ -6247,7 +6247,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": " has no BERRIES to put in\\nthe BERRY BLENDER.",
-  "ru": " не имеет ЯГОД для помещения\\nв БЛЕНДЕР ЯГОД."
+  "ru": " не имеет ягод для помещения\\nв блендер ягод."
  },
  {
   "addr": "0x05DD01D",
@@ -6255,7 +6255,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "’s POKéBLOCK CASE is full.\\p",
-  "ru": "ПАК С ПОКЕБЛОКАМИ заполнено.\\p"
+  "ru": "Пак С покеблоками заполнено.\\p"
  },
  {
   "addr": "0x05DD035",
@@ -7327,7 +7327,7 @@
   "max_line_px": 186,
   "ctrl_sig": [],
   "en": "Also very tender - handle with care.",
-  "ru": "Также очень нежная - обращайтесь осторожно."
+  "ru": "Очень нежная - берегите её."
  },
  {
   "addr": "0x1205E75",
@@ -7335,7 +7335,7 @@
   "max_line_px": 175,
   "ctrl_sig": [],
   "en": "If the leaves grow long and curly,",
-  "ru": "Если листья растут длинными и вьющимися,"
+  "ru": "Если листья длинные и вьющиеся,"
  },
  {
   "addr": "0x1205E98",
@@ -7479,7 +7479,7 @@
   "max_line_px": 176,
   "ctrl_sig": [],
   "en": "The Berry turns curvy as it grows.",
-  "ru": "Ягода становится изогнутой по мере роста."
+  "ru": "Растя, ягода изгибается дугой."
  },
  {
   "addr": "0x12060F5",
@@ -7487,7 +7487,7 @@
   "max_line_px": 193,
   "ctrl_sig": [],
   "en": "The curvier, the sweeter and tastier.",
-  "ru": "Чем она извилистее, тем слаще и вкуснее."
+  "ru": "Чем извилистее, тем слаще вкус."
  },
  {
   "addr": "0x120611B",
@@ -7527,7 +7527,7 @@
   "max_line_px": 187,
   "ctrl_sig": [],
   "en": "The red Berry tastes slightly spicy.",
-  "ru": "Красноватая Ягода слегка острая на вкус."
+  "ru": "Красная ягода слегка острая."
  },
  {
   "addr": "0x12061C8",
@@ -7535,7 +7535,7 @@
   "max_line_px": 185,
   "ctrl_sig": [],
   "en": "It grows quickly in just four hours.",
-  "ru": "Она быстро растет всего за четыре часа."
+  "ru": "Быстро растёт за четыре часа."
  },
  {
   "addr": "0x12061ED",
@@ -7551,7 +7551,7 @@
   "max_line_px": 176,
   "ctrl_sig": [],
   "en": "it blackens the mouth when eaten.",
-  "ru": "окрашивает рот в черный цвет при поедании."
+  "ru": "при еде чернит рот."
  },
  {
   "addr": "0x1206235",
@@ -7751,7 +7751,7 @@
   "max_line_px": 176,
   "ctrl_sig": [],
   "en": "Quite sour. Just one bite makes it",
-  "ru": "Довольно кислая. Всего один укус лишает"
+  "ru": "Кислая. Один укус лишает"
  },
  {
   "addr": "0x1206572",
@@ -7759,7 +7759,7 @@
   "max_line_px": 184,
   "ctrl_sig": [],
   "en": "impossible to taste for three days.",
-  "ru": "способности чувствовать вкус на три дня."
+  "ru": "вкуса на целых три дня."
  },
  {
   "addr": "0x1206596",
@@ -7775,7 +7775,7 @@
   "max_line_px": 194,
   "ctrl_sig": [],
   "en": "Its warts secrete a spicy substance.",
-  "ru": "Ее бородавки выделяют острое вещество."
+  "ru": "Её наросты выделяют острый сок."
  },
  {
   "addr": "0x12065E0",
@@ -7807,7 +7807,7 @@
   "max_line_px": 198,
   "ctrl_sig": [],
   "en": "inches discovered. Exceedingly sweet.",
-  "ru": "размером более 20 дюймов. Чрезвычайно сладкая."
+  "ru": "более 20 дюймов. Очень сладкая."
  },
  {
   "addr": "0x1206669",
@@ -7823,7 +7823,7 @@
   "max_line_px": 196,
   "ctrl_sig": [],
   "en": "bitter, no one has ever eaten it as is.",
-  "ru": "горькая, что ее никто никогда не ес сырой."
+  "ru": "горькая, никто не ел её сырой."
  },
  {
   "addr": "0x12066B2",
@@ -7839,7 +7839,7 @@
   "max_line_px": 195,
   "ctrl_sig": [],
   "en": "it is awfully sour. Takes time to grow.",
-  "ru": "ужасно кислая. Требуется время для роста."
+  "ru": "очень кислая. Растёт медленно."
  },
  {
   "addr": "0x1206700",
@@ -7903,7 +7903,7 @@
   "max_line_px": 179,
   "ctrl_sig": [],
   "en": "makes this Berry grow big and rich.",
-  "ru": "помогает этой Ягоде расти крупной и сочной."
+  "ru": "делает ягоду крупной и сочной."
  },
  {
   "addr": "0x120681D",
@@ -7919,7 +7919,7 @@
   "max_line_px": 195,
   "ctrl_sig": [],
   "en": "but is rich in health-promoting fiber.",
-  "ru": "но она богата полезной для здоровья клетчаткой."
+  "ru": "но богата полезной клетчаткой."
  },
  {
   "addr": "0x120686C",
@@ -7935,7 +7935,7 @@
   "max_line_px": 181,
   "ctrl_sig": [],
   "en": "sour flavor. Tastes better chilled.",
-  "ru": "кислый вкус. Лучше вкус в охлажденном виде."
+  "ru": "кислый вкус. Лучше охлаждённой."
  },
  {
   "addr": "0x12068B4",
@@ -7951,7 +7951,7 @@
   "max_line_px": 191,
   "ctrl_sig": [],
   "en": "heat. Can even fire up a chilly heart.",
-  "ru": "тепло. Может согреть даже холодное сердце."
+  "ru": "жар. Согреет и холодное сердце."
  },
  {
   "addr": "0x12068FF",
@@ -8007,7 +8007,7 @@
   "max_line_px": 203,
   "ctrl_sig": [],
   "en": "Said to sense human emotions, it swells",
-  "ru": "Говорят, она чувствует человеческие эмоции и раздувается"
+  "ru": "Чувствует эмоции и раздувается"
  },
  {
   "addr": "0x1206A09",
@@ -8023,7 +8023,7 @@
   "max_line_px": 201,
   "ctrl_sig": [],
   "en": "It grows a flower at the tip that lures",
-  "ru": "На кончике растет цветок, привлекающий"
+  "ru": "Цветок на кончике приманивает"
  },
  {
   "addr": "0x1206A53",
@@ -8031,7 +8031,7 @@
   "max_line_px": 189,
   "ctrl_sig": [],
   "en": "Bug Pokémon with its stringy petals.",
-  "ru": "Покемонов-Насекомых своими волокнистыми лепестками."
+  "ru": "покемонов-жуков лепестками."
  },
  {
   "addr": "0x1206A78",
@@ -8039,7 +8039,7 @@
   "max_line_px": 197,
   "ctrl_sig": [],
   "en": "Often used for pickles because of its",
-  "ru": "Часто используется для маринадов из-за сухого"
+  "ru": "Хороша для солений из-за сухого"
  },
  {
   "addr": "0x1206A9E",
@@ -8055,7 +8055,7 @@
   "max_line_px": 183,
   "ctrl_sig": [],
   "en": "Old superstitions say it has an odd",
-  "ru": "Старые поверья гласят, что она обладает странной"
+  "ru": "Поверья гласят, что в ней есть"
  },
  {
   "addr": "0x1206AE3",
@@ -8079,7 +8079,7 @@
   "max_line_px": 167,
   "ctrl_sig": [],
   "en": "is boiled down. Makes a good jam.",
-  "ru": "прокипятить. Получается хорошее варенье."
+  "ru": "проварить. Выйдет вкусный джем."
  },
  {
   "addr": "0x1206B4B",
@@ -8087,7 +8087,7 @@
   "max_line_px": 193,
   "ctrl_sig": [],
   "en": "Tiny hooks on the surface latch onto",
-  "ru": "Крошечные крючки на поверхности цепляются за"
+  "ru": "Крючки на кожуре цепляются за"
  },
  {
   "addr": "0x1206B70",
@@ -8095,7 +8095,7 @@
   "max_line_px": 173,
   "ctrl_sig": [],
   "en": "Pokémon to reach far-off places.",
-  "ru": "Покемонов, помогая добраться до дальних мест."
+  "ru": "покемонов для дальних странствий."
  },
  {
   "addr": "0x1206B91",
@@ -8111,7 +8111,7 @@
   "max_line_px": 198,
   "ctrl_sig": [],
   "en": "was used to make medicine in the past.",
-  "ru": "использовалась для приготовления лекарств."
+  "ru": "раньше шла на лекарства."
  },
  {
   "addr": "0x1206BDC",
@@ -8135,7 +8135,7 @@
   "max_line_px": 186,
   "ctrl_sig": [],
   "en": "A mysterious Berry. It is rumored to",
-  "ru": "Таинственная Ягода. Ходят слухи, что она"
+  "ru": "Загадочная ягода. Говорят, она"
  },
  {
   "addr": "0x1206C48",
@@ -8151,7 +8151,7 @@
   "max_line_px": 186,
   "ctrl_sig": [],
   "en": "A mysterious Berry. It is rumored to",
-  "ru": "Таинственная Ягода. Ходят слухи, что она"
+  "ru": "Загадочная ягода. Говорят, она"
  },
  {
   "addr": "0x1206C8B",
@@ -8167,7 +8167,7 @@
   "max_line_px": 186,
   "ctrl_sig": [],
   "en": "A mysterious Berry. It is rumored to",
-  "ru": "Таинственная Ягода. Ходят слухи, что она"
+  "ru": "Загадочная ягода. Говорят, она"
  },
  {
   "addr": "0x1206CCF",
@@ -8183,7 +8183,7 @@
   "max_line_px": 186,
   "ctrl_sig": [],
   "en": "A mysterious Berry. It is rumored to",
-  "ru": "Таинственная Ягода. Ходят слухи, что она"
+  "ru": "Загадочная ягода. Говорят, она"
  },
  {
   "addr": "0x1206D12",
@@ -8223,7 +8223,7 @@
   "max_line_px": 171,
   "ctrl_sig": [],
   "en": "Holding it supposedly brings joy.",
-  "ru": "Считается, что ее держание приносит радость."
+  "ru": "Говорят, она приносит радость."
  },
  {
   "addr": "0x1206DC5",
@@ -8303,7 +8303,7 @@
   "max_line_px": 181,
   "ctrl_sig": [],
   "en": "pop rythmically if handled roughly.",
-  "ru": "ритмично пощёлкивают при грубом обращении."
+  "ru": "при тряске звонко щёлкает."
  },
  {
   "addr": "0x1206F16",
@@ -10444,7 +10444,7 @@
   "max_line_px": 192,
   "ctrl_sig": [],
   "en": "Your party exceeds that adventure’s\\nlimit on the number of POKéMON.",
-  "ru": "Ваша команда превышает лимит\\nприключения на количество ПОКЕМОНОВ."
+  "ru": "Ваша команда превышает лимит\\nприключения на количество покемонов."
  },
  {
   "addr": "0x120C745",
@@ -10460,7 +10460,7 @@
   "max_line_px": 188,
   "ctrl_sig": [],
   "en": "A POKéMON exceeds that adventure’s\\nlevel cap.",
-  "ru": "ПОКЕМОН превышает ограничение\\nуровня этого приключения."
+  "ru": "Покемон превышает ограничение\\nуровня этого приключения."
  },
  {
   "addr": "0x120C7AF",
@@ -10468,7 +10468,7 @@
   "max_line_px": 193,
   "ctrl_sig": [],
   "en": "A POKéMON in the party does not\\nhave that adventure’s required type.",
-  "ru": "У ПОКЕМОНА в команде нет\\nтребуемого этим приключением типа."
+  "ru": "У покемона в команде нет\\nтребуемого этим приключением типа."
  },
  {
   "addr": "0x120C7F4",
@@ -10476,7 +10476,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That adventure only allows\\nshiny POKéMON in the party.",
-  "ru": "В этом приключении разрешены\\nтолько шайни ПОКЕМОНЫ в команде."
+  "ru": "В этом приключении разрешены\\nтолько шайни покемоны в команде."
  },
  {
   "addr": "0x120C82B",
@@ -10484,7 +10484,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That adventure only allows\\nradiant POKéMON in the party.",
-  "ru": "В этом приключении разрешены\\nтолько сияющие ПОКЕМОНЫ в команде."
+  "ru": "В этом приключении разрешены\\nтолько сияющие покемоны в команде."
  },
  {
   "addr": "0x120C864",
@@ -10492,7 +10492,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Your party includes a POKéMON\\nmarked as dead in Nuzlocke.",
-  "ru": "Ваша команда включает ПОКЕМОНА,\\nпомеченного мертвым в Назлоке."
+  "ru": "Ваша команда включает покемона,\\nпомеченного мертвым в Назлоке."
  },
  {
   "addr": "0x120C89E",
@@ -10508,7 +10508,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That adventure does not allow\\nPOKéMON from other adventures.",
-  "ru": "Это приключение не разрешает\\nПОКЕМОНОВ из других приключений."
+  "ru": "Это приключение не разрешает\\nпокемонов из других приключений."
  },
  {
   "addr": "0x120C912",
@@ -10516,7 +10516,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The destination party has no\\nPOKéMON that can battle.",
-  "ru": "В целевой команде нет\\nПОКЕМОНОВ, способных сражаться."
+  "ru": "В целевой команде нет\\nпокемонов, способных сражаться."
  },
  {
   "addr": "0x120C948",
@@ -10524,7 +10524,7 @@
   "max_line_px": 186,
   "ctrl_sig": [],
   "en": "That adventure cannot be restored.\\nIts data needs to be checked.\\pYour resources have not changed.",
-  "ru": "Это приключение не может быть восстановлено.\\nЕго данные нужно проверить.\\pВаши ресурсы не изменились."
+  "ru": "Это приключение не может быть\\nвосстановлено. Его данные нужно\\lпроверить.\\pВаши ресурсы не изменились."
  },
  {
   "addr": "0x120C9AA",
@@ -10556,7 +10556,7 @@
   "max_line_px": 310,
   "ctrl_sig": [],
   "en": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!",
-  "ru": "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя!"
+  "ru": "Абвгдежзийклмнопрстуфхцчшщъыьэюяабвгдежзийклмнопрстуфхцчшщъыьэюя!"
  },
  {
   "addr": "0x120CD50",
@@ -10588,7 +10588,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "POKé BALLS cannot be used\\nright now!\\p",
-  "ru": "ПОКЕБОЛЫ нельзя использовать\\nсейчас!\\p"
+  "ru": "Покеболы нельзя использовать\\nсейчас!\\p"
  },
  {
   "addr": "0x1213E80",
@@ -12092,7 +12092,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "BATTLE",
-  "ru": "БИТВА"
+  "ru": "БОЙ"
  },
  {
   "addr": "0x12202D3",
@@ -18780,7 +18780,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A small desk built in\\nthe shape of a POKé\\nBALL.",
-  "ru": "Небольшой стол в\\nвиде ПОКЕБОЛА."
+  "ru": "Небольшой стол в\\nвиде покебола."
  },
  {
   "addr": "0x12382B8",
@@ -18852,7 +18852,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A small chair built\\nin the shape of a\\nPOKé BALL.",
-  "ru": "Маленький стул в\\nвиде ПОКЕБОЛА."
+  "ru": "Маленький стул в\\nвиде покебола."
  },
  {
   "addr": "0x1238485",
@@ -19100,7 +19100,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Awarded for 50\\nstraight wins at\\nthe BATTLE TOWER.",
-  "ru": "Награда за 50\\nпобед подряд в\\nБОЕВОЙ БАШНЕ."
+  "ru": "Награда за 50\\nпобед подряд в\\nбоевой башне."
  },
  {
   "addr": "0x1238967",
@@ -19108,7 +19108,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Awarded for 100\\nstraight wins at\\nthe BATTLE TOWER.",
-  "ru": "Награда за 100\\nпобед подряд в\\nБОЕВОЙ БАШНЕ."
+  "ru": "Награда за 100\\nпобед подряд в\\nбоевой башне."
  },
  {
   "addr": "0x123899A",
@@ -19116,7 +19116,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A glass replica of\\na famous sculpture\\nat the ART MUSEUM.",
-  "ru": "Стеклянная копи-\\nя известной статуи\\nХУДОЖЕСТВ. МУЗЕЯ."
+  "ru": "Стеклянная копи-\\nя известной статуи\\nхудожеств. Музея."
  },
  {
   "addr": "0x12389D3",
@@ -19132,7 +19132,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A toy TV modeled\\nin the image of a\\nSEEDOT.",
-  "ru": "Игрушечный ТБ\\nв виде СИДОТА."
+  "ru": "Игрушечный ТБ\\nв виде сидота."
  },
  {
   "addr": "0x1238A1D",
@@ -19140,7 +19140,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A toy TV modeled\\nin the image of a\\nSKITTY.",
-  "ru": "Игрушечный ТБ\\nв виде СКИТТИ."
+  "ru": "Игрушечный ТБ\\nв виде скитти."
  },
  {
   "addr": "0x1238A48",
@@ -19236,7 +19236,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A mat designed with\\na SURF image.\\nPut items on top.",
-  "ru": "Коврик с рисунком\\nСЕРФИНГА. Ставьте\\nпредметы наверх."
+  "ru": "Коврик с рисунком\\nсерфинга. Ставьте\\nпредметы наверх."
  },
  {
   "addr": "0x1238C65",
@@ -19244,7 +19244,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A mat designed with\\na THUNDER image.\\nPut items on top.",
-  "ru": "Коврик с рисунком\\nГРОМА. Ставьте\\nпредметы наверх."
+  "ru": "Коврик с рисунком\\nгрома. Ставьте\\nпредметы наверх."
  },
  {
   "addr": "0x1238C9C",
@@ -19252,7 +19252,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A mat designed with\\na FIRE BLAST image.\\nPut items on top.",
-  "ru": "Коврик с рисунком\\nОГНЕН. БЛАСТА.\\nСтавьте предметы."
+  "ru": "Коврик с рисунком\\nогнен. Бласта.\\nСтавьте предметы."
  },
  {
   "addr": "0x1238CD6",
@@ -19260,7 +19260,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A mat with a POWDER\\nSNOW image design.\\nPut items on top.",
-  "ru": "Коврик с рисунком\\nСНЕЖ. ПУДРЫ.\\nСтавьте предметы."
+  "ru": "Коврик с рисунком\\nснеж. Пудры.\\nСтавьте предметы."
  },
  {
   "addr": "0x1238D0F",
@@ -19268,7 +19268,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A mat designed with\\nan ATTRACT image.\\nPut items on top.",
-  "ru": "Коврик с рисунком\\nАТТРАКЦИИ. Ставьте\\nпредметы наверх."
+  "ru": "Коврик с рисунком\\nаттракции. Ставьте\\nпредметы наверх."
  },
  {
   "addr": "0x1238D47",
@@ -19276,7 +19276,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A mat designed with\\na FISSURE image.\\nPut items on top.",
-  "ru": "Коврик с рисунком\\nРАСКОЛА. Ставьте\\nпредметы наверх."
+  "ru": "Коврик с рисунком\\nраскола. Ставьте\\nпредметы наверх."
  },
  {
   "addr": "0x1238D7E",
@@ -19284,7 +19284,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A mat designed with\\na SPIKES image.\\nPut items on top.",
-  "ru": "Коврик с рисунком\\nШИПОВ. Ставьте\\nпредметы наверх."
+  "ru": "Коврик с рисунком\\nшипов. Ставьте\\nпредметы наверх."
  },
  {
   "addr": "0x1238DB4",
@@ -19292,7 +19292,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A small poster\\nprinted with POKé\\nBALLS.",
-  "ru": "Маленький плакат\\nс ПОКЕБОЛАМИ."
+  "ru": "Маленький плакат\\nс покеболами."
  },
  {
   "addr": "0x1238DDC",
@@ -19300,7 +19300,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A small poster with\\na TREECKO print.",
-  "ru": "Маленький плакат\\nс ТРИККО."
+  "ru": "Маленький плакат\\nс трикко."
  },
  {
   "addr": "0x1238E01",
@@ -19308,7 +19308,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A small poster with\\na TORCHIC print.",
-  "ru": "Маленький плакат\\nс ТОРЧИКОМ."
+  "ru": "Маленький плакат\\nс торчиком."
  },
  {
   "addr": "0x1238E26",
@@ -19316,7 +19316,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A small poster with\\na MUDKIP print.",
-  "ru": "Маленький плакат\\nс МАДКИПОМ."
+  "ru": "Маленький плакат\\nс мадкипом."
  },
  {
   "addr": "0x1238E4A",
@@ -19324,7 +19324,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A small poster with\\nan AZURILL print.",
-  "ru": "Маленький плакат\\nс АЗУРИЛЛОМ."
+  "ru": "Маленький плакат\\nс азуриллом."
  },
  {
   "addr": "0x1238E70",
@@ -19332,7 +19332,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A large poster with\\na PIKACHU and\\nPICHU print.",
-  "ru": "Большой плакат\\nс ПИКАЧУ и ПИЧУ."
+  "ru": "Большой плакат\\nс Пикачу и пичу."
  },
  {
   "addr": "0x1238E9F",
@@ -19340,7 +19340,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A large poster with\\na SEVIPER print.",
-  "ru": "Большой плакат\\nсо СЕВИПЕРОМ."
+  "ru": "Большой плакат\\nсо севипером."
  },
  {
   "addr": "0x1238EC4",
@@ -19348,7 +19348,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A large poster with\\na RELICANTH print.",
-  "ru": "Большой плакат\\nс РЕЛИКАНТОМ."
+  "ru": "Большой плакат\\nс реликантом."
  },
  {
   "addr": "0x1238EEB",
@@ -19356,7 +19356,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A large poster with\\na WINGULL print.",
-  "ru": "Большой плакат\\nс ВИНГУЛЛОМ."
+  "ru": "Большой плакат\\nс вингуллом."
  },
  {
   "addr": "0x1238F10",
@@ -19364,7 +19364,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A large poster with\\na SMOOCHUM print.",
-  "ru": "Большой плакат\\nс СМУЧУМ."
+  "ru": "Большой плакат\\nс смучум."
  },
  {
   "addr": "0x1238F36",
@@ -19372,7 +19372,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A PICHU doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ПИЧУ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла пичу.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1238F61",
@@ -19380,7 +19380,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A PIKACHU doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ПИКАЧУ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла Пикачу.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1238F8E",
@@ -19388,7 +19388,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A MARILL doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла МАРИЛЛ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла марилл.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1238FBA",
@@ -19396,7 +19396,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A TOGEPI doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ТОГЕПИ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла тогепи.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1238FE6",
@@ -19404,7 +19404,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A CYNDAQUIL doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла СИНДАКВИЛ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла синдаквил.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239015",
@@ -19412,7 +19412,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A CHIKORITA doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ЧИКОРИТА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла чикорита.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239044",
@@ -19420,7 +19420,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A TOTODILE doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ТОТОДАЙЛ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла тотодайл.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239072",
@@ -19428,7 +19428,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A JIGGLYPUFF doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ДЖИГГЛИПАФФ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла джигглипафф.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12390A2",
@@ -19436,7 +19436,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A MEOWTH doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла МЯУТА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла Мяута.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12390CE",
@@ -19444,7 +19444,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A CLEFAIRY doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла КЛЕФЕРИ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла клефери.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12390FC",
@@ -19452,7 +19452,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A DITTO doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ДИТТО.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла дитто.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239127",
@@ -19460,7 +19460,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A SMOOCHUM doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла СМУЧУМ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла смучум.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239155",
@@ -19468,7 +19468,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A TREECKO doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ТРИККО.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла трикко.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239182",
@@ -19476,7 +19476,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A TORCHIC doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ТОРЧИКА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла торчика.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12391AF",
@@ -19484,7 +19484,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A MUDKIP doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла МАДКИПА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла мадкипа.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12391DB",
@@ -19492,7 +19492,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A DUSKULL doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ДАСКАЛЛА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла даскалла.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239208",
@@ -19500,7 +19500,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A WYNAUT doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ВИНАУТА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла винаута.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239234",
@@ -19508,7 +19508,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A BALTOY doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла БАЛТОЯ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла балтоя.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239260",
@@ -19516,7 +19516,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A KECLEON doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла КЕКЛЕОНА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла кеклеона.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x123928D",
@@ -19524,7 +19524,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "An AZURILL doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла АЗУРИЛЛА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла азурилла.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12392BB",
@@ -19532,7 +19532,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A SKITTY doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла СКИТТИ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла скитти.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12392E7",
@@ -19540,7 +19540,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A SWABLU doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла СВАБЛУ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла сваблу.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239313",
@@ -19548,7 +19548,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A GULPIN doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ГАЛПИНА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла галпина.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x123933F",
@@ -19556,7 +19556,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A LOTAD doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла ЛОТАДА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла лотада.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x123936A",
@@ -19564,7 +19564,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A SEEDOT doll.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Кукла СИДОТА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Кукла сидота.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239396",
@@ -19572,7 +19572,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A PIKACHU cushion.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Подушка ПИКАЧУ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Подушка Пикачу.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12393C6",
@@ -19580,7 +19580,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A MARILL cushion.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Подушка МАРИЛЛ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Подушка марилл.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12393F5",
@@ -19588,7 +19588,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A SMOOCHUM\\ncushion. Place it on\\na mat or a desk.",
-  "ru": "Подушка СМУЧУМ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Подушка смучум.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239426",
@@ -19596,7 +19596,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A ZIGZAGOON\\ncushion. Place it on\\na mat or a desk.",
-  "ru": "Подушка ЗИГЗАГУНА.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Подушка зигзагуна.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239458",
@@ -19604,7 +19604,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A SPINDA cushion.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Подушка СПИНДЫ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Подушка спинды.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x1239487",
@@ -19612,7 +19612,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A SABLEYE cushion.\\nPlace it on a mat\\nor a desk.",
-  "ru": "Подушка СЭБЛАЯ.\\nПоставьте на ков-\\nрик или стол."
+  "ru": "Подушка сэблая.\\nПоставьте на ков-\\nрик или стол."
  },
  {
   "addr": "0x12394B7",
@@ -20295,7 +20295,7 @@
   "max_line_px": 96,
   "ctrl_sig": [],
   "en": "Use next POKéMON?",
-  "ru": "След. ПОКЕМОН?"
+  "ru": "След. Покемон?"
  },
  {
   "addr": "0x125DEED",
@@ -20355,7 +20355,7 @@
    ]
   ],
   "en": "{FD:10} makes GROUND\\nmoves miss with {FD:19}!",
-  "ru": "{FD:10} заставляет ЗЕМЛЯНЫЕ\\nприёмы мазать с помощью {FD:19}!"
+  "ru": "{FD:10} заставляет земляные\\nприёмы мазать с помощью {FD:19}!"
  },
  {
   "addr": "0x125DF55",
@@ -20449,7 +20449,7 @@
    ]
   ],
   "en": "{FD:23} is out of\\nusable POKéMON!\\pPlayer lost against\\n{FD:1C} {FD:1D}!{FC:09}",
-  "ru": "У {FD:23} не осталось\\nбоеспособных ПОКЕМОНОВ!\\pИгрок проиграл\\n{FD:1C} {FD:1D}!{FC:09}"
+  "ru": "У {FD:23} не осталось\\nбоеспособных покемонов!\\pИгрок проиграл\\n{FD:1C} {FD:1D}!{FC:09}"
  },
  {
   "addr": "0x125DFEF",
@@ -20487,7 +20487,7 @@
    ]
   ],
   "en": "{FD:23} is out of\\nusable POKéMON!\\p",
-  "ru": "У {FD:23} не осталось\\nбоеспособных ПОКЕМОНОВ!\\p"
+  "ru": "У {FD:23} не осталось\\nбоеспособных покемонов!\\p"
  },
  {
   "addr": "0x125E046",
@@ -21302,7 +21302,7 @@
    ]
   ],
   "en": "{FD:2A}’s {FD:14}\\nraised DEFENSE!",
-  "ru": "У {CASE:gen}{FD:2A} {FD:14}\\nповышает ЗАЩИТУ!"
+  "ru": "У {CASE:gen}{FD:2A} {FD:14}\\nповышает защиту!"
  },
  {
   "addr": "0x125E599",
@@ -21319,7 +21319,7 @@
    ]
   ],
   "en": "{FD:2A}’s {FD:14}\\nraised DEFENSE a little!",
-  "ru": "У {CASE:gen}{FD:2A} {FD:14}\\nчуть повышает ЗАЩИТУ!"
+  "ru": "У {CASE:gen}{FD:2A} {FD:14}\\nчуть повышает защиту!"
  },
  {
   "addr": "0x125E5BA",
@@ -21358,7 +21358,7 @@
    ]
   ],
   "en": "{FD:2C}’s party is no longer\\nprotected by Safeguard!",
-  "ru": "Команда {CASE:gen}{FD:2C} больше не защищена Блокиратором!"
+  "ru": "Команда {CASE:gen}{FD:2C} больше не защищена\\nБлокиратором!"
  },
  {
   "addr": "0x125E631",
@@ -21518,7 +21518,7 @@
    ]
   ],
   "en": "{FD:10} was squeezed by\\n{FD:0F}’s BIND!",
-  "ru": "{FD:10} был сжат\\nприёмом СВЯЗЫВАНИЕ от {CASE:gen}{FD:0F}!"
+  "ru": "{FD:10} был сжат\\nприёмом связывание от {CASE:gen}{FD:0F}!"
  },
  {
   "addr": "0x125E737",
@@ -21651,7 +21651,7 @@
    ]
   ],
   "en": "{FD:2A} became\\nshrouded in MIST!",
-  "ru": "{FD:2A} окутался\\nТУМАНОМ!"
+  "ru": "{FD:2A} окутался\\nтуманом!"
  },
  {
   "addr": "0x125E815",
@@ -21664,7 +21664,7 @@
    ]
   ],
   "en": "{FD:13} is protected\\nby MIST!",
-  "ru": "{FD:13} защищен\\nТУМАНОМ!"
+  "ru": "{FD:13} защищен\\nтуманом!"
  },
  {
   "addr": "0x125E82E",
@@ -21785,7 +21785,7 @@
    ]
   ],
   "en": "{FD:0F}’s health is\\nsapped by LEECH SEED!",
-  "ru": "Здоровье {CASE:gen}{FD:0F} истощают СЕМЕНА-ПИЯВКИ!"
+  "ru": "Здоровье {CASE:gen}{FD:0F} истощают семена-пиявки!"
  },
  {
   "addr": "0x125E903",
@@ -22061,7 +22061,7 @@
    ]
   ],
   "en": "{FD:0F} made\\na SUBSTITUTE!",
-  "ru": "{FD:0F} сделал\\nКУКЛУ-ЗАМЕСТИТЕЛЬ!"
+  "ru": "{FD:0F} сделал\\nкуклу-заместитель!"
  },
  {
   "addr": "0x125EAE6",
@@ -22074,7 +22074,7 @@
    ]
   ],
   "en": "{FD:0F} already\\nhas a SUBSTITUTE!",
-  "ru": "У {FD:0F} уже\\nесть ЗАМЕСТИТЕЛЬ!"
+  "ru": "У {FD:0F} уже\\nесть заместитель!"
  },
  {
   "addr": "0x125EB03",
@@ -22087,7 +22087,7 @@
    ]
   ],
   "en": "The SUBSTITUTE took damage\\nfor {FD:10}!\\p",
-  "ru": "ЗАМЕСТИТЕЛЬ принял урон\\nза {FD:10}!\\p"
+  "ru": "Заместитель принял урон\\nза {FD:10}!\\p"
  },
  {
   "addr": "0x125EB27",
@@ -22100,7 +22100,7 @@
    ]
   ],
   "en": "{FD:10}’s\\nSUBSTITUTE faded!\\p",
-  "ru": "ЗАМЕСТИТЕЛЬ {CASE:gen}{FD:10}\\nисчез!\\p"
+  "ru": "Заместитель {CASE:gen}{FD:10}\\nисчез!\\p"
  },
  {
   "addr": "0x125EB3F",
@@ -22126,7 +22126,7 @@
    ]
   ],
   "en": "{FD:10}’s RAGE\\nis building!",
-  "ru": "ЯРОСТЬ {CASE:gen}{FD:10}\\nрастет!"
+  "ru": "Ярость {CASE:gen}{FD:10}\\nрастет!"
  },
  {
   "addr": "0x125EB68",
@@ -22314,7 +22314,7 @@
    ]
   ],
   "en": "{FD:10} fell into\\na NIGHTMARE!",
-  "ru": "{FD:10} {G1:погрузился|погрузилась}\\nв КОШМАР!"
+  "ru": "{FD:10} {G1:погрузился|погрузилась}\\nв кошмар!"
  },
  {
   "addr": "0x125EC70",
@@ -22327,7 +22327,7 @@
    ]
   ],
   "en": "{FD:0F} is locked\\nin a NIGHTMARE!",
-  "ru": "{FD:0F} {G0:заточён|заточена}\\nв КОШМАРЕ!"
+  "ru": "{FD:0F} {G0:заточён|заточена}\\nв кошмаре!"
  },
  {
   "addr": "0x125EC8D",
@@ -22344,7 +22344,7 @@
    ]
   ],
   "en": "{FD:0F} cut its own HP and\\nlaid a CURSE on {FD:10}!",
-  "ru": "{FD:0F} {G0:пожертвовал|пожертвовала} ОЗ и\\n{G0:наложил|наложила} ПРОКЛЯТИЕ на {FD:10}!"
+  "ru": "{FD:0F} {G0:пожертвовал|пожертвовала} ОЗ и\\n{G0:наложил|наложила} проклятие на {FD:10}!"
  },
  {
   "addr": "0x125ECB7",
@@ -22357,7 +22357,7 @@
    ]
   ],
   "en": "{FD:0F} is afflicted\\nby the CURSE!",
-  "ru": "{FD:0F} страдает\\nот ПРОКЛЯТИЯ!"
+  "ru": "{FD:0F} страдает\\nот проклятия!"
  },
  {
   "addr": "0x125ECD5",
@@ -22469,7 +22469,7 @@
    ]
   ],
   "en": "{FD:0F} cut its own HP\\nand maximized ATTACK!",
-  "ru": "{FD:0F} {G0:пожертвовал|пожертвовала} ОЗ\\nи максимально {G0:поднял|подняла} АТАКУ!"
+  "ru": "{FD:0F} {G0:пожертвовал|пожертвовала} ОЗ\\nи максимально {G0:поднял|подняла} атаку!"
  },
  {
   "addr": "0x125EDA1",
@@ -22520,7 +22520,7 @@
    ]
   ],
   "en": "{FD:0F} shed\\nLEECH SEED!",
-  "ru": "{FD:0F} {G0:сбросил|сбросила}\\nПИЯВОЧНЫЕ СЕМЕНА!"
+  "ru": "{FD:0F} {G0:сбросил|сбросила}\\nПиявочные семена!"
  },
  {
   "addr": "0x125EDEA",
@@ -22820,7 +22820,7 @@
    ]
   ],
   "en": "{FD:0F} made a WISH!",
-  "ru": "{FD:0F} {G0:загадал|загадала} ЖЕЛАНИЕ!"
+  "ru": "{FD:0F} {G0:загадал|загадала} Желание!"
  },
  {
   "addr": "0x125EFD3",
@@ -22833,7 +22833,7 @@
    ]
   ],
   "en": "{FD:00}’s WISH\\ncame true!",
-  "ru": "ЖЕЛАНИЕ {CASE:gen}{FD:00}\\nисполнилось!"
+  "ru": "Желание {CASE:gen}{FD:00}\\nисполнилось!"
  },
  {
   "addr": "0x125EFE8",
@@ -22949,7 +22949,7 @@
    ]
   ],
   "en": "{FD:0F} wants the\\nopponent to bear a GRUDGE!",
-  "ru": "{FD:0F} хочет, чтобы\\nпротивник понёс ЗЛОБСТВОВАНИЕ!"
+  "ru": "{FD:0F} хочет, чтобы\\nпротивник понёс злобствование!"
  },
  {
   "addr": "0x125F0E4",
@@ -23000,7 +23000,7 @@
    ]
   ],
   "en": "{FD:0F}’s {FD:14}\\nwas bounced back by MAGIC COAT!",
-  "ru": "У {CASE:gen}{FD:0F} {FD:14}\\nотражён МАГ. ПЛАЩОМ!"
+  "ru": "У {CASE:gen}{FD:0F} {FD:14}\\nотражён маг. Плащом!"
  },
  {
   "addr": "0x125F151",
@@ -23479,7 +23479,7 @@
    ]
   ],
   "en": "{FD:10}’s {FD:19}\\nraised its FIRE power!",
-  "ru": "У {CASE:gen}{FD:10} {FD:19}\\nусиливает ОГОНЬ!"
+  "ru": "У {CASE:gen}{FD:10} {FD:19}\\nусиливает огонь!"
  },
  {
   "addr": "0x125F4C3",
@@ -23576,7 +23576,7 @@
    ]
   ],
   "en": "{FD:13} TRACED\\n{FD:00}’s {FD:01}!",
-  "ru": "{FD:13} КОПИРУЕТ\\nу {CASE:gen}{FD:00} {FD:01}!"
+  "ru": "{FD:13} Копирует\\nу {CASE:gen}{FD:00} {FD:01}!"
  },
  {
   "addr": "0x125F53F",
@@ -23778,7 +23778,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "It sucked up the\\nLIQUID OOZE!",
-  "ru": "Вся ЖИДКАЯ ЖИЖА\\nбыла поглощена!"
+  "ru": "Вся жидкая жижа\\nбыла поглощена!"
  },
  {
   "addr": "0x125F66D",
@@ -24456,7 +24456,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "No! There’s no running\\nfrom a TRAINER battle!\\p",
-  "ru": "Нет! От битвы с ТРЕНЕРОМ\\nне сбежать!\\p"
+  "ru": "Нет! От битвы с тренером\\nне сбежать!\\p"
  },
  {
   "addr": "0x125FA3F",
@@ -24472,7 +24472,7 @@
   "max_line_px": 191,
   "ctrl_sig": [],
   "en": "PROF. BIRCH: Don’t leave me like this!\\p",
-  "ru": "ПРОФ. БЁРЧ: Не оставляй меня так!\\p"
+  "ru": "Проф. Бёрч: Не оставляй меня так!\\p"
  },
  {
   "addr": "0x125FA76",
@@ -24688,7 +24688,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The wind turned into a\\nHEAT WAVE!",
-  "ru": "Ветер превратился в\\nВОЛНУ ЖАРЫ!"
+  "ru": "Ветер превратился в\\nволну жары!"
  },
  {
   "addr": "0x125FCE6",
@@ -24712,7 +24712,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "It was too weak to make\\na SUBSTITUTE!",
-  "ru": "Он был слишком слаб, чтобы\\nсоздать ЗАМЕНУ!"
+  "ru": "Он был слишком слаб, чтобы\\nсоздать замену!"
  },
  {
   "addr": "0x125FD4A",
@@ -24736,7 +24736,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "All affected POKéMON will\\nfaint in three turns!",
-  "ru": "Все затронутые ПОКЕМОНЫ\\nпотеряют сознание через три хода!"
+  "ru": "Все затронутые покемоны\\nпотеряют сознание через три хода!"
  },
  {
   "addr": "0x125FDA9",
@@ -24868,7 +24868,7 @@
    ]
   ],
   "en": "{FD:1C} {FD:1D} is\\nabout to use {FD:01}.\\pWill {FD:23} change\\nPOKéMON?",
-  "ru": "{FD:1C} {FD:1D} собирается\\nиспользовать {FD:01}.\\p{FD:23} сменит\\nПОКЕМОНА?"
+  "ru": "{FD:1C} {FD:1D} собирается\\nиспользовать {FD:01}.\\p{FD:23} сменит\\nпокемона?"
  },
  {
   "addr": "0x125FEBA",
@@ -25013,7 +25013,7 @@
    ]
   ],
   "en": "{FD:23} threw a POKéBLOCK\\nat the {FD:06}!",
-  "ru": "{FD:23} бросил ПОКЕБЛОК\\nв {FD:06}!"
+  "ru": "{FD:23} бросил покеблок\\nв {FD:06}!"
  },
  {
   "addr": "0x125FF9D",
@@ -25028,7 +25028,7 @@
    ]
   ],
   "en": "{FC:10:4900}ANNOUNCER: You’re out of\\nSAFARI BALLS! Game over!\\p",
-  "ru": "{FC:10:4900}ВЕДУЩИЙ: У вас кончились\\nСАФАРИ-БОЛЫ! Игра окончена!\\p"
+  "ru": "{FC:10:4900}Ведущий: У вас кончились\\nсафари-болы! Игра окончена!\\p"
  },
  {
   "addr": "0x125FFE2",
@@ -25709,7 +25709,7 @@
    ]
   ],
   "en": "No! There’s no running\\nfrom a TRAINER battle!{FC:08:40}",
-  "ru": "Нет! От битвы с ТРЕНЕРОМ\\nне сбежать!{FC:08:40}"
+  "ru": "Нет! От битвы с тренером\\nне сбежать!{FC:08:40}"
  },
  {
   "addr": "0x12602CB",
@@ -25884,7 +25884,7 @@
    ]
   ],
   "en": "WALLY used\\n{FD:16}!",
-  "ru": "УОЛЛИ использовал\\n{FD:16}!"
+  "ru": "Уолли использовал\\n{FD:16}!"
  },
  {
   "addr": "0x1260494",
@@ -25913,7 +25913,7 @@
   "max_line_px": 158,
   "ctrl_sig": [],
   "en": "The TRAINER blocked the BALL!",
-  "ru": "ТРЕНЕР заблокировал БОЛ!"
+  "ru": "Тренер заблокировал бол!"
  },
  {
   "addr": "0x12604C1",
@@ -25929,7 +25929,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "It dodged the thrown BALL!\\nThis POKéMON can’t be caught!",
-  "ru": "Он увернулся от брошенного БОЛА!\\nЭтого ПОКЕМОНА нельзя поймать!"
+  "ru": "Он увернулся от брошенного бола!\\nЭтого покемона нельзя поймать!"
  },
  {
   "addr": "0x126050C",
@@ -25937,7 +25937,7 @@
   "max_line_px": 125,
   "ctrl_sig": [],
   "en": "You missed the POKéMON!",
-  "ru": "Вы промахнулись мимо ПОКЕМОНА!"
+  "ru": "Вы промахнулись мимо покемона!"
  },
  {
   "addr": "0x1260524",
@@ -25945,7 +25945,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Oh, no!\\nThe POKéMON broke free!",
-  "ru": "О нет!\\nПОКЕМОН вырвался!"
+  "ru": "О нет!\\nПокемон вырвался!"
  },
  {
   "addr": "0x1260544",
@@ -26079,7 +26079,7 @@
    ]
   ],
   "en": "{FD:39}’s data was\\nadded to the POKéDEX.\\p",
-  "ru": "Данные о {CASE:gen}{FD:39}\\nдобавлены в ПОКЕДЕКС.\\p"
+  "ru": "Данные о {CASE:gen}{FD:39}\\nдобавлены в Покедекс.\\p"
  },
  {
   "addr": "0x1260647",
@@ -26103,7 +26103,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The BOX is full!\\nYou can’t catch any more!\\p",
-  "ru": "КОРОБКА полна!\\nБольше некого поймать!\\p"
+  "ru": "Коробка полна!\\nБольше некого поймать!\\p"
  },
  {
   "addr": "0x1260699",
@@ -26390,7 +26390,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You throw a BALL now, right?\\nI… I’ll do my best!",
-  "ru": "Теперь бросишь БОЛ, да?\\nЯ… я постараюсь!"
+  "ru": "Теперь бросишь бол, да?\\nЯ… я постараюсь!"
  },
  {
   "addr": "0x1260887",
@@ -26876,7 +26876,7 @@
   "max_line_px": 204,
   "ctrl_sig": [],
   "en": "It created a bizarre area in which the\\nDefense and Sp. Def stats are swapped!",
-  "ru": "Создана странная зона, в которой\\nЗащита и Спец. Защ. поменялись местами!"
+  "ru": "Создана странная зона, в которой\\nЗащита и Спец. Защ. поменялись\\nместами!"
  },
  {
   "addr": "0x1260D46",
@@ -26884,7 +26884,7 @@
   "max_line_px": 204,
   "ctrl_sig": [],
   "en": "A bizarre area was created in which the\\nDefense and Sp. Def stats are swapped!",
-  "ru": "Создана странная зона, в которой\\nЗащита и Спец. Защ. поменялись местами!"
+  "ru": "Создана странная зона, в которой\\nЗащита и Спец. Защ. поменялись\\nместами!"
  },
  {
   "addr": "0x1260D95",
@@ -26918,7 +26918,7 @@
   "max_line_px": 211,
   "ctrl_sig": [],
   "en": "It created a bizarre area in which\\nPokémon’s held items lose their effects!",
-  "ru": "Создана странная зона, в которой\\nдержащие предметы Покемонов теряют эффект!"
+  "ru": "Создана странная зона, в которой\\nдержащие предметы Покемонов теряют\\nэффект!"
  },
  {
   "addr": "0x1260E0F",
@@ -27632,7 +27632,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The opposing team is too nervous\\nto eat Berries!",
-  "ru": "Команда противника слишком нервничает,\\nчтобы есть Ягоды!"
+  "ru": "Команда противника слишком\\nнервничает,\\nчтобы есть Ягоды!"
  },
  {
   "addr": "0x1261486",
@@ -29138,7 +29138,7 @@
    ]
   ],
   "en": "{FD:13} boosted its\\ncritical-hit ratio using its Z-Power!",
-  "ru": "{FD:13} {G3:повысил|повысила}\\nкоэффициент критического удара с помощью Силы Z!"
+  "ru": "{FD:13} {G3:повысил|повысила}\\nкоэффициент критического удара с\\nпомощью Силы Z!"
  },
  {
   "addr": "0x126227A",
@@ -30147,7 +30147,7 @@
    ]
   ],
   "en": "{FD:0F} is hurt by\\nrocks thrown out by G-Max Volcalith!",
-  "ru": "{FD:0F} получает урон от\\nкамней, брошенных Гигантакс-Вулкалитом!"
+  "ru": "{FD:0F} получает урон от камней\\nГигантамакс-Вулкалита!"
  },
  {
   "addr": "0x1262E04",
@@ -30267,7 +30267,7 @@
    ]
   ],
   "en": "{FD:13} used its {FD:16}\\nto mirror its opponent’s stat changes!",
-  "ru": "{FD:13} {G3:использовал|использовала} {FD:16}\\nдля зеркального копирования изменений характеристик оппонента!"
+  "ru": "{FD:13} {G3:использовал|использовала} {FD:16}\\nдля зеркального копирования изменений\\nхарактеристик оппонента!"
  },
  {
   "addr": "0x1262F41",
@@ -30314,7 +30314,7 @@
    ]
   ],
   "en": "{FD:0F}’s\\nSUBSTITUTE faded!\\p",
-  "ru": "{CASE:gen}{FD:0F}:\\nЗАМЕНА исчезла!\\p"
+  "ru": "Замена {CASE:gen}{FD:0F}\\nисчезла!\\p"
  },
  {
   "addr": "0x1262F90",
@@ -30344,7 +30344,7 @@
    ]
   ],
   "en": "The effects of {FD:13}’s\\n{FD:1A} have worn off...",
-  "ru": "Действие ({CASE:gen}{FD:13}:\\n{FD:1A}) закончилось…"
+  "ru": "У {CASE:gen}{FD:13} действие\\n{FD:1A} закончилось…"
  },
  {
   "addr": "0x1262FDE",
@@ -30953,7 +30953,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "What will\\nWALLY do?",
-  "ru": "Что делать УОЛЛИ?"
+  "ru": "Что делать Уолли?"
  },
  {
   "addr": "0x12643DF",
@@ -31163,7 +31163,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "Bad EGG",
-  "ru": "Плохой ЯЙЦО"
+  "ru": "Плохое яйцо"
  },
  {
   "addr": "0x126452C",
@@ -31237,7 +31237,7 @@
   "max_line_px": 72,
   "ctrl_sig": [],
   "en": "a NORMAL move",
-  "ru": "ОБЫЧНЫЙ приём"
+  "ru": "Обычный приём"
  },
  {
   "addr": "0x12646A4",
@@ -31577,7 +31577,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "REFEREE: If nothing is decided in\\n3 turns, we will go to judging!",
-  "ru": "СУДЬЯ: Если за 3 хода ничего не\\nрешится, мы перейдём к оценке!"
+  "ru": "Судья: Если за 3 хода ничего не\\nрешится, мы перейдём к оценке!"
  },
  {
   "addr": "0x1264908",
@@ -31585,7 +31585,7 @@
   "max_line_px": 185,
   "ctrl_sig": [],
   "en": "REFEREE: That’s it! We will now go to\\njudging to determine the winner!",
-  "ru": "СУДЬЯ: Вот и всё! Теперь мы оценим\\nбойцов, чтобы определить победителя!"
+  "ru": "Судья: Вот и всё! Теперь мы оценим\\nбойцов, чтобы определить победителя!"
  },
  {
   "addr": "0x126494F",
@@ -31593,7 +31593,7 @@
   "max_line_px": 185,
   "ctrl_sig": [],
   "en": "REFEREE: Judging category 1, Mind!\\nThe POKéMON showing the most guts!\\p",
-  "ru": "СУДЬЯ: Категория 1, Разум!\\nПокемон, проявивший больше всего упорства!\\p"
+  "ru": "Судья: Категория 1, Разум! Покемон,\\nпроявивший больше всего упорства!\\p"
  },
  {
   "addr": "0x1264996",
@@ -31601,7 +31601,7 @@
   "max_line_px": 181,
   "ctrl_sig": [],
   "en": "REFEREE: Judging category 2, Skill!\\nThe POKéMON using moves the best!\\p",
-  "ru": "СУДЬЯ: Категория 2, Навык!\\nПокемон, лучше всего использующий приёмы!\\p"
+  "ru": "Судья: Категория 2, Навык! Покемон,\\nлучше всего использующий приёмы!\\p"
  },
  {
   "addr": "0x12649DD",
@@ -31609,7 +31609,7 @@
   "max_line_px": 185,
   "ctrl_sig": [],
   "en": "REFEREE: Judging category 3, Body!\\nThe POKéMON with the most vitality!\\p",
-  "ru": "СУДЬЯ: Категория 3, Тело!\\nПокемон с наибольшей жизнеспособностью!\\p"
+  "ru": "Судья: Категория 3, Тело! Покемон с\\nнаибольшей жизнеспособностью!\\p"
  },
  {
   "addr": "0x1264A25",
@@ -31634,7 +31634,7 @@
    ]
   ],
   "en": "REFEREE: Judgment: {FD:00} to {FD:01}!\\nThe winner is {FD:23}’s {FD:05}!\\p",
-  "ru": "СУДЬЯ: Счёт {FD:00} : {FD:01}!\\nПобеждает {CASE:gen}{FD:23} ({FD:05})!\\p"
+  "ru": "Судья: Счёт {FD:00} : {FD:01}!\\nПобеждает {CASE:gen}{FD:23} ({FD:05})!\\p"
  },
  {
   "addr": "0x1264A5A",
@@ -31659,7 +31659,7 @@
    ]
   ],
   "en": "REFEREE: Judgment: {FD:00} to {FD:01}!\\nThe winner is {FD:1D}’s {FD:06}!\\p",
-  "ru": "СУДЬЯ: Счёт {FD:00} : {FD:01}!\\nПобеждает {CASE:gen}{FD:1D} ({FD:06})!\\p"
+  "ru": "Судья: Счёт {FD:00} : {FD:01}!\\nОт {CASE:gen}{FD:1D} побеждает {FD:06}!\\p"
  },
  {
   "addr": "0x1264A8F",
@@ -31667,7 +31667,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "REFEREE: Judgment: 3 to 3!\\nWe have a draw!\\p",
-  "ru": "СУДЬЯ: Оценка: 3 против 3!\\nУ нас ничья!\\p"
+  "ru": "Судья: Оценка: 3 против 3!\\nУ нас ничья!\\p"
  },
  {
   "addr": "0x1264ABB",
@@ -31684,7 +31684,7 @@
    ]
   ],
   "en": "{FD:05} defeated the opponent\\n{FD:06} in a REFEREE’s decision!",
-  "ru": "{FD:05} побеждает соперника\\n{FD:06} по решению СУДЬИ!"
+  "ru": "{FD:05} побеждает соперника\\n{FD:06} по решению судьи!"
  },
  {
   "addr": "0x1264AF0",
@@ -31701,7 +31701,7 @@
    ]
   ],
   "en": "{FD:05} lost to the opponent\\n{FD:06} in a REFEREE’s decision!",
-  "ru": "{FD:05} проигрывает сопернику\\n{FD:06} по решению СУДЬИ!"
+  "ru": "{FD:05} проигрывает сопернику\\n{FD:06} по решению судьи!"
  },
  {
   "addr": "0x1264B24",
@@ -31718,7 +31718,7 @@
    ]
   ],
   "en": "{FD:05} tied the opponent\\n{FD:06} in a REFEREE’s decision!",
-  "ru": "{FD:05} сыграл вничью с соперником\\n{FD:06} по решению СУДЬИ!"
+  "ru": "{FD:05} сыграл вничью с соперником\\n{FD:06} по решению судьи!"
  },
  {
   "addr": "0x1264B55",
@@ -31735,7 +31735,7 @@
    ]
   ],
   "en": "REFEREE: {FD:05} VS {FD:06}!\\nCommence battling!",
-  "ru": "СУДЬЯ: {FD:05} против {FD:06}!\\nНачать битву!"
+  "ru": "Судья: {FD:05} против {FD:06}!\\nНачать битву!"
  },
  {
   "addr": "0x1264BA0",
@@ -31829,7 +31829,7 @@
    ]
   ],
   "en": "{FD:23}’s battle result was recorded\\non the FRONTIER PASS.",
-  "ru": "Боевой результат {CASE:gen}{FD:23} записан\\nв РУБИЖНЫЙ ПРОПУСК."
+  "ru": "Боевой результат {CASE:gen}{FD:23} записан\\nв рубижный пропуск."
  },
  {
   "addr": "0x1264CB5",
@@ -32139,7 +32139,7 @@
   "max_line_px": 96,
   "ctrl_sig": [],
   "en": "POKéMON Designers",
-  "ru": "Дизайнеры ПОКЕМОНОВ"
+  "ru": "Дизайнеры покемонов"
  },
  {
   "addr": "0x127F8C5",
@@ -32155,7 +32155,7 @@
   "max_line_px": 167,
   "ctrl_sig": [],
   "en": "Sound Effects & POKéMON Voices",
-  "ru": "Звуковые эффекты и голоса ПОКЕМОНОВ"
+  "ru": "Звуковые эффекты и голоса покемонов"
  },
  {
   "addr": "0x127F8F6",
@@ -32219,7 +32219,7 @@
   "max_line_px": 69,
   "ctrl_sig": [],
   "en": "POKéDEX Text",
-  "ru": "Текст ПОКЕДЕКСА"
+  "ru": "Текст Покедекса"
  },
  {
   "addr": "0x127F970",
@@ -32315,7 +32315,7 @@
   "max_line_px": 107,
   "ctrl_sig": [],
   "en": "Support Programmers",
-  "ru": "Информационная поддержка программистов"
+  "ru": "Информационная поддержка\\nпрограммистов"
  },
  {
   "addr": "0x127FA4E",
@@ -33075,7 +33075,7 @@
   "max_line_px": 157,
   "ctrl_sig": [],
   "en": "Package & Manual Illustration",
-  "ru": "Иллюстрации на упаковке и к руководству"
+  "ru": "Иллюстрации на упаковке и к\\nруководству"
  },
  {
   "addr": "0x127FFEB",
@@ -33267,7 +33267,7 @@
   "max_line_px": 222,
   "ctrl_sig": [],
   "en": "Royal New Zealand Federation for the Blind",
-  "ru": "Королевская новозеландская федерация слепых"
+  "ru": "Королевская новозеландская федерация\\nслепых"
  },
  {
   "addr": "0x12801A9",
@@ -33451,7 +33451,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "MYSTERY GIFT can’t be used while\\nthe Wireless Adapter is attached.",
-  "ru": "Нельзя использовать ТАИНСТВ.\\nПОДАРОК при подключенном адаптере."
+  "ru": "Нельзя использовать таинств.\\nПодарок при подключенном адаптере."
  },
  {
   "addr": "0x1281F17",
@@ -33459,7 +33459,7 @@
   "max_line_px": 182,
   "ctrl_sig": [],
   "en": "MYSTERY EVENTS can’t be used while\\nthe Wireless Adapter is attached.",
-  "ru": "Нельзя использовать ТАИНСТВ.\\nСОБЫТИЯ при подключенном адаптере."
+  "ru": "Нельзя использовать таинств.\\nСобытия при подключенном адаптере."
  },
  {
   "addr": "0x1281FB1",
@@ -33896,7 +33896,7 @@
    ]
   ],
   "en": "This is what we call a “POKéMON.”{FC:08:60}\\p",
-  "ru": "Вот что мы зовем “ПОКЕМОНОМ”.{FC:08:60}\\p"
+  "ru": "Вот что мы зовем “Покемоном”.{FC:08:60}\\p"
  },
  {
   "addr": "0x12822A4",
@@ -33950,7 +33950,7 @@
   "max_line_px": 169,
   "ctrl_sig": [],
   "en": "POKéDEX registration completed.",
-  "ru": "Регистрация в ПОКЕДЕКСЕ завершена."
+  "ru": "Регистрация в Покедексе завершена."
  },
  {
   "addr": "0x1282341",
@@ -33990,7 +33990,7 @@
   "max_line_px": 168,
   "ctrl_sig": [],
   "en": "No matching POKéMON were found.",
-  "ru": "Совпадений среди ПОКЕМОНОВ нет."
+  "ru": "Совпадений среди покемонов нет."
  },
  {
   "addr": "0x1282391",
@@ -33998,7 +33998,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Search for POKéMON based on\\nselected parameters.",
-  "ru": "Поиск ПОКЕМОНОВ по\\nвыбранным параметрам."
+  "ru": "Поиск покемонов по\\nвыбранным параметрам."
  },
  {
   "addr": "0x12823C2",
@@ -34006,7 +34006,7 @@
   "max_line_px": 127,
   "ctrl_sig": [],
   "en": "Switch POKéDEX listings.",
-  "ru": "Сменить списки ПОКЕДЕКСА."
+  "ru": "Сменить списки Покедекса."
  },
  {
   "addr": "0x12823DB",
@@ -34014,7 +34014,7 @@
   "max_line_px": 119,
   "ctrl_sig": [],
   "en": "Return to the POKéDEX.",
-  "ru": "Вернуться в ПОКЕДЕКС."
+  "ru": "Вернуться в Покедекс."
  },
  {
   "addr": "0x12823F2",
@@ -34022,7 +34022,7 @@
   "max_line_px": 130,
   "ctrl_sig": [],
   "en": "Select the POKéDEX mode.",
-  "ru": "Выбрать режим ПОКЕДЕКСА."
+  "ru": "Выбрать режим Покедекса."
  },
  {
   "addr": "0x128240B",
@@ -34030,7 +34030,7 @@
   "max_line_px": 169,
   "ctrl_sig": [],
   "en": "Select the POKéDEX listing mode.",
-  "ru": "Выбрать режим списка ПОКЕДЕКСА."
+  "ru": "Выбрать режим списка Покедекса."
  },
  {
   "addr": "0x128242C",
@@ -34038,7 +34038,7 @@
   "max_line_px": 188,
   "ctrl_sig": [],
   "en": "List by the first letter in the name.\\nSpotted POKéMON only.",
-  "ru": "Список по первой букве имени.\\nТолько увиденные ПОКЕМОНЫ."
+  "ru": "Список по первой букве имени.\\nТолько увиденные покемоны."
  },
  {
   "addr": "0x1282468",
@@ -34046,7 +34046,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "List by body color.\\nSpotted POKéMON only.",
-  "ru": "Список по цвету тела.\\nТолько увиденные ПОКЕМОНЫ."
+  "ru": "Список по цвету тела.\\nТолько увиденные покемоны."
  },
  {
   "addr": "0x1282492",
@@ -34054,7 +34054,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "List by type.\\nOwned POKéMON only.",
-  "ru": "Список по типу.\\nТолько пойманные ПОКЕМОНЫ."
+  "ru": "Список по типу.\\nТолько пойманные покемоны."
  },
  {
   "addr": "0x12824B4",
@@ -34286,7 +34286,7 @@
   "max_line_px": 120,
   "ctrl_sig": [],
   "en": "HOENN region’s POKéDEX",
-  "ru": "ПОКЕДЕКС региона ХОЭНН"
+  "ru": "Покедекс региона Хоэнн"
  },
  {
   "addr": "0x12825A7",
@@ -34294,7 +34294,7 @@
   "max_line_px": 130,
   "ctrl_sig": [],
   "en": "National edition POKéDEX",
-  "ru": "ПОКЕДЕКС национальной серии"
+  "ru": "Покедекс национальной серии"
  },
  {
   "addr": "0x12825C0",
@@ -34302,7 +34302,7 @@
   "max_line_px": 196,
   "ctrl_sig": [],
   "en": "POKéMON are listed according to their\\nnumber.",
-  "ru": "ПОКЕМОНЫ перечислены по\\nсвоим номерам."
+  "ru": "Покемоны перечислены по\\nсвоим номерам."
  },
  {
   "addr": "0x12825EE",
@@ -34310,7 +34310,7 @@
   "max_line_px": 196,
   "ctrl_sig": [],
   "en": "Spotted and owned POKéMON are listed\\nalphabetically.",
-  "ru": "Увиденные и пойманные ПОКЕМОНЫ\\nпо алфавиту."
+  "ru": "Увиденные и пойманные покемоны\\nпо алфавиту."
  },
  {
   "addr": "0x1282623",
@@ -34318,7 +34318,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Owned POKéMON are listed from the\\nheaviest to the lightest.",
-  "ru": "Пойманные ПОКЕМОНЫ от самых\\nтяжелых к легким."
+  "ru": "Пойманные покемоны от самых\\nтяжелых к легким."
  },
  {
   "addr": "0x128265F",
@@ -34326,7 +34326,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Owned POKéMON are listed from the\\nlightest to the heaviest.",
-  "ru": "Пойманные ПОКЕМОНЫ от самых\\nлегких к тяжелым."
+  "ru": "Пойманные покемоны от самых\\nлегких к тяжелым."
  },
  {
   "addr": "0x128269B",
@@ -34334,7 +34334,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Owned POKéMON are listed from the\\ntallest to the smallest.",
-  "ru": "Пойманные ПОКЕМОНЫ от самых\\nвысоких к низким."
+  "ru": "Пойманные покемоны от самых\\nвысоких к низким."
  },
  {
   "addr": "0x12826D6",
@@ -34342,7 +34342,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Owned POKéMON are listed from the\\nsmallest to the tallest.",
-  "ru": "Пойманные ПОКЕМОНЫ от самых\\nнизких к высоким."
+  "ru": "Пойманные покемоны от самых\\nнизких к высоким."
  },
  {
   "addr": "0x1282712",
@@ -34374,7 +34374,7 @@
   "max_line_px": 185,
   "ctrl_sig": [],
   "en": "The HALL OF FAME data is corrupted.",
-  "ru": "Данные ЗАЛА СЛАВЫ повреждены."
+  "ru": "Данные зала славы повреждены."
  },
  {
   "addr": "0x12827EC",
@@ -34435,7 +34435,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "PROF. BIRCH is in trouble!\\nRelease a POKéMON and rescue him!",
-  "ru": "ПРОФ. БЁРЧ в беде!\\nВыпустите ПОКЕМОНА и спасите его!"
+  "ru": "Проф. Бёрч в беде!\\nВыпустите покемона и спасите его!"
  },
  {
   "addr": "0x128287C",
@@ -34443,7 +34443,7 @@
   "max_line_px": 148,
   "ctrl_sig": [],
   "en": "Do you choose this POKéMON?",
-  "ru": "Выберете этого ПОКЕМОНА?"
+  "ru": "Выберете этого покемона?"
  },
  {
   "addr": "0x12828A0",
@@ -34451,7 +34451,7 @@
   "max_line_px": 71,
   "ctrl_sig": [],
   "en": "FLY to where?",
-  "ru": "ЛЕТАТЬ куда?"
+  "ru": "Летать куда?"
  },
  {
   "addr": "0x12828AE",
@@ -34459,7 +34459,7 @@
   "max_line_px": 101,
   "ctrl_sig": [],
   "en": "TELEPORT to where?",
-  "ru": "ТЕЛЕПОРТ куда?"
+  "ru": "Телепорт куда?"
  },
  {
   "addr": "0x12828C1",
@@ -34805,7 +34805,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You can’t write\\nMAIL here.",
-  "ru": "Здесь нельзя\\nписать ПИСЬМО."
+  "ru": "Здесь нельзя\\nписать письмо."
  },
  {
   "addr": "0x12829ED",
@@ -34813,7 +34813,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "There is no\\nPOKéMON.",
-  "ru": "Нет\\nПОКЕМОНОВ."
+  "ru": "Нет\\nпокемонов."
  },
  {
   "addr": "0x1282A02",
@@ -34970,7 +34970,7 @@
    ]
   ],
   "en": "DAD’s advice…\\n{FD:01}, there’s a time and place for\\leverything!{FC:09}",
-  "ru": "Совет ПАПЫ…\\n{FD:01}, всему свое время\\nи место!{FC:09}"
+  "ru": "Совет Папы…\\n{FD:01}, всему свое время\\nи место!{FC:09}"
  },
  {
   "addr": "0x1282B72",
@@ -34983,7 +34983,7 @@
    ]
   ],
   "en": "You can’t dismount your BIKE here.{FC:09}",
-  "ru": "Здесь нельзя слезать с ВЕЛОСИПЕДА.{FC:09}"
+  "ru": "Здесь нельзя слезать с велосипеда.{FC:09}"
  },
  {
   "addr": "0x1282B97",
@@ -34996,7 +34996,7 @@
    ]
   ],
   "en": "Huh?\\nThe ITEMFINDER’s responding!\\pThere’s an item buried around here!{FC:09}",
-  "ru": "Ась?\\nИСКАТЕЛЬ ПРЕДМЕТОВ реагирует!\\pГде-то здесь зарыт предмет!{FC:09}"
+  "ru": "Ась?\\nИскатель предметов реагирует!\\pГде-то здесь зарыт предмет!{FC:09}"
  },
  {
   "addr": "0x1282BDF",
@@ -35009,7 +35009,7 @@
    ]
   ],
   "en": "Oh!\\nThe ITEMFINDER’s shaking wildly!{FC:09}",
-  "ru": "Ого!\\nИСКАТЕЛЬ ПРЕДМЕТОВ яростно дрожит!{FC:09}"
+  "ru": "Ого!\\nИскатель предметов яростно дрожит!{FC:09}"
  },
  {
   "addr": "0x1282C06",
@@ -35039,7 +35039,7 @@
    ]
   ],
   "en": "Your COINS:\\n{FD:02}{FC:09}",
-  "ru": "Ваши МОНЕТЫ:\\n{FD:02}{FC:09}"
+  "ru": "Ваши монеты:\\n{FD:02}{FC:09}"
  },
  {
   "addr": "0x1282C3B",
@@ -35106,7 +35106,7 @@
    ]
   ],
   "en": "But the effects of a REPEL\\nlingered from earlier.{FC:09}",
-  "ru": "Но эффект РЕПЕЛЛЕНТА\\nвсе еще действует.{FC:09}"
+  "ru": "Но эффект репеллента\\nвсе еще действует.{FC:09}"
  },
  {
   "addr": "0x1282CCA",
@@ -35140,7 +35140,7 @@
    ]
   ],
   "en": "{FD:01} used the\\n{FD:03}.\\pWild POKéMON will be lured.{FC:09}",
-  "ru": "{FD:01} использует\\n{FD:03}.\\pДикие ПОКЕМОНЫ будут привлечены.{FC:09}"
+  "ru": "{FD:01} использует\\n{FD:03}.\\pДикие покемоны будут привлечены.{FC:09}"
  },
  {
   "addr": "0x1282D2B",
@@ -35161,7 +35161,7 @@
    ]
   ],
   "en": "{FD:01} used the\\n{FD:03}.\\pWild POKéMON will be repelled.{FC:09}",
-  "ru": "{FD:01} использует\\n{FD:03}.\\pДикие ПОКЕМОНЫ будут отпугнуты.{FC:09}"
+  "ru": "{FD:01} использует\\n{FD:03}.\\pДикие покемоны будут отпугнуты.{FC:09}"
  },
  {
   "addr": "0x1282D5C",
@@ -35174,7 +35174,7 @@
    ]
   ],
   "en": "The BOX is full.{FC:09}",
-  "ru": "КОРОБКА переполнена.{FC:09}"
+  "ru": "Коробка переполнена.{FC:09}"
  },
  {
   "addr": "0x1282D6F",
@@ -35620,7 +35620,7 @@
   "max_line_px": 54,
   "ctrl_sig": [],
   "en": "Stow CASE.",
-  "ru": "Убрать СУМКУ."
+  "ru": "Убрать сумку."
  },
  {
   "addr": "0x1283003",
@@ -35874,7 +35874,7 @@
    ]
   ],
   "en": "I’ll throw in a PREMIER BALL, too.{FC:09}",
-  "ru": "Я также добавлю ПРЕМЬЕР БОЛ.{FC:09}"
+  "ru": "Я также добавлю премьер бол.{FC:09}"
  },
  {
   "addr": "0x1283322",
@@ -35891,7 +35891,7 @@
    ]
   ],
   "en": "I’ll throw in {FD:02} PREMIER BALLS, too.{FC:09}",
-  "ru": "Я также добавлю ПРЕМЬЕР БОЛЫ ({FD:02} шт.).{FC:09}"
+  "ru": "Я также добавлю премьер болы ({FD:02} шт.).{FC:09}"
  },
  {
   "addr": "0x1283349",
@@ -36086,7 +36086,7 @@
    ]
   ],
   "en": "This can’t be used on\\nthat POKéMON.{FC:09}",
-  "ru": "Это нельзя применить к\\nэтомУ ПОКЕМОНУ.{FC:09}"
+  "ru": "Это нельзя применить к\\nэтомУ покемону.{FC:09}"
  },
  {
   "addr": "0x1283472",
@@ -36171,7 +36171,7 @@
    ]
   ],
   "en": "You can’t switch {FD:02}’s\\nPOKéMON with one of yours!{FC:09}",
-  "ru": "Нельзя заменять ПОКЕМОНА\\n{CASE:gen}{FD:02} на вашего!{FC:09}"
+  "ru": "Нельзя заменять покемона\\n{CASE:gen}{FD:02} на вашего!{FC:09}"
  },
  {
   "addr": "0x128351F",
@@ -36184,7 +36184,7 @@
    ]
   ],
   "en": "An EGG can’t battle!{FC:09}",
-  "ru": "ЯЙЦО не может сражаться!{FC:09}"
+  "ru": "Яйцо не может сражаться!{FC:09}"
  },
  {
   "addr": "0x1283536",
@@ -36197,7 +36197,7 @@
    ]
   ],
   "en": "This can’t be used until a new\\nBADGE or ITEM are obtained.{FC:09}",
-  "ru": "Это нельзя использовать, пока не получены новые ЗНАЧКИ или ПРЕДМЕТЫ.{FC:09}"
+  "ru": "Это нельзя использовать, пока не\\nполучены новые значки или предметы.{FC:09}"
  },
  {
   "addr": "0x1283573",
@@ -36214,7 +36214,7 @@
    ]
   ],
   "en": "No more than {FD:02} POKéMON\\nmay enter.{FC:09}",
-  "ru": "Можно заявить не более\\n{FD:02} ПОКЕМОНОВ.{FC:09}"
+  "ru": "Можно заявить не более\\n{FD:02} покемонов.{FC:09}"
  },
  {
   "addr": "0x1283598",
@@ -36222,7 +36222,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Send the removed MAIL to\\nyour PC?",
-  "ru": "Отправить удаленное ПИСЬМО\\nна ваш ПК?"
+  "ru": "Отправить удаленное письмо\\nна ваш ПК?"
  },
  {
   "addr": "0x12835BA",
@@ -36235,7 +36235,7 @@
    ]
   ],
   "en": "The MAIL was sent to your PC.{FC:09}",
-  "ru": "ПИСЬМО отправлено на ваш ПК.{FC:09}"
+  "ru": "Письмо отправлено на ваш ПК.{FC:09}"
  },
  {
   "addr": "0x12835DA",
@@ -36248,7 +36248,7 @@
    ]
   ],
   "en": "Your PC’s MAILBOX is full.{FC:09}",
-  "ru": "ПОЧТОВЫЙ ЯЩИК вашего ПК полон.{FC:09}"
+  "ru": "Почтовый ящик вашего ПК полон.{FC:09}"
  },
  {
   "addr": "0x12835F7",
@@ -36256,7 +36256,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "If the MAIL is removed, the\\nmessage will be lost. Okay?",
-  "ru": "Если убрать ПИСЬМО, текст\\nбудет утерян. Понятно?"
+  "ru": "Если убрать письмо, текст\\nбудет утерян. Понятно?"
  },
  {
   "addr": "0x128362F",
@@ -36269,7 +36269,7 @@
    ]
   ],
   "en": "MAIL must be removed before\\nholding an item.{FC:09}",
-  "ru": "ПИСЬМО нужно убрать перед тем,\\nкак давать предмет.{FC:09}"
+  "ru": "Письмо нужно убрать перед тем,\\nкак давать предмет.{FC:09}"
  },
  {
   "addr": "0x128365E",
@@ -36358,7 +36358,7 @@
    ]
   ],
   "en": "MAIL was taken from the\\nPOKéMON.{FC:09}",
-  "ru": "ПИСЬМО забрано у\\nПОКЕМОНА.{FC:09}"
+  "ru": "Письмо забрано у\\nпокемона.{FC:09}"
  },
  {
   "addr": "0x128371E",
@@ -36392,7 +36392,7 @@
    ]
   ],
   "en": "The BAG is full. The POKéMON’s\\nitem could not be removed.{FC:09}",
-  "ru": "СУМКА заполнена. Предмет ПОКЕМОНА\\nне удалось забрать.{FC:09}"
+  "ru": "Сумка заполнена. Предмет покемона\\nне удалось забрать.{FC:09}"
  },
  {
   "addr": "0x12837E8",
@@ -37046,7 +37046,7 @@
   "max_line_px": 93,
   "ctrl_sig": [],
   "en": "Choose a POKéMON.",
-  "ru": "Выберите ПОКЕМОНА."
+  "ru": "Выберите покемона."
  },
  {
   "addr": "0x1283C7A",
@@ -37086,7 +37086,7 @@
   "max_line_px": 114,
   "ctrl_sig": [],
   "en": "Do what with this PKMN?",
-  "ru": "Что делать с этим ПОКЕМОНОМ?"
+  "ru": "Что делать с этим покемоном?"
  },
  {
   "addr": "0x1283CE1",
@@ -37094,7 +37094,7 @@
   "max_line_px": 120,
   "ctrl_sig": [],
   "en": "There’s nothing to CUT.",
-  "ru": "Здесь нечего РАЗРЕЗАТЬ."
+  "ru": "Здесь нечего разрезать."
  },
  {
   "addr": "0x1283CF9",
@@ -37102,7 +37102,7 @@
   "max_line_px": 104,
   "ctrl_sig": [],
   "en": "You can’t SURF here.",
-  "ru": "Здесь нельзя СЕРФИТЬ."
+  "ru": "Здесь нельзя серфить."
  },
  {
   "addr": "0x1283D0E",
@@ -37110,7 +37110,7 @@
   "max_line_px": 122,
   "ctrl_sig": [],
   "en": "You’re already SURFING.",
-  "ru": "Вы уже СЕРФИТЕ."
+  "ru": "Вы уже серфите."
  },
  {
   "addr": "0x1283D26",
@@ -37150,7 +37150,7 @@
   "max_line_px": 118,
   "ctrl_sig": [],
   "en": "No POKéMON for battle!",
-  "ru": "Нет ПОКЕМОНОВ для боя!"
+  "ru": "Нет покемонов для боя!"
  },
  {
   "addr": "0x1283D94",
@@ -37158,7 +37158,7 @@
   "max_line_px": 93,
   "ctrl_sig": [],
   "en": "Choose a POKéMON.",
-  "ru": "Выберите ПОКЕМОНА."
+  "ru": "Выберите покемона."
  },
  {
   "addr": "0x1283DA6",
@@ -37179,7 +37179,7 @@
    ]
   ],
   "en": "{FD:02} POKéMON are needed.",
-  "ru": "Требуются ПОКЕМОНЫ: {FD:02}."
+  "ru": "Требуются покемоны: {FD:02}."
  },
  {
   "addr": "0x1283DCC",
@@ -37187,7 +37187,7 @@
   "max_line_px": 138,
   "ctrl_sig": [],
   "en": "POKéMON can’t be the same.",
-  "ru": "ПОКЕМОНЫ не должны повторяться."
+  "ru": "Покемоны не должны повторяться."
  },
  {
   "addr": "0x1283DE7",
@@ -37195,7 +37195,7 @@
   "max_line_px": 122,
   "ctrl_sig": [],
   "en": "No identical hold items.",
-  "ru": "Одинаковые удерживаемые предметы запрещены."
+  "ru": "Одинаковые удерживаемые предметы\\nзапрещены."
  },
  {
   "addr": "0x1283E00",
@@ -37211,7 +37211,7 @@
   "max_line_px": 118,
   "ctrl_sig": [],
   "en": "Do what with the MAIL?",
-  "ru": "Что делать с ПИСЬМОМ?"
+  "ru": "Что делать с письмом?"
  },
  {
   "addr": "0x1283E35",
@@ -37219,7 +37219,7 @@
   "max_line_px": 137,
   "ctrl_sig": [],
   "en": "Choose POKéMON or CANCEL.",
-  "ru": "Выберите ПОКЕМОНА или ОТМЕНА."
+  "ru": "Выберите покемона или отмена."
  },
  {
   "addr": "0x1283E4F",
@@ -37227,7 +37227,7 @@
   "max_line_px": 147,
   "ctrl_sig": [],
   "en": "Choose POKéMON and confirm.",
-  "ru": "Выберите ПОКЕМОНА и подтвердите."
+  "ru": "Выберите покемона и подтвердите."
  },
  {
   "addr": "0x1283E6B",
@@ -37377,7 +37377,7 @@
    ]
   ],
   "en": "That POKéMON can’t participate.{FC:09}",
-  "ru": "Этот ПОКЕМОН не может участвовать.{FC:09}"
+  "ru": "Этот покемон не может участвовать.{FC:09}"
  },
  {
   "addr": "0x1283F35",
@@ -37401,7 +37401,7 @@
   "max_line_px": 149,
   "ctrl_sig": [],
   "en": "Return to the WAITING ROOM?",
-  "ru": "Вернуться в ЗАЛ ОЖИДАНИЯ?"
+  "ru": "Вернуться в зал ожидания?"
  },
  {
   "addr": "0x1283F7A",
@@ -37443,7 +37443,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That’s your only\\nPOKéMON for battle.",
-  "ru": "Это ваш единственный\\nПОКЕМОН для боя."
+  "ru": "Это ваш единственный\\nпокемон для боя."
  },
  {
   "addr": "0x1284038",
@@ -37451,7 +37451,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That POKéMON can’t be traded\\nnow.",
-  "ru": "Этого ПОКЕМОНА сейчас нельзя\\nобменять."
+  "ru": "Этого покемона сейчас нельзя\\nобменять."
  },
  {
   "addr": "0x128407C",
@@ -37459,7 +37459,7 @@
   "max_line_px": 140,
   "ctrl_sig": [],
   "en": "An EGG can’t be traded now.",
-  "ru": "ЯЙЦО сейчас нельзя обменять."
+  "ru": "Яйцо сейчас нельзя обменять."
  },
  {
   "addr": "0x1284098",
@@ -37467,7 +37467,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER’s POKéMON\\ncan’t be traded now.",
-  "ru": "ПОКЕМОН другого ТРЕНЕРА\\nсейчас не может быть обмена."
+  "ru": "Покемон другого тренера\\nсейчас не может быть обмена."
  },
  {
   "addr": "0x12840CC",
@@ -37475,7 +37475,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That PKMN exceeds the level cap.\\nYou can disable this in OPTIONS.",
-  "ru": "Этот ПОКЕМОН превышает лимит уровней.\\nВы можете отключить это в НАСТРОЙКАХ."
+  "ru": "Этот покемон превышает лимит уровней.\\nВы можете отключить это в настройках."
  },
  {
   "addr": "0x128410C",
@@ -37483,7 +37483,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You cannot send any\\nPOKéMON in Nuzlocke mode.",
-  "ru": "Вы не можете отправлять\\nПОКЕМОНОВ в режиме Нюзлока."
+  "ru": "Вы не можете отправлять\\nпокемонов в режиме Нюзлока."
  },
  {
   "addr": "0x128413C",
@@ -37491,7 +37491,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That POKéMON’s type is\\nincompatible with your Monotype.",
-  "ru": "Тип этого ПОКЕМОНА несовместим\\nс вашим Монотипом."
+  "ru": "Тип этого покемона несовместим\\nс вашим Монотипом."
  },
  {
   "addr": "0x1284174",
@@ -37499,7 +37499,7 @@
   "max_line_px": 137,
   "ctrl_sig": [],
   "en": "That POKéMON is not Shiny.",
-  "ru": "Этот ПОКЕМОН не блестящий (Shiny)."
+  "ru": "Этот покемон не блестящий (Shiny)."
  },
  {
   "addr": "0x1284190",
@@ -37515,7 +37515,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That POKéMON is from a\\nspecial event.",
-  "ru": "Этот ПОКЕМОН получен из\\nспециального события."
+  "ru": "Этот покемон получен из\\nспециального события."
  },
  {
   "addr": "0x12841D8",
@@ -37523,7 +37523,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER can’t accept\\nthat POKéMON now.",
-  "ru": "Другой ТРЕНЕР не может принять\\nэтого ПОКЕМОНА сейчас."
+  "ru": "Другой тренер не может принять\\nэтого покемона сейчас."
  },
  {
   "addr": "0x128420C",
@@ -37531,7 +37531,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You can’t trade with that\\nTRAINER now.",
-  "ru": "Вы не можете торговать с этим\\nТРЕНЕРОМ сейчас."
+  "ru": "Вы не можете торговать с этим\\nтренером сейчас."
  },
  {
   "addr": "0x1284234",
@@ -37539,7 +37539,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That isn’t the type of POKéMON\\nthat the other TRAINER wants.",
-  "ru": "Это не тот тип ПОКЕМОНА,\\nкоторого хочет другой ТРЕНЕР."
+  "ru": "Это не тот тип покемона,\\nкоторого хочет другой тренер."
  },
  {
   "addr": "0x1284274",
@@ -37547,7 +37547,7 @@
   "max_line_px": 91,
   "ctrl_sig": [],
   "en": "That isn’t an EGG.",
-  "ru": "Это не ЯЙЦО."
+  "ru": "Это не яйцо."
  },
  {
   "addr": "0x1284287",
@@ -37752,7 +37752,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "It looks like this EGG will\\ntake a long time to hatch.",
-  "ru": "Похоже, это ЯЙЦО будет\\nвылупляться ещё очень долго."
+  "ru": "Похоже, это яйцо будет\\nвылупляться ещё очень долго."
  },
  {
   "addr": "0x1284396",
@@ -37817,7 +37817,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "An odd POKéMON EGG found\\nby the DAY CARE couple.",
-  "ru": "Странное ЯЙЦО ПОКЕМОНА, найденное\\nпарой из ДЕТСКОГО САДА."
+  "ru": "Странное яйцо покемона, найденное\\nпарой из детского сада."
  },
  {
   "addr": "0x12845FF",
@@ -37825,7 +37825,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A peculiar POKéMON EGG\\nobtained at the nice place.",
-  "ru": "Особое ЯЙЦО ПОКЕМОНА,\\nполученное в хорошем месте."
+  "ru": "Особое яйцо покемона,\\nполученное в хорошем месте."
  },
  {
   "addr": "0x1284632",
@@ -37833,7 +37833,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A peculiar POKéMON EGG\\nobtained in a trade.",
-  "ru": "Особое ЯЙЦО ПОКЕМОНА,\\nполученное в обмене."
+  "ru": "Особое яйцо покемона,\\nполученное в обмене."
  },
  {
   "addr": "0x128465E",
@@ -37841,7 +37841,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A POKéMON EGG obtained\\nat the hot springs.",
-  "ru": "ЯЙЦО ПОКЕМОНА, полученное\\nу горячих источников."
+  "ru": "Яйцо покемона, полученное\\nу горячих источников."
  },
  {
   "addr": "0x1284689",
@@ -37849,7 +37849,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "An odd POKéMON EGG\\nobtained from a traveler.",
-  "ru": "Странное ЯЙЦО ПОКЕМОНА,\\nполученное от путешественника."
+  "ru": "Странное яйцо покемона,\\nполученное от путешественника."
  },
  {
   "addr": "0x12846BE",
@@ -37862,7 +37862,7 @@
    ]
   ],
   "en": "Is it okay to delete {FD:02}\\nfrom the REGISTRY?",
-  "ru": "Удалить {FD:02}\\nиз РЕЕСТРА?"
+  "ru": "Удалить {FD:02}\\nиз реестра?"
  },
  {
   "addr": "0x12846E9",
@@ -37888,7 +37888,7 @@
    ]
   ],
   "en": "There is no REGISTRY.{FC:09}",
-  "ru": "РЕЕСТР отсутствует.{FC:09}"
+  "ru": "Реестр отсутствует.{FC:09}"
  },
  {
   "addr": "0x1284724",
@@ -38310,7 +38310,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "There is no more\\nroom in the BAG.",
-  "ru": "В СУМКЕ больше\\nнет места."
+  "ru": "В сумке больше\\nнет места."
  },
  {
   "addr": "0x1284B90",
@@ -38377,7 +38377,7 @@
    ]
   ],
   "en": "There’s no MAIL here.{FC:09}",
-  "ru": "Здесь нет ПИСЕМ.{FC:09}"
+  "ru": "Здесь нет писем.{FC:09}"
  },
  {
   "addr": "0x1284C14",
@@ -38497,7 +38497,7 @@
   "max_line_px": 93,
   "ctrl_sig": [],
   "en": "What’s a CONTEST?",
-  "ru": "Что такое КОНКУРС?"
+  "ru": "Что такое конкурс?"
  },
  {
   "addr": "0x1284D0B",
@@ -38505,7 +38505,7 @@
   "max_line_px": 96,
   "ctrl_sig": [],
   "en": "Types of CONTESTS",
-  "ru": "Виды КОНКУРСОВ"
+  "ru": "Виды конкурсов"
  },
  {
   "addr": "0x1284D1D",
@@ -40789,7 +40789,7 @@
   "max_line_px": 123,
   "ctrl_sig": [],
   "en": "Please remove the MAIL.",
-  "ru": "Уберите ПИСЬМО."
+  "ru": "Уберите письмо."
  },
  {
   "addr": "0x1285C4F",
@@ -40797,7 +40797,7 @@
   "max_line_px": 99,
   "ctrl_sig": [],
   "en": "GIVE to a POKéMON?",
-  "ru": "ДАТЬ Покемону?"
+  "ru": "Дать Покемону?"
  },
  {
   "addr": "0x1285C62",
@@ -40895,7 +40895,7 @@
   "max_line_px": 97,
   "ctrl_sig": [],
   "en": "PKMN is not Radiant!",
-  "ru": "ПОКЕМОН не Сияющий!"
+  "ru": "Покемон не Сияющий!"
  },
  {
   "addr": "0x1285D8B",
@@ -40911,7 +40911,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "STORE",
-  "ru": "МАГАЗИН"
+  "ru": "ПОЛОЖИТЬ"
  },
  {
   "addr": "0x1285D98",
@@ -40919,7 +40919,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "WITHDRAW",
-  "ru": "В ПАНЦИРЬ"
+  "ru": "ЗАБРАТЬ"
  },
  {
   "addr": "0x1285DA1",
@@ -40935,7 +40935,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "MOVE",
-  "ru": "ПРИЁМ"
+  "ru": "ПЕРЕНЕСТИ"
  },
  {
   "addr": "0x1285DAC",
@@ -41279,7 +41279,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Move POKéMON stored in BOXES to\\nyour party.",
-  "ru": "Переместить ПОКЕМОНОВ из КОРОБОК\\nв ваш отряд."
+  "ru": "Переместить покемонов из коробок\\nв ваш отряд."
  },
  {
   "addr": "0x1285F41",
@@ -41287,7 +41287,7 @@
   "max_line_px": 194,
   "ctrl_sig": [],
   "en": "Store POKéMON in your party in BOXES.",
-  "ru": "Положить ПОКЕМОНОВ из вашего отряда в КОРОБКИ."
+  "ru": "Положить покемонов из вашего отряда в\\nкоробки."
  },
  {
   "addr": "0x1285F67",
@@ -41295,7 +41295,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Organize the POKéMON in BOXES and\\nin your party.",
-  "ru": "Организовать ПОКЕМОНОВ в КОРОБКАХ и\\nв вашем отряде."
+  "ru": "Организовать покемонов в коробках и\\nв вашем отряде."
  },
  {
   "addr": "0x1285F98",
@@ -41303,7 +41303,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Move items held by any POKéMON\\nin a BOX or your party.",
-  "ru": "Переместить предметы, удерживаемые ПОКЕМОНАМИ\\nв КОРОБКЕ или в отряде."
+  "ru": "Переместить предметы, удерживаемые\\nпокемонами\\nв коробке или в отряде."
  },
  {
   "addr": "0x1285FCF",
@@ -41319,7 +41319,7 @@
   "max_line_px": 183,
   "ctrl_sig": [],
   "en": "There is just one POKéMON with you.",
-  "ru": "У вас с собой всего один ПОКЕМОН."
+  "ru": "У вас с собой всего один покемон."
  },
  {
   "addr": "0x1286010",
@@ -41343,7 +41343,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Check the map of the HOENN region.",
-  "ru": "Проверить карту региона ХОЭНН."
+  "ru": "Проверить карту региона Хоэнн."
  },
  {
   "addr": "0x128604B",
@@ -41351,7 +41351,7 @@
   "max_line_px": 126,
   "ctrl_sig": [],
   "en": "Check POKéMON in detail.",
-  "ru": "Подробно проверить ПОКЕМОНА."
+  "ru": "Подробно проверить покемона."
  },
  {
   "addr": "0x1286064",
@@ -41359,7 +41359,7 @@
   "max_line_px": 136,
   "ctrl_sig": [],
   "en": "Call a registered TRAINER.",
-  "ru": "Позвонить зарегистрированному ТРЕНЕРУ."
+  "ru": "Позвонить зарегистрированному\\nтренеру."
  },
  {
   "addr": "0x128607F",
@@ -41367,7 +41367,7 @@
   "max_line_px": 127,
   "ctrl_sig": [],
   "en": "Check obtained RIBBONS.",
-  "ru": "Проверить полученные ЛЕНТЫ."
+  "ru": "Проверить полученные ленты."
  },
  {
   "addr": "0x1286097",
@@ -41375,7 +41375,7 @@
   "max_line_px": 114,
   "ctrl_sig": [],
   "en": "Put away the POKéNAV.",
-  "ru": "Убрать ПокеНАВ."
+  "ru": "Убрать Покенав."
  },
  {
   "addr": "0x12860AD",
@@ -41383,7 +41383,7 @@
   "max_line_px": 148,
   "ctrl_sig": [],
   "en": "There are no RIBBON winners.",
-  "ru": "Нет обладателей ЛЕНТ."
+  "ru": "Нет обладателей лент."
  },
  {
   "addr": "0x12860E6",
@@ -41391,7 +41391,7 @@
   "max_line_px": 158,
   "ctrl_sig": [],
   "en": "Check party POKéMON in detail.",
-  "ru": "Подробно проверить ПОКЕМОНОВ отряда."
+  "ru": "Подробно проверить покемонов отряда."
  },
  {
   "addr": "0x1286105",
@@ -41399,7 +41399,7 @@
   "max_line_px": 143,
   "ctrl_sig": [],
   "en": "Check all POKéMON in detail.",
-  "ru": "Подробно проверить всех ПОКЕМОНОВ."
+  "ru": "Подробно проверить всех покемонов."
  },
  {
   "addr": "0x1286122",
@@ -41407,7 +41407,7 @@
   "max_line_px": 146,
   "ctrl_sig": [],
   "en": "Return to the POKéNAV menu.",
-  "ru": "Вернуться в меню ПокеНАВа."
+  "ru": "Вернуться в меню Покенава."
  },
  {
   "addr": "0x128613E",
@@ -41415,7 +41415,7 @@
   "max_line_px": 95,
   "ctrl_sig": [],
   "en": "Find cool POKéMON.",
-  "ru": "Найти крутых ПОКЕМОНОВ."
+  "ru": "Найти крутых покемонов."
  },
  {
   "addr": "0x1286151",
@@ -41423,7 +41423,7 @@
   "max_line_px": 123,
   "ctrl_sig": [],
   "en": "Find beautiful POKéMON.",
-  "ru": "Найти красивых ПОКЕМОНОВ."
+  "ru": "Найти красивых покемонов."
  },
  {
   "addr": "0x1286169",
@@ -41431,7 +41431,7 @@
   "max_line_px": 97,
   "ctrl_sig": [],
   "en": "Find cute POKéMON.",
-  "ru": "Найти милых ПОКЕМОНОВ."
+  "ru": "Найти милых покемонов."
  },
  {
   "addr": "0x128617C",
@@ -41439,7 +41439,7 @@
   "max_line_px": 102,
   "ctrl_sig": [],
   "en": "Find smart POKéMON.",
-  "ru": "Найти умных ПОКЕМОНОВ."
+  "ru": "Найти умных покемонов."
  },
  {
   "addr": "0x1286190",
@@ -41447,7 +41447,7 @@
   "max_line_px": 103,
   "ctrl_sig": [],
   "en": "Find tough POKéMON.",
-  "ru": "Найти сильных ПОКЕМОНОВ."
+  "ru": "Найти сильных покемонов."
  },
  {
   "addr": "0x12861A4",
@@ -41455,7 +41455,7 @@
   "max_line_px": 158,
   "ctrl_sig": [],
   "en": "Return to the CONDITION menu.",
-  "ru": "Вернуться в меню СОСТОЯНИЯ."
+  "ru": "Вернуться в меню состояния."
  },
  {
   "addr": "0x12861C2",
@@ -41690,7 +41690,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That TRAINER is close by.\\nTalk to the TRAINER in person!",
-  "ru": "Этот ТРЕНЕР близко.\\nПоговорите с ТРЕНЕРОМ лично!"
+  "ru": "Этот тренер близко.\\nПоговорите с тренером лично!"
  },
  {
   "addr": "0x1286331",
@@ -41844,7 +41844,7 @@
   "max_line_px": 147,
   "ctrl_sig": [],
   "en": "and improve the BARD’s song.",
-  "ru": "и улучшите песню БАРДА."
+  "ru": "и улучшите песню барда."
  },
  {
   "addr": "0x12864E8",
@@ -41892,7 +41892,7 @@
   "max_line_px": 90,
   "ctrl_sig": [],
   "en": "The MAIL message",
-  "ru": "Сообщение ПИСЬМА"
+  "ru": "Сообщение письма"
  },
  {
   "addr": "0x128658B",
@@ -41964,7 +41964,7 @@
   "max_line_px": 106,
   "ctrl_sig": [],
   "en": "the TRAINER’s image.",
-  "ru": "к образу ТРЕНЕРА."
+  "ru": "к образу тренера."
  },
  {
   "addr": "0x1286657",
@@ -42044,7 +42044,7 @@
   "max_line_px": 158,
   "ctrl_sig": [],
   "en": "Stop giving the POKéMON MAIL?",
-  "ru": "Прекратить давать ПИСЬМО ПОКЕМОНУ?"
+  "ru": "Прекратить давать письмо покемону?"
  },
  {
   "addr": "0x1286735",
@@ -42140,7 +42140,7 @@
   "max_line_px": 81,
   "ctrl_sig": [],
   "en": "The BARD’s Song",
-  "ru": "Песня БАРДА"
+  "ru": "Песня барда"
  },
  {
   "addr": "0x1286969",
@@ -42284,7 +42284,7 @@
   "max_line_px": 80,
   "ctrl_sig": [],
   "en": " gets a POKéBLOCK?",
-  "ru": " получает ПОКЕБЛОК?"
+  "ru": " получает покеблок?"
  },
  {
   "addr": "0x1286B12",
@@ -43422,7 +43422,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Waiting for the other TRAINER to\\nfinish reading your TRAINER CARD.",
-  "ru": "Ожидание, пока другой ТРЕНЕР\\nзакончит читать вашу КАРТУ ТРЕНЕРА."
+  "ru": "Ожидание, пока другой тренер\\nзакончит читать вашу карту тренера."
  },
  {
   "addr": "0x128740F",
@@ -43827,7 +43827,7 @@
    ]
   ],
   "en": "Turned off the Exp. Share.\\pParty will no longer gain a portion\\nof any Experience Points.{FC:09}",
-  "ru": "Разделитель опыта выключен.\\nТеперь команда не получает часть опыта.{FC:09}"
+  "ru": "Разделитель опыта выключен.\\nТеперь команда не получает часть\\nопыта.{FC:09}"
  },
  {
   "addr": "0x128769C",
@@ -43975,7 +43975,7 @@
    ]
   ],
   "en": "The LEADER, {F7:00}, has\\nleft, ending the chat.",
-  "ru": "ЛИДЕР {F7:00}\\nпокинул чат, завершив беседу."
+  "ru": "Лидер {F7:00}\\nпокинул чат, завершив беседу."
  },
  {
   "addr": "0x12877F9",
@@ -44020,7 +44020,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "If the LEADER leaves, the chat\\nwill end. Is that okay?",
-  "ru": "Если ЛИДЕР уйдет, чат\\nзавершится. Продолжить?"
+  "ru": "Если лидер уйдет, чат\\nзавершится. Продолжить?"
  },
  {
   "addr": "0x1287927",
@@ -44036,7 +44036,7 @@
   "max_line_px": 125,
   "ctrl_sig": [],
   "en": "Ultimate STEEL POKéMON.",
-  "ru": "Идеальный СТАЛЬНОЙ ПОКЕМОН."
+  "ru": "Идеальный стальной покемон."
  },
  {
   "addr": "0x1287957",
@@ -44084,7 +44084,7 @@
   "max_line_px": 138,
   "ctrl_sig": [],
   "en": "I will use various POKéMON.",
-  "ru": "Я буду использовать разных ПОКЕМОНОВ."
+  "ru": "Я буду использовать разных покемонов."
  },
  {
   "addr": "0x12879EA",
@@ -44092,7 +44092,7 @@
   "max_line_px": 124,
   "ctrl_sig": [],
   "en": "I’ll be a better POKéMON",
-  "ru": "Я стану лучшим профессором\\nПОКЕМОНОВ, чем мой отец!"
+  "ru": "Я стану лучшим профессором\\nпокемонов, чем мой отец!"
  },
  {
   "addr": "0x1287A03",
@@ -44108,7 +44108,7 @@
   "max_line_px": 139,
   "ctrl_sig": [],
   "en": "I’m not so good at battles.",
-  "ru": "Я буду использовать любого ПОКЕМОНА!"
+  "ru": "Я буду использовать любого покемона!"
  },
  {
   "addr": "0x1287A37",
@@ -44116,7 +44116,7 @@
   "max_line_px": 108,
   "ctrl_sig": [],
   "en": "I’ll use any POKéMON!",
-  "ru": "Мы с моими ПОКЕМОНАМИ помогаем"
+  "ru": "Мы с моими покемонами помогаем"
  },
  {
   "addr": "0x1287A4D",
@@ -44166,7 +44166,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Are you ready to BERRY-CRUSH?\\nPlease pick a BERRY for use.\\p",
-  "ru": "Подождите, пока каждый участник\\nвыберет ЯГОДУ."
+  "ru": "Подождите, пока каждый участник\\nвыберет ягоду."
  },
  {
   "addr": "0x1287B00",
@@ -44174,7 +44174,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Please wait while each member\\nchooses a BERRY.",
-  "ru": "Пожалуйста, подождите, пока каждый\\nучастник выберет ЯГОДУ."
+  "ru": "Пожалуйста, подождите, пока каждый\\nучастник выберет ягоду."
  },
  {
   "addr": "0x1287B30",
@@ -44205,7 +44205,7 @@
    ]
   ],
   "en": "{FC:17}{FC:0B:6F01}You ended up with {FD:02} units of\\nsilky-smooth BERRY POWDER.{FC:18}\\pYour total amount of BERRY POWDER\\nis {FD:03}.\\p",
-  "ru": "{FC:17}{FC:0B:6F01}У вас получилось {FD:02} ед.\\nнежнейшего ПОРОШКА ИЗ ЯГОД.{FC:18}\\pВсего у вас ПОРОШКА ИЗ ЯГОД:\\n{FD:03}.\\p"
+  "ru": "{FC:17}{FC:0B:6F01}У вас получилось {FD:02} ед.\\nнежнейшего порошка ИЗ ягод.{FC:18}\\pВсего у вас порошка ИЗ ягод:\\n{FD:03}.\\p"
  },
  {
   "addr": "0x1287B9C",
@@ -44213,7 +44213,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Recording your game results in the\\nsave file.\\lPlease wait.",
-  "ru": "Хотите сыграть в давить ЯГОДЫ снова?"
+  "ru": "Хотите сыграть в давить ягоды снова?"
  },
  {
   "addr": "0x1287BD8",
@@ -44221,7 +44221,7 @@
   "max_line_px": 167,
   "ctrl_sig": [],
   "en": "Want to play BERRY CRUSH again?",
-  "ru": "У вас нет ЯГОД.\\nИгра будет отменена."
+  "ru": "У вас нет ягод.\\nИгра будет отменена."
  },
  {
   "addr": "0x1287BF8",
@@ -44237,7 +44237,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A member dropped out.\\nThe game will be canceled.",
-  "ru": "Время вышло.\\pНе удалось сделать качественный ПОРОШОК ИЗ ЯГОД…\\p"
+  "ru": "Один из участников вышел.\\nИгра будет отменена."
  },
  {
   "addr": "0x1287C5C",
@@ -44245,7 +44245,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Time’s up.\\pGood BERRY POWDER could not be\\nmade…\\p",
-  "ru": "Время вышло.\\pПриготовить хороший ПОРОШОК\\nИЗ ЯГОД не удалось…\\p"
+  "ru": "Время вышло.\\pПриготовить хороший порошок\\nИЗ ягод не удалось…\\p"
  },
  {
   "addr": "0x1287C90",
@@ -44536,7 +44536,7 @@
   "max_line_px": 54,
   "ctrl_sig": [],
   "en": "Check MAP.",
-  "ru": "Проверить КАРТУ."
+  "ru": "Проверить карту."
  },
  {
   "addr": "0x1287E09",
@@ -44544,7 +44544,7 @@
   "max_line_px": 105,
   "ctrl_sig": [],
   "en": "Check TRAINER CARD.",
-  "ru": "Проверить КАРТУ ТРЕНЕРА."
+  "ru": "Проверить карту тренера."
  },
  {
   "addr": "0x1287E1D",
@@ -44552,7 +44552,7 @@
   "max_line_px": 93,
   "ctrl_sig": [],
   "en": "Check GAME STATS.",
-  "ru": "Проверить СТАТИСТИКУ ИГРЫ."
+  "ru": "Проверить статистику игры."
  },
  {
   "addr": "0x1287E2F",
@@ -44560,7 +44560,7 @@
   "max_line_px": 147,
   "ctrl_sig": [],
   "en": "Put away the FRONTIER PASS.",
-  "ru": "Убрать БОЕВОЙ ПРОХОД."
+  "ru": "Убрать боевой проход."
  },
  {
   "addr": "0x1287E4B",
@@ -44704,7 +44704,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "KO opponents and aim for the top!\\nYour ability will be tested.",
-  "ru": "Нокаутируйте соперников и стремитесь наверх!\\nВаши способности будут испытаны."
+  "ru": "Нокаутируйте соперников и стремитесь\\nнаверх!\\nВаши способности будут испытаны."
  },
  {
   "addr": "0x1288006",
@@ -44736,7 +44736,7 @@
   "max_line_px": 194,
   "ctrl_sig": [],
   "en": "Aim for victory using rental POKéMON!\\nYour knowledge will be tested.",
-  "ru": "Стремитесь к победе с арендованными покемонами!\\nВаши знания будут испытаны."
+  "ru": "Стремитесь к победе с арендованными\\nпокемонами!\\nВаши знания будут испытаны."
  },
  {
   "addr": "0x12880FD",
@@ -45208,7 +45208,7 @@
    ]
   ],
   "en": "{FD:01}’s Link Multi Battle Room Results",
-  "ru": "Результаты сетевой командной боевой комнаты {CASE:gen}{FD:01}"
+  "ru": "Результаты сетевой командной боевой\\nкомнаты {CASE:gen}{FD:01}"
  },
  {
   "addr": "0x1288693",
@@ -45651,7 +45651,7 @@
   "max_line_px": 184,
   "ctrl_sig": [],
   "en": "Move closer to your link partner(s).\\nAvoid obstacles between partners.",
-  "ru": "Подойдите ближе к партнеру (-ам) по связи.\\nИзбегайте преград между партнерами."
+  "ru": "Подойдите ближе к партнеру (-ам) по\\nсвязи.\\nИзбегайте преград между партнерами."
  },
  {
   "addr": "0x1288A0B",
@@ -46169,7 +46169,7 @@
    ]
   ],
   "en": "SAFARI BALLS\\nStock: {FD:02}",
-  "ru": "ПОКЕБОЛЫ САФАРИ\\nЗапас: {FD:02}"
+  "ru": "Покеболы сафари\\nЗапас: {FD:02}"
  },
  {
   "addr": "0x1288BE2",
@@ -46367,7 +46367,7 @@
    ]
   ],
   "en": "PLAYER: {FC:11:10}{FC:01:04}{FC:03:05}{FD:01}{FC:01:02}{FC:03:03}\\n\\nThis document certifies\\nthat you have successfully\\ncompleted your\\n{FD:02} POKéDEX.\\n\\n{FC:13:42}{FC:01:04}{FC:03:05}GAME FREAK",
-  "ru": "ТРЕНЕР: {FC:11:10}{FC:01:04}{FC:03:05}{FD:01}{FC:01:02}{FC:03:03}\\n\\nНастоящий документ удостоверяет,\\nчто вы успешно\\nсобрали весь\\n{FD:02} ПОКЕДЕКС.\\n\\n{FC:13:42}{FC:01:04}{FC:03:05}GAME FREAK"
+  "ru": "Тренер: {FC:11:10}{FC:01:04}{FC:03:05}{FD:01}{FC:01:02}{FC:03:03}\\n\\nНастоящий документ удостоверяет,\\nчто вы успешно\\nсобрали весь\\n{FD:02} Покедекс.\\n\\n{FC:13:42}{FC:01:04}{FC:03:05}GAME FREAK"
  },
  {
   "addr": "0x1288DBD",
@@ -46514,7 +46514,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "BATTLE",
-  "ru": "БИТВА"
+  "ru": "БОЙ"
  },
  {
   "addr": "0x1288E77",
@@ -46969,7 +46969,7 @@
   "max_line_px": 133,
   "ctrl_sig": [],
   "en": "Select the first POKéMON.",
-  "ru": "Выберите первого ПОКЕМОНА."
+  "ru": "Выберите первого покемона."
  },
  {
   "addr": "0x12890A7",
@@ -46977,7 +46977,7 @@
   "max_line_px": 142,
   "ctrl_sig": [],
   "en": "Select the second POKéMON.",
-  "ru": "Выберите второго ПОКЕМОНА."
+  "ru": "Выберите второго покемона."
  },
  {
   "addr": "0x12890C2",
@@ -46985,7 +46985,7 @@
   "max_line_px": 133,
   "ctrl_sig": [],
   "en": "Select the third POKéMON.",
-  "ru": "Выберите третьего ПОКЕМОНА."
+  "ru": "Выберите третьего покемона."
  },
  {
   "addr": "0x12890DC",
@@ -47025,7 +47025,7 @@
   "max_line_px": 148,
   "ctrl_sig": [],
   "en": "Are these three POKéMON OK?",
-  "ru": "Эти три ПОКЕМОНА подходят?"
+  "ru": "Эти три покемона подходят?"
  },
  {
   "addr": "0x1289115",
@@ -47145,7 +47145,7 @@
   "max_line_px": 112,
   "ctrl_sig": [],
   "en": "Accept this POKéMON?",
-  "ru": "Принять этого ПОКЕМОНА?"
+  "ru": "Принять этого покемона?"
  },
  {
   "addr": "0x12891D6",
@@ -47225,7 +47225,7 @@
   "max_line_px": 131,
   "ctrl_sig": [],
   "en": "People in the UNION ROOM:",
-  "ru": "Людей в КОМНАТЕ СОЮЗА:"
+  "ru": "Людей в комнате союза:"
  },
  {
   "addr": "0x1289266",
@@ -47365,7 +47365,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Read the WONDER CARDS in your\\npossession.",
-  "ru": "Прочтите имеющиеся у вас\\nКАРТЫ ЧУДЕС."
+  "ru": "Прочтите имеющиеся у вас\\nкарты чудес."
  },
  {
   "addr": "0x1289384",
@@ -47373,7 +47373,7 @@
   "max_line_px": 143,
   "ctrl_sig": [],
   "en": "Read the NEWS that arrived.",
-  "ru": "Прочтите поступившие НОВОСТИ."
+  "ru": "Прочтите поступившие новости."
  },
  {
   "addr": "0x12893A0",
@@ -47389,7 +47389,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You don’t have a WONDER CARD,\\nso a new CARD will be input.",
-  "ru": "У вас нет КАРТЫ ЧУДЕС,\\nпоэтому будет введена новая КАРТА."
+  "ru": "У вас нет карты чудес,\\nпоэтому будет введена новая карта."
  },
  {
   "addr": "0x12893F8",
@@ -47397,7 +47397,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You don’t have any WONDER NEWS,\\nso new NEWS will be input.",
-  "ru": "У вас нет НОВОСТЕЙ ЧУДЕС,\\nпоэтому будут введены новые НОВОСТИ."
+  "ru": "У вас нет новостей чудес,\\nпоэтому будут введены новые новости."
  },
  {
   "addr": "0x1289434",
@@ -47405,7 +47405,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Where should the WONDER CARD\\nbe accessed?",
-  "ru": "Где следует получить доступ\\nк КАРТЕ ЧУДЕС?"
+  "ru": "Где следует получить доступ\\nк карте чудес?"
  },
  {
   "addr": "0x1289460",
@@ -47413,7 +47413,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Where should the WONDER NEWS\\nbe accessed?",
-  "ru": "Где следует получить доступ\\nк НОВОСТЯМ ЧУДЕС?"
+  "ru": "Где следует получить доступ\\nк новостям чудес?"
  },
  {
   "addr": "0x12894B4",
@@ -47453,7 +47453,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Throw away the WONDER CARD\\nand input a new CARD?",
-  "ru": "Выбросить КАРТУ ЧУДЕС\\nи ввести новую КАРТУ?"
+  "ru": "Выбросить карту чудес\\nи ввести новую карту?"
  },
  {
   "addr": "0x1289550",
@@ -47461,7 +47461,7 @@
   "max_line_px": 190,
   "ctrl_sig": [],
   "en": "You haven’t received the CARD’s gift\\nyet. Input a new CARD anyway?",
-  "ru": "Вы еще не получили подарок\\nКАРТЫ. Все равно ввести новую КАРТУ?"
+  "ru": "Вы еще не получили подарок\\nкарты. Все равно ввести новую карту?"
  },
  {
   "addr": "0x1289594",
@@ -47474,7 +47474,7 @@
    ]
   ],
   "en": "A WONDER CARD has been received\\nfrom {FD:02}.",
-  "ru": "КАРТА ЧУДЕС получена\\nот {FD:02}."
+  "ru": "Карта чудес получена\\nот {FD:02}."
  },
  {
   "addr": "0x12895C0",
@@ -47487,7 +47487,7 @@
    ]
   ],
   "en": "A WONDER NEWS item has been\\nreceived from {FD:02}.",
-  "ru": "НОВОСТИ ЧУДЕС получены\\nот {FD:02}."
+  "ru": "Новости чудес получены\\nот {FD:02}."
  },
  {
   "addr": "0x12895F0",
@@ -47495,7 +47495,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A new WONDER CARD has been\\nreceived.",
-  "ru": "Получена новая КАРТА ЧУДЕС."
+  "ru": "Получена новая карта чудес."
  },
  {
   "addr": "0x1289618",
@@ -47503,7 +47503,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A new WONDER NEWS item has been\\nreceived.",
-  "ru": "Получены новые НОВОСТИ ЧУДЕС."
+  "ru": "Получены новые новости чудес."
  },
  {
   "addr": "0x1289644",
@@ -47511,7 +47511,7 @@
   "max_line_px": 159,
   "ctrl_sig": [],
   "en": "A new STAMP has been received.",
-  "ru": "Получен новый ШТАМП."
+  "ru": "Получен новый штамп."
  },
  {
   "addr": "0x1289664",
@@ -47519,7 +47519,7 @@
   "max_line_px": 137,
   "ctrl_sig": [],
   "en": "A new TRAINER has arrived.",
-  "ru": "Прибыл новый ТРЕНЕР."
+  "ru": "Прибыл новый тренер."
  },
  {
   "addr": "0x1289680",
@@ -47527,7 +47527,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You already had that\\nWONDER CARD.",
-  "ru": "У вас уже была эта\\nКАРТА ЧУДЕС."
+  "ru": "У вас уже была эта\\nкарта чудес."
  },
  {
   "addr": "0x12896A4",
@@ -47535,7 +47535,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You already had that\\nWONDER NEWS item.",
-  "ru": "У вас уже были эти\\nНОВОСТИ ЧУДЕС."
+  "ru": "У вас уже были эти\\nновости чудес."
  },
  {
   "addr": "0x12896CC",
@@ -47543,7 +47543,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You already had that\\nSTAMP.",
-  "ru": "У вас уже был этот\\nШТАМП."
+  "ru": "У вас уже был этот\\nштамп."
  },
  {
   "addr": "0x12896E8",
@@ -47551,7 +47551,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "There’s no more room for adding\\nSTAMPS.",
-  "ru": "Больше нет места для\\nдобавления ШТАМПОВ."
+  "ru": "Больше нет места для\\nдобавления штампов."
  },
  {
   "addr": "0x1289710",
@@ -47559,7 +47559,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Your record has been uploaded via\\nWIRELESS COMMUNICATION.",
-  "ru": "Ваша запись была выгружена через\\nБЕСПРОВОДНУЮ СВЯЗЬ."
+  "ru": "Ваша запись была выгружена через\\nбеспроводную связь."
  },
  {
   "addr": "0x128974C",
@@ -47567,7 +47567,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You can’t accept a WONDER CARD\\nfrom this TRAINER.",
-  "ru": "Вы не можете принять КАРТУ ЧУДЕС\\nот этого ТРЕНЕРА."
+  "ru": "Вы не можете принять карту чудес\\nот этого тренера."
  },
  {
   "addr": "0x1289780",
@@ -47575,7 +47575,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You can’t accept WONDER NEWS\\nfrom this TRAINER.",
-  "ru": "Вы не можете принять НОВОСТИ ЧУДЕС\\nот этого ТРЕНЕРА."
+  "ru": "Вы не можете принять новости чудес\\nот этого тренера."
  },
  {
   "addr": "0x12897B0",
@@ -47591,7 +47591,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "What would you like to do\\nwith the WONDER CARDS?",
-  "ru": "Что вы хотите сделать\\nс КАРТАМИ ЧУДЕС?"
+  "ru": "Что вы хотите сделать\\nс картами чудес?"
  },
  {
   "addr": "0x12897FC",
@@ -47599,7 +47599,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "What would you like to do\\nwith the WONDER NEWS?",
-  "ru": "Что вы хотите сделать\\nс НОВОСТЯМИ ЧУДЕС?"
+  "ru": "Что вы хотите сделать\\nс новостями чудес?"
  },
  {
   "addr": "0x128982C",
@@ -47607,7 +47607,7 @@
   "max_line_px": 138,
   "ctrl_sig": [],
   "en": "Sending your WONDER CARD…",
-  "ru": "Отправка вашей КАРТЫ ЧУДЕС…"
+  "ru": "Отправка вашей карты чудес…"
  },
  {
   "addr": "0x1289848",
@@ -47615,7 +47615,7 @@
   "max_line_px": 163,
   "ctrl_sig": [],
   "en": "Sending your WONDER NEWS item…",
-  "ru": "Отправка ваших НОВОСТЕЙ ЧУДЕС…"
+  "ru": "Отправка ваших новостей чудес…"
  },
  {
   "addr": "0x1289868",
@@ -47628,7 +47628,7 @@
    ]
   ],
   "en": "Your WONDER CARD has been sent\\nto {FD:02}.",
-  "ru": "Ваша КАРТА ЧУДЕС отправлена\\nк {FD:02}."
+  "ru": "Ваша карта чудес отправлена\\nк {FD:02}."
  },
  {
   "addr": "0x1289890",
@@ -47641,7 +47641,7 @@
    ]
   ],
   "en": "Your WONDER NEWS item has been\\nsent to {FD:02}.",
-  "ru": "Ваши НОВОСТИ ЧУДЕС отправлены\\nк {FD:02}."
+  "ru": "Ваши новости чудес отправлены\\nк {FD:02}."
  },
  {
   "addr": "0x12898BC",
@@ -47654,7 +47654,7 @@
    ]
   ],
   "en": "A STAMP has been sent to {FD:02}.",
-  "ru": "ШТАМП отправлен к {FD:02}."
+  "ru": "Штамп отправлен к {FD:02}."
  },
  {
   "addr": "0x12898DC",
@@ -47667,7 +47667,7 @@
    ]
   ],
   "en": "A GIFT has been sent to {FD:02}.",
-  "ru": "ПОДАРОК отправлен к {FD:02}."
+  "ru": "Подарок отправлен к {FD:02}."
  },
  {
   "addr": "0x12898F8",
@@ -47675,7 +47675,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER has the same\\nWONDER CARD already.",
-  "ru": "У другого ТРЕНЕРА уже есть\\nтакая же КАРТА ЧУДЕС."
+  "ru": "У другого тренера уже есть\\nтакая же карта чудес."
  },
  {
   "addr": "0x128992C",
@@ -47683,7 +47683,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER has the same\\nWONDER NEWS already.",
-  "ru": "У другого ТРЕНЕРА уже есть\\nтакие же НОВОСТИ ЧУДЕС."
+  "ru": "У другого тренера уже есть\\nтакие же новости чудес."
  },
  {
   "addr": "0x1289960",
@@ -47691,7 +47691,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER has the same\\nSTAMP already.",
-  "ru": "У другого ТРЕНЕРА уже есть\\nэтот ШТАМП."
+  "ru": "У другого тренера уже есть\\nэтот штамп."
  },
  {
   "addr": "0x1289990",
@@ -47699,7 +47699,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The other TRAINER canceled\\ncommunication.",
-  "ru": "Другой ТРЕНЕР отменил\\nсвязь."
+  "ru": "Другой тренер отменил\\nсвязь."
  },
  {
   "addr": "0x12899BC",
@@ -47707,7 +47707,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You can’t send a MYSTERY GIFT to\\nthis TRAINER.",
-  "ru": "Вы не можете отправить ТАИНСТВЕННЫЙ ПОДАРОК\\nэтиму ТРЕНЕРУ."
+  "ru": "Вы не можете отправить Таинственный\\nподарок этому тренеру."
  },
  {
   "addr": "0x12899EC",
@@ -47715,7 +47715,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "If you throw away the CARD,\\nits event won’t happen. Okay?",
-  "ru": "Если вы выбросите КАРТУ,\\nеё событие не произойдёт. Ясно?"
+  "ru": "Если вы выбросите карту,\\nеё событие не произойдёт. Ясно?"
  },
  {
   "addr": "0x1289A28",
@@ -47723,7 +47723,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Is it okay to discard this\\nNEWS item?",
-  "ru": "Выбросить эту\\nНОВОСТЬ?"
+  "ru": "Выбросить эту\\nновость?"
  },
  {
   "addr": "0x1289A50",
@@ -47731,7 +47731,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You haven’t received the\\nGIFT. Is it okay to discard?",
-  "ru": "Вы ещё не получили\\nПОДАРОК. Выбросить его?"
+  "ru": "Вы ещё не получили\\nподарок. Выбросить его?"
  },
  {
   "addr": "0x1289A88",
@@ -47837,7 +47837,7 @@
   "max_line_px": 120,
   "ctrl_sig": [],
   "en": "You’ve got 9,999 COINS.",
-  "ru": "У вас 9999 ЖЕТОНОВ."
+  "ru": "У вас 9999 жетонов."
  },
  {
   "addr": "0x1289BDC",
@@ -47845,7 +47845,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "You’ve run out of COINS.\\nGame over!",
-  "ru": "У вас кончились ЖЕТОНЫ.\\nИгра окончена!"
+  "ru": "У вас кончились жетоны.\\nИгра окончена!"
  },
  {
   "addr": "0x1289C00",
@@ -47853,7 +47853,7 @@
   "max_line_px": 143,
   "ctrl_sig": [],
   "en": "You don’t have three COINS.",
-  "ru": "У вас нет трёх ЖЕТОНОВ."
+  "ru": "У вас нет трёх жетонов."
  },
  {
   "addr": "0x1289C1C",
@@ -47861,7 +47861,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "REEL TIME\\nHere’s your chance to take\\naim and nail marks!\\nReel Time continues for the\\nawarded number of spins.\\nIt all ends on a Big Bonus.",
-  "ru": "ВРЕМЯ СЛОТОВ\\nВаш шанс прицелиться\\nи выбить значки!\\nВремя слотов продолжается\\nна выигранное число вращений.\\nВсё заканчивается Большим Бонусом."
+  "ru": "Время слотов\\nВаш шанс прицелиться\\nи выбить значки!\\nВремя слотов продолжается\\nна выигранное число вращений.\\nВсё заканчивается Большим Бонусом."
  },
  {
   "addr": "0x1289CA6",
@@ -47893,7 +47893,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The two prefer to play with other\\nPOKéMON than each other.",
-  "ru": "Эти двое предпочитают играть с другими\\nПОКЕМОНАМИ, а не друг с другом."
+  "ru": "Эти двое предпочитают играть с\\nдругими\\nпокемонами, а не друг с другом."
  },
  {
   "addr": "0x1289D4F",
@@ -48468,7 +48468,7 @@
    ]
   ],
   "en": "You have already caught a POKéMON\\nin this evolution line!{FC:09}",
-  "ru": "Вы уже поймали ПОКЕМОНА\\nиз этой ветки эволюции!{FC:09}"
+  "ru": "Вы уже поймали покемона\\nиз этой ветки эволюции!{FC:09}"
  },
  {
   "addr": "0x128A265",
@@ -48481,7 +48481,7 @@
    ]
   ],
   "en": "You have already caught this POKéMON!{FC:09}",
-  "ru": "Вы уже поймали этого ПОКЕМОНА!{FC:09}"
+  "ru": "Вы уже поймали этого покемона!{FC:09}"
  },
  {
   "addr": "0x128A28D",
@@ -48507,7 +48507,7 @@
    ]
   ],
   "en": "Shiny clause active, capture blocked!{FC:09}",
-  "ru": "Активно правило шайни, поимка заблокирована!{FC:09}"
+  "ru": "Активно правило шайни, поимка\\nзаблокирована!{FC:09}"
  },
  {
   "addr": "0x128A2E3",
@@ -48520,7 +48520,7 @@
    ]
   ],
   "en": "Radiant clause active, capture blocked!{FC:09}",
-  "ru": "Активно сияющее правило, поимка заблокирована!{FC:09}"
+  "ru": "Активно сияющее правило, поимка\\nзаблокирована!{FC:09}"
  },
  {
   "addr": "0x128A30D",
@@ -50285,7 +50285,7 @@
   "max_line_px": 143,
   "ctrl_sig": [],
   "en": "Exit from multiplayer mode?",
-  "ru": "Выйти из многопользовательского режима?"
+  "ru": "Выйти из многопользовательского\\nрежима?"
  },
  {
   "addr": "0x128AD31",
@@ -50410,7 +50410,7 @@
   "max_line_px": 198,
   "ctrl_sig": [],
   "en": "Only for 2 players and same game mode.",
-  "ru": "Только для 2 игроков в том же режиме игры."
+  "ru": "Только для 2 игроков в том же режиме\\nигры."
  },
  {
   "addr": "0x128AEAE",
@@ -50616,7 +50616,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "BATTLE",
-  "ru": "БИТВА"
+  "ru": "БОЙ"
  },
  {
   "addr": "0x128B065",
@@ -50946,7 +50946,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "BATTLE",
-  "ru": "БИТВА"
+  "ru": "БОЙ"
  },
  {
   "addr": "0x128B144",
@@ -55218,7 +55218,7 @@
   "max_line_px": 194,
   "ctrl_sig": [],
   "en": "Choose one of these default options.",
-  "ru": "Выберите один из стандартных вариантов."
+  "ru": "Выберите один из стандартных\\nвариантов."
  },
  {
   "addr": "0x128C04C",
@@ -55242,7 +55242,7 @@
   "max_line_px": 178,
   "ctrl_sig": [],
   "en": "Choose custom or default options.",
-  "ru": "Выберите пользовательские или стандартные настройки."
+  "ru": "Выберите пользовательские или\\nстандартные настройки."
  },
  {
   "addr": "0x128C08D",
@@ -55610,7 +55610,7 @@
   "max_line_px": 159,
   "ctrl_sig": [],
   "en": "Unlock respawn items/berries?",
-  "ru": "Разблокировать возрождение предметов/ягод?"
+  "ru": "Разблокировать возрождение\\nпредметов/ягод?"
  },
  {
   "addr": "0x128C363",
@@ -60120,7 +60120,7 @@
    ]
   ],
   "en": "Adventure partner.\\nTeam of 3 POKéMON.\\n{F8:0B}VIEW {F8:00}CHANGE {F8:04}PLAY {F8:01}EXIT",
-  "ru": "Партнер по приключениям.\\nКоманда из 3 ПОКЕМОНОВ.\\n{F8:0B}ПРОСМОТР {F8:00}СМЕНА {F8:04}ИГРАТЬ {F8:01}ВЫХОД"
+  "ru": "Партнер по приключениям.\\nКоманда из 3 покемонов.\\n{F8:0B}Просмотр {F8:00}смена {F8:04}играть {F8:01}выход"
  },
  {
   "addr": "0x12BFCA6",
@@ -60137,7 +60137,7 @@
    ]
   ],
   "en": "TEAM ROCKET recruit.\\nTeam of 3 POKéMON.\\n{F8:0B}VIEW {F8:01}EXIT",
-  "ru": "Новичок КОМАНДЫ РАКЕТА.\\nКоманда из 3 ПОКЕМОНОВ.\\n{F8:0B}ПРОСМОТР {F8:01}ВЫХОД"
+  "ru": "Новичок команды Ракета.\\nКоманда из 3 покемонов.\\n{F8:0B}Просмотр {F8:01}выход"
  },
  {
   "addr": "0x12BFCDC",
@@ -60158,7 +60158,7 @@
    ]
   ],
   "en": "Choose a partner for battle.\\nBattles are always doubles.\\n{F8:0B}VIEW {F8:00}COOP. {F8:01}SOLO",
-  "ru": "Выберите партнера для боя.\\nБои всегда двойные.\\n{F8:0B}ПРОСМОТР {F8:00}КООП. {F8:01}СОЛО"
+  "ru": "Выберите партнера для боя.\\nБои всегда двойные.\\n{F8:0B}Просмотр {F8:00}кооп. {F8:01}Соло"
  },
  {
   "addr": "0x12BFD2B",
@@ -60230,7 +60230,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "16 items are already registered.\\nDeselect one to register another.",
-  "ru": "Уже зарегистрировано 16 предметов.\\nОтмените выбор одного, чтобы добавить другой."
+  "ru": "Уже зарегистрировано 16 предметов.\\nОтмените выбор одного, чтобы добавить\\nдругой."
  },
  {
   "addr": "0x12C7133",
@@ -60706,7 +60706,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "This fusion uses a POKéMON\\nlocked by the regional rules.",
-  "ru": "Это слияние использует ПОКЕМОНА,\\nзаблокированного региональными правилами."
+  "ru": "Это слияние использует покемона,\\nзаблокированного региональными\\nправилами."
  },
  {
   "addr": "0x12CCE6C",
@@ -60722,7 +60722,7 @@
   "max_line_px": 193,
   "ctrl_sig": [],
   "en": "Cannot separate: the stored POKéMON\\nis not shiny.",
-  "ru": "Невозможно разделить: сохраненный\\nПОКЕМОН не блестящий."
+  "ru": "Невозможно разделить: сохраненный\\nпокемон не блестящий."
  },
  {
   "addr": "0x12CCED1",
@@ -60730,7 +60730,7 @@
   "max_line_px": 193,
   "ctrl_sig": [],
   "en": "Cannot separate: the stored POKéMON\\nis not radiant.",
-  "ru": "Невозможно разделить: сохраненный\\nПОКЕМОН не сияющий."
+  "ru": "Невозможно разделить: сохраненный\\nпокемон не сияющий."
  },
  {
   "addr": "0x12CECD8",
@@ -60773,7 +60773,7 @@
    ]
   ],
   "en": "The Berry Program on your POKéMON\\nRuby/Sapphire Game Pak will be updated.\\n{FC:01:04}{FC:03:05}Press the A Button.",
-  "ru": "Программа Ягод на вашем картридже\\nPOKeMON Ruby/Sapphire будет обновлена.\\n{FC:01:04}{FC:03:05}Нажмите кнопку A."
+  "ru": "Программа ягод на картридже\\nПокемон Руби/Сапфир обновится.\\n{FC:01:04}{FC:03:05}Нажмите кнопку A."
  },
  {
   "addr": "0x12CED67",
@@ -60792,7 +60792,7 @@
    ]
   ],
   "en": "Please ensure the connection of your\\nGame Boy Advance system matches this.\\n{FC:01:04}{FC:03:05}YES: Press the A Button.\\nNO: Turn off the power and try again.",
-  "ru": "Убедитесь, что подключение вашей\\nсистемы Game Boy Advance совпадает с этим.\\n{FC:01:04}{FC:03:05}ДА: Нажмите кнопку A.\\nНЕТ: Выключите питание и попробуйте снова."
+  "ru": "Убедитесь, что подключение вашей\\nсистемы Game Boy Advance совпадает с\\nэтим.\\n{FC:01:04}{FC:03:05}ДА: Нажмите кнопку A.\\nНет: Выключите питание и попробуйте\\nснова."
  },
  {
   "addr": "0x12CEDF7",
@@ -60800,7 +60800,7 @@
   "max_line_px": 199,
   "ctrl_sig": [],
   "en": "Please turn on the power of POKéMON\\nRuby/Sapphire while holding START and\\nSELECT simultaneously. Then, ensure\\nthe picture above appears.",
-  "ru": "Включите питание POKeMON\\nRuby/Sapphire, удерживая START и\\nSELECT одновременно. Затем убедитесь,\\nчто на экране появилось изображение выше."
+  "ru": "Включите питание POKeMON\\nRuby/Sapphire, удерживая START и\\nSELECT одновременно. Затем убедитесь,\\nчто на экране появилось изображение\\nвыше."
  },
  {
   "addr": "0x12CEE80",
@@ -61433,7 +61433,7 @@
   "max_line_px": 127,
   "ctrl_sig": [],
   "en": "Fragrant GRASS POKéMON.",
-  "ru": "Ароматный ТРАВЯНОЙ ПОКЕМОН."
+  "ru": "Ароматный травяной покемон."
  },
  {
   "addr": "0x12F18F6",
@@ -61497,7 +61497,7 @@
   "max_line_px": 110,
   "ctrl_sig": [],
   "en": "Craggy ROCK POKéMON.",
-  "ru": "Каменистый КАМЕННЫЙ ПОКЕМОН."
+  "ru": "Каменистый каменный покемон."
  },
  {
   "addr": "0x12F19B5",
@@ -61529,7 +61529,7 @@
   "max_line_px": 114,
   "ctrl_sig": [],
   "en": "Good swimmer POKéMON.",
-  "ru": "Хороший пловец ПОКЕМОН."
+  "ru": "Хороший пловец покемон."
  },
  {
   "addr": "0x12F1A11",
@@ -61561,7 +61561,7 @@
   "max_line_px": 141,
   "ctrl_sig": [],
   "en": "WATER POKéMON are buddies.",
-  "ru": "ВОДНЫЕ ПОКЕМОНЫ - друзья."
+  "ru": "Водные покемоны - друзья."
  },
  {
   "addr": "0x12F1A7A",
@@ -61593,7 +61593,7 @@
   "max_line_px": 129,
   "ctrl_sig": [],
   "en": "We like friendly POKéMON.",
-  "ru": "Нам нравятся дружелюбные ПОКЕМОНЫ."
+  "ru": "Нам нравятся дружелюбные покемоны."
  },
  {
   "addr": "0x12F1AE0",
@@ -61601,7 +61601,7 @@
   "max_line_px": 139,
   "ctrl_sig": [],
   "en": "We enjoy POKéMON together",
-  "ru": "Мы любим ПОКЕМОНОВ вместе"
+  "ru": "Мы любим покемонов вместе"
  },
  {
   "addr": "0x12F1AFA",
@@ -61769,7 +61769,7 @@
   "max_line_px": 102,
   "ctrl_sig": [],
   "en": "my POKéMON at home.",
-  "ru": "специально для моих ПОКЕМОНОВ."
+  "ru": "специально для моих покемонов."
  },
  {
   "addr": "0x12F1CC1",
@@ -61785,7 +61785,7 @@
   "max_line_px": 98,
   "ctrl_sig": [],
   "en": "Mature WATER type.",
-  "ru": "Зрелый ВОДНЫЙ тип."
+  "ru": "Зрелый водный тип."
  },
  {
   "addr": "0x12F1CF0",
@@ -61825,7 +61825,7 @@
   "max_line_px": 121,
   "ctrl_sig": [],
   "en": "I love the SAFARI ZONE.",
-  "ru": "Я люблю ЗОНУ САФАРИ."
+  "ru": "Я люблю зону сафари."
  },
  {
   "addr": "0x12F1D67",
@@ -61865,7 +61865,7 @@
   "max_line_px": 105,
   "ctrl_sig": [],
   "en": "custom POKéMON bed.",
-  "ru": "заказной кровати для ПОКЕМОНОВ."
+  "ru": "заказной кровати для покемонов."
  },
  {
   "addr": "0x12F1DDE",
@@ -61897,7 +61897,7 @@
   "max_line_px": 119,
   "ctrl_sig": [],
   "en": "POKéMON are the best...",
-  "ru": "ПОКЕМОНЫ - это лучшее…"
+  "ru": "Покемоны - это лучшее…"
  },
  {
   "addr": "0x12F1E3D",
@@ -61913,7 +61913,7 @@
   "max_line_px": 94,
   "ctrl_sig": [],
   "en": "Funky WATER type!",
-  "ru": "Крутой ВОДНЫЙ тип!"
+  "ru": "Крутой водный тип!"
  },
  {
   "addr": "0x12F1E62",
@@ -61945,7 +61945,7 @@
   "max_line_px": 78,
   "ctrl_sig": [],
   "en": "FIGHTING type.",
-  "ru": "БОЕВОЙ тип."
+  "ru": "Боевой тип."
  },
  {
   "addr": "0x12F1EBC",
@@ -62041,7 +62041,7 @@
   "max_line_px": 93,
   "ctrl_sig": [],
   "en": "They’re ELECTRIC!",
-  "ru": "Они ЭЛЕКТРИЧЕСКИЕ!"
+  "ru": "Они электрические!"
  },
  {
   "addr": "0x12F1FD2",
@@ -62073,7 +62073,7 @@
   "max_line_px": 121,
   "ctrl_sig": [],
   "en": "Burn-inducing POKéMON.",
-  "ru": "ПОКЕМОНЫ, вызывающие ожоги."
+  "ru": "Покемоны, вызывающие ожоги."
  },
  {
   "addr": "0x12F202F",
@@ -62105,7 +62105,7 @@
   "max_line_px": 116,
   "ctrl_sig": [],
   "en": "I’ll raise any POKéMON.",
-  "ru": "Я выращу любого ПОКЕМОНА."
+  "ru": "Я выращу любого покемона."
  },
  {
   "addr": "0x12F2098",
@@ -62113,7 +62113,7 @@
   "max_line_px": 135,
   "ctrl_sig": [],
   "en": "POKéMON raised in the wild",
-  "ru": "ПОКЕМОНЫ, выращенные на воле,"
+  "ru": "Покемоны, выращенные на воле,"
  },
  {
   "addr": "0x12F20B3",
@@ -62153,7 +62153,7 @@
   "max_line_px": 136,
   "ctrl_sig": [],
   "en": "devotedly raised POKéMON.",
-  "ru": "преданно воспитываем ПОКЕМОНОВ."
+  "ru": "преданно воспитываем покемонов."
  },
  {
   "addr": "0x12F2126",
@@ -62169,7 +62169,7 @@
   "max_line_px": 111,
   "ctrl_sig": [],
   "en": "BUG POKéMON are cool.",
-  "ru": "НАСЕКОМЫЕ ПОКЕМОНЫ - это круто."
+  "ru": "Насекомые покемоны - это круто."
  },
  {
   "addr": "0x12F214D",
@@ -62185,7 +62185,7 @@
   "max_line_px": 135,
   "ctrl_sig": [],
   "en": "day to catch BUG POKéMON.",
-  "ru": "чтобы ловить НАСЕКОМЫХ ПОКЕМОНОВ."
+  "ru": "чтобы ловить насекомых покемонов."
  },
  {
   "addr": "0x12F2182",
@@ -62233,7 +62233,7 @@
   "max_line_px": 141,
   "ctrl_sig": [],
   "en": "POKéMON of many mysteries.",
-  "ru": "ПОКЕМОНЫ полны загадок."
+  "ru": "Покемоны полны загадок."
  },
  {
   "addr": "0x12F220D",
@@ -62265,7 +62265,7 @@
   "max_line_px": 123,
   "ctrl_sig": [],
   "en": "POKéMON of distinction.",
-  "ru": "Выдающиеся ПОКЕМОНЫ."
+  "ru": "Выдающиеся покемоны."
  },
  {
   "addr": "0x12F2266",
@@ -62297,7 +62297,7 @@
   "max_line_px": 141,
   "ctrl_sig": [],
   "en": "I love any kind of POKéMON!",
-  "ru": "Я люблю любых ПОКЕМОНОВ!"
+  "ru": "Я люблю любых покемонов!"
  },
  {
   "addr": "0x12F22CC",
@@ -62329,7 +62329,7 @@
   "max_line_px": 99,
   "ctrl_sig": [],
   "en": "Any smart POKéMON!",
-  "ru": "Любые умные ПОКЕМОНЫ!"
+  "ru": "Любые умные покемоны!"
  },
  {
   "addr": "0x12F2325",
@@ -62345,7 +62345,7 @@
   "max_line_px": 132,
   "ctrl_sig": [],
   "en": "researcher in the future.",
-  "ru": "ПОКЕМОНОВ в будущем."
+  "ru": "Покемонов в будущем."
  },
  {
   "addr": "0x12F2356",
@@ -62361,7 +62361,7 @@
   "max_line_px": 137,
   "ctrl_sig": [],
   "en": "POKéMON that we both like.",
-  "ru": "ПОКЕМОНЫ, которые нравятся нам обоим."
+  "ru": "Покемоны, которые нравятся нам обоим."
  },
  {
   "addr": "0x12F2388",
@@ -62377,7 +62377,7 @@
   "max_line_px": 122,
   "ctrl_sig": [],
   "en": "students into POKéMON!",
-  "ru": "увлекающиеся ПОКЕМОНАМИ!"
+  "ru": "увлекающиеся покемонами!"
  },
  {
   "addr": "0x12F23B7",
@@ -62425,7 +62425,7 @@
   "max_line_px": 141,
   "ctrl_sig": [],
   "en": "A POKéMON raised with love!",
-  "ru": "ПОКЕМОН, выращенный с любовью!"
+  "ru": "Покемон, выращенный с любовью!"
  },
  {
   "addr": "0x12F2446",
@@ -62441,7 +62441,7 @@
   "max_line_px": 128,
   "ctrl_sig": [],
   "en": "trust with your POKéMON.",
-  "ru": "со своими ПОКЕМОНАМИ."
+  "ru": "со своими покемонами."
  },
  {
   "addr": "0x12F2477",
@@ -62457,7 +62457,7 @@
   "max_line_px": 132,
   "ctrl_sig": [],
   "en": "The essence of FIGHTING.",
-  "ru": "Суть БОЕВОГО искусства."
+  "ru": "Суть боевого искусства."
  },
  {
   "addr": "0x12F24AA",
@@ -62489,7 +62489,7 @@
   "max_line_px": 99,
   "ctrl_sig": [],
   "en": "The FIGHTING type.",
-  "ru": "БОЕВОЙ тип."
+  "ru": "Боевой тип."
  },
  {
   "addr": "0x12F2501",
@@ -62537,7 +62537,7 @@
   "max_line_px": 134,
   "ctrl_sig": [],
   "en": "until I beat a GYM LEADER.",
-  "ru": "пока не одолею ЛИДЕРА ЗАЛА."
+  "ru": "пока не одолею лидера зала."
  },
  {
   "addr": "0x12F258A",
@@ -62553,7 +62553,7 @@
   "max_line_px": 131,
   "ctrl_sig": [],
   "en": "WATER POKéMON to battle!",
-  "ru": "ВОДНЫЕ ПОКЕМОНЫ в бой!"
+  "ru": "Водные покемоны в бой!"
  },
  {
   "addr": "0x12F25B7",
@@ -62569,7 +62569,7 @@
   "max_line_px": 115,
   "ctrl_sig": [],
   "en": "catch a huge POKéMON!",
-  "ru": "поймавший огромного ПОКЕМОНА!"
+  "ru": "поймавший огромного покемона!"
  },
  {
   "addr": "0x12F25E9",
@@ -62585,7 +62585,7 @@
   "max_line_px": 122,
   "ctrl_sig": [],
   "en": "All hail the WATER type!",
-  "ru": "Да здравствует ВОДНЫЙ тип!"
+  "ru": "Да здравствует водный тип!"
  },
  {
   "addr": "0x12F261B",
@@ -62601,7 +62601,7 @@
   "max_line_px": 100,
   "ctrl_sig": [],
   "en": "beach bum SWIMMER!",
-  "ru": "пляжный ПЛОВЕЦ!"
+  "ru": "пляжный пловец!"
  },
  {
   "addr": "0x12F2648",
@@ -62617,7 +62617,7 @@
   "max_line_px": 123,
   "ctrl_sig": [],
   "en": "I use a speedy POKéMON.",
-  "ru": "Я использую скоростного ПОКЕМОНА."
+  "ru": "Я использую скоростного покемона."
  },
  {
   "addr": "0x12F2671",
@@ -62649,7 +62649,7 @@
   "max_line_px": 102,
   "ctrl_sig": [],
   "en": "My POKéMON is solid.",
-  "ru": "Мой ПОКЕМОН крепок."
+  "ru": "Мой покемон крепок."
  },
  {
   "addr": "0x12F26CB",
@@ -62681,7 +62681,7 @@
   "max_line_px": 127,
   "ctrl_sig": [],
   "en": "A fast-running POKéMON!",
-  "ru": "Быстроногий ПОКЕМОН!"
+  "ru": "Быстроногий покемон!"
  },
  {
   "addr": "0x12F2730",
@@ -62713,7 +62713,7 @@
   "max_line_px": 103,
   "ctrl_sig": [],
   "en": "WATER POKéMON rule!",
-  "ru": "ВОДНЫЕ ПОКЕМОНЫ правят бал!"
+  "ru": "Водные покемоны правят бал!"
  },
  {
   "addr": "0x12F278B",
@@ -62745,7 +62745,7 @@
   "max_line_px": 119,
   "ctrl_sig": [],
   "en": "The strength of STEEL.",
-  "ru": "Сила СТАЛИ."
+  "ru": "Сила стали."
  },
  {
   "addr": "0x12F27DB",
@@ -62769,7 +62769,7 @@
   "max_line_px": 127,
   "ctrl_sig": [],
   "en": "Draw the power of WATER.",
-  "ru": "Черпай силу ВОДЫ."
+  "ru": "Черпай силу воды."
  },
  {
   "addr": "0x12F2827",
@@ -62777,7 +62777,7 @@
   "max_line_px": 135,
   "ctrl_sig": [],
   "en": "Toughened WATER POKéMON.",
-  "ru": "Закаленные ВОДНЫЕ ПОКЕМОНЫ."
+  "ru": "Закаленные водные покемоны."
  },
  {
   "addr": "0x12F2840",
@@ -62785,7 +62785,7 @@
   "max_line_px": 131,
   "ctrl_sig": [],
   "en": "Training POKéMON is good,",
-  "ru": "Тренировать ПОКЕМОНОВ хорошо,"
+  "ru": "Тренировать покемонов хорошо,"
  },
  {
   "addr": "0x12F285A",
@@ -62801,7 +62801,7 @@
   "max_line_px": 135,
   "ctrl_sig": [],
   "en": "It’s about POKéMON power!",
-  "ru": "Вся суть в силе ПОКЕМОНОВ!"
+  "ru": "Вся суть в силе покемонов!"
  },
  {
   "addr": "0x12F2890",
@@ -62809,7 +62809,7 @@
   "max_line_px": 135,
   "ctrl_sig": [],
   "en": "See the power of DRAGONS!",
-  "ru": "Узри мощь ДРАКОНОВ!"
+  "ru": "Узри мощь драконов!"
  },
  {
   "addr": "0x12F28AA",
@@ -62841,7 +62841,7 @@
   "max_line_px": 133,
   "ctrl_sig": [],
   "en": "Elegantly wheeling BIRDS.",
-  "ru": "Элегантно кружащие ПТИЦЫ."
+  "ru": "Элегантно кружащие птицы."
  },
  {
   "addr": "0x12F2910",
@@ -62849,7 +62849,7 @@
   "max_line_px": 142,
   "ctrl_sig": [],
   "en": "My BIRD POKéMON, deliver my",
-  "ru": "Мой ПОКЕМОН ПТИЦА, достави мою"
+  "ru": "Мой покемон птица, достави мою"
  },
  {
   "addr": "0x12F292C",
@@ -62873,7 +62873,7 @@
   "max_line_px": 100,
   "ctrl_sig": [],
   "en": "Poisonous POKéMON.",
-  "ru": "Ядовитые ПОКЕМОНЫ."
+  "ru": "Ядовитые покемоны."
  },
  {
   "addr": "0x12F296D",
@@ -62905,7 +62905,7 @@
   "max_line_px": 117,
   "ctrl_sig": [],
   "en": "Speedy FIGHTING type.",
-  "ru": "Быстрый БОЕВОЙ тип."
+  "ru": "Быстрый боевой тип."
  },
  {
   "addr": "0x12F29CD",
@@ -62913,7 +62913,7 @@
   "max_line_px": 100,
   "ctrl_sig": [],
   "en": "If my POKéMON lose,",
-  "ru": "Если мои ПОКЕМОНЫ проиграют,"
+  "ru": "Если мои покемоны проиграют,"
  },
  {
   "addr": "0x12F29E1",
@@ -62929,7 +62929,7 @@
   "max_line_px": 97,
   "ctrl_sig": [],
   "en": "Go, go, my POKéMON!",
-  "ru": "Вперед, вперед, мои ПОКЕМОНЫ!"
+  "ru": "Вперед, вперед, мои покемоны!"
  },
  {
   "addr": "0x12F2A0E",
@@ -62969,7 +62969,7 @@
   "max_line_px": 105,
   "ctrl_sig": [],
   "en": "Cute WATER POKéMON.",
-  "ru": "Милые ВОДНЫЕ ПОКЕМОНЫ."
+  "ru": "Милые водные покемоны."
  },
  {
   "addr": "0x12F2A6F",
@@ -63001,7 +63001,7 @@
   "max_line_px": 94,
   "ctrl_sig": [],
   "en": "I like all POKéMON.",
-  "ru": "Мне нравятся любые ПОКЕМОНЫ."
+  "ru": "Мне нравятся любые покемоны."
  },
  {
   "addr": "0x12F2ACD",
@@ -63041,7 +63041,7 @@
   "max_line_px": 131,
   "ctrl_sig": [],
   "en": "We like the same POKéMON,",
-  "ru": "Нам нравятся одинаковые ПОКЕМОНЫ,"
+  "ru": "Нам нравятся одинаковые покемоны,"
  },
  {
   "addr": "0x12F2B31",
@@ -63065,7 +63065,7 @@
   "max_line_px": 138,
   "ctrl_sig": [],
   "en": "WATER and FIGHTING types.",
-  "ru": "ВОДНЫЙ и БОЕВОЙ типы."
+  "ru": "Водный и боевой типы."
  },
  {
   "addr": "0x12F2B7E",
@@ -63097,7 +63097,7 @@
   "max_line_px": 147,
   "ctrl_sig": [],
   "en": "WATER POKéMON are my faves!",
-  "ru": "ВОДНЫЕ ПОКЕМОНЫ - мои любимцы!"
+  "ru": "Водные покемоны - мои любимцы!"
  },
  {
   "addr": "0x12F2BDC",
@@ -63121,7 +63121,7 @@
   "max_line_px": 141,
   "ctrl_sig": [],
   "en": "Protect POKéMON from harm.",
-  "ru": "Защищайте ПОКЕМОНОВ от беды."
+  "ru": "Защищайте покемонов от беды."
  },
  {
   "addr": "0x12F2C2F",
@@ -63129,7 +63129,7 @@
   "max_line_px": 104,
   "ctrl_sig": [],
   "en": "I love rare POKéMON.",
-  "ru": "Я обожаю редких ПОКЕМОНОВ."
+  "ru": "Я обожаю редких покемонов."
  },
  {
   "addr": "0x12F2C44",
@@ -63145,7 +63145,7 @@
   "max_line_px": 109,
   "ctrl_sig": [],
   "en": "world’s rare POKéMON.",
-  "ru": "ПОКЕМОНОВ в мире."
+  "ru": "Покемонов в мире."
  },
  {
   "addr": "0x12F2C74",
@@ -63161,7 +63161,7 @@
   "max_line_px": 126,
   "ctrl_sig": [],
   "en": "POKéMON are my children.",
-  "ru": "ПОКЕМОНЫ для меня как дети."
+  "ru": "Покемоны для меня как дети."
  },
  {
   "addr": "0x12F2C9F",
@@ -63169,7 +63169,7 @@
   "max_line_px": 121,
   "ctrl_sig": [],
   "en": "It takes knowledge and",
-  "ru": "Чтобы растить ПОКЕМОНОВ,"
+  "ru": "Чтобы растить покемонов,"
  },
  {
   "addr": "0x12F2CB6",
@@ -63201,7 +63201,7 @@
   "max_line_px": 122,
   "ctrl_sig": [],
   "en": "I give them POKéBLOCKS for",
-  "ru": "Я даю им ПОКЕБЛОКИ для"
+  "ru": "Я даю им покеблоки для"
  },
  {
   "addr": "0x12F2D0D",
@@ -63209,7 +63209,7 @@
   "max_line_px": 143,
   "ctrl_sig": [],
   "en": "going after CONTEST titles.",
-  "ru": "участия в КОНКУРСАХ."
+  "ru": "участия в конкурсах."
  },
  {
   "addr": "0x12F2D29",
@@ -63217,7 +63217,7 @@
   "max_line_px": 135,
   "ctrl_sig": [],
   "en": "I raise POKéMON with care.",
-  "ru": "Я заботливо ращу ПОКЕМОНОВ."
+  "ru": "Я заботливо ращу покемонов."
  },
  {
   "addr": "0x12F2D44",
@@ -63225,7 +63225,7 @@
   "max_line_px": 117,
   "ctrl_sig": [],
   "en": "Fun-to-raise POKéMON.",
-  "ru": "Весёлые в уходе ПОКЕМОНЫ."
+  "ru": "Весёлые в уходе покемоны."
  },
  {
   "addr": "0x12F2D5A",
@@ -63241,7 +63241,7 @@
   "max_line_px": 96,
   "ctrl_sig": [],
   "en": "meet with respect.",
-  "ru": "каждому встреченному ПОКЕМОНУ."
+  "ru": "каждому встреченному покемону."
  },
  {
   "addr": "0x12F2D85",
@@ -63249,7 +63249,7 @@
   "max_line_px": 123,
   "ctrl_sig": [],
   "en": "I believe in my POKéMON.",
-  "ru": "Я верю в своих ПОКЕМОНОВ."
+  "ru": "Я верю в своих покемонов."
  },
  {
   "addr": "0x12F2D9E",
@@ -63257,7 +63257,7 @@
   "max_line_px": 115,
   "ctrl_sig": [],
   "en": "I like strong POKéMON.",
-  "ru": "Мне нравятся сильные ПОКЕМОНЫ."
+  "ru": "Мне нравятся сильные покемоны."
  },
  {
   "addr": "0x12F2DB5",
@@ -63265,7 +63265,7 @@
   "max_line_px": 119,
   "ctrl_sig": [],
   "en": "I’m training for rescue",
-  "ru": "Я тренируюсь со своими ПОКЕМОНАМИ"
+  "ru": "Я тренируюсь со своими покемонами"
  },
  {
   "addr": "0x12F2DCD",
@@ -63321,7 +63321,7 @@
   "max_line_px": 141,
   "ctrl_sig": [],
   "en": "Cute POKéMON are my faves!",
-  "ru": "Милые ПОКЕМОНЫ - мои любимцы!"
+  "ru": "Милые покемоны - мои любимцы!"
  },
  {
   "addr": "0x12F2E70",
@@ -63337,7 +63337,7 @@
   "max_line_px": 118,
   "ctrl_sig": [],
   "en": "bathe with my POKéMON.",
-  "ru": "моюсь вместе с ПОКЕМОНОМ."
+  "ru": "моюсь вместе с покемоном."
  },
  {
   "addr": "0x12F2EA0",
@@ -63353,7 +63353,7 @@
   "max_line_px": 134,
   "ctrl_sig": [],
   "en": "BUG POKéMON are number 1!",
-  "ru": "НАСЕКОМЫЕ ПОКЕМОНЫ на первом месте!"
+  "ru": "Насекомые покемоны на первом месте!"
  },
  {
   "addr": "0x12F2ED1",
@@ -63361,7 +63361,7 @@
   "max_line_px": 129,
   "ctrl_sig": [],
   "en": "If you want to catch BUG",
-  "ru": "Если хочешь поймать НАСЕКОМОГО"
+  "ru": "Если хочешь поймать насекомого"
  },
  {
   "addr": "0x12F2EEA",
@@ -63369,7 +63369,7 @@
   "max_line_px": 120,
   "ctrl_sig": [],
   "en": "POKéMON, wake up early.",
-  "ru": "ПОКЕМОНА, вставай пораньше."
+  "ru": "Покемона, вставай пораньше."
  },
  {
   "addr": "0x12F2F02",
@@ -63385,7 +63385,7 @@
   "max_line_px": 111,
   "ctrl_sig": [],
   "en": "Hard-bodied POKéMON.",
-  "ru": "ПОКЕМОНЫ с крепким телом."
+  "ru": "Покемоны с крепким телом."
  },
  {
   "addr": "0x12F2F2C",
@@ -63417,7 +63417,7 @@
   "max_line_px": 67,
   "ctrl_sig": [],
   "en": "Hot POKéMON!",
-  "ru": "Горячие ПОКЕМОНЫ!"
+  "ru": "Горячие покемоны!"
  },
  {
   "addr": "0x12F2F75",
@@ -63425,7 +63425,7 @@
   "max_line_px": 136,
   "ctrl_sig": [],
   "en": "As much as I love POKéMON,",
-  "ru": "Как сильно я люблю ПОКЕМОНОВ,"
+  "ru": "Как сильно я люблю покемонов,"
  },
  {
   "addr": "0x12F2F90",
@@ -63449,7 +63449,7 @@
   "max_line_px": 115,
   "ctrl_sig": [],
   "en": "Lovey-dovey POKéMON!",
-  "ru": "Влюблённые ПОКЕМОНЫ!"
+  "ru": "Влюблённые покемоны!"
  },
  {
   "addr": "0x12F2FD1",
@@ -63481,7 +63481,7 @@
   "max_line_px": 135,
   "ctrl_sig": [],
   "en": "The 1st POKéMON I caught.",
-  "ru": "ПЕРВЫЙ пойманный мной ПОКЕМОН."
+  "ru": "Первый пойманный мной покемон."
  },
  {
   "addr": "0x12F302B",
@@ -63489,7 +63489,7 @@
   "max_line_px": 131,
   "ctrl_sig": [],
   "en": "POKéMON and I have grown",
-  "ru": "Мы с ПОКЕМОНОМ стали"
+  "ru": "Мы с покемоном стали"
  },
  {
   "addr": "0x12F3044",
@@ -63505,7 +63505,7 @@
   "max_line_px": 128,
   "ctrl_sig": [],
   "en": "ROCK-type power attack.",
-  "ru": "Мощная атака КАМЕННОГО типа."
+  "ru": "Мощная атака каменного типа."
  },
  {
   "addr": "0x12F306F",
@@ -63513,7 +63513,7 @@
   "max_line_px": 146,
   "ctrl_sig": [],
   "en": "I prefer rock-hard POKéMON.",
-  "ru": "Я предпочитаю твёрдых как камень ПОКЕМОНОВ."
+  "ru": "Я предпочитаю твёрдых как камень\\nпокемонов."
  },
  {
   "addr": "0x12F308B",
@@ -63521,7 +63521,7 @@
   "max_line_px": 141,
   "ctrl_sig": [],
   "en": "A LEADER of a big GYM bears",
-  "ru": "На Лидере крупного ЗАЛА лежит"
+  "ru": "На Лидере крупного зала лежит"
  },
  {
   "addr": "0x12F30A7",
@@ -63545,7 +63545,7 @@
   "max_line_px": 121,
   "ctrl_sig": [],
   "en": "FIGHTING POKéMON rule!",
-  "ru": "БОЕВЫЕ ПОКЕМОНЫ правят бал!"
+  "ru": "Боевые покемоны правят бал!"
  },
  {
   "addr": "0x12F30EF",
@@ -63705,7 +63705,7 @@
   "max_line_px": 128,
   "ctrl_sig": [],
   "en": "Always friendly POKéMON.",
-  "ru": "Всегда дружелюбные ПОКЕМОНЫ."
+  "ru": "Всегда дружелюбные покемоны."
  },
  {
   "addr": "0x12F32D6",
@@ -63737,7 +63737,7 @@
   "max_line_px": 110,
   "ctrl_sig": [],
   "en": "POKéMON of elegance!",
-  "ru": "Элегантные ПОКЕМОНЫ!"
+  "ru": "Элегантные покемоны!"
  },
  {
   "addr": "0x12F3334",
@@ -63769,7 +63769,7 @@
   "max_line_px": 131,
   "ctrl_sig": [],
   "en": "The DARK side’s beauties.",
-  "ru": "Красотки ТЁМНОЙ стороны."
+  "ru": "Красотки тёмной стороны."
  },
  {
   "addr": "0x12F339C",
@@ -63785,7 +63785,7 @@
   "max_line_px": 136,
   "ctrl_sig": [],
   "en": "I’m one of the ELITE FOUR!",
-  "ru": "я - член ЭЛИТНОЙ ЧЕТВЁРКИ!"
+  "ru": "я - член элитной четвёрки!"
  },
  {
   "addr": "0x12F33D3",
@@ -63817,7 +63817,7 @@
   "max_line_px": 92,
   "ctrl_sig": [],
   "en": "MT. PYRE is doing?",
-  "ru": "на МУТНОЙ БУХТЕ?"
+  "ru": "на мутной бухте?"
  },
  {
   "addr": "0x12F3431",
@@ -63841,7 +63841,7 @@
   "max_line_px": 140,
   "ctrl_sig": [],
   "en": "The ICE type can be better",
-  "ru": "ЛЕДЯНОЙ тип лучше тренировать"
+  "ru": "Ледяной тип лучше тренировать"
  },
  {
   "addr": "0x12F347F",
@@ -63865,7 +63865,7 @@
   "max_line_px": 134,
   "ctrl_sig": [],
   "en": "The raw power of DRAGONS!",
-  "ru": "Сырая мощь ДРАКОНОВ!"
+  "ru": "Сырая мощь драконов!"
  },
  {
   "addr": "0x12F34CD",
@@ -63881,7 +63881,7 @@
   "max_line_px": 120,
   "ctrl_sig": [],
   "en": "POKéMON that saved me.",
-  "ru": "спасшему меня ПОКЕМОНУ."
+  "ru": "спасшему меня покемону."
  },
  {
   "addr": "0x12F34FD",
@@ -63897,7 +63897,7 @@
   "max_line_px": 138,
   "ctrl_sig": [],
   "en": "I prefer POKéMON of grace.",
-  "ru": "Я предпочитаю изящных ПОКЕМОНОВ."
+  "ru": "Я предпочитаю изящных покемонов."
  },
  {
   "addr": "0x12F352D",
@@ -64042,7 +64042,7 @@
   "max_line_px": 124,
   "ctrl_sig": [],
   "en": "CHAMPION-beating, HALL",
-  "ru": "ЛЕНТА победителя ЧЕМПИОНА,"
+  "ru": "Лента победителя чемпиона,"
  },
  {
   "addr": "0x12F4D87",
@@ -64050,7 +64050,7 @@
   "max_line_px": 116,
   "ctrl_sig": [],
   "en": "OF FAME Member RIBBON",
-  "ru": "члена ЗАЛА СЛАВЫ"
+  "ru": "члена зала славы"
  },
  {
   "addr": "0x12F4D9D",
@@ -64138,7 +64138,7 @@
   "max_line_px": 108,
   "ctrl_sig": [],
   "en": "at the BATTLE TOWER.",
-  "ru": "в БОЕВОЙ БАШНЕ."
+  "ru": "в боевой башне."
  },
  {
   "addr": "0x12F4E57",
@@ -64146,7 +64146,7 @@
   "max_line_px": 121,
   "ctrl_sig": [],
   "en": "For clearing Open Level",
-  "ru": "ЛЕНТА за прохождение Открытого уровня"
+  "ru": "Лента за прохождение Открытого уровня"
  },
  {
   "addr": "0x12F4E6F",
@@ -64154,7 +64154,7 @@
   "max_line_px": 108,
   "ctrl_sig": [],
   "en": "at the BATTLE TOWER.",
-  "ru": "в БОЕВОЙ БАШНЕ."
+  "ru": "в боевой башне."
  },
  {
   "addr": "0x12F4E84",
@@ -64178,7 +64178,7 @@
   "max_line_px": 100,
   "ctrl_sig": [],
   "en": "RIBBON awarded for",
-  "ru": "ЛЕНТА, присуждаемая"
+  "ru": "Лента, присуждаемая"
  },
  {
   "addr": "0x12F4EC8",
@@ -64226,7 +64226,7 @@
   "max_line_px": 92,
   "ctrl_sig": [],
   "en": "Runner-up RIBBON",
-  "ru": "ЛЕНТА финалиста"
+  "ru": "Лента финалиста"
  },
  {
   "addr": "0x12F5005",
@@ -64234,7 +64234,7 @@
   "max_line_px": 103,
   "ctrl_sig": [],
   "en": "Semifinalist RIBBON",
-  "ru": "ЛЕНТА полуфиналиста"
+  "ru": "Лента полуфиналиста"
  },
  {
   "addr": "0x12F5019",
@@ -64298,7 +64298,7 @@
   "max_line_px": 110,
   "ctrl_sig": [],
   "en": "Participation RIBBON",
-  "ru": "ЛЕНТА участника"
+  "ru": "Лента участника"
  },
  {
   "addr": "0x12F50B9",
@@ -64322,7 +64322,7 @@
   "max_line_px": 104,
   "ctrl_sig": [],
   "en": "POKéMON Tournament",
-  "ru": "Турнир ПОКЕМОНОВ"
+  "ru": "Турнир покемонов"
  },
  {
   "addr": "0x12F50E7",
@@ -64330,7 +64330,7 @@
   "max_line_px": 110,
   "ctrl_sig": [],
   "en": "Participation RIBBON",
-  "ru": "ЛЕНТА участника"
+  "ru": "Лента участника"
  },
  {
   "addr": "0x12F50FC",
@@ -64338,7 +64338,7 @@
   "max_line_px": 75,
   "ctrl_sig": [],
   "en": "POKéMON Event",
-  "ru": "Событие ПОКЕМОНОВ"
+  "ru": "Событие покемонов"
  },
  {
   "addr": "0x12F510A",
@@ -64346,7 +64346,7 @@
   "max_line_px": 89,
   "ctrl_sig": [],
   "en": "POKéMON Festival",
-  "ru": "Фестиваль ПОКЕМОНОВ"
+  "ru": "Фестиваль покемонов"
  },
  {
   "addr": "0x12F511B",
@@ -64362,7 +64362,7 @@
   "max_line_px": 114,
   "ctrl_sig": [],
   "en": "Commemorative RIBBON",
-  "ru": "Памятная ЛЕНТА"
+  "ru": "Памятная лента"
  },
  {
   "addr": "0x12F5144",
@@ -64370,7 +64370,7 @@
   "max_line_px": 100,
   "ctrl_sig": [],
   "en": "RIBBON awarded for",
-  "ru": "ЛЕНТА, присуждаемая"
+  "ru": "Лента, присуждаемая"
  },
  {
   "addr": "0x12F5157",
@@ -64394,7 +64394,7 @@
   "max_line_px": 111,
   "ctrl_sig": [],
   "en": "DARKNESS TOWER Clear",
-  "ru": "Башня ТЬМЫ - Пройдено"
+  "ru": "Башня тьмы - Пройдено"
  },
  {
   "addr": "0x12F5196",
@@ -64402,7 +64402,7 @@
   "max_line_px": 81,
   "ctrl_sig": [],
   "en": "RED TOWER Clear",
-  "ru": "КРАСНАЯ БАШНЯ - Пройдено"
+  "ru": "Красная башня - Пройдено"
  },
  {
   "addr": "0x12F51A6",
@@ -64410,7 +64410,7 @@
   "max_line_px": 117,
   "ctrl_sig": [],
   "en": "BLACKIRON TOWER Clear",
-  "ru": "ЧЁРНО-ЖЕЛЕЗНАЯ БАШНЯ - Пройдено"
+  "ru": "Чёрно-железная башня - Пройдено"
  },
  {
   "addr": "0x12F51BC",
@@ -64418,7 +64418,7 @@
   "max_line_px": 93,
   "ctrl_sig": [],
   "en": "FINAL TOWER Clear",
-  "ru": "ФИНАЛЬНАЯ БАШНЯ - Пройдено"
+  "ru": "Финальная башня - Пройдено"
  },
  {
   "addr": "0x12F51CE",
@@ -64466,7 +64466,7 @@
   "max_line_px": 121,
   "ctrl_sig": [],
   "en": "Summer Holidays RIBBON",
-  "ru": "ЛЕНТА “Летние каникулы”"
+  "ru": "Лента “Летние каникулы”"
  },
  {
   "addr": "0x12F5246",
@@ -64474,7 +64474,7 @@
   "max_line_px": 119,
   "ctrl_sig": [],
   "en": "Winter Holidays RIBBON",
-  "ru": "ЛЕНТА “Зимние каникулы”"
+  "ru": "Лента “Зимние каникулы”"
  },
  {
   "addr": "0x12F525D",
@@ -64482,7 +64482,7 @@
   "max_line_px": 119,
   "ctrl_sig": [],
   "en": "Spring Holidays RIBBON",
-  "ru": "ЛЕНТА “Весенние каникулы”"
+  "ru": "Лента “Весенние каникулы”"
  },
  {
   "addr": "0x12F5274",
@@ -64490,7 +64490,7 @@
   "max_line_px": 91,
   "ctrl_sig": [],
   "en": "Evergreen RIBBON",
-  "ru": "Вечнозелёная ЛЕНТА"
+  "ru": "Вечнозелёная лента"
  },
  {
   "addr": "0x12F5285",
@@ -64498,7 +64498,7 @@
   "max_line_px": 118,
   "ctrl_sig": [],
   "en": "Special Holiday RIBBON",
-  "ru": "ЛЕНТА “Особый праздник”"
+  "ru": "Лента “Особый праздник”"
  },
  {
   "addr": "0x12F529C",
@@ -64506,7 +64506,7 @@
   "max_line_px": 99,
   "ctrl_sig": [],
   "en": "Hard Worker RIBBON",
-  "ru": "ЛЕНТА “Трудоголик”"
+  "ru": "Лента “Трудоголик”"
  },
  {
   "addr": "0x12F52AF",
@@ -64514,7 +64514,7 @@
   "max_line_px": 120,
   "ctrl_sig": [],
   "en": "Lots of Friends RIBBON",
-  "ru": "ЛЕНТА “Много друзей”"
+  "ru": "Лента “Много друзей”"
  },
  {
   "addr": "0x12F52C6",
@@ -64522,7 +64522,7 @@
   "max_line_px": 112,
   "ctrl_sig": [],
   "en": "Full of Energy RIBBON",
-  "ru": "ЛЕНТА “Полно энергии”"
+  "ru": "Лента “Полно энергии”"
  },
  {
   "addr": "0x12F52DC",
@@ -64530,7 +64530,7 @@
   "max_line_px": 123,
   "ctrl_sig": [],
   "en": "A commemorative RIBBON",
-  "ru": "Памятная ЛЕНТА"
+  "ru": "Памятная лента"
  },
  {
   "addr": "0x12F52F3",
@@ -64538,7 +64538,7 @@
   "max_line_px": 105,
   "ctrl_sig": [],
   "en": "for a loved POKéMON.",
-  "ru": "для любимого ПОКЕМОНА."
+  "ru": "для любимого покемона."
  },
  {
   "addr": "0x12F5308",
@@ -64546,7 +64546,7 @@
   "max_line_px": 96,
   "ctrl_sig": [],
   "en": "RIBBON that shows",
-  "ru": "ЛЕНТА, показывающая"
+  "ru": "Лента, показывающая"
  },
  {
   "addr": "0x12F531A",
@@ -64554,7 +64554,7 @@
   "max_line_px": 90,
   "ctrl_sig": [],
   "en": "love for POKéMON.",
-  "ru": "любовь к ПОКЕМОНАМ."
+  "ru": "любовь к покемонам."
  },
  {
   "addr": "0x12F6100",
@@ -65799,7 +65799,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "A special RIBBON was awarded to\\nyour party POKéMON.",
-  "ru": "Особая ЛЕНТА была вручена\\nпокемону из вашей команды."
+  "ru": "Особая лента была вручена\\nпокемону из вашей команды."
  },
  {
   "addr": "0x135688A",
@@ -65807,7 +65807,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The POKéDEX has been upgraded\\nwith the NATIONAL MODE.",
-  "ru": "ПОКЕДЕКС обновлен\\nдо НАЦИОНАЛЬНОГО РЕЖИМА."
+  "ru": "Покедекс обновлен\\nдо национального режима."
  },
  {
   "addr": "0x13568C0",
@@ -65857,7 +65857,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Thank you for using the MYSTERY\\nGIFT System.\\pBy holding this WONDER CARD, you\\nmay take part in a survey at a\\lPOKéMON MART.\\pUse these surveys to invite\\nTRAINERS to SOOTOPOLIS CITY.\\p…Let me give you a secret\\npassword for a survey:\\p“GIVE ME\\nAWESOME TRAINER”\\pWrite that in on a survey and send\\nit to the WIRELESS\\lCOMMUNICATION SYSTEM.",
-  "ru": "Благодарим за использование системы\\nТАИНСТВЕННЫЙ ПОДАРОК.\\pИмея эту КАРТУ ЧУДЕС, вы можете\\nпринять участие в опросе в\\lПОКЕМАРКЕТЕ.\\pИспользуйте эти опросы, чтобы пригласить\\nТРЕНЕРОВ в СОУТОПОЛИС.\\p…Позвольте дать вам секретный\\nпароль для опроса:\\p“ДАЙ МНЕ\\nКРУТОГО ТРЕНЕРА”\\pВведите его в опрос и отправьте\\nв СИСТЕМУ БЕСПРОВОДНОЙ\\lСВЯЗИ."
+  "ru": "Благодарим за использование системы\\nтаинственный подарок.\\pИмея эту карту чудес, вы можете\\nпринять участие в опросе в\\lпокемаркете.\\pИспользуйте эти опросы, чтобы\\nпригласить тренеров в Соутополис.\\p…Позвольте дать вам секретный пароль\\nдля опроса:\\p“Дай мне крутого тренера”\\pВведите его в опрос и отправьте в\\nсистему беспроводной связи."
  },
  {
   "addr": "0x1357103",
@@ -65865,7 +65865,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "It appears to be for use at the\\nLILYCOVE CITY port.\\pWhy not give it a try and see what\\nit is about?",
-  "ru": "Похоже, это для использования\\nв порту ЛИЛИКОВУА.\\pПочему бы не попробовать и не узнать,\\nчто это такое?"
+  "ru": "Похоже, это для использования\\nв порту Лиликовуа.\\pПочему бы не попробовать и не узнать,\\nчто это такое?"
  },
  {
   "addr": "0x13572DB",
@@ -65873,7 +65873,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "It appears to be for use at the\\nLILYCOVE CITY port.\\pWhy not give it a try and see what\\nit is about?",
-  "ru": "Похоже, это для использования\\nв порту ЛИЛИКОВУА.\\pПочему бы не попробовать и не узнать,\\nчто это такое?"
+  "ru": "Похоже, это для использования\\nв порту Лиликовуа.\\pПочему бы не попробовать и не узнать,\\nчто это такое?"
  },
  {
   "addr": "0x13575D6",
@@ -65881,7 +65881,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "It appears to be for use at the\\nLILYCOVE CITY port.\\pWhy not give it a try and see what\\nit is about?",
-  "ru": "Похоже, это для использования\\nв порту ЛИЛИКОВУА.\\pПочему бы не попробовать и не узнать,\\nчто это такое?"
+  "ru": "Похоже, это для использования\\nв порту Лиликовуа.\\pПочему бы не попробовать и не узнать,\\nчто это такое?"
  },
  {
   "addr": "0x1977EC2",
@@ -65947,7 +65947,7 @@
    ]
   ],
   "en": "SEARCH Lv. {FD:02}",
-  "ru": "ПОИСК Ур. {FD:02}"
+  "ru": "Поиск Ур. {FD:02}"
  },
  {
   "addr": "0x1978BC1",
@@ -66284,7 +66284,7 @@
   "max_line_px": 86,
   "ctrl_sig": [],
   "en": "Fly Flags ON/OFF",
-  "ru": "Флаги полета ВКЛ/ВЫКЛ"
+  "ru": "Флаги полета вкл/выкл"
  },
  {
   "addr": "0x19790AD",
@@ -66292,7 +66292,7 @@
   "max_line_px": 92,
   "ctrl_sig": [],
   "en": "All badges ON/OFF",
-  "ru": "Все значки ВКЛ/ВЫКЛ"
+  "ru": "Все значки вкл/выкл"
  },
  {
   "addr": "0x19790BF",
@@ -66300,7 +66300,7 @@
   "max_line_px": 85,
   "ctrl_sig": [],
   "en": "Collision ON/OFF",
-  "ru": "Коллизия ВКЛ/ВЫКЛ"
+  "ru": "Коллизия вкл/выкл"
  },
  {
   "addr": "0x19790D0",
@@ -66308,7 +66308,7 @@
   "max_line_px": 92,
   "ctrl_sig": [],
   "en": "Encounter ON/OFF",
-  "ru": "Встречи ВКЛ/ВЫКЛ"
+  "ru": "Встречи вкл/выкл"
  },
  {
   "addr": "0x19790E1",
@@ -66316,7 +66316,7 @@
   "max_line_px": 95,
   "ctrl_sig": [],
   "en": "TrainerSee ON/OFF",
-  "ru": "Взор Тренера ВКЛ/ВЫКЛ"
+  "ru": "Взор Тренера вкл/выкл"
  },
  {
   "addr": "0x1979156",
@@ -66847,7 +66847,7 @@
   "max_line_px": 126,
   "ctrl_sig": [],
   "en": "Trainer catching ON/OFF",
-  "ru": "Поимка тренеров ВКЛ/ВЫКЛ"
+  "ru": "Поимка тренеров вкл/выкл"
  },
  {
   "addr": "0x1979831",
@@ -66855,7 +66855,7 @@
   "max_line_px": 111,
   "ctrl_sig": [],
   "en": "Exp multiplier ON/OFF",
-  "ru": "Множитель опыта ВКЛ/ВЫКЛ"
+  "ru": "Множитель опыта вкл/выкл"
  },
  {
   "addr": "0x1979847",
@@ -72803,7 +72803,7 @@
    ]
   ],
   "en": "{FD:03}\\nAffected regions:\\p{FD:02}\\pThe previous contents will be lost.\\nYou will get 999 of each item\\land all story Key Items.\\pOther Bags and money\\nwill not change.\\pDo you want to continue?",
-  "ru": "{FD:03}\\nЗатронутые регионы:\\p{FD:02}\\pПредыдущее содержимое будет утеряно.\\nВы получите по 999 шт. каждого предмета\\lи все сюжетные важные предметы.\\pОстальные сумки и деньги\\nне изменятся.\\pПродолжить?"
+  "ru": "{FD:03} Затронутые регионы:\\p{FD:02}\\pПредыдущее содержимое будет утеряно.\\nВы получите по 999 шт. каждого\\lпредмета и все сюжетные важные\\lпредметы.\\pОстальные сумки и деньги не изменятся.\\pПродолжить?"
  },
  {
   "addr": "0x197D401",
@@ -74100,7 +74100,7 @@
   "max_line_px": 194,
   "ctrl_sig": [],
   "en": "Randomize found, hidden and recieved\\nitems. KEY items are excluded!",
-  "ru": "Случайные найденные, скрытые и\\nполученные\\nпредметы. КЛЮЧЕВЫЕ предметы\\nисключены!"
+  "ru": "Случайные найденные, скрытые и\\nполученные\\nпредметы. Ключевые предметы\\nисключены!"
  },
  {
   "addr": "0x197FA81",
@@ -74170,7 +74170,7 @@
    ]
   ],
   "en": "NORMAL rules. Lose: region erased.\\n{FC:01:07}{FC:01:08}If it is the only region, save erased.",
-  "ru": "ОБЫЧНЫЕ правила. Поражение: регион\\nстерт.\\n{FC:01:07}{FC:01:08}Если это единственный регион,\\nсохранение стерто."
+  "ru": "Обычные правила. Поражение: регион\\nстерт.\\n{FC:01:07}{FC:01:08}Если это единственный регион,\\nсохранение стерто."
  },
  {
   "addr": "0x197FC6B",
@@ -74216,7 +74216,7 @@
    ]
   ],
   "en": "Only not prior caught POKéMON count\\nas first encounter. {FC:01:07}{FC:01:08}RECOMMENDED!",
-  "ru": "Только ранее не пойманные покемоны\\nсчитаются\\nпервой встречей. {FC:01:07}{FC:01:08}РЕКОМЕНДУЕТСЯ!"
+  "ru": "Только ранее не пойманные покемоны\\nсчитаются\\nпервой встречей. {FC:01:07}{FC:01:08}Рекомендуется!"
  },
  {
   "addr": "0x197FD41",
@@ -74293,7 +74293,7 @@
    ]
   ],
   "en": "You {FC:01:07}{FC:01:08}CANNOT{FC:01:01}{FC:01:02} do Coop multiplayer\\nbattles.",
-  "ru": "Вы {FC:01:07}{FC:01:08}НЕ МОЖЕТЕ{FC:01:01}{FC:01:02} участвовать в совместных\\nсетевых битвах."
+  "ru": "Вы {FC:01:07}{FC:01:08}НЕ можете{FC:01:01}{FC:01:02} участвовать в совместных\\nсетевых битвах."
  },
  {
   "addr": "0x197FEEE",
@@ -74330,7 +74330,7 @@
    ]
   ],
   "en": "You {FC:01:07}{FC:01:08}CANNOT{FC:01:01}{FC:01:02} trade Pokémon.",
-  "ru": "Вы {FC:01:07}{FC:01:08}НЕ МОЖЕТЕ{FC:01:01}{FC:01:02} обмениваться покемонами."
+  "ru": "Вы {FC:01:07}{FC:01:08}НЕ можете{FC:01:01}{FC:01:02} обмениваться покемонами."
  },
  {
   "addr": "0x197FF39",
@@ -74365,7 +74365,7 @@
    ]
   ],
   "en": "Forces the player to nickname every\\nPOKéMON. {FC:01:07}{FC:01:08}RECOMMENDED!",
-  "ru": "Заставляет игрока давать прозвище\\nкаждому покемону. {FC:01:07}{FC:01:08}РЕКОМЕНДУЕТСЯ!"
+  "ru": "Заставляет игрока давать прозвище\\nкаждому покемону. {FC:01:07}{FC:01:08}Рекомендуется!"
  },
  {
   "addr": "0x197FFA8",
@@ -74431,7 +74431,7 @@
    ]
   ],
   "en": "You {FC:01:07}{FC:01:08}CANNOT{FC:01:01}{FC:01:02} revive fainted POKéMON.",
-  "ru": "Вы {FC:01:07}{FC:01:08}НЕ МОЖЕТЕ{FC:01:01}{FC:01:02} оживлять упавших\\nпокемонов."
+  "ru": "Вы {FC:01:07}{FC:01:08}НЕ можете{FC:01:01}{FC:01:02} оживлять упавших\\nпокемонов."
  },
  {
   "addr": "0x1980056",
@@ -74512,7 +74512,7 @@
    ]
   ],
   "en": "Raises enemy Pokémon levels\\nbased on settings. {FC:01:07}{FC:01:08}RECOMMENDED.",
-  "ru": "Повышает уровни вражеских покемонов\\nна основе настроек. {FC:01:07}{FC:01:08}РЕКОМЕНДУЕТСЯ."
+  "ru": "Повышает уровни вражеских покемонов\\nна основе настроек. {FC:01:07}{FC:01:08}Рекомендуется."
  },
  {
   "addr": "0x198023E",
@@ -74536,7 +74536,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Very Hard enables level scaling\\neven if you select NO here.",
-  "ru": "Режим “Очень сложно” включает\\nмасштабирование уровня,\\nдаже если вы выберете НЕТ здесь."
+  "ru": "Режим “Очень сложно” включает\\nмасштабирование уровня,\\nдаже если вы выберете нет здесь."
  },
  {
   "addr": "0x19802EF",
@@ -74544,7 +74544,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "NUZLOCKE needs a NEW party,\\nwithout withdrawing old Pokémon.",
-  "ru": "Для НАЗЛОКА нужна НОВАЯ команда,\\nбез забора старых покемонов."
+  "ru": "Для Назлока нужна новая команда,\\nбез забора старых покемонов."
  },
  {
   "addr": "0x198032C",
@@ -74552,7 +74552,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "With CURRENT + KEEP, evolutions\\nwill be unrestricted.",
-  "ru": "С параметрами ТЕКУЩИЕ + СОХРАНИТЬ\\nэволюции\\nбудут неограниченными."
+  "ru": "С параметрами текущие + сохранить\\nэволюции\\nбудут неограниченными."
  },
  {
   "addr": "0x1980362",
@@ -74746,7 +74746,7 @@
    ]
   ],
   "en": "POKéMON can {FC:01:07}{FC:01:08}NOT evolve at all!",
-  "ru": "ПОКЕМОНЫ {FC:01:07}{FC:01:08}НЕ могут эволюционировать!"
+  "ru": "Покемоны {FC:01:07}{FC:01:08}НЕ могут эволюционировать!"
  },
  {
   "addr": "0x1980719",
@@ -74773,7 +74773,7 @@
    ]
   ],
   "en": "Shiny only clause {FC:01:07}{FC:01:08}OFF.",
-  "ru": "Только Сияющие: {FC:01:07}{FC:01:08}ВЫКЛ."
+  "ru": "Только Сияющие: {FC:01:07}{FC:01:08}Выкл."
  },
  {
   "addr": "0x1980772",
@@ -74800,7 +74800,7 @@
    ]
   ],
   "en": "Radiant only clause {FC:01:07}{FC:01:08}OFF.",
-  "ru": "Только Лучистые: {FC:01:07}{FC:01:08}ВЫКЛ."
+  "ru": "Только Лучистые: {FC:01:07}{FC:01:08}Выкл."
  },
  {
   "addr": "0x19807B3",
@@ -74920,7 +74920,7 @@
    ]
   ],
   "en": "Hidden Pokémon {FC:01:07}{FC:01:08}DO NOT APPEAR{FC:01:01}{FC:01:02}.",
-  "ru": "Скрытые покемоны {FC:01:07}{FC:01:08}НЕ ПОЯВЛЯЮТСЯ{FC:01:01}{FC:01:02}."
+  "ru": "Скрытые покемоны {FC:01:07}{FC:01:08}НЕ появляются{FC:01:01}{FC:01:02}."
  },
  {
   "addr": "0x1980BE9",
@@ -74949,7 +74949,7 @@
    ]
   ],
   "en": "Hidden Pokémon are always the {FC:01:07}{FC:01:08}SAME{FC:01:01}{FC:01:02}.",
-  "ru": "Скрытые покемоны всегда {FC:01:07}{FC:01:08}ОДИНАКОВЫЕ{FC:01:01}{FC:01:02}."
+  "ru": "Скрытые покемоны всегда {FC:01:07}{FC:01:08}одинаковые{FC:01:01}{FC:01:02}."
  },
  {
   "addr": "0x1980C19",
@@ -74978,7 +74978,7 @@
    ]
   ],
   "en": "Hidden Pokémon will {FC:01:07}{FC:01:08}CHANGE{FC:01:01}{FC:01:02} over time.",
-  "ru": "Скрытые покемоны будут {FC:01:07}{FC:01:08}МЕНЯТЬСЯ{FC:01:01}{FC:01:02} со\\nвременем."
+  "ru": "Скрытые покемоны будут {FC:01:07}{FC:01:08}меняться{FC:01:01}{FC:01:02} со\\nвременем."
  },
  {
   "addr": "0x1980C4B",
@@ -74986,7 +74986,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Keep their secret requirements.\\nYou can switch to VISIBLE later.",
-  "ru": "Сохранить секретные требования.\\nПозже можно переключить на ВИДИМЫЕ."
+  "ru": "Сохранить секретные требования.\\nПозже можно переключить на видимые."
  },
  {
   "addr": "0x1980C8C",
@@ -74994,7 +74994,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Only progress requirements.\\nCannot switch back to HIDDEN.",
-  "ru": "Только требования прогресса.\\nНельзя переключить обратно на\\nСКРЫТЫЕ."
+  "ru": "Только требования прогресса.\\nНельзя переключить обратно на\\nскрытые."
  },
  {
   "addr": "0x1980CC6",
@@ -75149,7 +75149,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Raise levels for free from\\nPOKéMON > TRAIN.",
-  "ru": "Повышайте уровни бесплатно через\\nПОКЕМОН ТРЕНИРОВКА."
+  "ru": "Повышайте уровни бесплатно через\\nпокемон тренировка."
  },
  {
   "addr": "0x1981033",
@@ -75490,7 +75490,7 @@
    ]
   ],
   "en": "Trainers do {FC:01:07}{FC:01:08}NOT HEAL{FC:01:01}{FC:01:02} your Pokémon.",
-  "ru": "Тренеры {FC:01:07}{FC:01:08}НЕ ИСЦЕЛЯЮТ{FC:01:01}{FC:01:02} ваших Покемонов."
+  "ru": "Тренеры {FC:01:07}{FC:01:08}НЕ исцеляют{FC:01:01}{FC:01:02} ваших Покемонов."
  },
  {
   "addr": "0x1981672",
@@ -75533,7 +75533,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Allow battles with helpers.\\nYou can turn them off in OPTIONS.",
-  "ru": "Разрешить бои с помощниками.\\nВы можете отключить их в НАСТРОЙКАХ."
+  "ru": "Разрешить бои с помощниками.\\nВы можете отключить их в настройках."
  },
  {
   "addr": "0x1981759",
@@ -75643,7 +75643,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Only usable with random starter,\\nTrainer, wild or static POKéMON.",
-  "ru": "Используется только со случайным\\nстартовым,\\nТренером, диким или статичным\\nПОКЕМОНОМ."
+  "ru": "Используется только со случайным\\nстартовым,\\nТренером, диким или статичным\\nпокемоном."
  },
  {
   "addr": "0x1981A1E",
@@ -75651,7 +75651,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "Only usable with random starter,\\nTrainer, wild or static POKéMON.",
-  "ru": "Используется только со случайным\\nстартовым,\\nТренером, диким или статичным\\nПОКЕМОНОМ."
+  "ru": "Используется только со случайным\\nстартовым,\\nТренером, диким или статичным\\nпокемоном."
  },
  {
   "addr": "0x1981A60",
@@ -75675,7 +75675,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The variety of wild PKMN will not\\nbe restricted.",
-  "ru": "Разнообразие диких ПОКЕМОНОВ не\\nбудет ограничено."
+  "ru": "Разнообразие диких покемонов не\\nбудет ограничено."
  },
  {
   "addr": "0x1981BE4",
@@ -75782,7 +75782,7 @@
    ]
   ],
   "en": "You have {FD:02} POKéMON and chose\\na party limit of {FD:03}.\\nRaise the limit, or cancel to\\nprepare your party before traveling.",
-  "ru": "У вас {FD:02} ПОКЕМОНОВ, а лимит группы\\nсоставляет {FD:03}.\\nУвеличьте лимит или отмените,\\nчтобы подготовить группу перед\\nпутешествием."
+  "ru": "У вас {FD:02} покемонов, а лимит группы\\nсоставляет {FD:03}.\\nУвеличьте лимит или отмените,\\nчтобы подготовить группу перед\\nпутешествием."
  },
  {
   "addr": "0x1981D74",
@@ -75790,7 +75790,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "NUZLOCKE requires a NEW party,\\nwithout withdrawing old Pokémon.\\nDisable NUZLOCKE or cancel\\nto choose a NEW party.",
-  "ru": "НАЗЛОК требует НОВУЮ группу,\\nбез отзыва старых Покемонов.\\nОтключите НАЗЛОК или отмените,\\nчтобы выбрать НОВУЮ группу."
+  "ru": "Назлок требует новую группу,\\nбез отзыва старых Покемонов.\\nОтключите Назлок или отмените,\\nчтобы выбрать новую группу."
  },
  {
   "addr": "0x1981DE6",
@@ -75798,7 +75798,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "CURRENT + KEEP requires\\nNORMAL evolutions.\\nChange that setting\\nto use this mode.",
-  "ru": "ТЕКУЩИЕ + СОХРАНЕНИЕ требуют\\nНОРМАЛЬНЫХ эволюций.\\nИзмените этот параметр,\\nчтобы использовать этот режим."
+  "ru": "Текущие + сохранение требуют\\nнормальных эволюций.\\nИзмените этот параметр,\\nчтобы использовать этот режим."
  },
  {
   "addr": "0x1981E37",
@@ -75819,7 +75819,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "There are gaps in your party.\\nCancel and reorder your POKéMON\\nbefore starting the new region.",
-  "ru": "В вашей группе есть пустые места.\\nОтмените и упорядочите ПОКЕМОНОВ\\nперед началом нового региона."
+  "ru": "В вашей группе есть пустые места.\\nОтмените и упорядочите покемонов\\nперед началом нового региона."
  },
  {
   "addr": "0x1981F10",
@@ -75832,7 +75832,7 @@
    ]
   ],
   "en": "Your party includes POKéMON\\nthat are not {FD:02}-type.\\nChange ONE TYPE ONLY, or cancel to\\nprepare your party before traveling.",
-  "ru": "В вашей группе есть ПОКЕМОНЫ,\\nне принадлежащие к типу {FD:02}.\\nИзмените на “ТОЛЬКО ОДИН ТИП” или отмените,\\nчтобы подготовить группу перед путешествием."
+  "ru": "В вашей группе есть покемоны,\\nне принадлежащие к типу {FD:02}.\\nИзмените на “Только один тип” или\\nотмените,\\nчтобы подготовить группу перед\\nпутешествием."
  },
  {
   "addr": "0x1981F8A",
@@ -75840,7 +75840,7 @@
   "max_line_px": 191,
   "ctrl_sig": [],
   "en": "You chose SHINY ONLY, but your\\nparty includes non-shiny POKéMON.\\nDisable the challenge, or cancel to\\nprepare your party before traveling.",
-  "ru": "Вы выбрали “ТОЛЬКО СЕРИЯНЫЕ”, но в вашей\\nгруппе есть несерияные ПОКЕМОНЫ.\\nОтключите испытание или отмените,\\nчтобы подготовить группу перед путешествием."
+  "ru": "Вы выбрали “ТОЛЬКО ШАЙНИ”, но в\\nкоманде\\nесть нешайни покемоны. Отключите\\nрежим\\nили отмените, чтобы подготовить отряд."
  },
  {
   "addr": "0x1982014",
@@ -75848,7 +75848,7 @@
   "max_line_px": 191,
   "ctrl_sig": [],
   "en": "You chose RADIANT ONLY, but your\\nparty includes non-radiant POKéMON.\\nDisable the challenge, or cancel to\\nprepare your party before traveling.",
-  "ru": "Вы выбрали “ТОЛЬКО СЯЙЯЩИЕСЯ”, но в вашей\\nгруппе есть несияющие ПОКЕМОНЫ.\\nОтключите испытание или отмените,\\nчтобы подготовить группу перед путешествием."
+  "ru": "Вы выбрали “ТОЛЬКО СИЯЮЩИЕ”, но в\\nкоманде есть несияющие покемоны.\\nОтключите режим или отмените вход."
  },
  {
   "addr": "0x19820A2",
@@ -75864,7 +75864,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The starter would go to the PC,\\nbut none of your party can battle.\\nHeal or change your POKéMON\\nbefore traveling.",
-  "ru": "Стартовый попадет в ПК,\\nно никто из вашей группы не может сражаться.\\nИсцелите или смените ПОКЕМОНОВ\\nперед путешествием."
+  "ru": "Стартовый попадет в ПК,\\nно никто из вашей группы не может\\nсражаться.\\nИсцелите или смените покемонов\\nперед путешествием."
  },
  {
   "addr": "0x1982172",
@@ -75893,7 +75893,7 @@
    ]
   ],
   "en": "MEGAS: ORIGINAL\\n{FD:02} - {FD:03}\\nOriginal form: no {FD:04} type.\\nONE TYPE ONLY needs that type.",
-  "ru": "МЕГЫ: ОРИГИНАЛ\\n{FD:02} - {FD:03}\\nОригинальная форма: нет типа {FD:04}.\\nТОЛЬКО ОДИН ТИП требует этот тип."
+  "ru": "Мегы: оригинал\\n{FD:02} - {FD:03}\\nОригинальная форма: нет типа {FD:04}.\\nТолько один тип требует этот тип."
  },
  {
   "addr": "0x19821FB",
@@ -75914,7 +75914,7 @@
    ]
   ],
   "en": "Put it in the PC to change MEGAS.\\n{F8:0B} {FD:02}/{FD:04}   A/B: back to settings.",
-  "ru": "Поместите в ПК, чтобы изменить МЕГЫ.\\n{F8:0B} {FD:02}/{FD:04}   A/B: назад к настройкам."
+  "ru": "Поместите в ПК, чтобы изменить мегы.\\n{F8:0B} {FD:02}/{FD:04}   A/B: назад к настройкам."
  },
  {
   "addr": "0x198223F",
@@ -75952,7 +75952,7 @@
    ]
   ],
   "en": "MEGAS: ORIGINAL\\nThe party still needs checking in\\n{FD:03}.\\nGo there and save your game.",
-  "ru": "МЕГЫ: ОРИГИНАЛ\\nГруппу все еще нужно проверить в\\n{FD:03}.\\nПерейдите туда и сохраните игру."
+  "ru": "Мегы: оригинал\\nГруппу все еще нужно проверить в\\n{FD:03}.\\nПерейдите туда и сохраните игру."
  },
  {
   "addr": "0x19822D3",
@@ -75973,7 +75973,7 @@
    ]
   ],
   "en": "Then try changing MEGAS again.\\n{F8:0B} {FD:02}/{FD:04}   A/B: back to settings.",
-  "ru": "Затем попробуйте изменить МЕГЫ снова.\\n{F8:0B} {FD:02}/{FD:04}   A/B: назад к настройкам."
+  "ru": "Затем попробуйте изменить мегы снова.\\n{F8:0B} {FD:02}/{FD:04}   A/B: назад к настройкам."
  },
  {
   "addr": "0x1982323",
@@ -77969,7 +77969,7 @@
    ]
   ],
   "en": "{F8:0C} Move {F8:00} Place {F8:02}{F8:03} Rotate {F8:01} Quit",
-  "ru": "{F8:0C} Переместить {F8:00} Положить {F8:02}{F8:03} Повернуть {F8:01} Выход"
+  "ru": "{F8:0C} Двиг. {F8:00} Клад. {F8:02}{F8:03} Повор. {F8:01} Выход"
  },
  {
   "addr": "0x19A8A2C",
@@ -77998,7 +77998,7 @@
    ]
   ],
   "en": "{F8:0C} Move {F8:00} Swap {F8:02}{F8:03} Rotate {F8:01} Quit",
-  "ru": "{F8:0C} Переместить {F8:00} Поменять {F8:02}{F8:03} Повернуть {F8:01} Выход"
+  "ru": "{F8:0C} Двиг. {F8:00} Смена {F8:02}{F8:03} Повор. {F8:01} Выход"
  },
  {
   "addr": "0x19A8A50",
@@ -78023,7 +78023,7 @@
    ]
   ],
   "en": "{F8:0C} Move {F8:02}{F8:03} Rotate {F8:01} Quit",
-  "ru": "{F8:0C} Переместить {F8:02}{F8:03} Повернуть {F8:01} Выход"
+  "ru": "{F8:0C} Двиг. {F8:02}{F8:03} Повор. {F8:01} Выход"
  },
  {
   "addr": "0x19A8A6C",
@@ -78434,7 +78434,7 @@
   "max_line_px": 203,
   "ctrl_sig": [],
   "en": "You keep your Pokémon, Pokédex, money,\\nitems, badges and previous progress.\\nEach region keeps the items needed\\nfor its own story.",
-  "ru": "Вы сохраняете своих Покемонов, Покедекс, деньги,\\nпредметы, значки и прошлый прогресс.\\nВ каждом регионе остаются предметы,\\nнеобходимые для его сюжетной линии."
+  "ru": "Вы сохраняете своих Покемонов,\\nПокедекс, деньги,\\nпредметы, значки и прошлый прогресс.\\nВ каждом регионе остаются предметы,\\nнеобходимые для его сюжетной линии."
  },
  {
   "addr": "0x19AA5F8",
@@ -78450,7 +78450,7 @@
   "max_line_px": 206,
   "ctrl_sig": [],
   "en": "Your party and Day Care are shared with\\ncompleted regions and those already\\nsharing them. Their other Pokémon\\nstay in the PC.",
-  "ru": "Ваша команда и Дневной питомник делятся с\\nзавершенными регионами и теми, кто уже делится ими.\\nОстальные их Покемоны остаются в ПК."
+  "ru": "Ваша команда и Дневной питомник\\nделятся с\\nзавершенными регионами и теми, кто уже\\nделится ими.\\nОстальные их Покемоны остаются в ПК."
  },
  {
   "addr": "0x19AA68C",
@@ -78546,7 +78546,7 @@
   "max_line_px": 212,
   "ctrl_sig": [],
   "en": "Start with a new party. Withdraw Pokémon\\nfrom the PC according to the level cap.",
-  "ru": "Начать с новой командой. Забирайте Покемонов\\nиз ПК в соответствии с лимитом уровня."
+  "ru": "Начать с новой командой. Забирайте\\nПокемонов\\nиз ПК в соответствии с лимитом уровня."
  },
  {
   "addr": "0x19AA762",
@@ -78554,7 +78554,7 @@
   "max_line_px": 203,
   "ctrl_sig": [],
   "en": "Share party and Day Care with your\\ncurrent adventure. Your PC stays open.",
-  "ru": "Разделить команду и Дневной питомник с вашим\\nтекущим приключением. Ваш ПК остается открытым."
+  "ru": "Разделить команду и Дневной питомник с\\nвашим\\nтекущим приключением. Ваш ПК остается\\nоткрытым."
  },
  {
   "addr": "0x19AA7AC",
@@ -78570,7 +78570,7 @@
   "max_line_px": 225,
   "ctrl_sig": [],
   "en": "This includes regions already sharing them.",
-  "ru": "Сюда входят регионы, которые уже делятся ими."
+  "ru": "Сюда входят регионы, которые уже\\nделятся ими."
  },
  {
   "addr": "0x19AA7FA",
@@ -78578,7 +78578,7 @@
   "max_line_px": 187,
   "ctrl_sig": [],
   "en": "New items and money for this region.\\nThe others stay in their adventure.",
-  "ru": "Новые предметы и деньги для этого региона.\\nОстальные остаются в своем приключении."
+  "ru": "Новые предметы и деньги для этого\\nрегиона.\\nОстальные остаются в своем\\nприключении."
  },
  {
   "addr": "0x19AA850",
@@ -78586,7 +78586,7 @@
   "max_line_px": 237,
   "ctrl_sig": [],
   "en": "Your party and Day Care Pokémon go to the PC.\\nWinning this League lets you withdraw\\nPokémon from regions already completed.\\nResume other adventures to use theirs.",
-  "ru": "Покемоны вашей команды и Питомника отправляются в ПК.\\nПобеда в этой Лиге позволяет забирать\\nПокемонов из уже пройденных регионов.\\nВозобновите другие приключения, чтобы использовать их."
+  "ru": "Покемоны вашей команды и Питомника\\nотправляются в ПК.\\nПобеда в этой Лиге позволяет забирать\\nПокемонов из уже пройденных регионов.\\nВозобновите другие приключения, чтобы\\nиспользовать их."
  },
  {
   "addr": "0x19AA8F3",
@@ -78594,7 +78594,7 @@
   "max_line_px": 217,
   "ctrl_sig": [],
   "en": "Your party and Day Care Pokémon go to PC.\\nWithdraw within the level cap you choose.\\nWith no cap, you may withdraw any level.\\nStored Eggs wait until this League is won.",
-  "ru": "Покемоны вашей команды и Питомника идут в ПК.\\nЗабирайте в пределах выбранного лимита уровня.\\nБез лимита вы можете забрать любой уровень.\\nСохраненные Яйца ждут победы в этой Лиге."
+  "ru": "Покемоны вашей команды и Питомника\\nидут в ПК.\\nЗабирайте в пределах выбранного\\nлимита уровня.\\nБез лимита вы можете забрать любой\\nуровень.\\nСохраненные Яйца ждут победы в этой\\nЛиге."
  },
  {
   "addr": "0x19AA99B",
@@ -78602,7 +78602,7 @@
   "max_line_px": 211,
   "ctrl_sig": [],
   "en": "Share your current party and Day Care,\\nalso with regions already sharing them.\\nDefaults: level scaling YES, level cap NO.\\nYou can change these before starting.",
-  "ru": "Поделитесь текущей командой и Дневным питомником,\\nа также с регионами, которые уже делятся ими.\\nПо умолчанию: масшт. уровней ДА, лимит уровней НЕТ.\\nВы можете изменить это перед началом."
+  "ru": "Поделитесь текущей командой и Дневным\\nпитомником,\\nа также с регионами, которые уже\\nделятся ими.\\nПо умолчанию: масшт. уровней ДА, лимит\\nуровней нет.\\nВы можете изменить это перед началом."
  },
  {
   "addr": "0x19AAA3B",
@@ -78618,7 +78618,7 @@
   "max_line_px": 206,
   "ctrl_sig": [],
   "en": "\\nWinning the League adds these to those\\nin the regions you have completed.",
-  "ru": "\\nПобеда в Лиге добавляет их к тем,\\nчто находятся в пройденных вами регионах."
+  "ru": "\\nПобеда в Лиге добавляет их к тем,\\nчто находятся в пройденных вами\\nрегионах."
  },
  {
   "addr": "0x19AAA9B",
@@ -78626,7 +78626,7 @@
   "max_line_px": 228,
   "ctrl_sig": [],
   "en": "New items and money for this region.\\nThe previous ones stay in their adventures.\\nWinning the League adds these to those\\nin the regions you have completed.",
-  "ru": "Новые предметы и деньги для этого региона.\\nПредыдущие остаются в своих приключениях.\\nПобеда в Лиге добавляет их к тем,\\nчто находятся в пройденных вами регионах."
+  "ru": "Новые предметы и деньги для этого\\nрегиона.\\nПредыдущие остаются в своих\\nприключениях.\\nПобеда в Лиге добавляет их к тем,\\nчто находятся в пройденных вами\\nрегионах."
  },
  {
   "addr": "0x19AAB36",
@@ -78642,7 +78642,7 @@
   "max_line_px": 196,
   "ctrl_sig": [],
   "en": "After the introduction, use TRAVEL in\\nMISC to resume another adventure.\\nYou need not win every League first.\\nAfter a League, finish its epilogue.",
-  "ru": "После введения используйте ПУТЕШЕСТВИЕ в\\nРАЗНОЕ, чтобы возобновить другое приключение.\\nВам не обязательно сначала выигрывать каждую Лигу.\\nПосле Лиги завершите ее эпилог."
+  "ru": "После введения используйте\\nпутешествие в\\nразное, чтобы возобновить другое\\nприключение.\\nВам не обязательно сначала выигрывать\\nкаждую Лигу.\\nПосле Лиги завершите ее эпилог."
  },
  {
   "addr": "0x19AABD9",
@@ -78650,7 +78650,7 @@
   "max_line_px": 196,
   "ctrl_sig": [],
   "en": "After the introduction, use TRAVEL in\\nMISC to resume another adventure.\\nEach adventure keeps its own rules.\\nAfter a League, finish its epilogue.",
-  "ru": "После введения используйте ПУТЕШЕСТВИЕ в\\nРАЗНОЕ, чтобы возобновить другое приключение.\\nКаждое приключение сохраняет свои правила.\\nПосле Лиги завершите ее эпилог."
+  "ru": "После введения используйте\\nпутешествие в\\nразное, чтобы возобновить другое\\nприключение.\\nКаждое приключение сохраняет свои\\nправила.\\nПосле Лиги завершите ее эпилог."
  },
  {
   "addr": "0x19AAC6A",

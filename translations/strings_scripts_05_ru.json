@@ -9105,7 +9105,7 @@
    ]
   ],
   "en": "MR. STONE: Oh? {FD:01}{FD:05}!\\pSince you called me, the POKéNAV\\nmust be working properly!\\pOther people will be registered,\\nso try calling them up, too!\\pGood! Good!\\nYou seem to be quite happy!\\pHm…\\nHow could I know that?\\pIt’s because I’m looking down at\\nyou from my office window!\\pWahahaha!\\nSee you again!",
-  "ru": "Мистер стоун: О? {FD:01}{FD:05}! Раз ты позвонил мне,\\nПокенав должен работать исправно!\\pДругие люди тоже будут\\nзарегистрированы, попробуй позвонить и\\lим! Отлично! Отлично! Ты кажешься\\lвполне счастливым!\\pХм… Откуда я это знаю? А потому что я\\nсмотрю на тебя из окна своего офиса!\\pВахахаха! До встречи!"
+  "ru": "Мистер Стоун: О? {FD:01}{FD:05}! Раз ты позвонил мне,\\nПокенав должен работать исправно!\\pДругие люди тоже будут\\nзарегистрированы, попробуй позвонить и\\lим! Отлично! Отлично! Ты кажешься\\lвполне счастливым!\\pХм… Откуда я это знаю? А потому что я\\nсмотрю на тебя из окна своего офиса!\\pВахахаха! До встречи!"
  },
  {
   "addr": "0x03A51A6",
@@ -9122,7 +9122,7 @@
    ]
   ],
   "en": "MR. STONE: Oh? {FD:01}{FD:05}!\\pWhat’s wrong? Have you forgotten\\nabout that little errand of mine?\\pI need you to deliver my letter\\nto STEVEN in DEWFORD.\\pAfter that, deliver our parcel to\\nCAPT. STERN in SLATEPORT.\\pYou remember, don’t you?\\pNow, since I am a busy PRESIDENT,\\nI have to go! Bye-bye!",
-  "ru": "Мистер стоун: О? {FD:01}{FD:05}! В чем дело? Ты забыл\\nо моем маленьком поручении?\\pМне нужно, чтобы ты доставил моё\\nписьмо Стивену в дефорд. После этого\\lдоставь нашу посылку капитану Стерну\\lв Слейтпорт.\\pТы же помнишь, не так ли? Ну а поскольку\\nя занятой президент, мне пора идти!\\lПока-пока!"
+  "ru": "Мистер Стоун: О? {FD:01}{FD:05}! В чем дело? Ты забыл\\nо моем маленьком поручении?\\pМне нужно, чтобы ты доставил моё\\nписьмо Стивену в дефорд. После этого\\lдоставь нашу посылку капитану Стерну\\lв Слейтпорт.\\pТы же помнишь, не так ли? Ну а поскольку\\nя занятой президент, мне пора идти!\\lПока-пока!"
  },
  {
   "addr": "0x03A52C2",
@@ -9139,7 +9139,7 @@
    ]
   ],
   "en": "MR. STONE: Oh! {FD:01}{FD:05}!\\pAh, so you’ve met STEVEN!\\nI’d better reward you, then!\\pWhen you visit RUSTBORO again,\\ncome see me at my office.\\pI’ll be waiting for you!",
-  "ru": "Мистер стоун: О! {FD:01}{FD:05}!\\nАх, так ты встретил Стивена!\\nТогда мне лучше отблагодарить тебя!\\pКогда снова будешь в Растборо,\\nзагляни ко мне в офис.\\nЯ буду ждать тебя!"
+  "ru": "Мистер Стоун: О! {FD:01}{FD:05}!\\nАх, так ты встретил Стивена!\\nТогда мне лучше отблагодарить тебя!\\pКогда снова будешь в Растборо,\\nзагляни ко мне в офис.\\nЯ буду ждать тебя!"
  },
  {
   "addr": "0x03A5360",
@@ -9156,7 +9156,7 @@
    ]
   ],
   "en": "MR. STONE: Oh! {FD:01}{FD:05}!\\pDid you know that DEVON was\\ndigging the RUSTURF TUNNEL?\\pBut we shut down the operation to\\nprotect the POKéMON in the area.\\pIt’s a no-brainer, really.\\pIt’s more important to let POKéMON\\nlive in peace than worry about our\\lown convenience.",
-  "ru": "Мистер стоун: О! {FD:01}{FD:05}! Ты знал, что девон\\nкопал туннель растарф? Но мы свернули\\lработы, чтобы защитить покемонов в\\lэтом районе.\\pЭто же очевидно, на самом деле. Важнее\\nпозволить покемонам жить в мире, чем\\lбеспокоиться о нашем собственном\\lудобстве."
+  "ru": "Мистер Стоун: О! {FD:01}{FD:05}! Ты знал, что Девон\\nкопал туннель растарф? Но мы свернули\\lработы, чтобы защитить покемонов в\\lэтом районе.\\pЭто же очевидно, на самом деле. Важнее\\nпозволить покемонам жить в мире, чем\\lбеспокоиться о нашем собственном\\lудобстве."
  },
  {
   "addr": "0x03A5462",
@@ -9173,7 +9173,7 @@
    ]
   ],
   "en": "MR. STONE: Hello, hello, {FD:01}{FD:05}!\\pI heard from someone in PETALBURG\\nthat you’re NORMAN’s child!\\pNo wonder you’re such a capable\\nbeing!",
-  "ru": "Мистер стоун: Алло, алло, {FD:01}{FD:05}!\\nЯ слышал от кого-то в Петалбурге,\\nчто ты ребенок Нормана!\\nНеудивительно, что ты такой\\nспособный человек!"
+  "ru": "Мистер Стоун: Алло, алло, {FD:01}{FD:05}!\\nЯ слышал от кого-то в Петалбурге,\\nчто ты ребенок Нормана!\\nНеудивительно, что ты такой\\nспособный человек!"
  },
  {
   "addr": "0x03A54E6",
@@ -9181,7 +9181,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. STONE: What’s that?\\pYou battled your own father and\\ndefeated him?\\pThat’s astounding!\\pI had no idea that I befriended\\nsomeone so special! Wahaha!",
-  "ru": "Мистер стоун: Что такое?\\nТы сразился с собственным отцом\\nи победил его?\\nЭто поразительно!\\nЯ и не знал, что подружился\\nс кем-то настолько особенным! Вахаха!"
+  "ru": "Мистер Стоун: Что такое?\\nТы сразился с собственным отцом\\nи победил его?\\nЭто поразительно!\\nЯ и не знал, что подружился\\nс кем-то настолько особенным! Вахаха!"
  },
  {
   "addr": "0x03A557B",
@@ -9198,7 +9198,7 @@
    ]
   ],
   "en": "Hello!\\nThis is DEVON CORPORATI…\\lOh, hello, {FD:01}!\\pOur PRESIDENT was here a little\\nwhile ago, but he’s gone out.\\pOur PRESIDENT is busy, but you\\nseem to be just as busy, {FD:01}.",
-  "ru": "Алло!\\nЭто корпорация девон…\\lО, привет, {FD:01}!\\pНаш президент был здесь недавно,\\nно он куда-то ушел.\\nНаш президент занят, но ты,\\nкажется, занят точно так же, {FD:01}."
+  "ru": "Алло!\\nЭто корпорация Девон…\\lО, привет, {FD:01}!\\pНаш президент был здесь недавно,\\nно он куда-то ушел.\\nНаш президент занят, но ты,\\nкажется, занят точно так же, {FD:01}."
  },
  {
   "addr": "0x03A5624",
@@ -9231,7 +9231,7 @@
    ]
   ],
   "en": "MR. STONE: {FD:01}{FD:05}! It’s me!\\pYou were apparently involved in all\\nsorts of things, but I, being busy,\\lhaven’t a clue exactly what!\\pHowever, I urge you to take\\nthe road you believe in and walk it.\\pI’ll always be in your corner!\\nTake care!",
-  "ru": "Президент стоун: {FD:01}{FD:05}! Это я! Вы, судя по\\nвсему, вовлечены во всякие разные дела,\\lно я, будучи занятым человеком, точно и\\lсам не знаю в какие! Однако я призываю\\lвас идти по тому пути, в который вы\\lверите. Я всегда буду на вашей\\lстороне! Берегите себя!"
+  "ru": "Президент Стоун: {FD:01}{FD:05}! Это я! Вы, судя по\\nвсему, вовлечены во всякие разные дела,\\lно я, будучи занятым человеком, точно и\\lсам не знаю в какие! Однако я призываю\\lвас идти по тому пути, в который вы\\lверите. Я всегда буду на вашей\\lстороне! Берегите себя!"
  },
  {
   "addr": "0x03A57AD",
@@ -9248,7 +9248,7 @@
    ]
   ],
   "en": "MR. STONE: … … … … … …\\nIs this maybe {FD:01}{FD:05}?\\pYour voice is so full of confidence,\\nI didn’t recognize you right off!\\pHm! You must come visit us at DEVON\\nsometime!",
-  "ru": "Президент стоун: … … … … … …\\nМожет, это {FD:01}{FD:05}?\\nВаш голос полон такой уверенности,\\lчто я не сразу вас узнал!\\nХм! Обязательно навестите нас\\nв “Девоне” как-нибудь!"
+  "ru": "Президент Стоун: … … … … … …\\nМожет, это {FD:01}{FD:05}?\\nВаш голос полон такой уверенности,\\lчто я не сразу вас узнал!\\nХм! Обязательно навестите нас\\nв “Девоне” как-нибудь!"
  },
  {
   "addr": "0x03A5E65",
@@ -10184,7 +10184,7 @@
    ]
   ],
   "en": "A-H-O-Y!\\nAnd that spells ahoy, and it means hi!\\pI’m {FD:02}, the rappin’ SAILOR\\nam I!\\pYour turn now, tell me a little about\\nyourself, give it a try!\\pUh-huh, uh-huh!\\n{FD:01}{FD:05}’s your name,\\land POKéMON’s your game!\\pAnd you’re at a delicate age\\nwhen all the world’s your stage!\\pAnyway, I just want to say,\\nthat you’re the tenth TRAINER\\lI’ve spoken to today.\\pLet’s make that a celebration!\\nBecome my mentor for commemoration!",
-  "ru": "А-Хой!\\nИ это значит “привет”!\\pЯ - {FD:02}, читающий рэп моряк!\\pТвоя очередь, расскажи немного\\nо себе, попробуй!\\pУгу, угу!\\n{FD:01}{CASE:gen}{FD:05} - твое имя,\\nа покемоны - твоя игра!\\pИ ты в том нежном возрасте,\\nкогда весь мир - твоя сцена!\\pВ общем, я просто хочу сказать,\\nчто ты десятый тренер,\\lс которым я говорил сегодня.\\pДавай отметим это!\\nСтань моим ментором в знак памяти!"
+  "ru": "А-Хой!\\nИ это значит “привет”!\\pЯ - {FD:02}, читающий рэп моряк!\\pТвоя очередь, расскажи немного\\nо себе, попробуй!\\pУгу, угу!\\n{FD:01}{FD:05} - твоё имя,\\lа покемоны - твоя игра!\\pИ ты в том нежном возрасте,\\nкогда весь мир - твоя сцена!\\pВ общем, я просто хочу сказать,\\nчто ты десятый тренер,\\lс которым я говорил сегодня.\\pДавай отметим это!\\nСтань моим ментором в знак памяти!"
  },
  {
   "addr": "0x03A83F8",
@@ -13019,7 +13019,7 @@
    ]
   ],
   "en": "How could things be this busy?\\nHey, if it isn’t {FD:01}{FD:05}!\\lHow’s it going?\\pSince I got up this morning, I’ve done\\nmy jogging, swimming, and cooking!\\pYou wouldn’t believe how busy I am!\\pI can’t even decide what move\\nmy {FD:02} should learn!\\p{FD:03} looks good, huh?\\nBut {FD:04}’s also decent.\\p{FD:01}{FD:05}, give me some of your good\\nadvice! Which move’d be good for me?",
-  "ru": "Как можно быть настолько занятым?\\nЭй, да это же {FD:01}{FD:05}!\\nКак дела?\\nС самого утра я занимался бегом,\\nплаванием и готовкой!\\nТы не поверишь, как я занят!\\nЯ даже не могу решить, какой приём\\nдолжен выучить мой {FD:02}!\\n{FD:03} выглядит неплохо, да?\\nНо и {CASE:gen}{FD:04} тоже сойдет.\\n{FD:01}{FD:05}, дай мне дельный совет!\\nКакой приём мне выбрать?"
+  "ru": "Как можно быть настолько занятым?\\nЭй, да это же {FD:01}{FD:05}!\\lКак дела?\\pС самого утра я занимался бегом,\\nплаванием и готовкой!\\pТы не поверишь, как я занят!\\pЯ даже не могу решить, какой приём\\nдолжен выучить мой {FD:02}!\\p{FD:03} выглядит неплохо, да?\\nНо и {FD:04} тоже сойдёт.\\p{FD:01}{FD:05}, дай мне дельный совет!\\nКакой приём мне выбрать?"
  },
  {
   "addr": "0x03AF30C",
@@ -14254,7 +14254,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Attacks with powerful, low-PP moves.",
-  "ru": "Атакует мощными приёмами с низким ПП."
+  "ru": "Атакует мощными приёмами с малым ОД."
  },
  {
   "addr": "0x03B24FB",

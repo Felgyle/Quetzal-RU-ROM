@@ -24,13 +24,13 @@ import struct
 import unittest
 import zipfile
 
-from tools.apply_translations import BINARY_SKIP_ADDRS, SOUND_ID_RE
+from tools.apply_translations import BINARY_SKIP_ADDRS, SOUND_ID_RE, UI_WRAP_SKIP_ADDRS
 from tools.rom_anchors import (
     DIALOG_MAX_PX,
     SECOND_TRAINER_TABLES,
     TRAILING_FREE_END,
 )
-from tools.translate_helpers import CTRL_RE, load_f4_widths
+from tools.translate_helpers import CTRL_RE, load_f4_widths, load_f5_widths
 from tools.validate_translations import (
     encode_pcs3_1byte,
     encode_pcs3_with_ctrl,
@@ -48,8 +48,17 @@ TAG_STRIP_RE = re.compile(
     r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}"
 )
 GENDER_HEDGE_RE = re.compile(
-    r"\((?:-?[аоыияюА-ЯЁ]|-?ла|-?лась|-?ась|-?ось|-?ся|-?ая|-?ое|-?ий|-?ой|-?ый|-?а/-?о|-?о/-?а)\)"
+    r"\((?:-?[аоыияюА-ЯЁ]|-?ла|-?лась|-?ась|-?ось|-?ся|-?ая|-?ое|-?ий|-?ой|-?ый|-?а/-?о|-?о/-?а|[а-яё-]{1,6})\)"
 )
+PAREN_ALLOWLIST: frozenset[str] = frozenset({
+    "(оз)", "(од)", "(пк)", "(тв)", "(тм)", "(см)", "(шт)", "(ур)", "(кг)", "(мин)", "(сек)",
+    "(др)", "(прим)", "(напр)", "(и)", "(или)", "(в)", "(ов)", "(-ам)", "(запрет)", "(прямая)",
+    "(макс)", "(хоэнн)", "(джото)", "(канто)",
+})
+CONTRACTION_ONLY_ADDRS: frozenset[str] = frozenset({
+    "0x02E0D04", "0x0372C79", "0x0372E48", "0x038111E",
+    "0x03A825C", "0x03AF1B7", "0x03F1444", "0x046D22F",
+})
 LLM_LEAK_RE = re.compile(
     r"(?i)(?:Wait,|fixed:|This верно|let['’]s check|sic /|Pokepedia style|opcion!)"
 )
@@ -78,6 +87,7 @@ class TestTranslationCleanup(unittest.TestCase):
         cls.shards = _load_shards()
         cls.by_name = dict(cls.shards)
         cls.f4_widths = load_f4_widths()
+        cls.f5_widths = load_f5_widths()
         with open(ROM_PATH, "rb") as f:
             cls.rom = f.read()
         with zipfile.ZipFile(ORIG_ZIP, "r") as z:
@@ -140,25 +150,52 @@ class TestTranslationCleanup(unittest.TestCase):
                 addr = int(e["addr"], 16)
                 if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
                     continue
-                if GENDER_HEDGE_RE.search(e["ru"]):
-                    bad.append((name, e["addr"], e["ru"][:90]))
+                for m in GENDER_HEDGE_RE.finditer(e["ru"]):
+                    if m.group(0).lower() in PAREN_ALLOWLIST:
+                        continue
+                    bad.append((name, e["addr"], m.group(0), e["ru"][:90]))
         self.assertEqual(bad, [], f"Found {len(bad)} gender-hedge strings: {bad[:15]}")
 
     def test_possessive_fd_templates_use_case_gen(self) -> None:
         missing_gen = []
+        bad_contraction_gen = []
+        bad_colon_gen = []
         poss_count = 0
         for name, entries in self.shards:
             for e in entries:
+                hx = e["addr"]
                 if re.search(r"\{FD:[0-9A-F]{2}\}['’]s\b", e["en"]):
                     poss_count += 1
-                    if "{CASE:gen}" not in e["ru"]:
-                        missing_gen.append((name, e["addr"], e["en"][:50], e["ru"][:60]))
+                    if hx in CONTRACTION_ONLY_ADDRS:
+                        if "{CASE:gen}" in e["ru"]:
+                            bad_contraction_gen.append((name, hx, e["en"][:50], e["ru"][:60]))
+                    elif "{CASE:gen}" not in e["ru"]:
+                        missing_gen.append((name, hx, e["en"][:50], e["ru"][:60]))
+                if re.search(r"\{CASE:gen\}\{FD:[0-9A-F]{2}\}:", e["ru"]):
+                    bad_colon_gen.append((name, hx, e["ru"][:60]))
         self.assertEqual(poss_count, 355)
+        self.assertEqual(
+            bad_contraction_gen,
+            [],
+            f"Contractions wrongly tagged with {{CASE:gen}}: {bad_contraction_gen}",
+        )
         self.assertEqual(
             missing_gen,
             [],
             f"{len(missing_gen)} possessive templates missing {{CASE:gen}}: {missing_gen[:15]}",
         )
+        self.assertEqual(bad_colon_gen, [], f"Broken colon after {{CASE:gen}}{{FD:..}}: {bad_colon_gen}")
+
+        all_map = {e["addr"]: e["ru"] for _, es in self.shards for e in es}
+        self.assertIn("{CASE:gen}{FD:02}", all_map["0x032FD28"])
+        self.assertNotIn("{CASE:gen}{FD:04}", all_map["0x032FD28"])
+        self.assertEqual(all_map["0x1262F78"], "Замена {CASE:gen}{FD:0F}\\nисчезла!\\p")
+        self.assertEqual(all_map["0x1262FB6"], "У {CASE:gen}{FD:13} действие\\n{FD:1A} закончилось…")
+        self.assertEqual(all_map["0x1264A5A"], "Судья: Счёт {FD:00} : {FD:01}!\\nОт {CASE:gen}{FD:1D} побеждает {FD:06}!\\p")
+        self.assertEqual(all_map["0x036A75E"], "Ведущий: Участник N {FD:03}!\\nОт тренера {CASE:gen}{FD:02} - {FD:04}!")
+        self.assertEqual(all_map["0x036D955"], "{FD:02}\\nОт {CASE:gen}{FD:03} - {FD:04}")
+        self.assertIn("{CASE:gen}{FD:03} по имени {FD:04}", all_map["0x03811EF"])
+        self.assertIn("{CASE:gen}{FD:03} по имени {FD:04}", all_map["0x03F1515"])
 
         ui_map = {e["addr"]: e["ru"] for e in self.by_name["ui_battle"]}
         for hx in ("0x125F7BB", "0x125F7C6", "0x125F7D1", "0x125F7EB", "0x125F7F6", "0x1288F9F"):
@@ -230,6 +267,33 @@ class TestTranslationCleanup(unittest.TestCase):
         self.assertIsNone(re.search(r"\bОП\b", ui_map["0x197F39D"]))
         self.assertIsNone(re.search(r"\bОП\b", ui_map["0x128A3FC"]))
 
+        # Corpus-wide zero ОП/ПП collision & zero standalone БИТВА menu items
+        op_pp_bad = []
+        bitva_bad = []
+        for name, entries in self.shards:
+            for e in entries:
+                addr = int(e["addr"], 16)
+                if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
+                    continue
+                ru = e["ru"]
+                if re.search(r"(?<![А-Яа-яЁё])(?:ОП|ПП|Пп)(?![А-Яа-яЁё])", ru):
+                    op_pp_bad.append((name, e["addr"], ru[:70]))
+                if ru.strip() == "БИТВА":
+                    bitva_bad.append((name, e["addr"], e["en"], ru))
+        self.assertEqual(op_pp_bad, [], f"{len(op_pp_bad)} leftover ОП/ПП strings: {op_pp_bad[:15]}")
+        self.assertEqual(bitva_bad, [], f"Standalone БИТВА menu items: {bitva_bad}")
+        for hx in ("0x04D3960", "0x12202CC", "0x1288E70", "0x128B05E", "0x128B13D"):
+            self.assertEqual(ui_map[hx], "БОЙ")
+
+        # PC Storage menu, Setup warnings & dropped-out string fixes
+        self.assertEqual(ui_map["0x1285D92"], "ПОЛОЖИТЬ")
+        self.assertEqual(ui_map["0x1285D98"], "ЗАБРАТЬ")
+        self.assertEqual(ui_map["0x1285DA7"], "ПЕРЕНЕСТИ")
+        self.assertNotIn("СЕРИЯН", ui_map["0x1981F8A"])
+        self.assertNotIn("СЯЙЯЩ", ui_map["0x1982014"])
+        self.assertNotIn("ПОРОШОК", ui_map["0x1287C28"])
+        self.assertIn("вышел", ui_map["0x1287C28"].lower())
+
         # Start Menu ALL-CAPS consistency
         start_expected = {
             "0x1288B7B": "ПОКЕДЕКС",
@@ -256,18 +320,28 @@ class TestTranslationCleanup(unittest.TestCase):
         self.assertEqual(ui_map["0x1981CD7"], "ПОКЕМОН")
         self.assertEqual(ui_map["0x19ACC84"], "НАЗЛОК")
 
-        # Prose / dialogue must NOT contain jarring ALL-CAPS words like ПРОФЕССОР, ПОКЕМОНЫ, ПОКЕБОЛ, СУМКИ
+        # Prose / dialogue & mixed-case ui_battle prose must NOT contain jarring ALL-CAPS words
         jarring_re = re.compile(
-            r"\b(?:ПРОФЕССОР[АУЕ]?|ПРОФ\.\s+ОУК[АУЕ]?|ПОКЕМОН[А-ЯЁ]*|ПОКЕБОЛ[А-ЯЁ]*|ПОКЕДЕКС[А-ЯЁ]*|СУМК[АИУЕ]|ТРЕНЕР[А-ЯЁ]*)\b"
+            r"\b(?:ПРОФЕССОР[АУЕ]?|ПРОФ\.\s+(?:ОУК|БЁРЧ|БИРЧ)[АУЕ]?|ПОКЕМОН[А-ЯЁ]*|ПОКЕБОЛ[А-ЯЁ]*|ПОКЕДЕКС[А-ЯЁ]*|СУМК[АИУЕ]|ТРЕНЕР[А-ЯЁ]*)\b"
+        )
+        lower_proper_re = re.compile(
+            r"\b(?:Мистер|мистер|Капитан|капитан|Проф\.|проф\.)\s+(?:брайни|стоун|фуджи|фудзи|штерн|стерн|бирч|бёрч|оук|покемон|море)\b"
         )
         prose_bad = []
+        proper_bad = []
         for name, entries in self.shards:
-            if name == "ui_battle":
-                continue
             for e in entries:
-                if jarring_re.search(e["ru"]):
-                    prose_bad.append((name, e["addr"], e["ru"][:80]))
+                addr = int(e["addr"], 16)
+                if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]):
+                    continue
+                ru = e["ru"]
+                if name != "ui_battle" or re.search(r"[а-яё]", ru):
+                    if jarring_re.search(ru):
+                        prose_bad.append((name, e["addr"], ru[:80]))
+                if lower_proper_re.search(ru):
+                    proper_bad.append((name, e["addr"], ru[:80]))
         self.assertEqual(prose_bad, [], f"{len(prose_bad)} jarring ALL-CAPS prose strings: {prose_bad[:15]}")
+        self.assertEqual(proper_bad, [], f"{len(proper_bad)} lowercased proper names: {proper_bad[:15]}")
 
     def test_pixel_widths_start_setup_dexnav_battle_and_dialogs(self) -> None:
         ui_map = {e["addr"]: e for e in self.by_name["ui_battle"]}
@@ -321,30 +395,45 @@ class TestTranslationCleanup(unittest.TestCase):
                 f"Setup choice row {label} ({[ui_map[hx]['ru'] for hx in addrs]}) = {total_w}px > {budget}px",
             )
 
-        # 6. Setup Menu descriptions fit <= 200px safe
-        setup_desc_over = []
+        # 6. ALL ui_battle prose/dialog/battle/berry strings (excl. binary/sound/FC:11-13/keyboard/{F8:}) <= 200px safe
+        ui_over = []
+        berry_nl = []
         for e in self.by_name["ui_battle"]:
             a = int(e["addr"], 16)
-            if 0x197F470 <= a <= 0x1981E50:
-                if "{FC:11" in e["ru"] or "{FC:12" in e["ru"] or "{FC:13" in e["ru"]:
-                    continue
-                w = px(e["ru"])
-                if w > DIALOG_MAX_PX["dialog_box_safe"]:
-                    setup_desc_over.append((e["addr"], w, e["ru"][:70]))
-        self.assertEqual(setup_desc_over, [], f"Setup descs > 200px: {setup_desc_over[:15]}")
+            if a in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["en"]) or a in UI_WRAP_SKIP_ADDRS:
+                continue
+            if "{FC:11" in e["ru"] or "{FC:12" in e["ru"] or "{FC:13" in e["ru"] or "{F8:" in e["ru"]:
+                continue
+            w = px(e["ru"])
+            if w > DIALOG_MAX_PX["dialog_box_safe"]:
+                ui_over.append((e["addr"], w, e["ru"][:70]))
+            if 0x1205E00 <= a <= 0x1207000 and ("\\n" in e["ru"] or "\\l" in e["ru"] or "\\p" in e["ru"]):
+                berry_nl.append((e["addr"], e["ru"]))
+        self.assertEqual(ui_over, [], f"{len(ui_over)} ui_battle strings > 200px: {ui_over[:15]}")
+        self.assertEqual(berry_nl, [], f"1-line berry descriptions wrapped to multi-line: {berry_nl[:10]}")
 
-        # 7. All script, description, and Pokédex lines (including SELECT tip) fit <= 200px safe
+        # 7. Script lines fit <= 200px (F4_RU); Pokédex (<=4L) & Descriptions (<=3L) fit <= 200px (F5_RU)
         dialog_over = []
+        line_over = []
         for name, entries in self.shards:
             if name == "ui_battle":
                 continue
+            use_f5 = name in ("pokedex", "descriptions")
+            ws = self.f5_widths if use_f5 else self.f4_widths
+            max_ln = 4 if name == "pokedex" else (3 if name == "descriptions" else None)
             for e in entries:
                 if "{FC:11" in e["ru"] or "{FC:12" in e["ru"] or "{FC:13" in e["ru"]:
                     continue
-                w = px(e["ru"])
+                w = measure_line_px(encode_pcs3_with_ctrl(e["ru"], add_end=True), ws)
                 if w > DIALOG_MAX_PX["dialog_box_safe"]:
                     dialog_over.append((name, e["addr"], w, e["ru"][:70]))
+                if max_ln is not None:
+                    for pg in e["ru"].split("\\p"):
+                        nl = len(re.split(r"\\n|\\l", pg))
+                        if nl > max_ln:
+                            line_over.append((name, e["addr"], nl, e["ru"][:70]))
         self.assertEqual(dialog_over, [], f"{len(dialog_over)} prose/dialog strings > 200px: {dialog_over[:15]}")
+        self.assertEqual(line_over, [], f"{len(line_over)} vertical line-count overflows: {line_over[:15]}")
 
     def test_zero_untranslated_player_visible_ui_strings(self) -> None:
         allow_ascii = {"OK", "IV", "EV", "HP", "LV", "ID", "VS", "PC", "TV", "TM", "HM", "URL", "BGM", "FPS", "FPS:", "A-Z", "Z-A", "1/256", "1/32", "1/8", "PKMN", "EX", "II", "III", "NO.", "MAX", "MIN", "BP", "RNG", "SOS", "DLC"}

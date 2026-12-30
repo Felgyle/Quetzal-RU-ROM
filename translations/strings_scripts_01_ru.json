@@ -1080,7 +1080,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The DEVON CORPORATION…\\nWe all just shorten it to DEVON.\\pThat company makes all sorts of\\nconvenient products.",
-  "ru": "Корпорация девон…\\nВсе просто сокращают до девон.\\pЭта компания производит всякие\\nполезные штуки."
+  "ru": "Корпорация Девон…\\nВсе просто сокращают до Девон.\\pЭта компания производит всякие\\nполезные штуки."
  },
  {
   "addr": "0x02C573F",
@@ -1128,7 +1128,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The old sailor MR. BRINEY lives in\\na cottage by the sea.\\pHe goes for walks in the tunnel every\\nso often.",
-  "ru": "Старый моряк мистер брайни живет\\nв домике у моря.\\pОн время от времени совершает\\nпрогулки по туннелю."
+  "ru": "Старый моряк мистер Брайни живет\\nв домике у моря.\\pОн время от времени совершает\\nпрогулки по туннелю."
  },
  {
   "addr": "0x02C5A1C",
@@ -1136,7 +1136,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The old sailor MR. BRINEY lives in\\na cottage by the sea.\\pHe said he was going shopping in\\nSLATEPORT for his pet, PEEKO.\\pThat old sea dog, he must really love\\nthat PEEKO.",
-  "ru": "Старый моряк мистер брайни живет в\\nдомике у моря.\\pОн сказал, что отправляется за\\nпокупками в Слейтпорт для своего\\lпитомца пико.\\pЭтот старый морской волк, должно быть,\\nи впрямь души не чает в этой пико."
+  "ru": "Старый моряк мистер Брайни живет в\\nдомике у моря.\\pОн сказал, что отправляется за\\nпокупками в Слейтпорт для своего\\lпитомца пико.\\pЭтот старый морской волк, должно быть,\\nи впрямь души не чает в этой пико."
  },
  {
   "addr": "0x02C5AC6",
@@ -1200,7 +1200,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh, it’s you!\\pYou’re that fantastic TRAINER who\\nhelped me in PETALBURG WOODS!\\pHelp me! I was robbed by TEAM AQUA!\\nI have to get the DEVON GOODS back!\\pIf I don’t…\\nI’m going to be in serious trouble.",
-  "ru": "О, это же ты! Ты тот самый потрясающий\\nтренер, который помог мне в\\lПеталбургских лесах!\\pПомоги мне! Меня ограбила команда\\nАква! Я должен вернуть товары девона!\\pЕсли нет… У меня будут серьезные\\nнеприятности."
+  "ru": "О, это же ты! Ты тот самый потрясающий\\nтренер, который помог мне в\\lПеталбургских лесах!\\pПомоги мне! Меня ограбила команда\\nАква! Я должен вернуть товары Девона!\\pЕсли нет… У меня будут серьезные\\nнеприятности."
  },
  {
   "addr": "0x02C5D97",
@@ -1216,7 +1216,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh! How did it go?\\nThe DEVON GOODS?\\pYou did!\\nYou got them back!\\pYou really are a great TRAINER!\\pI know! As my thanks, I’ll give you\\nanother GREAT BALL!",
-  "ru": "О! Ну как всё прошло?\\nТовары девона?\\pТы сделал это!\\nТы вернул их!\\pТы и вправду великий тренер!\\pЯ знаю! В знак благодарности я дам тебе\\nеще один супермегабол!"
+  "ru": "О! Ну как всё прошло?\\nТовары Девона?\\pТы сделал это!\\nТы вернул их!\\pТы и вправду великий тренер!\\pЯ знаю! В знак благодарности я дам тебе\\nеще один супермегабол!"
  },
  {
   "addr": "0x02C5E78",
@@ -1266,7 +1266,7 @@
    ]
   ],
   "en": "MAY: Oh, by the way, I passed\\nMR. BRINEY in PETALBURG WOODS.\\pI guess he’s on his way home to his\\ncottage by the sea.\\pHow’s your POKéDEX coming along,\\n{FD:01}{FD:05}? Mine’s looking pretty decent!\\pSo…\\nHow about a little battle?",
-  "ru": "Мэй: О, кстати, я встретила\\nмистера брайни в Петалбургских лесах.\\pНаверное, он возвращается домой\\nв свой домик у моря.\\pКак твой Покедекс, {FD:01}{FD:05}?\\nМой выглядит вполне прилично!\\pИтак…\\nКак насчет небольшой битвы?"
+  "ru": "Мэй: О, кстати, я встретила\\nмистера Брайни в Петалбургских лесах.\\pНаверное, он возвращается домой\\nв свой домик у моря.\\pКак твой Покедекс, {FD:01}{FD:05}?\\nМой выглядит вполне прилично!\\pИтак…\\nКак насчет небольшой битвы?"
  },
  {
   "addr": "0x02C6066",
@@ -1324,7 +1324,7 @@
    ]
   ],
   "en": "MAY: Oh, by the way, MR. BRINEY, who\\nI just passed…\\p{FD:01}{FD:05}, you just moved here so you\\nmight not know this, but MR. BRINEY\\lwas once a revered seafarer.",
-  "ru": "Мэй: О, кстати, мистер брайни, которого\\nя только что встретила…\\p{FD:01}{FD:05}, ты ведь только что сюда\\nпереехал, так что можешь не знать, но\\lмистер брайни когда-то был уважаемым\\lмореплавателем."
+  "ru": "Мэй: О, кстати, мистер Брайни, которого\\nя только что встретила…\\p{FD:01}{FD:05}, ты ведь только что сюда\\nпереехал, так что можешь не знать, но\\lмистер Брайни когда-то был уважаемым\\lмореплавателем."
  },
  {
   "addr": "0x02C6210",
@@ -1354,7 +1354,7 @@
    ]
   ],
   "en": "BRENDAN: By the way, {FD:01}, I walked\\nby MR. BRINEY in PETALBURG WOODS.\\pI bet he was on his way home to his\\ncottage by the sea.\\p{FD:01}, how’s your POKéDEX?\\nHave you filled in any pages yet?\\pMine rules.\\pWant to have a battle to test how\\nfar you’ve progressed?",
-  "ru": "Брендан: Кстати, {FD:01}, я проходил мимо\\nмистера брайни в Петалбургских лесах.\\pДержу пари, он возвращался домой в\\nсвой домик у моря.\\p{FD:01}, как твой Покедекс? Уже заполнил\\nкакие-нибудь страницы?\\pМой просто класс.\\pХочешь сразиться и проверить,\\nнасколько далеко ты продвинулся?"
+  "ru": "Брендан: Кстати, {FD:01}, я проходил мимо\\nмистера Брайни в Петалбургских лесах.\\pДержу пари, он возвращался домой в\\nсвой домик у моря.\\p{FD:01}, как твой Покедекс? Уже заполнил\\nкакие-нибудь страницы?\\pМой просто класс.\\pХочешь сразиться и проверить,\\nнасколько далеко ты продвинулся?"
  },
  {
   "addr": "0x02C63C2",
@@ -1399,7 +1399,7 @@
    ]
   ],
   "en": "BRENDAN: By the way, you know\\nMR. BRINEY? The guy I just passed?\\pI bet you didn’t know this, since you\\njust moved here, {FD:01}, but\\lMR. BRINEY was once a great sailor.",
-  "ru": "Брендан: Кстати, ты знаешь мистера\\nбрайни? Того парня, мимо которого я\\lтолько что прошёл?\\pСпорим, ты этого не знал, раз ты только\\nчто переехал сюда, {FD:01}, но мистер брайни\\lнекогда был великим моряком."
+  "ru": "Брендан: Кстати, ты знаешь мистера\\nбрайни? Того парня, мимо которого я\\lтолько что прошёл?\\pСпорим, ты этого не знал, раз ты только\\nчто переехал сюда, {FD:01}, но мистер Брайни\\lнекогда был великим моряком."
  },
  {
   "addr": "0x02C6539",
@@ -1485,7 +1485,7 @@
    ]
   ],
   "en": "There you go, {FD:01}!\\pI added a new feature named\\nMATCH CALL to your POKéNAV.\\pUsing the MATCH CALL feature,\\nyou can chat with people who have\\lbeen registered in your POKéNAV.\\p{FD:01}, our PRESIDENT STONE should\\nbe registered in your POKéNAV.\\pTest it out.\\nPlease give our PRESIDENT a call.",
-  "ru": "Вот держи, {FD:01}!\\pЯ добавил в твой Покенавиг новую\\nфункцию под названием матч-вызов.\\pС помощью функции матч-вызов ты\\nможешь общаться с людьми, которые\\lбыли зарегистрированы в твоем\\lПокенавиге.\\p{FD:01}, наш президент стоун должен быть\\nзарегистрирован в твоем Покенавиге.\\pПроверь это. Пожалуйста, позвони\\nнашему президенту."
+  "ru": "Вот держи, {FD:01}!\\pЯ добавил в твой Покенавиг новую\\nфункцию под названием матч-вызов.\\pС помощью функции матч-вызов ты\\nможешь общаться с людьми, которые\\lбыли зарегистрированы в твоем\\lПокенавиге.\\p{FD:01}, наш президент Стоун должен быть\\nзарегистрирован в твоем Покенавиге.\\pПроверь это. Пожалуйста, позвони\\nнашему президенту."
  },
  {
   "addr": "0x02C68DC",
@@ -1586,7 +1586,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Something unseeable is in the way.\\pWant to use the DEVON SCOPE?",
-  "ru": "Что-то невидимое преграждает путь.\\pХочешь использовать девон-скоп?"
+  "ru": "Что-то невидимое преграждает путь.\\pХочешь использовать Девон-скоп?"
  },
  {
   "addr": "0x02C6EEA",
@@ -1599,7 +1599,7 @@
    ]
   ],
   "en": "{FD:01} used the DEVON SCOPE.\\pAn invisible POKéMON became completely\\nvisible!\\pThe startled POKéMON fled!",
-  "ru": "{FD:01} использовал девон-скоп.\\pНевидимый покемон стал полностью\\nвидимым!\\pИспуганный покемон сбежал!"
+  "ru": "{FD:01} использовал Девон-скоп.\\pНевидимый покемон стал полностью\\nвидимым!\\pИспуганный покемон сбежал!"
  },
  {
   "addr": "0x02C6F4E",
@@ -3648,7 +3648,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "That cave next to the POKéMON MART\\nis now a tunnel to the other side.\\pIt’s great--it’s easy to go shop for\\nnew DEVON products in RUSTBORO now.",
-  "ru": "Та пещера рядом с покемаркетом\\nтеперь стала туннелем на другую\\lсторону. Это здорово - теперь так\\lлегко ходить за покупками новых\\lтоваров девон в Растборо."
+  "ru": "Та пещера рядом с покемаркетом\\nтеперь стала туннелем на другую\\lсторону. Это здорово - теперь так\\lлегко ходить за покупками новых\\lтоваров Девон в Растборо."
  },
  {
   "addr": "0x02D04BB",
@@ -4081,7 +4081,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. BRINEY’S COTTAGE",
-  "ru": "Хижина мистера брайни"
+  "ru": "Хижина мистера Брайни"
  },
  {
   "addr": "0x02D2A62",
@@ -4204,7 +4204,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MAY: I can tell you’ve gotten pretty\\ngood with the way you handle POKéMON.\\pBut instead of only making them\\nbattle, you should be like MR. BRINEY.\\pIt’s important to become friends with\\nPOKéMON, too.",
-  "ru": "Мей: Вижу, ты здорово научился\\nобращаться с покемонами.\\pНо вместо того, чтобы только\\nсражаться, тебе стоит быть похожим на\\lмистера брайни.\\pВажно также уметь дружить с\\nпокемонами."
+  "ru": "Мей: Вижу, ты здорово научился\\nобращаться с покемонами.\\pНо вместо того, чтобы только\\nсражаться, тебе стоит быть похожим на\\lмистера Брайни.\\pВажно также уметь дружить с\\nпокемонами."
  },
  {
   "addr": "0x02D2EC5",
@@ -4217,7 +4217,7 @@
    ]
   ],
   "en": "BRENDAN: Oh, hey, {FD:01}!\\pCool, you had DEVON install the MATCH\\nCALL system on your POKéNAV!\\pLet’s register each other in our\\nPOKéNAVS so we can keep in touch.",
-  "ru": "Брендан: О, привет, {FD:01}! Круто, девон\\nустановил систему поиска боев на твой\\lПокенав!\\pДавай зарегистрируем друг друга в\\nнаших Покенавах, чтобы поддерживать\\lсвязь."
+  "ru": "Брендан: О, привет, {FD:01}! Круто, Девон\\nустановил систему поиска боев на твой\\lПокенав!\\pДавай зарегистрируем друг друга в\\nнаших Покенавах, чтобы поддерживать\\lсвязь."
  },
  {
   "addr": "0x02D2F87",
@@ -4278,7 +4278,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "BRENDAN: You’ve gotten pretty decent\\nat handling POKéMON.\\pBut, you know, you shouldn’t just be\\nmaking POKéMON battle.\\pLike MR. BRINEY, it’s important to\\nbecome friends with your POKéMON.",
-  "ru": "Брендан: Ты неплохо наловчился\\nуправляться с покемонами.\\pНо знаешь, не стоит заставлять\\nпокемонов только сражаться.\\pКак и мистер брайни, ты должен дружить\\nсо своими покемонами."
+  "ru": "Брендан: Ты неплохо наловчился\\nуправляться с покемонами.\\pНо знаешь, не стоит заставлять\\nпокемонов только сражаться.\\pКак и мистер Брайни, ты должен дружить\\nсо своими покемонами."
  },
  {
   "addr": "0x02D34C1",
@@ -4294,7 +4294,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. BRINEY: Ahoy!\\nWe’ve made land in SLATEPORT!\\pI suppose you’re going to visit CAPT.\\nSTERN and deliver the DEVON GOODS?",
-  "ru": "Мистер брайни: Огоньку!\\nМы прибыли в слатепорт!\\pПолагаю, ты идёшь навестить капт.\\nСтерна и доставить товар девона?"
+  "ru": "Мистер Брайни: Огоньку!\\nМы прибыли в слатепорт!\\pПолагаю, ты идёшь навестить капт.\\nСтерна и доставить товар Девона?"
  },
  {
   "addr": "0x02D3BB3",
@@ -4302,7 +4302,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. BRINEY: I thought you’re supposed\\nto deliver the DEVON GOODS.\\pWould you like to sail back to\\nDEWFORD, then?",
-  "ru": "Мистер брайни: Я думал, тебе нужно\\nдоставить товар девона.\\pНе хочешь ли тогда поплыть назад\\nв Дьюфорд?"
+  "ru": "Мистер Брайни: Я думал, тебе нужно\\nдоставить товар Девона.\\pНе хочешь ли тогда поплыть назад\\nв Дьюфорд?"
  },
  {
   "addr": "0x02D3C23",
@@ -4310,7 +4310,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. BRINEY: DEWFORD it is, then!\\pAnchors aweigh!\\nPEEKO, we’re setting sail, my darling!",
-  "ru": "Мистер брайни: Тогда курс на Дьюфорд!\\pПолундра!\\nПико, мы отплываем, моя дорогая!"
+  "ru": "Мистер Брайни: Тогда курс на Дьюфорд!\\pПолундра!\\nПико, мы отплываем, моя дорогая!"
  },
  {
   "addr": "0x02D3C7B",
@@ -4318,7 +4318,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. BRINEY: Then you go on and deliver\\nthe DEVON GOODS. I’ll be waiting.",
-  "ru": "Мистер брайни: Тогда иди и доставь\\nтовар девона. Я буду ждать."
+  "ru": "Мистер Брайни: Тогда иди и доставь\\nтовар Девона. Я буду ждать."
  },
  {
   "addr": "0x02D3CC4",
@@ -4326,7 +4326,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. BRINEY: Ahoy! We’ve made land in\\nSLATEPORT!\\pYou just go on and tell me whenever\\nyou want to set sail again!",
-  "ru": "Мистер брайни: Огоньку! Мы прибыли\\nв слатепорт!\\pПросто скажи мне, когда снова\\nзахочешь отправиться в плавание!"
+  "ru": "Мистер Брайни: Огоньку! Мы прибыли\\nв слатепорт!\\pПросто скажи мне, когда снова\\nзахочешь отправиться в плавание!"
  },
  {
   "addr": "0x02D3D34",
@@ -5804,7 +5804,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "STEVEN used the DEVON SCOPE.\\pAn invisible POKéMON became completely\\nvisible!\\pThe startled POKéMON attacked!",
-  "ru": "Стивен использовал девонский сканер.\\pНевидимый покемон стал полностью\\nвидимым!\\pУдивленный покемон атакует!"
+  "ru": "Стивен использовал Девонский сканер.\\pНевидимый покемон стал полностью\\nвидимым!\\pУдивленный покемон атакует!"
  },
  {
   "addr": "0x02DBA02",
@@ -5845,7 +5845,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Something unseeable is in the way.\\pWant to use the DEVON SCOPE?",
-  "ru": "Что-то невидимое преграждает путь.\\pХочешь использовать девон-скоп?"
+  "ru": "Что-то невидимое преграждает путь.\\pХочешь использовать Девон-скоп?"
  },
  {
   "addr": "0x02DBBB6",
@@ -5858,7 +5858,7 @@
    ]
   ],
   "en": "{FD:01} used the DEVON SCOPE.\\pAn invisible POKéMON became completely\\nvisible!\\pThe startled POKéMON attacked!",
-  "ru": "{FD:01} использовал девонский сканер.\\pНевидимый покемон стал полностью\\nвидимым!\\pУдивленный покемон атакует!"
+  "ru": "{FD:01} использовал Девонский сканер.\\pНевидимый покемон стал полностью\\nвидимым!\\pУдивленный покемон атакует!"
  },
  {
   "addr": "0x02DBC1E",
@@ -6203,7 +6203,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MOM: What is that, honey? A POKéNAV?\\nSomeone from DEVON gave it to you?\\pWell, honey, how about registering\\nyour mom?\\p… … …",
-  "ru": "Мама: Что это, милый? Покенавигатор?\\nТебе его дал кто-то из девона?\\pНу что ж, милый, как насчет того,\\nчтобы зарегистрировать твою маму?\\p… … …"
+  "ru": "Мама: Что это, милый? Покенавигатор?\\nТебе его дал кто-то из Девона?\\pНу что ж, милый, как насчет того,\\nчтобы зарегистрировать твою маму?\\p… … …"
  },
  {
   "addr": "0x02DE042",
@@ -6529,7 +6529,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Hi, neighbor!\\pDo you already have your\\nown POKéMON?",
-  "ru": "Привет, сосед(ка)!\\nУ тебя уже есть свой собственный\\nпокемон?"
+  "ru": "Привет, {G4:сосед|соседка}!\\pУ тебя уже есть свой\\nсобственный покемон?"
  },
  {
   "addr": "0x02DF6E5",
@@ -6864,7 +6864,7 @@
    ]
   ],
   "en": "PROF. BIRCH: Oh, hi, {FD:01}{FD:05}!\\pI heard you beat {FD:06} on\\nyour first try. That’s excellent!\\p{FD:06}’s been helping with my research\\nfor a long time.\\p{FD:06} has an extensive history as\\na TRAINER already.\\pHere, {FD:01}{FD:05}, I ordered this for my\\nresearch, but I think you should have\\lthis POKéDEX.",
-  "ru": "Проф. Бирч: О, привет, {FD:01}{FD:05}!\\nЯ слышал, ты победил {FD:06} с\\nпервой попытки. Это превосходно!\\n{CASE:gen}{FD:06} уже давно помогает мне в\\nмоих исследованиях.\\nУ {FD:06} уже есть большой опыт\\nв качестве тренера.\\nВот, {FD:01}{FD:05}, я заказывал это для\\nсвоих исследований, но, думаю,\\nэтот Покедекс должен достаться тебе."
+  "ru": "Проф. Бирч: О, привет, {FD:01}{FD:05}!\\nЯ слышал, ты победил {FD:06} с\\nпервой попытки. Это превосходно!\\p{FD:06} уже давно помогает мне в\\nмоих исследованиях.\\pУ {FD:06} уже есть большой опыт\\nв качестве тренера.\\pВот, {FD:01}{FD:05}, я заказывал это для\\nсвоих исследований, но, думаю,\\lэтот Покедекс должен достаться тебе."
  },
  {
   "addr": "0x02E0E14",
@@ -10159,7 +10159,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Hm?\\nHi, I’m DOCK.\\pCAPT. STERN commissioned me to\\ndesign a ferry.\\pOh! That there…\\nAre they DEVON GOODS?\\pBut, hmm…\\nThis won’t do…\\pCAPT. STERN went off somewhere.\\nHe said he had some work to do.\\pCould I get you to go find CAPT.\\nSTERN and deliver that to him?",
-  "ru": "Хм?\\nПривет, я док.\\nКапитан Стерн поручил мне\\nспроектировать паром.\\pО! Это тут…\\nЭто товары девона?\\pНо, хмм…\\nТак не пойдет…\\nКапитан Стерн куда-то ушел.\\nСказал, что у него есть дела.\\pНе мог бы ты разыскать капитана\\nСтерна и передать это ему?"
+  "ru": "Хм?\\nПривет, я док.\\nКапитан Стерн поручил мне\\nспроектировать паром.\\pО! Это тут…\\nЭто товары Девона?\\pНо, хмм…\\nТак не пойдет…\\nКапитан Стерн куда-то ушел.\\nСказал, что у него есть дела.\\pНе мог бы ты разыскать капитана\\nСтерна и передать это ему?"
  },
  {
   "addr": "0x02EE1A7",
@@ -10653,7 +10653,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I get all giddy and gooey when\\nI see the sea!\\pFor me, CAPT. STERN is the number\\none role model!",
-  "ru": "Я просто балдею от вида моря!\\pДля меня капитан штерн - образец\\nдля подражания номер один!"
+  "ru": "Я просто балдею от вида моря!\\pДля меня капитан Штерн - образец\\nдля подражания номер один!"
  },
  {
   "addr": "0x02F121F",
@@ -10773,7 +10773,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Yes? If you’re looking for STERN,\\nthat would be me.\\pAh! Those must be the parts I ordered\\nfrom MR. STONE of DEVON.\\pThank you! That’s great!\\nWe can prepare for our expedition now.",
-  "ru": "Да? Если вы ищете штерна, то это я.\\pАх! Должно быть, это те детали, которые\\nя заказал у мистера камня из девона.\\lСпасибо! Отлично! Теперь мы сможем\\lподготовиться к экспедиции."
+  "ru": "Да? Если вы ищете Штерна, то это я.\\pАх! Должно быть, это те детали, которые\\nя заказал у мистера камня из Девона.\\lСпасибо! Отлично! Теперь мы сможем\\lподготовиться к экспедиции."
  },
  {
   "addr": "0x02F1D5D",
@@ -10789,7 +10789,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "CAPT. STERN: Wh-what?\\nWho are you people?",
-  "ru": "Капитан штерн: Ч-что?\\nВы кто такие?"
+  "ru": "Капитан Штерн: Ч-что?\\nВы кто такие?"
  },
  {
   "addr": "0x02F1DB0",
@@ -10870,7 +10870,7 @@
    ]
   ],
   "en": "CAPT. STERN: You’re…\\nAh, okay, you’re {FD:01}{FD:05}…\\pAnyway, that was a tense situation!\\nThank you for saving us!\\pOh, yes, I almost forgot that you\\neven brought the parts from DEVON!",
-  "ru": "Капитан штерн: Ты…\\nА, ясно, ты {FD:01}{FD:05}…\\pВ общем, ситуация была напряженной!\\nСпасибо, что спас нас!\\pО да, я чуть не забыл, что ты даже\\nпринес детали из девона!"
+  "ru": "Капитан Штерн: Ты…\\nА, ясно, ты {FD:01}{FD:05}…\\pВ общем, ситуация была напряженной!\\nСпасибо, что спас нас!\\pО да, я чуть не забыл, что ты даже\\nпринес детали из Девона!"
  },
  {
   "addr": "0x02F2289",
@@ -10878,7 +10878,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "CAPT. STERN: Whoops!\\nThere’s no time to lose!\\pWe have to set out on our ocean-floor\\nexpedition really soon.\\pThanks again, but now I’ve got\\nto go!\\pFeel free to wander around and check\\nout our facilities, though.",
-  "ru": "Капитан штерн: Ой!\\nНельзя терять ни минуты!\\pМы должны отправиться в океаническую\\nэкспедицию со дня на день.\\pЕще раз спасибо, но теперь мне\\nнужно идти!\\pВпрочем, можешь побродить здесь\\nи осмотреть наши помещения."
+  "ru": "Капитан Штерн: Ой!\\nНельзя терять ни минуты!\\pМы должны отправиться в океаническую\\nэкспедицию со дня на день.\\pЕще раз спасибо, но теперь мне\\nнужно идти!\\pВпрочем, можешь побродить здесь\\nи осмотреть наши помещения."
  },
  {
   "addr": "0x02F235C",
@@ -10958,7 +10958,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "“THE FERRY S.S. TIDAL\\p“A scale replica of the ship under\\nconstruction at STERN’S SHIPYARD.”",
-  "ru": "“Паром С. С. Тайдал”\\n\\n“Масштабная копия корабля,\\nстроящегося на верфи штерна”."
+  "ru": "“Паром С. С. Тайдал”\\n\\n“Масштабная копия корабля,\\nстроящегося на верфи Штерна”."
  },
  {
   "addr": "0x02F27A8",
@@ -11096,7 +11096,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "CAPT. STERN: Those thugs…\\pThey’re the same lot who tried to rob\\nthe DEVON GOODS at the MUSEUM.",
-  "ru": "Капт. Стерн: Эти бандиты…\\pЭто те же самые люди, что пытались\\nукрасть товары девона в музее."
+  "ru": "Капт. Стерн: Эти бандиты…\\pЭто те же самые люди, что пытались\\nукрасть товары Девона в музее."
  },
  {
   "addr": "0x02F31B1",
@@ -12180,7 +12180,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Hello and welcome to the DEVON\\nCORPORATION.\\pWe’re proud producers of items and\\nmedicine that enhance your life.",
-  "ru": "Здравствуйте и добро пожаловать\\nв корпорацию девон.\\pМы с гордостью производим предметы\\nи лекарства, улучшающие вашу жизнь."
+  "ru": "Здравствуйте и добро пожаловать\\nв корпорацию Девон.\\pМы с гордостью производим предметы\\nи лекарства, улучшающие вашу жизнь."
  },
  {
   "addr": "0x02F76BE",
@@ -12212,7 +12212,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "It sounds like they’ve recovered\\nthe ripped-off DEVON GOODS.",
-  "ru": "Похоже, они вернули\\nукраденные товары девона."
+  "ru": "Похоже, они вернули\\nукраденные товары Девона."
  },
  {
   "addr": "0x02F784E",
@@ -12244,7 +12244,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Samples of rocks and metal are\\ndisplayed in the glass case.\\pThere’s a panel with some writing\\non it…\\p“DEVON CORPORATION got its start as\\na producer of stones from quarries.\\p“The company also produced iron from\\nfilings in the sand.\\p“From that humble start as a producer\\nof raw materials, DEVON developed.\\p“DEVON is now a manufacturer of a wide\\nrange of industrial products.”",
-  "ru": "Образцы камней и металла выставлены\\nв стеклянной витрине.\\pТам есть табличка с надписью…\\n“Корпорация девон начинала\\ls производителем камней из карьеров.\\lКомпания также производила железо\\lиз опилок в песке.\\lС этого скромного начала производства\\lсырья девон выросла.\\lТеперь девон - производитель широкого\\nассортимента промышленных товаров”"
+  "ru": "Образцы камней и металла выставлены\\nв стеклянной витрине.\\pТам есть табличка с надписью…\\n“Корпорация Девон начинала\\ls производителем камней из карьеров.\\lКомпания также производила железо\\lиз опилок в песке.\\lС этого скромного начала производства\\lсырья Девон выросла.\\lТеперь Девон - производитель широкого\\nассортимента промышленных товаров”"
  },
  {
   "addr": "0x02F7A55",
@@ -12252,7 +12252,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Prototypes and test products fill\\nthe glass display case.\\pThere’s a panel with a description…\\p“In addition to industrial products,\\nDEVON now markets sundries and\\lpharmaceuticals for better lifestyles.\\p“Recently, DEVON has begun marketing\\ntools for POKéMON TRAINERS, including\\lPOKé BALLS and POKéNAV systems.”",
-  "ru": "Прототипы и тестовые изделия\\nзаполняют стеклянную витрину.\\pТам есть табличка с описанием… “В\\nдополнение к промышленным товарам\\lдевон теперь продает галантерею и\\lфармацевтику для улучшения образа\\lжизни. Недавно девон начала продавать\\lинструменты для тренеров покемонов,\\lвключая покеболы и системы Покенав”"
+  "ru": "Прототипы и тестовые изделия\\nзаполняют стеклянную витрину.\\pТам есть табличка с описанием… “В\\nдополнение к промышленным товарам\\lдевон теперь продает галантерею и\\lфармацевтику для улучшения образа\\lжизни. Недавно Девон начала продавать\\lинструменты для тренеров покемонов,\\lвключая покеболы и системы Покенав”"
  },
  {
   "addr": "0x02F80E6",
@@ -12276,7 +12276,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "We finally made new kinds of\\nPOKé BALLS!\\pThe REPEAT BALL makes it easier to\\ncatch POKéMON you’ve caught before.\\pThe TIMER BALL gets better at catching\\nPOKéMON the longer a battle runs.\\pBoth are proudly developed by\\nthe DEVON CORPORATION.\\pPlease give them a try!",
-  "ru": "Мы наконец-то создали новые виды\\nпокеболов!\\pПовторный покебол облегчает\\nпоймы покемонов, которых вы уже ловили.\\pТаймер-покебол тем лучше ловит\\nпокемонов, чем дольше длится бой.\\pОба продукта с гордостью разработаны\\nкорпорацией девон.\\pПожалуйста, попробуйте их!"
+  "ru": "Мы наконец-то создали новые виды\\nпокеболов!\\pПовторный покебол облегчает\\nпоймы покемонов, которых вы уже ловили.\\pТаймер-покебол тем лучше ловит\\nпокемонов, чем дольше длится бой.\\pОба продукта с гордостью разработаны\\nкорпорацией Девон.\\pПожалуйста, попробуйте их!"
  },
  {
   "addr": "0x02F828A",
@@ -12324,7 +12324,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh, is that so?\\pDEVON’s technological expertise\\nis outstanding, I tell you.",
-  "ru": "О, неужели?\\nТехнологический опыт девона\\lпросто выдающийся, уверяю вас."
+  "ru": "О, неужели?\\nТехнологический опыт Девона\\lпросто выдающийся, уверяю вас."
  },
  {
   "addr": "0x02F857D",
@@ -12349,7 +12349,7 @@
    ]
   ],
   "en": "Excellent!\\nLet’s do this right away.\\p{FD:01} handed the {FD:02} to\\nthe DEVON RESEARCHER.",
-  "ru": "Отлично!\\nДавайте сделаем это прямо сейчас.\\p{FD:01} передал {FD:02}\\nисследователю девона."
+  "ru": "Отлично!\\nДавайте сделаем это прямо сейчас.\\p{FD:01} передал {FD:02}\\nисследователю Девона."
  },
  {
   "addr": "0x02F868D",
@@ -12387,7 +12387,7 @@
    ]
   ],
   "en": "{FD:01} received {FD:03} from\\nthe DEVON RESEARCHER.",
-  "ru": "{FD:01} получил {FD:03} от\\nисследователя девона."
+  "ru": "{FD:01} получил {FD:03} от\\nисследователя Девона."
  },
  {
   "addr": "0x02F8823",
@@ -12419,7 +12419,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I’m MR. STONE, the PRESIDENT of\\nthe DEVON CORPORATION.\\pI’d just got word about you!\\pYou saved our staff not just once,\\nbut twice!\\pI have a favor to ask of an amazing\\nperson like you.\\pI understand that you’re delivering\\na package to SLATEPORT’s SHIPYARD.\\pWell, on the way, could you stop off in\\nDEWFORD TOWN?\\pI was hoping that you’d deliver a\\nLETTER to STEVEN in DEWFORD.",
-  "ru": "Я мистер стоун, президент корпорации\\nдевон.\\pЯ только что услышал о вас!\\pВы спасли наших сотрудников не один\\nраз, а дважды!\\pУ меня есть просьба к такому\\pотрясающему человеку, как вы.\\pНасколько я понимаю, вы доставляете\\nпосылку на верфь Слейтпорта.\\pЧто ж, не могли бы вы по пути заглянуть в\\nгород Дьюфорд?\\pЯ надеялся, что вы передадите письмо\\nСтивену в Дьюфорде."
+  "ru": "Я мистер Стоун, президент корпорации\\nдевон.\\pЯ только что услышал о вас!\\pВы спасли наших сотрудников не один\\nраз, а дважды!\\pУ меня есть просьба к такому\\pотрясающему человеку, как вы.\\pНасколько я понимаю, вы доставляете\\nпосылку на верфь Слейтпорта.\\pЧто ж, не могли бы вы по пути заглянуть в\\nгород Дьюфорд?\\pЯ надеялся, что вы передадите письмо\\nСтивену в Дьюфорде."
  },
  {
   "addr": "0x02F8EF0",
@@ -12436,7 +12436,7 @@
    ]
   ],
   "en": "MR. STONE: Well, then, {FD:01}{FD:05},\\ngo with caution and care!",
-  "ru": "Мистер стоун: Ну что ж, {FD:01}{FD:05},\\nбудьте осторожны и берегите себя!"
+  "ru": "Мистер Стоун: Ну что ж, {FD:01}{FD:05},\\nбудьте осторожны и берегите себя!"
  },
  {
   "addr": "0x02F8F27",
@@ -12444,7 +12444,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. STONE: I’m counting on you!",
-  "ru": "Мистер стоун: Я рассчитываю на вас!"
+  "ru": "Мистер Стоун: Я рассчитываю на вас!"
  },
  {
   "addr": "0x02F8F47",
@@ -12452,7 +12452,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. STONE: You delivered my LETTER?\\nThank you kindly!\\pThis is my way of thanking you.\\nIt should help you, a TRAINER.",
-  "ru": "Мистер стоун: Вы передали мое письмо?\\nБольшое спасибо!\\pЭто мой способ отблагодарить вас.\\nОно должно помочь вам, тренеру."
+  "ru": "Мистер Стоун: Вы передали мое письмо?\\nБольшое спасибо!\\pЭто мой способ отблагодарить вас.\\nОно должно помочь вам, тренеру."
  },
  {
   "addr": "0x02F8FBC",
@@ -12460,7 +12460,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. STONE: A POKéMON holding that\\nEXP. SHARE will be given some of the\\lEXP Points from battle.\\pIt will get EXP Points even if it didn’t\\nactually battle.\\pI would say EXP. SHARE is quite useful\\nfor raising weak POKéMON.",
-  "ru": "Мистер стоун: покемон, держащий этот\\nраспр. ОП, получит часть очков ОП из боя.\\pОн получит ОП, даже если сам не\\nучаствовал в бою.\\pЯ бы сказал, что распр. ОП весьма\\nполезен для выращивания слабых\\lпокемонов."
+  "ru": "Мистер Стоун: Покемон, держащий этот\\nРаспр. опыта, получит часть опыта из\\lбоя.\\pОн получит опыт, даже если сам не\\nучаствовал в бою.\\pЯ бы сказал, что Распр. опыта весьма\\nполезен для выращивания слабых\\lпокемонов."
  },
  {
   "addr": "0x02F9096",
@@ -12468,7 +12468,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "MR. STONE: Since my youth, I’ve immersed\\nmyself in work.\\pConsequently, I’m not familiar with\\ntrends and that sort of thing.\\pBut do young people all want to be\\nTRAINERS in the POKéMON LEAGUE?",
-  "ru": "Мистер стоун: С юных лет я с головой\\nпогрузился в работу.\\pВ результате я не знаком с тенденциями\\nи прочим в том же духе.\\pНо неужели все молодые люди хотят\\nбыть тренерами в лиге покемонов?"
+  "ru": "Мистер Стоун: С юных лет я с головой\\nпогрузился в работу.\\pВ результате я не знаком с тенденциями\\nи прочим в том же духе.\\pНо неужели все молодые люди хотят\\nбыть тренерами в лиге покемонов?"
  },
  {
   "addr": "0x02F9155",
@@ -12476,7 +12476,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "This is the DEVON CORPORATION’s\\nthird floor.\\pOur PRESIDENT’s OFFICE is on\\nthis floor.\\pAnyway, I can’t tell you how much I’m\\ngrateful for what you’ve done.\\pUm… By the way, that parcel\\nyou got back for us…\\pCould I get you to deliver that to\\nthe SHIPYARD in SLATEPORT?\\pIt would be awful if those robbers\\ntried to take it again.\\pUh… Hehehe, so, uh, could I count\\non you to do that for me?\\pOh, that’s right.\\nCould you wait here a second?",
-  "ru": "Это третий этаж корпорации девон.\\pКабинет нашего президента находится\\nна этом этаже.\\pВ общем, я не могу выразить, как я\\nблагодарен вам за то, что вы сделали.\\pХм… Кстати, ту посылку, что вы нам\\nвернули…\\pНе мог бы я попросить вас доставить ее\\nна верфь в Слейтпорте?\\pБыло бы ужасно, если бы те грабители\\nснова попытались ее отнять.\\pЭ-э… Хе-хе, так что, э-э, могу ли я\\nрассчитывать, что вы это сделаете?\\pОх, точно. Не могли бы вы подождать\\nздесь секунду?"
+  "ru": "Это третий этаж корпорации Девон.\\pКабинет нашего президента находится\\nна этом этаже.\\pВ общем, я не могу выразить, как я\\nблагодарен вам за то, что вы сделали.\\pХм… Кстати, ту посылку, что вы нам\\nвернули…\\pНе мог бы я попросить вас доставить ее\\nна верфь в Слейтпорте?\\pБыло бы ужасно, если бы те грабители\\nснова попытались ее отнять.\\pЭ-э… Хе-хе, так что, э-э, могу ли я\\nрассчитывать, что вы это сделаете?\\pОх, точно. Не могли бы вы подождать\\nздесь секунду?"
  },
  {
   "addr": "0x02F9306",
@@ -12508,7 +12508,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "DEVON’s new products, the REPEAT BALL\\nand TIMER BALL, have become hugely\\lpopular among TRAINERS.",
-  "ru": "Новые продукты девона, повторный шар\\nи таймер-шар, стали невероятно\\lпопулярны среди тренеров."
+  "ru": "Новые продукты Девона, повторный шар\\nи таймер-шар, стали невероятно\\lпопулярны среди тренеров."
  },
  {
   "addr": "0x02F9407",
@@ -13185,7 +13185,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "DEVON CORPORATION’s workers live in\\nthis building.",
-  "ru": "В этом здании живут работники\\nкорпорации девон."
+  "ru": "В этом здании живут работники\\nкорпорации Девон."
  },
  {
   "addr": "0x02FC5A5",
@@ -13201,7 +13201,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Way back in the old days, DEVON was just\\na teeny, tiny company.",
-  "ru": "Давным-давно девон была крошечной\\nкомпанией."
+  "ru": "Давным-давно Девон была крошечной\\nкомпанией."
  },
  {
   "addr": "0x02FC639",
@@ -13217,7 +13217,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "My daddy’s working at the CORPORATION.\\pWhen I grow up, I’m going to work for\\nDEVON, too.",
-  "ru": "Мой папа работает в корпорации.\\nКогда я вырасту, я тоже буду работать\\nв девоне."
+  "ru": "Мой папа работает в корпорации.\\nКогда я вырасту, я тоже буду работать\\nв Девоне."
  },
  {
   "addr": "0x02FC708",
@@ -13225,7 +13225,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "DEVON’s PRESIDENT likes to collect\\nrare stones.",
-  "ru": "Президент девона любит собирать\\nредкие камни."
+  "ru": "Президент Девона любит собирать\\nредкие камни."
  },
  {
   "addr": "0x02FC738",
@@ -13635,7 +13635,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh, wow, you have a POKéNAV!\\nAnd it’s just like mine!\\pDo you know about POKéNAV’s\\nMATCH CALL system?\\pAccess it, and you can chat with\\nregistered TRAINERS anytime.\\pIt also shows you which TRAINERS\\nwant a rematch with you.\\pIt’s really nifty! Those DEVON guys\\nsure know what they’re doing!",
-  "ru": "Ого, у тебя есть Покенав! Прямо как у\\nменя!\\pА ты знаешь о системе звонков в\\nПокенаве?\\pЗайди туда, и сможешь в любой момент\\nобщаться с зарегистрированными\\lтренерами.\\pТам также показывается, кто из\\nтренеров хочет реванша с тобой.\\pЭто просто супер! Эти парни из девона\\nточно знают, что делают!"
+  "ru": "Ого, у тебя есть Покенав! Прямо как у\\nменя!\\pА ты знаешь о системе звонков в\\nПокенаве?\\pЗайди туда, и сможешь в любой момент\\nобщаться с зарегистрированными\\lтренерами.\\pТам также показывается, кто из\\nтренеров хочет реванша с тобой.\\pЭто просто супер! Эти парни из Девона\\nточно знают, что делают!"
  },
  {
   "addr": "0x02FDD19",
