@@ -22,8 +22,8 @@ from tools.validate_translations import (
     measure_line_px,
 )
 
-ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ORIG_ZIP = os.path.join(ROOT_DIR, "Quetzal English Alpha 9v1.zip")
 EXT_DIR = os.path.join(ROOT_DIR, "translations", "extracted")
 TRANS_DIR = os.path.join(ROOT_DIR, "translations")
 

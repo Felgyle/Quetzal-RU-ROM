@@ -34,7 +34,7 @@ if REPO_ROOT not in sys.path:
 from tools.dte_codec import FC_ARG_LENGTHS, fc_token_len
 from tools.rom_anchors import SECOND_TRAINER_TABLES, TAG_CASE_GEN, TAG_GENDER_MF
 
-ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+ORIG_ZIP = os.path.join(REPO_ROOT, "Quetzal English Alpha 9v1.zip")
 OUT_DIR = os.path.join(REPO_ROOT, "translations", "extracted")
 
 # F4_NORM_DLG 256-byte glyph advance width table in Quetzal Alpha 9v1 ROM

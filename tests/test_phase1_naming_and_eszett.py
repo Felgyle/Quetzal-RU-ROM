@@ -15,7 +15,7 @@ if REPO_ROOT not in sys.path:
 EXT_C_PATH = os.path.join(REPO_ROOT, "quetzal_ext.c")
 BUILD_PY_PATH = os.path.join(REPO_ROOT, "build_quetzal_ru_rom.py")
 ROM_PATH = os.path.join(REPO_ROOT, "Pokemon_Quetzal_RU.gba")
-LUA_F9_PATH = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_extended.lua"
+LUA_F9_PATH = os.path.join(REPO_ROOT, "Quetzal-RU-Overlay", "fonts_quetzal_extended.lua")
 
 CODE_BASE = 0x09FF5300
 CODE_END = 0x09FF7A00

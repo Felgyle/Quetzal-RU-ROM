@@ -1,13 +1,15 @@
 """Unit and ROM-level regression tests for tools/patch_ui_graphics.py (Task 5)."""
 from __future__ import annotations
 
+import os
 import struct
 import unittest
 import zipfile
 
 from tools.rom_anchors import GFX_ANCHORS
 
-ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ORIG_ZIP = os.path.join(REPO_ROOT, "Quetzal English Alpha 9v1.zip")
 
 _ORIG_ROM_CACHE: bytes | None = None
 

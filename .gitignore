@@ -1,5 +1,7 @@
 *.gba
 *.sav
+*.zip
+Quetzal-RU-Overlay/
 .superpowers/
 __pycache__/
 .pytest_cache/

@@ -41,7 +41,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRANS_DIR = os.path.join(ROOT, "translations")
 EXT_DIR = os.path.join(TRANS_DIR, "extracted")
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
-ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
 EXT_DATA_BASE = 0x1FF7A00
 
 TAG_STRIP_RE = re.compile(

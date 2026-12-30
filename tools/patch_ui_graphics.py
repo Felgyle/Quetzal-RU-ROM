@@ -958,9 +958,11 @@ def _preview_ascii(data: bytes, tpr: int) -> str:
 
 
 if __name__ == "__main__":
+    import os
     import zipfile
 
-    ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ORIG_ZIP = os.path.join(repo_root, "Quetzal English Alpha 9v1.zip")
     with zipfile.ZipFile(ORIG_ZIP, "r") as z:
         orig = z.read([n for n in z.namelist() if n.lower().endswith(".gba")][0])
     for title, data, tpr in [

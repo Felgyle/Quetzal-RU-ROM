@@ -5,13 +5,15 @@ import array
 import bisect
 import glob
 import json
+import os
 import struct
 import unittest
 import zipfile
 
 from tools.dte_codec import DTE_1BYTE_CODES, DTE_PREFIXES
 
-ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ORIG_ZIP = os.path.join(REPO_ROOT, "Quetzal English Alpha 9v1.zip")
 
 _ROM_CACHE: bytes | None = None
 _PTR_CACHE: list[int] | None = None

@@ -3,7 +3,7 @@
 Build NATIVE Russian + Full 585-Glyph Pokémon Quetzal Alpha 9v1 GBA ROM (NO Lua overlay!).
 
 Features:
-1. Original /home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip is NEVER modified.
+1. Original Quetzal English Alpha 9v1.zip (in this directory) is NEVER modified.
 2. Injects 48 unique Russian 1-byte PCS3 glyphs into ALL 9 native Latin 2bpp ROM fonts
    (homoglyphs reuse native ROM Latin glyphs -> full 7-letter trainer & 10-letter Pokémon names!).
 3. Packs ALL remaining glyphs from fonts_quetzal_extended.lua (9px) + F1 HP overrides
@@ -37,11 +37,11 @@ from tools.validate_translations import (
     encode_pcs3_with_ctrl,
 )
 
-ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
-OUT_DIR  = "/home/felgyle/Рабочий стол/Quetzal-RU-ROM"
+OUT_DIR  = os.path.dirname(os.path.abspath(__file__))
+ORIG_ZIP = os.path.join(OUT_DIR, "Quetzal English Alpha 9v1.zip")
 OUT_ROM  = os.path.join(OUT_DIR, "Pokemon_Quetzal_RU.gba")
-LUA_F9   = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_extended.lua"
-LUA_F1   = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_hp_f1.lua"
+LUA_F9   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_extended.lua")
+LUA_F1   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_hp_f1.lua")
 
 CODE_BASE   = 0x1FF5300
 DATA_BASE   = 0x1FF7A00

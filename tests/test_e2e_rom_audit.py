@@ -39,7 +39,7 @@ from tools.validate_translations import (
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
-ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
 EXT_DATA_BASE = 0x1FF7A00
 
 _SECOND_TRAINER_RANGES = tuple((int(s["start"]), int(s["end"])) for s in SECOND_TRAINER_TABLES)
