@@ -156,6 +156,18 @@ class TestTranslationCleanup(unittest.TestCase):
                     bad.append((name, e["addr"], m.group(0), e["ru"][:90]))
         self.assertEqual(bad, [], f"Found {len(bad)} gender-hedge strings: {bad[:15]}")
 
+    def test_no_wrong_subject_g6_tags(self) -> None:
+        all_map = {e["addr"]: e["ru"] for _, es in self.shards for e in es}
+        forbidden_g6_addrs = (
+            "0x03673CB",
+            "0x04CDB34", "0x04CDB58", "0x04CDB80", "0x04CDD40", "0x04CDD58",
+            "0x04CDD80", "0x04CDEB8", "0x04CE944", "0x04CF07C", "0x04D1A24",
+            "0x04D1A64", "0x04D2620", "0x04D2DEC",
+            "0x1260A47", "0x1260C98", "0x1262E82",
+        )
+        bad = [(a, all_map[a]) for a in forbidden_g6_addrs if "{G6:" in all_map[a]]
+        self.assertEqual(bad, [], f"Invalid {{G6:...}} tags left on wrong-subject strings: {bad}")
+
     def test_possessive_fd_templates_use_case_gen(self) -> None:
         missing_gen = []
         bad_contraction_gen = []

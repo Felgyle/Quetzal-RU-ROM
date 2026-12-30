@@ -726,6 +726,65 @@ class TestPhase2Hooks(unittest.TestCase):
         n_wm = lib.host_run_battle_expand(src_wild, dst)
         self.assertEqual(_decode_pcs3_plain(dst.raw[:n_wm]), "Появился дикий Пиджи!")
 
+    def test_fc_0a_and_fc_10_arg_lengths(self) -> None:
+        """Regression test: 0xFC 0x0A (0 args) and 0xFC 0x10 (2 args) preserve following tags/text."""
+        lib = self.lib
+        lib.host_reset()
+
+        # Species 1 = all-male (0x00), Species 2 = all-female (0xFE)
+        lib.host_set_species_ratio(1, 0x00)
+        lib.host_set_species_ratio(2, 0xFE)
+        lib.host_set_battle_mon(0, 2, 0)  # attacker = female
+        lib.host_set_battlers(0, 0, 0, 0)
+
+        pidgey_b = encode_pcs3_1byte("Пиджи", add_end=False)
+        lib.host_set_placeholder(0x0F, pidgey_b, len(pidgey_b))
+        lib.host_set_placeholder(10, pidgey_b, len(pidgey_b))
+
+        def mk_gender_tag(ctx: int, male: str, female: str) -> bytes:
+            mb = encode_pcs3_1byte(male, add_end=False)
+            fb = encode_pcs3_1byte(female, add_end=False)
+            return bytes(TAG_GENDER_MF) + bytes([ctx, len(mb), len(fb)]) + mb + fb
+
+        # 1. 0xFC 0x0A (WAIT_SE, 0 args) immediately before 0xFD and TAG_GENDER_MF
+        src_0a_fd = b"\xFC\x0A\xFD\x0F\xFF"
+        dst = ctypes.create_string_buffer(128)
+        n = lib.host_run_battle_expand(src_0a_fd, dst)
+        self.assertEqual(dst.raw[:n], b"\xFC\x0A" + pidgey_b + b"\xFF")
+
+        src_0a_g = b"\xFC\x0A" + mk_gender_tag(0, "он", "она") + b"\xFF"
+        n2 = lib.host_run_battle_expand(src_0a_g, dst)
+        self.assertEqual(dst.raw[:n2], b"\xFC\x0A" + encode_pcs3_1byte("она", add_end=True))
+
+        # Also via ext_str_expand_cap (which calls fc_arg_count independently)
+        w = lib.host_run_str_expand_cap(b"\xFC\x0A\xFD\x0A\xFF", dst, 128)
+        self.assertEqual(dst.raw[: w + 1], b"\xFC\x0A" + pidgey_b + b"\xFF")
+
+        # 2. 0xFC 0x10 0x11 0x02 (PLAY_SE with non-zero high byte 0x02) followed by text & tags
+        lib.host_set_player_gender(1, 0)  # female player
+        src_10 = (
+            b"\xFC\x10\x11\x02"
+            + encode_pcs3_1byte("Ок ", add_end=False)
+            + mk_gender_tag(4, "пошёл", "пошла")
+            + b"\xFF"
+        )
+        n3 = lib.host_run_battle_expand(src_10, dst)
+        expected_10 = b"\xFC\x10\x11\x02" + encode_pcs3_1byte("Ок пошла", add_end=True)
+        self.assertEqual(dst.raw[:n3], expected_10)
+
+        w2 = lib.host_run_str_expand_cap(src_10, dst, 128)
+        self.assertEqual(dst.raw[: w2 + 1], expected_10)
+
+        # Ensure src_needs_battle_hook skips 2 args of 0xFC 0x10 cleanly when 0xFC 0x10 precedes TAG_GENDER_MF
+        src_10_tag = b"\xFC\x10\x11\x02" + mk_gender_tag(0, "да", "нет") + b"\xFF"
+        n4 = lib.host_run_battle_expand(src_10_tag, dst)
+        self.assertEqual(dst.raw[:n4], b"\xFC\x10\x11\x02" + encode_pcs3_1byte("нет", add_end=True))
+
+        # Test case where 0xFC 0x10 high byte is 0xFC (must not be treated as a new FC command!)
+        src_10_fc = b"\xFC\x10\x11\xFC" + mk_gender_tag(0, "А", "Б") + b"\xFF"
+        n5 = lib.host_run_battle_expand(src_10_fc, dst)
+        self.assertEqual(dst.raw[:n5], b"\xFC\x10\x11\xFC" + encode_pcs3_1byte("Б", add_end=True))
+
     def test_start_menu_and_setup_menu_layout_patches(self) -> None:
         """Verify ROM trampolines for str_expand/battle_str_expand and Start/Setup menu coords."""
         self.assertEqual(len(self.rom), 33_554_432)

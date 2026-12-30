@@ -167,6 +167,8 @@ extern u32 call_orig_battle_str_expand(const u8 *src, u8 *dst);
 #define KB_BG_FILL         0xDDu                   /* PAL10[13] = classic blue */
 #define KB_TEXT_COLOR      ((const u8 *)0x0920CD44u) /* {13, 1, 2} white on blue */
 #define TOPBAR_TEXT_COLOR  ((const u8 *)0x0920CD6Cu) /* {15, 1, 2} white on blue bar */
+#define gSprites           ((u8 *)0x02020630u)
+#define NS_UpdateModeTab   ((void (*)(u8, void *, void *))0x081597F9u)
 #define NS_OrigState2      ((u8 (*)(void))0x08159AFDu)
 
 /* Verified battle & save RAM anchors (tools/rom_anchors.py BATTLE_RAM) */
@@ -619,11 +621,12 @@ static void step_page(int dir) {
     NS_STATE(ns) = 2u;
 #ifndef QUETZAL_HOST_TEST
     {
-        /* Update right-side mode tab sprite: 0=АБВ (tag 4), 2=абв (tag 5), 1=СИМ (tag 6)
-         * r1=spr[2] (24x8 label text sprite), r2=spr[3] (button frame bg palette) */
-        u8 *gspr = (u8 *)0x02020630u;
+        /* Update right-side mode tab sprite: 0=АБВ (tag 4), 2=абв (tag 5), 1=СИМ (tag 6).
+         * Pages 0/3 are Russian/Latin uppercase (АБВ/ABC -> 0u); pages 1/4 are lowercase
+         * (абв/abc -> 2u); all remaining pages are digits/symbols/extra scripts (-> 1u).
+         * Args: mode, spr[2] (24x8 label text sprite), spr[3] (button frame bg palette). */
         u8 tab_mode = (p == 0 || p == 3) ? 0u : ((p == 1 || p == 4) ? 2u : 1u);
-        ((void (*)(u8, void *, void *))0x081597F9u)(tab_mode, gspr + 2u * 0x44u, gspr + 3u * 0x44u);
+        NS_UpdateModeTab(tab_mode, gSprites + 2u * 0x44u, gSprites + 3u * 0x44u);
     }
 #endif
     PlaySE(5u);
@@ -654,10 +657,10 @@ u8 ext_ns_state2_input(void) {
 
 /* ========================= DECLENSION, BATTLE SEX & PLACEHOLDER HOOKS ========================= */
 
-static u32 fc_arg_count(u8 sub) {
+static __attribute__((noinline)) u32 fc_arg_count(u8 sub) {
     if (sub == 0x04u) return 3u;
-    if (sub == 0x0Bu) return 2u;
-    if (sub == 0x07u || sub == 0x09u || sub == 0x0Fu
+    if (sub == 0x0Bu || sub == 0x10u) return 2u;
+    if (sub == 0x07u || sub == 0x09u || sub == 0x0Au || sub == 0x0Fu
         || (sub >= 0x15u && sub <= 0x19u)) {
         return 0u;
     }

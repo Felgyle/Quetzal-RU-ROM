@@ -154,6 +154,7 @@ EXC_PAIR(ogon,     (_o, _g, _o, _n, _sf),         (_o, _g, _n, _ya));
 EXC_PAIR(den,      (_d, _e, _n, _sf),             (_d, _n, _ya));
 EXC_PAIR(kogot,    (_k, _o, _g, _o, _t, _sf),     (_k, _o, _g, _t, _ya));
 EXC_PAIR(biven,    (_b, _i, _v, _e, _n, _sf),     (_b, _i, _v, _n, _ya));
+EXC_PAIR(paren,    (_p, _a, _r, _e, _n, _sf),     (_p, _a, _r, _n, _ya));
 EXC_PAIR(ugol,     (_u, _g, _o, _l, _sf),         (_u, _g, _l, _ya));
 EXC_PAIR(uroven,   (_u, _r, _o, _v, _e, _n, _sf), (_u, _r, _o, _v, _n, _ya));
 EXC_PAIR(lyod,     (_l, _yo, _d),                 (_l, _sf, _d, _a));
@@ -183,6 +184,9 @@ EXC_PAIR(bol,      (_b, _o, _l, _sf),             (_b, _o, _l, _i));
 EXC_PAIR(metel,    (_m, _e, _t, _e, _l, _sf),     (_m, _e, _t, _e, _l, _i));
 EXC_PAIR(maz,      (_m, _a, _z, _sf),             (_m, _a, _z, _i));
 EXC_PAIR(stal,     (_s, _t, _a, _l, _sf),         (_s, _t, _a, _l, _i));
+EXC_PAIR(krov,     (_k, _r, _o, _v, _sf),         (_k, _r, _o, _v, _i));
+EXC_PAIR(pesn,     (_p, _e, _s, _n, _sf),         (_p, _e, _s, _n, _i));
+EXC_PAIR(put,      (_p, _u, _t, _sf),             (_p, _u, _t, _i));
 
 /* Common Russian neuter -о nouns (foreign -о defaults to indeclinable) */
 EXC_PAIR(pero,     (_p, _e, _r, _o),              (_p, _e, _r, _a));
@@ -219,6 +223,7 @@ const DeclException kDeclExceptions[] = {
     ROW_PAIR(den),
     ROW_PAIR(kogot),
     ROW_PAIR(biven),
+    ROW_PAIR(paren),
     ROW_PAIR(ugol),
     ROW_PAIR(uroven),
     ROW_PAIR(lyod),
@@ -246,6 +251,9 @@ const DeclException kDeclExceptions[] = {
     ROW_PAIR(metel),
     ROW_PAIR(maz),
     ROW_PAIR(stal),
+    ROW_PAIR(krov),
+    ROW_PAIR(pesn),
+    ROW_PAIR(put),
     ROW_PAIR(pero),
     ROW_PAIR(yaytso),
     ROW_PAIR(koltso),
@@ -270,6 +278,14 @@ static const u8 kStopPacked[] = {
     2u, _p, _o,
     3u, _d, _l, _ya,
     3u, _p, _r, _i,
+    0u
+};
+
+/* Indeclinable prefixes when followed by '-' (len, bytes...) in lowercase PCS3 */
+static const u8 kHyphPfxPacked[] = {
+    6u, _m, _a, _s, _t, _e, _r,
+    6u, _u, _l, _sf, _t, _r, _a,
+    5u, _s, _u, _p, _e, _r,
     0u
 };
 
@@ -345,12 +361,7 @@ static void emit_stem_suf(
     if (s2 != 0u) out_put_cased(ob, s2, all_upper);
 }
 
-static int is_stop_word(const u8 *lo, u32 len) {
-    if (len == 1u) {
-        static const u8 kStop1[6] = { _s, _v, _k, _u, _o, _i };
-        return find_byte(kStop1, 6u, lo[0]) >= 0;
-    }
-    const u8 *p = kStopPacked;
+static int in_packed_list(const u8 *p, const u8 *lo, u32 len) {
     while (*p != 0u) {
         u32 slen = *p++;
         if (slen == len && bytes_eq(lo, p, slen)) {
@@ -359,6 +370,14 @@ static int is_stop_word(const u8 *lo, u32 len) {
         p += slen;
     }
     return 0;
+}
+
+static int is_stop_word(const u8 *lo, u32 len) {
+    if (len == 1u) {
+        static const u8 kStop1[6] = { _s, _v, _k, _u, _o, _i };
+        return find_byte(kStop1, 6u, lo[0]) >= 0;
+    }
+    return in_packed_list(kStopPacked, lo, len);
 }
 
 /* Decline a single non-hyphenated word.
@@ -409,9 +428,13 @@ static int decline_simple_word(
         return 0;
     }
 
-    if (is_stop_word(lo, wlen)) {
+    int stop = is_stop_word(lo, wlen);
+    if (stop || (has_next_word == 2 && in_packed_list(kHyphPfxPacked, lo, wlen))) {
         out_put_raw(ob, w, wlen);
-        return 1;
+        return stop;
+    }
+    if (has_next_word == 2) {
+        has_next_word = 0;
     }
 
     int first_upper = (cyr_idx_up(w[0]) >= 0);
@@ -549,7 +572,7 @@ static int decline_token(
                 tok + sub_start,
                 sub_len,
                 prev_is_fem_adj,
-                is_last_sub ? has_next_word : 0,
+                is_last_sub ? has_next_word : 2,
                 ob,
                 &sub_fem
             );

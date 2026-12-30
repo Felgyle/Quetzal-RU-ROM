@@ -190,7 +190,8 @@ def finalize_group(
     wrap_lines: bool = True,
     max_lines: int | None = None,
 ) -> dict[str, int]:
-    cache = json.load(open(cache_path, encoding="utf-8"))
+    with open(cache_path, encoding="utf-8") as f:
+        cache = json.load(f)
     missing = 0
     ctrl_fixed = 0
     ctrl_mismatch = 0
@@ -198,7 +199,8 @@ def finalize_group(
     total = 0
 
     for ep, op in zip(extracted_paths, out_paths):
-        entries = json.load(open(ep, encoding="utf-8"))
+        with open(ep, encoding="utf-8") as f:
+            entries = json.load(f)
         out_entries = []
         for e in entries:
             total += 1
@@ -523,6 +525,27 @@ MANUAL_ADDR_OVERRIDES: dict[str, str] = {
     "0x1981F8A": "Вы выбрали “ТОЛЬКО ШАЙНИ”, но в\\nкоманде есть нешайни покемоны.\\nОтключите режим или отмените,\\nчтобы подготовить отряд.",
     "0x1982014": "Вы выбрали “ТОЛЬКО СИЯЮЩИЕ”, но в\\nкоманде есть несияющие покемоны.\\nОтключите режим или отмените вход.",
     "0x19821A9": "Меги: оригинал\\n{FD:02} - {FD:03}\\nОригинальная форма: нет типа {FD:04}.\\nТолько один тип требует этот тип.",
+
+    # --- Final review fix round: remove invalid {G6:...} & casing/yo typos ---
+    "0x03673CB": "{FD:02} отправил предмет\\n{FD:03}.",
+    "0x04CDB34": "{FD:03} связался с вами для\\n{FD:02}. Принять?",
+    "0x04CDB58": "{FD:03} связался с вами.\\nПоделитесь {FD:02}?",
+    "0x04CDB80": "{FD:03} связался с вами.\\nДобавить в участники?",
+    "0x04CDD40": "{FD:02} отправил “ОК”!",
+    "0x04CDD58": "{FD:02} подтвердил вашу регистрацию\\nв качестве участника.",
+    "0x04CDD80": "{FD:02} ответил: “Нет…”\\p",
+    "0x04CDEB8": "{FD:02} ответил: “Нет…”",
+    "0x04CE944": "{FD:02} связался с вами.{FC:08:3C}",
+    "0x04CF07C": "……\\nТренер, похоже, занят…\\p",
+    "0x04D1A24": "Правда?\\nЯ этого не знал.\\p",
+    "0x04D1A64": "Да, именно так!\\nЯ это и имел в виду.\\p",
+    "0x04D2620": "Йеху!\\nЯ так хотел этого покемона!\\p",
+    "0x04D2DEC": "{FD:02} проверил\\nДоску обмена.\\p",
+    "0x1260A47": "{FD:14} защитил команду {FD:38}\\nот критических ударов!",
+    "0x1260C98": "{FD:14} защитил\\nкоманду {FD:38}!",
+    "0x1262E82": "{FD:00} ожил и\\nготов снова сражаться!",
+    "0x03B793B": "Привет! Извини, что заставил ждать!\\pДобро пожаловать в мир Покемонов!\\pМеня зовут Бёрч.\\nНо все называют меня профессором\\nПокемонов.\\p",
+    "0x1982101": "Стартовый попадёт в ПК, но никто из\\nвашей группы не может сражаться.\\nИсцелите или смените покемонов перед\\nпутешествием.",
 
     # --- Task 6 fix round 2: tighten ui_battle entries so ru_max <= en_max AND <= 200px F4_RU ---
     "0x04D2204": "Надеюсь, узнаем друг друга лучше!\\p",
@@ -1113,9 +1136,11 @@ def cleanup_all_shards() -> dict[str, int]:
     safe_px = DIALOG_MAX_PX["dialog_box_safe"]
 
     for sname, ext_fn, ru_fn, is_script in shard_specs:
-        ext_map = {e["addr"]: e for e in json.load(open(os.path.join(EXT_DIR, ext_fn), encoding="utf-8"))}
+        with open(os.path.join(EXT_DIR, ext_fn), encoding="utf-8") as f:
+            ext_map = {e["addr"]: e for e in json.load(f)}
         ru_path = os.path.join(TRANS_DIR, ru_fn)
-        entries = json.load(open(ru_path, encoding="utf-8"))
+        with open(ru_path, encoding="utf-8") as f:
+            entries = json.load(f)
 
         for e in entries:
             stats["total"] += 1
