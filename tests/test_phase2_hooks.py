@@ -17,6 +17,7 @@ if REPO_ROOT not in sys.path:
 
 from tools.rom_anchors import (
     HOOK_ADDRS,
+    TAG_CASE_EXT,
     TAG_CASE_GEN,
     TAG_GENDER_MF,
 )
@@ -261,6 +262,14 @@ u32 host_run_str_expand_cap(const u8 *src, u8 *dst, u32 cap) {
 
 u32 host_run_battle_expand(const u8 *src, u8 *dst) {
     return ext_battle_str_expand(src, dst);
+}
+
+u32 host_format_metric(u16 tenths, int is_weight, u8 *dst, u32 cap) {
+    return ext_format_metric_value(tenths, is_weight, dst, cap);
+}
+
+u8 host_wrap_page(const u8 *src, const u8 *widths, u32 max_px, u8 lpp, u8 page, u8 *dst, u32 cap) {
+    return ext_wrap_and_slice_page(src, widths, max_px, lpp, page, dst, cap);
 }
 """
     tmpdir = tempfile.mkdtemp(prefix="quetzal_phase2_")
@@ -812,6 +821,115 @@ class TestPhase2Hooks(unittest.TestCase):
 
         # Naming Screen SetCursorPos colCount forced to 8 for all 21 pages (@0x1593E8)
         self.assertEqual(self.rom[0x1593E8:0x1593EC], b"\x08\x20\xc0\x46", "NS SetCursorPos colCount != 8")
+
+    def test_case_ext_five_cases_battle_and_script_expand(self) -> None:
+        """0xFC 0x1B <case_id> declines Pokémon nicknames and player names in battle and script expanders."""
+        lib = self.lib
+        lib.host_reset()
+
+        nick = encode_pcs3_1byte("Чмошник", add_end=False)
+        player = encode_pcs3_1byte("Бурмалд", add_end=False)
+        riolu = encode_pcs3_1byte("Риолу", add_end=False)
+        lib.host_set_placeholder(0x00, nick, len(nick))
+        lib.host_set_placeholder(0x01, player, len(player))
+        lib.host_set_placeholder(0x23, player, len(player))
+        lib.host_set_placeholder(0x0F, riolu, len(riolu))
+
+        dst = ctypes.create_string_buffer(256)
+        src_bat = (
+            encode_pcs3_1byte("Что же делать", add_end=False)
+            + b"\xFE"
+            + bytes((*TAG_CASE_EXT, 1))
+            + b"\xFD\x00"
+            + encode_pcs3_1byte("?", add_end=True)
+        )
+        n = lib.host_run_battle_expand(src_bat, dst)
+        self.assertEqual(
+            dst.raw[:n],
+            encode_pcs3_1byte("Что же делать", add_end=False)
+            + b"\xFE"
+            + encode_pcs3_1byte("Чмошнику?", add_end=True),
+        )
+
+        src_pl = bytes((*TAG_CASE_EXT, 1)) + b"\xFD\x23" + encode_pcs3_1byte("!", add_end=True)
+        n2 = lib.host_run_battle_expand(src_pl, dst)
+        self.assertEqual(_decode_pcs3_plain(dst.raw[:n2]), "Бурмалду!")
+
+        src_ins = encode_pcs3_1byte("с ", add_end=False) + bytes((*TAG_CASE_EXT, 3)) + b"\xFD\x0F\xFF"
+        n3 = lib.host_run_battle_expand(src_ins, dst)
+        self.assertEqual(_decode_pcs3_plain(dst.raw[:n3]), "с Риолу")
+
+        for cid, exp in [(1, "Бурмалду"), (2, "Бурмалда"), (3, "Бурмалдом"), (4, "Бурмалде")]:
+            src_sc = bytes((*TAG_CASE_EXT, cid)) + b"\xFD\x01\xFF"
+            w = lib.host_run_str_expand_cap(src_sc, dst, 128)
+            self.assertEqual(_decode_pcs3_plain(dst.raw[:w]), exp)
+
+    def test_pokedex_metric_height_weight_formatter(self) -> None:
+        """Native dm/hg values format to decimal-dot metric strings cleanly across boundaries."""
+        lib = self.lib
+        lib.host_format_metric.argtypes = [ctypes.c_uint16, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint32]
+        lib.host_format_metric.restype = ctypes.c_uint32
+        dst = ctypes.create_string_buffer(64)
+        cases = [
+            (0, 0, "??.? м"),
+            (1, 0, "0.1 м"),
+            (7, 0, "0.7 м"),
+            (10, 0, "1.0 м"),
+            (145, 0, "14.5 м"),
+            (0, 1, "???.? кг"),
+            (1, 1, "0.1 кг"),
+            (42, 1, "4.2 кг"),
+            (202, 1, "20.2 кг"),
+            (9999, 1, "999.9 кг"),
+        ]
+        for val, is_wt, exp in cases:
+            with self.subTest(val=val, is_wt=is_wt):
+                w = lib.host_format_metric(val, is_wt, dst, 64)
+                self.assertEqual(dst.raw[w], 0xFF)
+                self.assertEqual(_decode_pcs3_plain(dst.raw[:w]), exp)
+
+    def test_pokedex_stats_word_wrap_and_paging(self) -> None:
+        """Runtime word-wrapper keeps every line within max_px and slices multi-page text cleanly."""
+        lib = self.lib
+        lib.host_wrap_page.argtypes = [
+            ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32,
+            ctypes.c_uint8, ctypes.c_uint8, ctypes.c_char_p, ctypes.c_uint32,
+        ]
+        lib.host_wrap_page.restype = ctypes.c_uint8
+        widths = bytes([5] * 256)
+        dst = ctypes.create_string_buffer(256)
+
+        short = encode_pcs3_1byte("Укрепляет тело для", add_end=False) + b"\xFE" + encode_pcs3_1byte("роста Защиты.", add_end=True)
+        pages = lib.host_wrap_page(short, widths, 120, 2, 0, dst, 256)
+        self.assertEqual(pages, 1)
+        out = dst.raw[: dst.raw.index(0xFF)]
+        for line in out.split(b"\xFE"):
+            self.assertLessEqual(len(line) * 5, 120)
+
+        long_txt = encode_pcs3_1byte(
+            "Наносит мощный урон врагу и резко повышает Защиту владельца в следующем раунде боя.",
+            add_end=True,
+        )
+        p0 = lib.host_wrap_page(long_txt, widths, 120, 2, 0, dst, 256)
+        self.assertGreaterEqual(p0, 2)
+        out0 = dst.raw[: dst.raw.index(0xFF)]
+        lines0 = out0.split(b"\xFE")
+        self.assertEqual(len(lines0), 2)
+        self.assertLessEqual(len(lines0[0]) * 5, 120)
+        self.assertLessEqual(len(lines0[1]) * 5, 120 - 24)
+
+        p1 = lib.host_wrap_page(long_txt, widths, 120, 2, 1, dst, 256)
+        self.assertEqual(p1, p0)
+        out1 = dst.raw[: dst.raw.index(0xFF)]
+        self.assertNotEqual(out0, out1)
+        for line in out1.split(b"\xFE"):
+            self.assertLessEqual(len(line) * 5, 120)
+
+        giant = encode_pcs3_1byte("Абвгдежзийклмнопрстуфхцчшщъыьэюя", add_end=True)
+        pg = lib.host_wrap_page(giant, widths, 60, 2, 0, dst, 256)
+        self.assertGreaterEqual(pg, 2)
+        for line in dst.raw[: dst.raw.index(0xFF)].split(b"\xFE"):
+            self.assertLessEqual(len(line) * 5, 60)
 
 
 if __name__ == "__main__":

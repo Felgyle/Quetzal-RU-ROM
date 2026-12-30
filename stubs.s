@@ -285,4 +285,18 @@ call_orig_battle_str_expand:
     ldr  r3, =0x081D6137
     bx   r3
 
+@ ---------------------------------------------------------------------------
+@ 9. Trampoline back to original Task_StatsScreenInput after 8-byte prologue
+@    Replays 0x08282FA8..0x08282FAF and jumps to 0x08282FB1
+@ ---------------------------------------------------------------------------
+.global call_orig_pokedex_stats_task
+.thumb_func
+call_orig_pokedex_stats_task:
+    push {r4, r5, r6, lr}
+    sub  sp, #8
+    lsls r0, r0, #24
+    lsrs r6, r0, #24
+    ldr  r3, =0x08282FB1
+    bx   r3
+
 .pool

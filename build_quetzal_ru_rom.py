@@ -44,7 +44,7 @@ LUA_F9   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_extended.l
 LUA_F1   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_hp_f1.lua")
 
 CODE_BASE   = 0x1FF5300
-DATA_BASE   = 0x1FF7A00
+DATA_BASE   = 0x1FF8C00
 CODE_BUDGET = DATA_BASE - CODE_BASE
 FREE_END    = 0x2000000
 
@@ -541,6 +541,21 @@ print("  [PATCH] NS_SwapPage_bg      @ 0x15A508 (movs r0, #0 -> always clean blu
 assert rom[0x1593E8:0x1593EC] == b"\x00\x19\x00\x78", f"Unexpected bytes at 0x1593E8: {rom[0x1593E8:0x1593EC].hex()}"
 rom[0x1593E8:0x1593EC] = b"\x08\x20\xc0\x46"  # movs r0, #8; nop
 print("  [PATCH] NS_SetCursor_colCnt @ 0x1593E8 (movs r0, #8; nop -> no OOB x=0 jump on page>=3)")
+
+# Pokédex: native metric height/weight (dm/hg -> decimal-dot м/кг), remove hardcoded " ПОКЕМОН" suffix,
+# and wire Pokédex STATS pixel-exact word-wrap + L/R/SELECT interactive paging.
+write_jump_hook(HOOK_ADDRS["pokedex_print_height"],   syms["ext_pokedex_print_height_q"],      12, "Dex_PrintHeight_Q")
+write_jump_hook(HOOK_ADDRS["pokedex_print_weight"],   syms["ext_pokedex_print_weight_q"],      12, "Dex_PrintWeight_Q")
+write_jump_hook(HOOK_ADDRS["pokedex_vanilla_height"], syms["ext_pokedex_print_height_v"],      12, "Dex_PrintHeight_V")
+write_jump_hook(HOOK_ADDRS["pokedex_vanilla_weight"], syms["ext_pokedex_print_weight_v"],      12, "Dex_PrintWeight_V")
+write_jump_hook(HOOK_ADDRS["pokedex_stats_task"],     syms["ext_pokedex_stats_task"],           8, "DexStats_Task")
+write_jump_hook(HOOK_ADDRS["pokedex_stats_move_desc"], syms["ext_pokedex_stats_print_move_desc"], 12, "DexStats_MoveDesc")
+write_jump_hook(HOOK_ADDRS["pokedex_stats_abilities"], syms["ext_pokedex_stats_print_abilities"], 12, "DexStats_Abilities")
+
+_cat_off = HOOK_ADDRS["pokedex_copy_category"] + 0x1A  # 0x25F8E2
+assert rom[_cat_off:_cat_off + 4] == b"\x00\x21\x01\x70", f"Unexpected bytes at CopyMonCategoryText+0x1A: {rom[_cat_off:_cat_off + 4].hex()}"
+rom[_cat_off:_cat_off + 4] = b"\x01\xbc\x00\x47"  # pop {r0}; bx r0 (return right after copying categoryName)
+print(f"  [PATCH] Dex_NoCatSuffix     @ 0x{_cat_off:06X} (pop {{r0}}; bx r0 -> no trailing ' ПОКЕМОН')")
 
 # 12. Patch core UI, start/region menu, naming screen labels, Mom's dialog, battle strings, and all 11 core tables
 free_ptr = 0x1FF5190
