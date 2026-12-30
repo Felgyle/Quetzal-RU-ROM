@@ -9,7 +9,7 @@ import struct
 import unittest
 import zipfile
 
-from tools.apply_translations import is_skip_ui_entry
+from tools.apply_translations import BINARY_SKIP_ADDRS, SOUND_ID_RE, is_skip_ui_entry
 from tools.dte_codec import DteTable, decompress_pcs3
 from tools.extract_rom_strings import extract_ctrl_sig
 from tools.patch_ui_graphics import (
@@ -22,13 +22,42 @@ from tools.patch_ui_graphics import (
     build_back_button,
     build_ok_button,
     build_select_button,
+    patch_ui_graphics,
 )
-from tools.validate_translations import encode_pcs3_with_ctrl
+from tools.rom_anchors import (
+    DIALOG_MAX_PX,
+    HOOK_ADDRS,
+    SECOND_TRAINER_TABLES,
+    TRAILING_FREE_END,
+)
+from tools.translate_helpers import load_f4_widths, load_f5_widths
+from tools.validate_translations import (
+    CHAR_TO_PCS3,
+    encode_pcs3_1byte,
+    encode_pcs3_with_ctrl,
+    measure_line_px,
+)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
 EXT_DATA_BASE = 0x1FF7A00
+
+_SECOND_TRAINER_RANGES = tuple((int(s["start"]), int(s["end"])) for s in SECOND_TRAINER_TABLES)
+_TAG_STRIP_RE = re.compile(
+    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}"
+)
+_EN_RUN_RE = re.compile(r"\b[A-Za-z]{2,}\b(?:[\s,.'’\"!?:;-]+\b[A-Za-z]{2,}\b){3,}")
+_EN_HARDWARE_ALLOWLIST = (
+    "Game Boy Advance Game Link",
+    "Game Boy Advance Link Cable",
+    "Game Boy Advance",
+    "Nintendo GameCube",
+)
+_GENDER_HEDGE_RE = re.compile(
+    r"\((?:-?[аоыияюА-ЯЁ]|-?ла|-?лась|-?ась|-?ось|-?ся|-?ая|-?ое|-?ий|-?ой|-?ый|-?а/-?о|-?о/-?а)\)"
+)
+_RAW_EN_ALPHA_RUN_RE = re.compile(r"\b[A-Z]{3,}\b")
 
 HARDCODED_OVERRIDE_ADDRS = {
     0x1281E6B, 0x1281E74, 0x1281E7D, 0x19AA4C8, 0x19AA4D6,
@@ -76,11 +105,131 @@ class TestE2ERomAudit(unittest.TestCase):
             name = [n for n in z.namelist() if n.lower().endswith(".gba")][0]
             cls.orig = z.read(name)
         cls.dte = _load_rom_dte_table(cls.rom)
+        cls.f4_widths = load_f4_widths()
+        cls.f5_widths = load_f5_widths()
+        cls.ui_ext_map = {
+            int(e["addr"], 16): e
+            for e in _load_json(os.path.join(ROOT, "translations", "extracted", "strings_ui_battle.json"))
+        }
+
+    def _read_rom_pcs3(self, addr: int, refs: list[int] | None = None) -> bytes:
+        target = addr
+        if refs:
+            old_ptr = struct.pack("<I", 0x08000000 + addr)
+            for r in refs:
+                if self.orig[r : r + 4] == old_ptr:
+                    cur_ptr = struct.unpack_from("<I", self.rom, r)[0]
+                    self.assertTrue(0x08000000 <= cur_ptr < 0x0A000000, f"Bad ptr @ 0x{r:X}: 0x{cur_ptr:08X}")
+                    target = cur_ptr - 0x08000000
+                    break
+        end = self.rom.find(b"\xFF", target)
+        self.assertNotEqual(end, -1, f"Missing 0xFF terminator @ 0x{target:07X}")
+        return decompress_pcs3(self.rom[target : end + 1], self.dte)
 
     def test_rom_size_and_header_checksum(self) -> None:
         self.assertEqual(len(self.rom), 33_554_432)
         expected_chk = (-(sum(self.rom[0xA0:0xBD]) + 0x19)) & 0xFF
         self.assertEqual(self.rom[0xBD], expected_chk)
+
+    def test_all_587_glyphs_and_21_pages_preserved(self) -> None:
+        num_f9, num_pages = struct.unpack_from("<HH", self.rom, EXT_DATA_BASE)
+        self.assertEqual(num_f9, 433, f"Expected 433 extended glyphs (587 total), got {num_f9}")
+        self.assertEqual(154 + num_f9, 587)
+        self.assertEqual(num_pages, 21, f"Expected 21 Naming Screen keyboard pages, got {num_pages}")
+
+    def test_positive_rom_headroom_and_valid_checksum(self) -> None:
+        self.assertEqual(len(self.rom), 33_554_432)
+        expected_chk = (-(sum(self.rom[0xA0:0xBD]) + 0x19)) & 0xFF
+        self.assertEqual(self.rom[0xBD], expected_chk)
+        idx = TRAILING_FREE_END - 1
+        while idx >= 0 and self.rom[idx] == 0xFF:
+            idx -= 1
+        trailing_ff = (TRAILING_FREE_END - 1) - idx
+        self.assertGreater(trailing_ff, 0, "Zero trailing 0xFF headroom remaining in 32 MB ROM!")
+
+    def test_second_trainer_table_roundtrips_russian(self) -> None:
+        sec_tbls = _load_json(os.path.join(ROOT, "translations", "tables_ru.json"))["second_trainer_tables"]
+        blue_pcs3 = b"\xBC\xC6\xCF\xBF"  # "BLUE"
+        total_checked = 0
+        for spec in SECOND_TRAINER_TABLES:
+            tname = str(spec["name"])
+            start = int(spec["start"])
+            count = int(spec["count"])
+            stride = int(spec["stride"])
+            name_off = int(spec["name_off"])
+            max_len = int(spec["max_len"])
+            expected_by_idx = {int(e["index"]): e for e in sec_tbls[tname]["entries"]}
+
+            for idx in range(count):
+                off = start + idx * stride + name_off
+                slot = self.rom[off : off + max_len]
+                if idx not in expected_by_idx:
+                    continue
+                e = expected_by_idx[idx]
+                ru = e["ru"]
+                if not ru:
+                    continue
+                expected = encode_pcs3_1byte(ru, add_end=True)
+                self.assertEqual(
+                    slot[: len(expected)],
+                    expected,
+                    f"{tname}[{idx}] {ru!r} mismatch in ROM @ 0x{off:07X}",
+                )
+                self.assertNotIn(blue_pcs3, slot, f"Leftover BLUE in {tname}[{idx}] @ 0x{off:07X}")
+                if len(expected) < max_len:
+                    self.assertEqual(
+                        slot[len(expected) :],
+                        b"\x00" * (max_len - len(expected)),
+                        f"Non-zero trailing padding in {tname}[{idx}] @ 0x{off:07X}",
+                    )
+                # Ensure no multi-letter unlocalized ASCII-only name remains (ignoring homoglyphs)
+                if not any(ch in ru for ch in "абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"):
+                    self.assertIsNone(
+                        _RAW_EN_ALPHA_RUN_RE.search(ru),
+                        f"English leftover in {tname}[{idx}]: {ru!r}",
+                    )
+                total_checked += 1
+        self.assertGreater(total_checked, 750)
+
+    def test_all_patched_graphics_present(self) -> None:
+        expected_rom = bytearray(self.orig)
+        report = patch_ui_graphics(expected_rom, self.orig)
+        expected_keys = {
+            "ns_back_button",
+            "ns_ok_button",
+            "ns_select_button",
+            "ns_tab_upper",
+            "ns_tab_lower",
+            "ns_tab_others",
+            "dexnav_ui_main",
+            "dexnav_ui_extra",
+            "starter_type_badges_0",
+            "starter_type_badges_1",
+            "starter_type_badges_2",
+            "starter_type_badges_3",
+        }
+        self.assertTrue(expected_keys.issubset(report.keys()), f"Missing GFX keys: {expected_keys - set(report.keys())}")
+        for gname, (off, length) in report.items():
+            self.assertEqual(
+                self.rom[off : off + length],
+                bytes(expected_rom[off : off + length]),
+                f"Patched graphic {gname} @ 0x{off:07X} ({length} B) does not match patch_ui_graphics() output",
+            )
+        # All 25 type-badge AnimCmd frames (incl. Fire @ 0x198D2DC & #23 @ 0x198D344) must stay untouched
+        self.assertEqual(
+            self.rom[0x198D280:0x198D3B8],
+            self.orig[0x198D280:0x198D3B8],
+            "Type-badge AnimCmd region 0x198D280..0x198D3B8 modified!",
+        )
+        # Every BINARY_SKIP_ADDRS and SOUND_ID_RE entry must stay 100% byte-identical to untouched ROM
+        for addr, e in self.ui_ext_map.items():
+            if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["text"]):
+                orig_len = int(e["orig_len"])
+                self.assertEqual(
+                    self.rom[addr : addr + orig_len],
+                    self.orig[addr : addr + orig_len],
+                    f"Binary/sound entry @ 0x{addr:07X} ({e['text']!r}) modified!",
+                )
 
     def test_naming_screen_button_graphics_patched_in_place(self) -> None:
         for off, length, builder in (
@@ -154,47 +303,133 @@ class TestE2ERomAudit(unittest.TestCase):
                     )
                     verified += 1
                     continue
+                if any(lo <= addr < hi for lo, hi in _SECOND_TRAINER_RANGES):
+                    # Second trainer tables are owned by tables_ru.json and verified in
+                    # test_second_trainer_table_roundtrips_russian (matching build_quetzal_ru_rom.py).
+                    verified += 1
+                    continue
                 expected_raw = encode_pcs3_with_ctrl(e["ru"], add_end=True)
                 ext_e = ext_map[e["addr"]]
-                refs = ext_e["refs"]
-                # Read actual pointer target if repointed, else read in-place
-                target = addr
-                if refs:
-                    old_ptr = struct.pack("<I", 0x08000000 + addr)
-                    for r in refs:
-                        if self.orig[r : r + 4] == old_ptr:
-                            cur_ptr = struct.unpack_from("<I", self.rom, r)[0]
-                            self.assertTrue(0x08000000 <= cur_ptr < 0x0A000000, f"Bad ptr @ 0x{r:X}: 0x{cur_ptr:08X}")
-                            target = cur_ptr - 0x08000000
-                            break
-
-                end = self.rom.find(b"\xFF", target)
-                self.assertNotEqual(end, -1, f"Missing 0xFF terminator @ 0x{target:07X}")
-                comp = self.rom[target : end + 1]
-                decomp = decompress_pcs3(comp, self.dte)
+                decomp = self._read_rom_pcs3(addr, ext_e["refs"])
                 self.assertEqual(
                     decomp,
                     expected_raw,
-                    f"ROM mismatch in {ru_name} @ 0x{addr:07X} (target=0x{target:07X})",
+                    f"ROM mismatch in {ru_name} @ 0x{addr:07X}",
                 )
                 verified += 1
 
         self.assertGreater(verified, 26_270)
 
-    def test_zero_large_untranslated_english_sentences_in_scripts_dex_desc(self) -> None:
-        ctrl_re = re.compile(r"\{(?:FC|FD|F7|F8|F9):[0-9A-F:]+\}")
-        files = ["strings_descriptions_ru.json", "strings_pokedex_ru.json"] + [
-            os.path.basename(p) for p in sorted(glob.glob(os.path.join(ROOT, "translations", "strings_scripts_*_ru.json")))
+    def test_zero_mixed_en_ru_leaks_and_zero_apos_s(self) -> None:
+        files = [
+            "strings_ui_battle_ru.json",
+            "strings_descriptions_ru.json",
+            "strings_pokedex_ru.json",
+        ] + [
+            os.path.basename(p)
+            for p in sorted(glob.glob(os.path.join(ROOT, "translations", "strings_scripts_*_ru.json")))
         ]
+        en_leaks = []
+        bad_terms = []
+        bad_hedges = []
+        bad_op_pp = []
+        bad_apos = []
         for fn in files:
             for e in _load_json(os.path.join(ROOT, "translations", fn)):
-                en_clean = ctrl_re.sub(" ", e["en"])
-                ru_clean = ctrl_re.sub(" ", e["ru"])
-                if re.search(r"[A-Za-z]{4,}", en_clean):
-                    self.assertTrue(
-                        re.search(r"[А-Яа-яЁё]", ru_clean),
-                        f"Untranslated English leftover in {fn} @ {e['addr']}: {e['ru']!r}",
-                    )
+                addr = int(e["addr"], 16)
+                if fn == "strings_ui_battle_ru.json" and is_skip_ui_entry(addr, e["en"]):
+                    continue
+                ru = e["ru"]
+                ru_clean = _TAG_STRIP_RE.sub(" ", ru).replace("\\n", " ").replace("\\l", " ").replace("\\p", " ")
+                for m in _EN_RUN_RE.finditer(ru_clean):
+                    span = m.group(0).strip()
+                    if any(hw in span for hw in _EN_HARDWARE_ALLOWLIST):
+                        continue
+                    en_leaks.append((fn, e["addr"], span))
+                if re.search(r"(?i)\bоак[ауеом]?\b|\bOAK\b|\bOak\b", ru):
+                    bad_terms.append((fn, e["addr"], "OAK", ru[:80]))
+                if re.search(r"(?i)нузлок", ru):
+                    bad_terms.append((fn, e["addr"], "NUZLOCKE_U", ru[:80]))
+                if re.search(r"(?i)бурун", ru):
+                    bad_terms.append((fn, e["addr"], "BURUN", ru[:80]))
+                for hm in _GENDER_HEDGE_RE.finditer(ru):
+                    bad_hedges.append((fn, e["addr"], hm.group(0), ru[:80]))
+                if re.search(r"(?<![А-Яа-яЁё])(?:ОП|ПП|Пп)(?![А-Яа-яЁё])", ru):
+                    bad_op_pp.append((fn, e["addr"], ru[:80]))
+                if re.search(r"['’]s\b", ru):
+                    bad_apos.append((fn, e["addr"], ru[:80]))
+
+        self.assertEqual(en_leaks, [], f"Multi-word English leaks: {en_leaks[:15]}")
+        self.assertEqual(bad_terms, [], f"Forbidden terms: {bad_terms[:15]}")
+        self.assertEqual(bad_hedges, [], f"Gender-hedge parentheses: {bad_hedges[:15]}")
+        self.assertEqual(bad_op_pp, [], f"Ambiguous ОП/ПП labels: {bad_op_pp[:15]}")
+        self.assertEqual(bad_apos, [], f"Leftover 's/’s templates: {bad_apos[:15]}")
+
+    def test_prefix_spaces_and_button_widths_in_rom(self) -> None:
+        all_ext: dict[int, dict] = {}
+        for ep in [
+            "strings_ui_battle.json",
+            "strings_descriptions.json",
+            "strings_pokedex.json",
+        ] + [
+            os.path.basename(p)
+            for p in sorted(glob.glob(os.path.join(ROOT, "translations", "extracted", "strings_scripts_*.json")))
+        ]:
+            for e in _load_json(os.path.join(ROOT, "translations", "extracted", ep)):
+                all_ext[int(e["addr"], 16)] = e
+
+        def rom_bytes(addr: int) -> bytes:
+            return self._read_rom_pcs3(addr, all_ext[addr]["refs"])
+
+        # Battle prefixes & declension templates straight from ROM
+        self.assertEqual(rom_bytes(0x1260226), encode_pcs3_with_ctrl("{G6:Вражеский|Вражеская} ", add_end=True))
+        self.assertEqual(rom_bytes(0x1260220), encode_pcs3_with_ctrl("{G6:Дикий|Дикая} ", add_end=True))
+        self.assertEqual(rom_bytes(0x1264CEE), encode_pcs3_with_ctrl("{G6:Вражеский|Вражеская}", add_end=True))
+        self.assertEqual(rom_bytes(0x1288F9F), encode_pcs3_with_ctrl("Кличка {CASE:gen}{FD:02}?", add_end=True))
+        self.assertEqual(rom_bytes(0x126454D), b"\xFF")
+
+        # DexNav banner pointer @ HOOK_ADDRS["dexnav_banner_ref"] -> "ДЛЯ РЕГИСТРАЦИИ!"
+        dexnav_ptr = struct.unpack_from("<I", self.rom, HOOK_ADDRS["dexnav_banner_ref"])[0]
+        self.assertTrue(0x08000000 <= dexnav_ptr < 0x0A000000)
+        dexnav_off = dexnav_ptr - 0x08000000
+        dexnav_end = self.rom.find(b"\xFF", dexnav_off)
+        dexnav_raw = decompress_pcs3(self.rom[dexnav_off : dexnav_end + 1], self.dte)
+        expected_dexnav = encode_pcs3_with_ctrl("ДЛЯ РЕГИСТРАЦИИ!", add_end=True)
+        self.assertEqual(dexnav_raw, expected_dexnav)
+        self.assertLessEqual(measure_line_px(dexnav_raw, self.f4_widths), DIALOG_MAX_PX["dexnav_banner_text"])
+
+        # Start Menu labels decompressed straight from ROM fit widened 56px budget
+        for addr, label in (
+            (0x1288B7B, "ПОКЕДЕКС"),
+            (0x1288BC4, "ДЕКСНАВ"),
+            (0x1288B83, "ПОКЕМОН"),
+            (0x1288B90, "СУМКА"),
+            (0x1115D16, "КВЕСТЫ"),
+            (0x1288BA7, "СОХРАНИТЬ"),
+            (0x1288BAC, "ОПЦИИ"),
+            (0x1288B9F, "МПЛЕЕР"),
+            (0x1288B8B, "ПРОЧЕЕ"),
+        ):
+            raw = rom_bytes(addr)
+            self.assertEqual(raw, encode_pcs3_with_ctrl(label, add_end=True), f"Start menu mismatch @ 0x{addr:07X}")
+            w = measure_line_px(raw, self.f4_widths)
+            self.assertLessEqual(w, 56, f"Start menu {label!r} @ 0x{addr:07X} = {w}px > 56px")
+
+        # Setup Menu left-column labels (0x197F01E..0x197F42B) decompressed straight from ROM <= 96px
+        setup_over = []
+        for addr in sorted(self.ui_ext_map):
+            if 0x197F01E <= addr <= 0x197F42B:
+                raw = rom_bytes(addr)
+                w = measure_line_px(raw, self.f4_widths)
+                if w > 96:
+                    setup_over.append((f"0x{addr:07X}", w))
+        self.assertEqual(setup_over, [], f"Setup Menu labels > 96px in ROM: {setup_over}")
+
+        # SELECT quick-use tip dialogs decompressed straight from ROM <= 200px safe dialog width
+        for addr in (0x0361611, 0x0456C9E):
+            raw = rom_bytes(addr)
+            w = measure_line_px(raw, self.f4_widths)
+            self.assertLessEqual(w, DIALOG_MAX_PX["dialog_box_safe"], f"SELECT tip @ 0x{addr:07X} = {w}px > 200px")
 
 
 if __name__ == "__main__":
