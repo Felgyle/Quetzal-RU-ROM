@@ -381,20 +381,22 @@ class TestUiGraphicsPatching(unittest.TestCase):
         from tools.patch_ui_graphics import (
             build_money_koshelek_sprite,
             build_pokedex_list_sprites,
-            build_pokedex_main_tileset,
+            build_pokedex_main_tileset_and_menus,
             build_pokedex_stat_labels_raw,
-            build_pokedex_top_tab_tilesets,
             build_summary_ribbon_tilemap,
             lz77_decompress,
             lz77_validate_vram_safe,
         )
 
-        # 1. Poké Mart Кошелёк 64x32 golden pixel sprite
+        # 1. Poké Mart Кошелёк 64x32 golden pixel sprite (NO pure-black index 15; authentic gold 13/12/14 + outline 6)
         comp_money = build_money_koshelek_sprite(self.orig)
         self.assertTrue(lz77_validate_vram_safe(comp_money, 0))
         dec_money, _ = lz77_decompress(comp_money, 0)
         self.assertEqual(len(dec_money), 1024)
-        self.assertTrue(_nibble_set(dec_money).issubset({0, 2, 5, 13, 14, 15}))
+        money_nibbles = _nibble_set(dec_money)
+        self.assertNotIn(15, money_nibbles, "Кошелёк must not use black palette index 15")
+        self.assertTrue(money_nibbles.issubset({0, 2, 6, 12, 13, 14}), f"Unexpected indices: {money_nibbles}")
+        self.assertTrue({6, 12, 13, 14}.issubset(money_nibbles))
 
         # 2. Summary Screen START ДЕКС / SELECT ЭВО ribbon tilemap (0x1989028)
         comp_rib = build_summary_ribbon_tilemap(self.orig)
@@ -414,27 +416,36 @@ class TestUiGraphicsPatching(unittest.TestCase):
         self.assertNotEqual(raw_stats, self.orig[0x197DB9C : 0x197DB9C + 2048])
         self.assertTrue(_nibble_set(raw_stats).issubset({0, 14, 15}))
 
-        # 4. Pokédex main tileset (0x1FCFDA8), sprite sheets (0x1FD0D48/0x1FD13D4), and 3 tab tilesets
-        comp_dex = build_pokedex_main_tileset(self.orig)
-        self.assertTrue(lz77_validate_vram_safe(comp_dex, 0))
+        # 4. Pokédex main tileset (0x1FCFDA8) preserves original English POKéDEX logo,
+        #    localizes START МЕНЮ / SELECT ПОИСК and both START menu popups (0x1FD3904 / 0x1FD39F8)
+        comp_dex, comp_m4, comp_m5 = build_pokedex_main_tileset_and_menus(self.orig)
+        for blob in (comp_dex, comp_m4, comp_m5):
+            self.assertTrue(lz77_validate_vram_safe(blob, 0))
         dec_dex, _ = lz77_decompress(comp_dex, 0)
+        orig_dex, _ = lz77_decompress(self.orig, 0x1FCFDA8)
         self.assertEqual(len(dec_dex), 6656)
+        # Original English POKéDEX header tiles (referenced by main tilemap cols 14..21, rows 0..2) stay untouched!
+        orig_main_tm, _ = lz77_decompress(self.orig, 0x1FD3BBC)
+        for ty in range(3):
+            for tx in range(14, 22):
+                tid = struct.unpack_from("<H", orig_main_tm, (ty * 32 + tx) * 2)[0] & 0x3FF
+                self.assertEqual(
+                    dec_dex[tid * 32 : (tid + 1) * 32],
+                    orig_dex[tid * 32 : (tid + 1) * 32],
+                    f"POKéDEX logo tile {tid} was modified!",
+                )
+        # Menu tilemaps 0x1FD3904 and 0x1FD39F8 keep 768 B size and change from English
+        for addr, comp_m in ((0x1FD3904, comp_m4), (0x1FD39F8, comp_m5)):
+            dm, _ = lz77_decompress(comp_m, 0)
+            om, _ = lz77_decompress(self.orig, addr)
+            self.assertEqual(len(dm), 768)
+            self.assertNotEqual(dm, om)
 
         spr0, spr1 = build_pokedex_list_sprites(self.orig)
         for comp_s in (spr0, spr1):
             self.assertTrue(lz77_validate_vram_safe(comp_s, 0))
             ds, _ = lz77_decompress(comp_s, 0)
             self.assertEqual(len(ds), 8192)
-
-        tab_blobs = build_pokedex_top_tab_tilesets(self.orig)
-        self.assertEqual(set(tab_blobs.keys()), {0x1FD1A60, 0x1FD2184, 0x1FD2504})
-        for addr, comp_t in tab_blobs.items():
-            self.assertTrue(lz77_validate_vram_safe(comp_t, 0))
-            orig_t, _ = lz77_decompress(self.orig, addr)
-            new_t, _ = lz77_decompress(comp_t, 0)
-            self.assertEqual(len(new_t), len(orig_t))
-            self.assertNotEqual(new_t, orig_t)
-            self.assertTrue(_nibble_set(new_t).issubset(_nibble_set(orig_t)))
 
 
 if __name__ == "__main__":

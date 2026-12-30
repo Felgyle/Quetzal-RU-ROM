@@ -502,7 +502,10 @@ class TestE2ERomAudit(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<H", self.rom, 0x120D070)[0], 0x0400)
         money_ptr = struct.unpack_from("<I", self.rom, 0x120D06C)[0] - 0x08000000
         self.assertTrue(lz77_validate_vram_safe(self.rom, money_ptr))
-        self.assertEqual(len(lz77_decompress(self.rom, money_ptr)[0]), 1024)
+        money_raw, _ = lz77_decompress(self.rom, money_ptr)
+        self.assertEqual(len(money_raw), 1024)
+        money_nibbles = {n for b in money_raw for n in (b & 0xF, b >> 4)}
+        self.assertNotIn(15, money_nibbles, "Built ROM Кошелёк sprite must not use black index 15")
 
         self.assertEqual(self.rom[HOOK_ADDRS["summary_evo_x"]], 0x46)
         rib_ptr = struct.unpack_from("<I", self.rom, 0x296E98)[0] - 0x08000000
@@ -510,15 +513,36 @@ class TestE2ERomAudit(unittest.TestCase):
         self.assertNotEqual(self.rom[0x197DB9C : 0x197DB9C + 2048], self.orig[0x197DB9C : 0x197DB9C + 2048])
         for ptr_ref, exp_sz in (
             (0x27DDA0, 6656),
+            (0x27DDAC, 768),
+            (0x27DDD8, 768),
             (0x197E65C, 8192),
             (0x197E664, 8192),
-            (0x282720, 6656),
-            (0x282760, 3072),
-            (0x2827A8, 4096),
         ):
             off = struct.unpack_from("<I", self.rom, ptr_ref)[0] - 0x08000000
             self.assertTrue(lz77_validate_vram_safe(self.rom, off), f"VRAM-unsafe LZ77 @ ref 0x{ptr_ref:06X}")
             self.assertEqual(len(lz77_decompress(self.rom, off)[0]), exp_sz)
+
+        # Original English Pokédex top tabs (INFO/AREA/STATS/EVO/CRY/SIZE) stay 100% untouched in ROM!
+        for ptr_ref, orig_addr in ((0x282720, 0x1FD1A60), (0x282760, 0x1FD2184), (0x2827A8, 0x1FD2504)):
+            self.assertEqual(struct.unpack_from("<I", self.rom, ptr_ref)[0] - 0x08000000, orig_addr)
+            orig_t, orig_cl = lz77_decompress(self.orig, orig_addr)
+            self.assertEqual(self.rom[orig_addr : orig_addr + orig_cl], self.orig[orig_addr : orig_addr + orig_cl])
+
+        # Original English POKéDEX header tiles in 0x1FCFDA8 stay untouched!
+        dex_off = struct.unpack_from("<I", self.rom, 0x27DDA0)[0] - 0x08000000
+        dec_dex, _ = lz77_decompress(self.rom, dex_off)
+        orig_dex, _ = lz77_decompress(self.orig, 0x1FCFDA8)
+        orig_main_tm, _ = lz77_decompress(self.orig, 0x1FD3BBC)
+        for ty in range(3):
+            for tx in range(14, 22):
+                tid = struct.unpack_from("<H", orig_main_tm, (ty * 32 + tx) * 2)[0] & 0x3FF
+                self.assertEqual(dec_dex[tid * 32 : (tid + 1) * 32], orig_dex[tid * 32 : (tid + 1) * 32])
+
+        # Reported Viridian NPC dialogues (0x042E9D1, 0x042EA86) must use scroll-line \l (0xFA) for line 3
+        for ext_fn, npc_addr in (("strings_scripts_07.json", 0x042E9D1), ("strings_scripts_07.json", 0x042EA86)):
+            ext_entries = {int(e["addr"], 16): e for e in _load_json(os.path.join(ROOT, "translations", "extracted", ext_fn))}
+            npc_raw = self._read_rom_pcs3(npc_addr, ext_entries[npc_addr]["refs"])
+            self.assertIn(b"\xFA", npc_raw, f"NPC dialogue @ 0x{npc_addr:07X} missing scroll \\l (0xFA)")
 
         # All 25 badges in built ROM have col 30 == bg (right inner margin >= 1px) on text rows y=5..11
         sheet, _ = lz77_decompress(self.rom, GFX_ANCHORS["starter_type_badges_0"]["off"])

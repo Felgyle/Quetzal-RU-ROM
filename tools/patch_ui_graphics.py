@@ -333,6 +333,31 @@ FONT_8_BOLD = {
     ],
 }
 
+# Crisp 5x9 uppercase Cyrillic font for Pokédex START menu popup (0x1FCFDA8 / 0x1FD3904 / 0x1FD39F8)
+# Matches exact 9px cap height (y=3..11) and 1px shadow style of vanilla 'BACK TO LIST'.
+FONT_9_MENU: dict[str, list[str]] = {
+    " ": ["000"] * 9,
+    "А": ["01110", "10001", "10001", "10001", "11111", "10001", "10001", "10001", "10001"],
+    "В": ["11110", "10001", "10001", "10001", "11110", "10001", "10001", "10001", "11110"],
+    "Д": ["01110", "01010", "01010", "01010", "01010", "01010", "01010", "11111", "10001"],
+    "Е": ["11111", "10000", "10000", "10000", "11110", "10000", "10000", "10000", "11111"],
+    "З": ["01110", "10001", "00001", "00001", "00110", "00001", "00001", "10001", "01110"],
+    "И": ["10001", "10001", "10001", "10011", "10101", "11001", "10001", "10001", "10001"],
+    "К": ["10001", "10010", "10100", "11000", "11000", "10100", "10010", "10001", "10001"],
+    "Л": ["01111", "01001", "01001", "01001", "01001", "01001", "01001", "01001", "10001"],
+    "Н": ["10001", "10001", "10001", "10001", "11111", "10001", "10001", "10001", "10001"],
+    "О": ["01110", "10001", "10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "П": ["11111", "10001", "10001", "10001", "10001", "10001", "10001", "10001", "10001"],
+    "Р": ["11110", "10001", "10001", "10001", "11110", "10000", "10000", "10000", "10000"],
+    "С": ["01110", "10001", "10000", "10000", "10000", "10000", "10000", "10001", "01110"],
+    "Т": ["11111", "00100", "00100", "00100", "00100", "00100", "00100", "00100", "00100"],
+    "У": ["10001", "10001", "10001", "10001", "01111", "00001", "00001", "10001", "01110"],
+    "Ц": ["10010", "10010", "10010", "10010", "10010", "10010", "10010", "11111", "00001"],
+    "Ч": ["10001", "10001", "10001", "10001", "01111", "00001", "00001", "00001", "00001"],
+    "Ы": ["10001", "10001", "10001", "10001", "11101", "10011", "10011", "10011", "11101"],
+    "Ь": ["10000", "10000", "10000", "10000", "11110", "10001", "10001", "10001", "11110"],
+}
+
 # All 25 badges in starter_type_badges_0..3 (0..18 standard types + 9 ???/MYST + 19 Stellar + 20..24 Contest)
 # No trailing abbreviation dots; every badge fits with >= 1px icon gap and >= 1px right inner margin.
 TYPE_BADGE_LABELS_RU: tuple[str, ...] = (
@@ -1061,25 +1086,27 @@ def patch_ui_graphics(rom: bytearray, orig_rom: bytes | bytearray | None = None)
 def build_money_koshelek_sprite(rom: bytes | bytearray) -> bytes:
     """Build 64x32 (1024 B) Title-Case 'Кошелёк' sprite matching MONEY golden-yellow palette.
 
-    Draws starting at (x=18, y=10) so when OamData @ 0x120D040 switches 32x16 -> 64x32,
-    the left edge of 'К' lands at the exact original screen X/Y of 'M' in MONEY.
+    Uses exact palette 0x1F8CAD4 golden indices (zero black index 15):
+      13 = RGB(200,176,0) darker gold top
+      12 = RGB(248,200,0) warm gold mid
+      14 = RGB(248,224,0) bright yellow bottom
+       6 = RGB(64,56,40)  original MONEY olive-brown outline
+       2 = RGB(200,200,200) subtle bottom drop shadow
     """
     _ = rom
     grid = [[0] * 64 for _ in range(32)]
     label = "Кошелёк"
     x = 21
     y0 = 14
-    # Gradient matching original MONEY @ 0x1F8CC3C: 15 (top yellow), 13 (mid gold), 14 (bottom orange),
-    # 5 (dark outline), 2 (subtle bottom drop shadow).
     coords: dict[tuple[int, int], int] = {}
     for ch in label:
         bmp = FONT_7_MONEY[ch]
         w = len(bmp[0])
         for dy, row in enumerate(bmp):
-            if dy <= 2:
-                col = 15
-            elif dy <= 4:
+            if dy <= 1:
                 col = 13
+            elif dy <= 4:
+                col = 12
             else:
                 col = 14
             for dx, bit in enumerate(row):
@@ -1087,12 +1114,12 @@ def build_money_koshelek_sprite(rom: bytes | bytearray) -> bytes:
                     coords[(x + dx, y0 + dy)] = col
         x += w + 1
 
-    # Draw 1px dark outline (5) + subtle drop shadow (2)
+    # Draw 1px original MONEY outline (6) + subtle drop shadow (2)
     for px, py in coords:
         for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)):
             nx, ny = px + ox, py + oy
             if 0 <= nx < 64 and 0 <= ny < 32 and (nx, ny) not in coords:
-                grid[ny][nx] = 5
+                grid[ny][nx] = 6
     for px, py in coords:
         ny = py + 2
         if 0 <= px < 64 and 0 <= ny < 32 and grid[ny][px] == 0:
@@ -1165,22 +1192,22 @@ def _write_back_tile_rect(
         tiles[tid * 32 : (tid + 1) * 32] = _encode_single_tile(tg)
 
 
-def build_pokedex_main_tileset(rom: bytes | bytearray) -> bytes:
-    """Localize Pokédex main list BG tileset 0x1FCFDA8 (POKéDEX -> ПОКЕ/ДЕКС, MENU -> МЕНЮ, SEARCH -> ПОИСК)."""
+def build_pokedex_main_tileset_and_menus(rom: bytes | bytearray) -> tuple[bytes, bytes, bytes]:
+    """Localize Pokédex bottom buttons (START МЕНЮ / SELECT ПОИСК) & START popup menus (0x1FD3904 / 0x1FD39F8).
+
+    Preserves the original English 'POKéDEX' red header logo untouched.
+    """
     orig_tiles, _ = lz77_decompress(rom, 0x1FCFDA8)
     tmap, _ = lz77_decompress(rom, 0x1FD3BBC)
+    orig_m4, _ = lz77_decompress(rom, 0x1FD3904)
+    orig_m5, _ = lz77_decompress(rom, 0x1FD39F8)
+
     tiles = bytearray(orig_tiles)
+    m4 = bytearray(orig_m4)
+    m5 = bytearray(orig_m5)
     screen = _render_tilemap_to_screen(tiles, tmap, rows=20)
 
-    # 1. POKéDEX red header badge (cols 14..21 -> screen x=112..175, y=0..23; red interior x=118..171, y=5..19)
-    _clear_button_face(screen, 118, 5, 171, 19, 7)
-    w_top = _text_width("ПОКЕ", FONT_6_LOGO, gap=2)
-    w_bot = _text_width("ДЕКС", FONT_6_LOGO, gap=2)
-    _draw_shadowed_text(screen, "ПОКЕ", FONT_6_LOGO, 118 + (53 - w_top) // 2, 6, fg=1, shadow=None, gap=2)
-    _draw_shadowed_text(screen, "ДЕКС", FONT_6_LOGO, 118 + (53 - w_bot) // 2, 13, fg=1, shadow=None, gap=2)
-
-    # 2. Bottom START MENU / SELECT SEARCH labels (y=150..159; START pill x=116..140, SELECT pill x=152..176)
-    # Restore clean white bg (1) + subtle horizontal grid line (4) on y=152, keeping right border at x=182..183!
+    # 1. Bottom START MENU / SELECT SEARCH labels (y=150..159; preserve right border at x=182..183!)
     for y in range(150, 160):
         for x in range(114, 181):
             screen[y][x] = 4 if y == 152 else 1
@@ -1188,11 +1215,60 @@ def build_pokedex_main_tileset(rom: bytes | bytearray) -> bytes:
     _draw_shadowed_text(screen, "МЕНЮ", FONT_7_NARROW, 116 + (24 - w_menu) // 2, 151, fg=15, shadow=4, gap=1)
     w_srch = _text_width("ПОИСК", FONT_7_NARROW, gap=1)
     _draw_shadowed_text(screen, "ПОИСК", FONT_7_NARROW, 152 + (24 - w_srch) // 2, 151, fg=15, shadow=4, gap=1)
-
-    logo_coords = [(tx, ty) for ty in range(0, 3) for tx in range(14, 22)]
     bot_coords = [(tx, ty) for ty in (18, 19) for tx in range(14, 23)]
-    _write_back_tile_rect(tiles, tmap, screen, logo_coords + bot_coords)
-    return lz77_compress_vram(tiles)
+    _write_back_tile_rect(tiles, tmap, screen, bot_coords)
+
+    # 2. START menu popup items (tiles 0x7B..0xC3 = 73 exclusive tiles in 0x1FCFDA8, zero overlap with main screen)
+    #    Each item occupies 2 rows (16px tall) x up to 11 cols (tx=2..12 = 88px wide), white bg=1, fg=15, shadow=4.
+    menu_items = {
+        "back_list": "К СПИСКУ",
+        "list_top": "В НАЧАЛО",
+        "list_bottom": "В КОНЕЦ",
+        "back_dex": "В ПОКЕДЕКС",
+        "close_dex": "ЗАКРЫТЬ ДЕКС",
+    }
+    pool = list(range(0x7B, 0xC4))  # 73 tiles (123..195)
+    pool_idx = 0
+    item_tids: dict[str, tuple[list[int], list[int]]] = {}
+    for key, label in menu_items.items():
+        tw = _text_width(label, FONT_9_MENU, gap=1) + 1  # +1px right drop shadow
+        n_cols = (tw + 7) // 8
+        if n_cols > 11:
+            raise ValueError(f"Pokédex START menu item {label!r} ({tw}px) exceeds 88px (11 tiles)")
+        if pool_idx + n_cols * 2 > len(pool):
+            raise ValueError("Out of menu tiles in 0x1FCFDA8 (0x7B..0xC3)")
+        grid = [[1] * (n_cols * 8) for _ in range(16)]
+        _draw_shadowed_text(grid, label, FONT_9_MENU, x_start=0, y_start=3, fg=15, shadow=4, gap=1)
+        top_ids: list[int] = []
+        bot_ids: list[int] = []
+        for cx in range(n_cols):
+            tid_t = pool[pool_idx]
+            tid_b = pool[pool_idx + 1]
+            pool_idx += 2
+            top_ids.append(tid_t)
+            bot_ids.append(tid_b)
+            t_top = [[grid[py][cx * 8 + px] for px in range(8)] for py in range(8)]
+            t_bot = [[grid[8 + py][cx * 8 + px] for px in range(8)] for py in range(8)]
+            tiles[tid_t * 32 : (tid_t + 1) * 32] = _encode_single_tile(t_top)
+            tiles[tid_b * 32 : (tid_b + 1) * 32] = _encode_single_tile(t_bot)
+        item_tids[key] = (top_ids, bot_ids)
+
+    def _fill_menu_rows(tm: bytearray, row_pairs: list[tuple[int, int, str]]) -> None:
+        for rt, rb, key in row_pairs:
+            top_ids, bot_ids = item_tids[key]
+            for i in range(11):
+                tx = 2 + i
+                t_val = top_ids[i] if i < len(top_ids) else 0x0001
+                b_val = bot_ids[i] if i < len(bot_ids) else 0x0001
+                struct.pack_into("<H", tm, (rt * 16 + tx) * 2, t_val)
+                struct.pack_into("<H", tm, (rb * 16 + tx) * 2, b_val)
+
+    _fill_menu_rows(m4, [(3, 5, "back_list"), (7, 9, "list_top"), (11, 13, "list_bottom"), (15, 17, "close_dex")])
+    _fill_menu_rows(
+        m5,
+        [(3, 5, "back_list"), (7, 9, "list_top"), (11, 13, "list_bottom"), (15, 17, "back_dex"), (19, 21, "close_dex")],
+    )
+    return lz77_compress_vram(tiles), lz77_compress_vram(m4), lz77_compress_vram(m5)
 
 
 def _patch_1d_sprite_region(
@@ -1357,10 +1433,18 @@ def patch_extended_ui_graphics(
     rom[0x197DB9C : 0x197DB9C + len(raw_stats)] = raw_stats
     report["pokedex_stat_labels"] = (0x197DB9C, len(raw_stats))
 
-    # 4. Pokédex main list tileset (0x1FCFDA8) & sprite sheets (0x1FD0D48 / 0x1FD13D4)
-    comp_dex = build_pokedex_main_tileset(orig_rom)
+    # 4. Pokédex main list tileset (0x1FCFDA8, keeps English POKéDEX logo, localizes MENU/SEARCH + START popups),
+    #    START popup tilemaps (0x1FD3904 / 0x1FD39F8) & sprite sheets (0x1FD0D48 / 0x1FD13D4).
+    #    Original English subscreen top tabs (INFO/AREA/STATS/EVO/CRY/SIZE) are intentionally preserved untouched.
+    comp_dex, comp_m4, comp_m5 = build_pokedex_main_tileset_and_menus(orig_rom)
     report["pokedex_main_tiles"] = _write_or_repoint_lz77(
         rom, orig_rom, 0x1FCFDA8, comp_dex, [0x27DDA0], alloc_fn
+    )
+    report["pokedex_start_menu4"] = _write_or_repoint_lz77(
+        rom, orig_rom, 0x1FD3904, comp_m4, [0x27DDAC], alloc_fn
+    )
+    report["pokedex_start_menu5"] = _write_or_repoint_lz77(
+        rom, orig_rom, 0x1FD39F8, comp_m5, [0x27DDD8], alloc_fn
     )
     spr0, spr1 = build_pokedex_list_sprites(orig_rom)
     report["pokedex_list_spr0"] = _write_or_repoint_lz77(
@@ -1369,17 +1453,6 @@ def patch_extended_ui_graphics(
     report["pokedex_list_spr1"] = _write_or_repoint_lz77(
         rom, orig_rom, 0x1FD13D4, spr1, [0x197E664], alloc_fn
     )
-
-    # 5. Pokédex 3 subscreen top-tab tilesets (INFO/AREA, STATS/EVO, CRY/SIZE)
-    tab_refs = {
-        0x1FD1A60: [0x282720, 0x282740],
-        0x1FD2184: [0x282760, 0x282780],
-        0x1FD2504: [0x2827A8, 0x2827D4],
-    }
-    for t_addr, comp_t in build_pokedex_top_tab_tilesets(orig_rom).items():
-        report[f"pokedex_tabs_{t_addr:07X}"] = _write_or_repoint_lz77(
-            rom, orig_rom, t_addr, comp_t, tab_refs[t_addr], alloc_fn
-        )
 
     return report
 

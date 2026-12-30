@@ -1119,6 +1119,72 @@ def _restore_spaces(en: str, ru: str) -> str:
     return ru
 
 
+# Genuine multi-line non-scrolling entries inside strings_scripts_*_ru.json
+# (20 Move Tutor 3-line move descriptions + 2 Help System full-screen pages).
+SCRIPT_MULTILINE_EXCEPTIONS: frozenset[int] = (
+    frozenset(range(0x0353CD2, 0x0354080)) | frozenset({0x0467A46, 0x0467C46})
+)
+
+
+def fix_2line_dialog_pagination(en: str, ru: str, is_script: bool, addr: int) -> str:
+    """Ensure 2-line GBA dialogue boxes scroll with \\l (not off-screen \\n) and page-break with \\p (not \\n\\n)."""
+    if is_script and addr in SCRIPT_MULTILINE_EXCEPTIONS:
+        return ru
+    if not is_script:
+        if not ("\\p" in en or "\\l" in en):
+            return ru
+        if max((pg.count("\\n") for pg in en.split("\\p")), default=0) >= 2:
+            return ru
+
+    s = ru
+    while "\\n\\n" in s:
+        s = s.replace("\\n\\n", "\\p")
+
+    out_pages: list[str] = []
+    for pg in s.split("\\p"):
+        parts = re.split(r"(\\n|\\l)", pg)
+        seen_break = False
+        rebuilt: list[str] = []
+        for part in parts:
+            if part in ("\\n", "\\l"):
+                if not seen_break:
+                    rebuilt.append(part)
+                    seen_break = True
+                else:
+                    rebuilt.append("\\l")
+            else:
+                rebuilt.append(part)
+        out_pages.append("".join(rebuilt))
+    return "\\p".join(out_pages)
+
+
+def fix_pagination_all_shards() -> dict[str, int]:
+    """Surgically fix off-screen \\n -> \\l and \\n\\n -> \\p across script and dialogue shards."""
+    shard_specs: list[tuple[str, str, bool]] = [("ui_battle", "strings_ui_battle_ru.json", False)]
+    for p in sorted(glob.glob(os.path.join(TRANS_DIR, "strings_scripts_*_ru.json"))):
+        bn = os.path.basename(p)
+        shard_specs.append((bn.replace("_ru.json", ""), bn, True))
+
+    stats = {"checked": 0, "modified": 0}
+    for _sname, ru_fn, is_script in shard_specs:
+        ru_path = os.path.join(TRANS_DIR, ru_fn)
+        with open(ru_path, encoding="utf-8") as f:
+            entries = json.load(f)
+        changed = False
+        for e in entries:
+            stats["checked"] += 1
+            addr = int(e["addr"], 16)
+            new_ru = fix_2line_dialog_pagination(e["en"], e["ru"], is_script, addr)
+            if new_ru != e["ru"]:
+                e["ru"] = new_ru
+                stats["modified"] += 1
+                changed = True
+        if changed:
+            with open(ru_path, "w", encoding="utf-8") as f:
+                json.dump(entries, f, ensure_ascii=False, indent=1)
+    return stats
+
+
 def cleanup_all_shards() -> dict[str, int]:
     """Run deterministic Task 6 cleanup & pixel-width wrapping across all 26,300 shard entries."""
     f4 = load_f4_widths()
@@ -1223,6 +1289,9 @@ def cleanup_all_shards() -> dict[str, int]:
                         ru = ru_w
                         stats["wrapped"] += 1
 
+            # 9. Enforce 2-line GBA dialogue box pagination (\n -> \l for line 3+, \n\n -> \p)
+            ru = fix_2line_dialog_pagination(en, ru, is_script, addr)
+
             # Verify valid PCS3 encoding & exact ctrl_sig parity!
             raw_ru = encode_pcs3_with_ctrl(ru, add_end=True)
             expected_sig = [tuple(x) for x in ext_map[addr_hex]["ctrl_sig"]]
@@ -1244,6 +1313,9 @@ def cleanup_all_shards() -> dict[str, int]:
 
 
 def main() -> None:
+    if "--fix-pagination" in sys.argv[1:]:
+        print(json.dumps(fix_pagination_all_shards(), ensure_ascii=False))
+        return
     if "--cleanup" in sys.argv[1:]:
         print(json.dumps(cleanup_all_shards(), ensure_ascii=False))
         return

@@ -682,6 +682,36 @@ class TestTranslationCleanup(unittest.TestCase):
                     f"Pokédex line too wide at {dex_addr}: {ln!r}",
                 )
 
+    def test_2line_dialogues_use_scroll_l_not_offscreen_n(self) -> None:
+        """2-line GBA dialogue boxes must use \\l (not \\n) for line 3+ and \\p (not \\n\\n)."""
+        multiline_exceptions = set(range(0x0353CD2, 0x0354080)) | {0x0467A46, 0x0467C46}
+        bad_pagination: list[tuple[str, str, str]] = []
+        for fname, entries in self.by_name.items():
+            is_script = fname.startswith("strings_scripts_")
+            if not is_script and fname != "ui_battle":
+                continue
+            for e in entries:
+                addr = int(e["addr"], 16)
+                if is_script and addr in multiline_exceptions:
+                    continue
+                en, ru = e["en"], e["ru"]
+                if not is_script:
+                    if not ("\\p" in en or "\\l" in en):
+                        continue
+                    if max((pg.count("\\n") for pg in en.split("\\p")), default=0) >= 2:
+                        continue
+                if "\\n\\n" in ru:
+                    bad_pagination.append((fname, e["addr"], "double_n"))
+                    continue
+                for pg in ru.split("\\p"):
+                    if pg.count("\\n") >= 2:
+                        bad_pagination.append((fname, e["addr"], f"multi_n:{pg[:60]}"))
+                        break
+                    if "\\l" in pg and "\\n" in pg.split("\\l", 1)[1]:
+                        bad_pagination.append((fname, e["addr"], f"n_after_l:{pg[:60]}"))
+                        break
+        self.assertEqual(bad_pagination, [], f"{len(bad_pagination)} off-screen dialogue breaks: {bad_pagination[:10]}")
+
 
 if __name__ == "__main__":
     unittest.main()
