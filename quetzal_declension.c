@@ -533,8 +533,8 @@ static int decline_token(
         return decline_simple_word(tok, tlen, prev_is_fem_adj, has_next_word, ob, out_is_fem_adj);
     }
 
-    *out_is_fem_adj = 0;
-    int any_declined = 0;
+    int last_stopped = 0;
+    int last_fem = 0;
     u32 pos = 0u;
     while (pos <= tlen) {
         u32 sub_start = pos;
@@ -543,10 +543,17 @@ static int decline_token(
         }
         u32 sub_len = pos - sub_start;
         if (sub_len > 0u) {
+            int is_last_sub = (pos == tlen);
             int sub_fem = 0;
-            if (decline_simple_word(tok + sub_start, sub_len, prev_is_fem_adj, 0, ob, &sub_fem)) {
-                any_declined = 1;
-            }
+            last_stopped = decline_simple_word(
+                tok + sub_start,
+                sub_len,
+                prev_is_fem_adj,
+                is_last_sub ? has_next_word : 0,
+                ob,
+                &sub_fem
+            );
+            last_fem = sub_fem;
         }
         if (pos < tlen && tok[pos] == PCS3_HYPHEN) {
             out_put(ob, PCS3_HYPHEN);
@@ -555,7 +562,8 @@ static int decline_token(
             break;
         }
     }
-    return any_declined;
+    *out_is_fem_adj = last_fem;
+    return last_stopped;
 }
 
 u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap) {

@@ -211,6 +211,9 @@ class TestDeclensionC(unittest.TestCase):
             ("Пинок в прыжке", "Пинка в прыжке"),
             ("В панцирь", "В панцирь"),
             ("Удар-пуля", "Удара-пули"),
+            ("Ярко-красный луч", "Ярко-красного луча"),
+            ("Тёмно-синяя атака", "Тёмно-синей атаки"),
+            ("Тёмно-голубой шар", "Тёмно-голубого шара"),
             ("-", "-"),
             ("Джангмо-о", "Джангмо-о"),
             ("TM-01", "TM-01"),
@@ -265,10 +268,11 @@ class TestDeclensionC(unittest.TestCase):
         self.assertEqual(buf6.raw[6:], b"\xAA" * 8)
         _assert_pcs3_eq(self, buf6.raw[:5], "Мяута")
 
-        # NULL src with valid dst writes empty 0xFF string
+        # NULL src with valid dst writes empty 0xFF string; NULL dst returns 0
         buf_null = ctypes.create_string_buffer(b"\xAA" * 8, 8)
         self.assertEqual(self.lib.ru_decline_gen(None, 5, buf_null, 4), 0)
         self.assertEqual(buf_null.raw[0], 0xFF)
+        self.assertEqual(self.lib.ru_decline_gen(src, len(src), None, 8), 0)
 
     def test_gender_branch_selection(self) -> None:
         _assert_pcs3_eq(self, self._select_gender("использовал", "использовала", 0), "использовал")
@@ -280,6 +284,25 @@ class TestDeclensionC(unittest.TestCase):
         _assert_pcs3_eq(self, self._select_gender("", "а", 0), "")
         _assert_pcs3_eq(self, self._select_gender("", "а", 1), "а")
         _assert_pcs3_eq(self, self._select_gender("", "а", 2), "")
+
+        # Embedded 0xFF stops copy early
+        m_ff = encode_pcs3_1byte("ушёл", add_end=True) + encode_pcs3_1byte("хвост", add_end=False)
+        f_ff = encode_pcs3_1byte("ушла", add_end=True) + encode_pcs3_1byte("хвост", add_end=False)
+        buf_ff = ctypes.create_string_buffer(b"\xAA" * 32, 32)
+        wm = self.lib.ru_select_gender_branch(m_ff, len(m_ff), f_ff, len(f_ff), 0, buf_ff, 32)
+        _assert_pcs3_eq(self, buf_ff.raw[:wm], "ушёл")
+        self.assertEqual(buf_ff.raw[wm], 0xFF)
+        wf = self.lib.ru_select_gender_branch(m_ff, len(m_ff), f_ff, len(f_ff), 1, buf_ff, 32)
+        _assert_pcs3_eq(self, buf_ff.raw[:wf], "ушла")
+        self.assertEqual(buf_ff.raw[wf], 0xFF)
+
+        # NULL male/female/dst safety
+        buf_n = ctypes.create_string_buffer(b"\xAA" * 8, 8)
+        self.assertEqual(self.lib.ru_select_gender_branch(None, 5, f_ff, len(f_ff), 0, buf_n, 8), 0)
+        self.assertEqual(buf_n.raw[0], 0xFF)
+        self.assertEqual(self.lib.ru_select_gender_branch(m_ff, len(m_ff), None, 5, 1, buf_n, 8), 0)
+        self.assertEqual(buf_n.raw[0], 0xFF)
+        self.assertEqual(self.lib.ru_select_gender_branch(m_ff, len(m_ff), f_ff, len(f_ff), 0, None, 8), 0)
 
         # Tight cap on gender branch (cap=4, cap=1, cap=0)
         m = encode_pcs3_1byte("использовал", add_end=False)

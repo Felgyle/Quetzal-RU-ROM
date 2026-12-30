@@ -24,11 +24,14 @@ extern const u32 kDeclExceptionsCount;
 
 /* Decline a plain 1-byte PCS3 phrase into Russian Genitive (GEN).
  * Stops at src_len or the first 0xFF byte.
+ * Precondition: dst must not alias or overlap src.
  * Writes at most (dst_cap - 1) bytes plus a 0xFF terminator when dst_cap > 0.
  * Returns the number of written bytes excluding the 0xFF terminator. */
 u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap);
 
 /* Copy female branch iff is_female == 1, otherwise masculine fallback.
+ * Stops at branch_len or the first 0xFF byte.
+ * Precondition: dst must not alias or overlap male or female.
  * Writes at most (dst_cap - 1) bytes plus a 0xFF terminator when dst_cap > 0.
  * Returns the number of written bytes excluding the 0xFF terminator. */
 u32 ru_select_gender_branch(
