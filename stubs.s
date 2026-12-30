@@ -285,4 +285,47 @@ call_orig_battle_str_expand:
     ldr  r3, =0x081D6137
     bx   r3
 
+@ ---------------------------------------------------------------------------
+@ 9. Trampoline back to original Task_StatsScreenInput after 8-byte prologue
+@    Replays 0x08282FA8..0x08282FAF and jumps to 0x08282FB1
+@ ---------------------------------------------------------------------------
+.global call_orig_pokedex_stats_task
+.thumb_func
+call_orig_pokedex_stats_task:
+    push {r4, r5, r6, lr}
+    sub  sp, #8
+    lsls r0, r0, #24
+    lsrs r6, r0, #24
+    ldr  r3, =0x08282FB1
+    bx   r3
+
+@ ---------------------------------------------------------------------------
+@ 10. Poké Mart BuyMenu item description print hook (replaces 0x08153138..0x0815314F)
+@     Entry: r4 = const u8 *raw_desc
+@     Calls: ext_buy_menu_print_desc(r4), then jumps to epilogue 0x08153151
+@ ---------------------------------------------------------------------------
+.global hook_buy_menu_print_desc
+.thumb_func
+hook_buy_menu_print_desc:
+    adds r0, r4, #0
+    bl   ext_buy_menu_print_desc
+    ldr  r3, =0x08153151
+    bx   r3
+
+@ ---------------------------------------------------------------------------
+@ 11. Trampoline back to original Task_BuyMenu after 12-byte prologue
+@     Replays 0x08153D7C..0x08153D87 and jumps to 0x08153D89
+@ ---------------------------------------------------------------------------
+.global call_orig_buy_menu_task
+.thumb_func
+call_orig_buy_menu_task:
+    push {r4, r5, r6, r7, lr}
+    mov  r7, r10
+    mov  r6, r9
+    mov  r5, r8
+    push {r5, r6, r7}
+    lsls r0, r0, #24
+    ldr  r3, =0x08153D89
+    bx   r3
+
 .pool

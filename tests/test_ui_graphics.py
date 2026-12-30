@@ -303,7 +303,11 @@ class TestUiGraphicsPatching(unittest.TestCase):
             self.assertTrue(changed, f"DexNav label region {label} was not updated")
 
     def test_all_four_starter_type_badge_sheets_preserve_icons_and_palettes(self) -> None:
-        from tools.patch_ui_graphics import lz77_decompress
+        from tools.patch_ui_graphics import TYPE_BADGE_LABELS_RU, lz77_decompress
+
+        # Zero trailing abbreviation dots on any of the 25 type badges
+        for idx, lbl in enumerate(TYPE_BADGE_LABELS_RU):
+            self.assertFalse(lbl.endswith("."), f"Badge #{idx} ({lbl!r}) must not have a trailing dot")
 
         orig_sheet0, _ = lz77_decompress(self.orig, GFX_ANCHORS["starter_type_badges_0"]["off"])
 
@@ -316,6 +320,7 @@ class TestUiGraphicsPatching(unittest.TestCase):
             for badge_idx in range(25):
                 orig_g = _decode_badge_grid(orig_sheet0, badge_idx)
                 new_g = _decode_badge_grid(new_sheet, badge_idx)
+                bg = orig_g[3][15]
 
                 # Per-badge palette preservation
                 orig_pal = {v for row in orig_g for v in row}
@@ -325,33 +330,122 @@ class TestUiGraphicsPatching(unittest.TestCase):
                     f"{key} badge {badge_idx} used illegal palette indices {new_pal - orig_pal}",
                 )
 
-                # Left icon artwork (x=0..10) and top/bottom/right outer frame MUST be identical
+                # Outer rounded border frame MUST be identical (top/bottom rows 0..3 & 13..15, cols 0 & 31)
                 for y in range(16):
+                    self.assertEqual(new_g[y][0], orig_g[y][0], f"{key} badge {badge_idx} left border row {y}")
+                    self.assertEqual(new_g[y][31], orig_g[y][31], f"{key} badge {badge_idx} right border row {y}")
+                for y in (0, 1, 2, 3, 13, 14, 15):
+                    self.assertEqual(new_g[y], orig_g[y], f"{key} badge {badge_idx} outer frame row {y}")
+                # Corners at y=4 and y=12 (cols 0..1 and 30..31) untouched
+                for y in (4, 12):
+                    self.assertEqual(new_g[y][:2], orig_g[y][:2], f"{key} badge {badge_idx} corner left row {y}")
+                    self.assertEqual(new_g[y][30:], orig_g[y][30:], f"{key} badge {badge_idx} corner right row {y}")
+
+                # Right inner padding: col 30 MUST stay pure background on all text rows (y=5..11)
+                for y in range(5, 12):
                     self.assertEqual(
-                        new_g[y][:11],
-                        orig_g[y][:11],
-                        f"{key} badge {badge_idx} corrupted left icon on row {y}",
-                    )
-                    self.assertEqual(
-                        new_g[y][31],
-                        orig_g[y][31],
-                        f"{key} badge {badge_idx} corrupted right border on row {y}",
-                    )
-                for y in (0, 1, 2, 3, 4, 12, 13, 14, 15):
-                    self.assertEqual(
-                        new_g[y],
-                        orig_g[y],
-                        f"{key} badge {badge_idx} corrupted outer frame on row {y}",
+                        new_g[y][30],
+                        bg,
+                        f"{key} badge {badge_idx} ({TYPE_BADGE_LABELS_RU[badge_idx]}) text touches right edge at row {y}",
                     )
 
-                # Right text area (x=11..30, y=5..11) MUST be updated from English sheet 0
-                orig_txt = [orig_g[y][11:31] for y in range(5, 12)]
-                new_txt = [new_g[y][11:31] for y in range(5, 12)]
+                # Left icon artwork preserved (either in-place or cleanly shifted 1px left)
+                orig_icon = {(x, y, orig_g[y][x]) for y in range(4, 13) for x in range(2, 12) if orig_g[y][x] != bg}
+                exact_match = all(new_g[y][x] == v for x, y, v in orig_icon)
+                shift1_match = all(x >= 2 and new_g[y][x - 1] == v for x, y, v in orig_icon)
+                self.assertTrue(
+                    exact_match or shift1_match,
+                    f"{key} badge {badge_idx} left icon pixels neither preserved nor cleanly shifted 1px left",
+                )
+
+                # At least 1px pure-bg vertical separator column between shifted icon and text on y=5..11
+                icon_max_x = max(x for x, _, _ in orig_icon) - (1 if (shift1_match and not exact_match) else 0)
+                gap_x = icon_max_x + 1
+                for y in range(5, 12):
+                    self.assertEqual(
+                        new_g[y][gap_x],
+                        bg,
+                        f"{key} badge {badge_idx} ({TYPE_BADGE_LABELS_RU[badge_idx]}) missing 1px gap at x={gap_x}, y={y}",
+                    )
+
+                # Right text area MUST be updated from English sheet 0
+                orig_txt = [orig_g[y][10:31] for y in range(5, 12)]
+                new_txt = [new_g[y][10:31] for y in range(5, 12)]
                 self.assertNotEqual(
                     new_txt,
                     orig_txt,
                     f"{key} badge {badge_idx} text area unchanged from English",
                 )
+
+    def test_money_koshelek_summary_ribbon_and_pokedex_ui_graphics(self) -> None:
+        from tools.patch_ui_graphics import (
+            build_money_koshelek_sprite,
+            build_pokedex_list_sprites,
+            build_pokedex_main_tileset_and_menus,
+            build_pokedex_stat_labels_raw,
+            build_summary_ribbon_tilemap,
+            lz77_decompress,
+            lz77_validate_vram_safe,
+        )
+
+        # 1. Poké Mart Кошелёк 64x32 golden pixel sprite (NO pure-black index 15; authentic gold 13/12/14 + outline 6)
+        comp_money = build_money_koshelek_sprite(self.orig)
+        self.assertTrue(lz77_validate_vram_safe(comp_money, 0))
+        dec_money, _ = lz77_decompress(comp_money, 0)
+        self.assertEqual(len(dec_money), 1024)
+        money_nibbles = _nibble_set(dec_money)
+        self.assertNotIn(15, money_nibbles, "Кошелёк must not use black palette index 15")
+        self.assertTrue(money_nibbles.issubset({0, 2, 6, 12, 13, 14}), f"Unexpected indices: {money_nibbles}")
+        self.assertTrue({6, 12, 13, 14}.issubset(money_nibbles))
+
+        # 2. Summary Screen START ДЕКС / SELECT ЭВО ribbon tilemap (0x1989028)
+        comp_rib = build_summary_ribbon_tilemap(self.orig)
+        self.assertTrue(lz77_validate_vram_safe(comp_rib, 0))
+        self.assertLessEqual(len(comp_rib), 310)
+        dec_rib, _ = lz77_decompress(comp_rib, 0)
+        self.assertEqual(len(dec_rib), 1280)
+        r0 = [struct.unpack_from("<H", dec_rib, c * 2)[0] for c in range(18)]
+        self.assertEqual(r0[:7], [1] * 7)
+        self.assertEqual(r0[7:9], [2, 3])
+        self.assertEqual(r0[9:15], [4] * 6)
+        self.assertEqual(r0[15], 5)
+
+        # 3. Pokédex HP..SP raw 4bpp stat labels (0x197DB9C)
+        raw_stats = build_pokedex_stat_labels_raw(self.orig)
+        self.assertEqual(len(raw_stats), 2048)
+        self.assertNotEqual(raw_stats, self.orig[0x197DB9C : 0x197DB9C + 2048])
+        self.assertTrue(_nibble_set(raw_stats).issubset({0, 14, 15}))
+
+        # 4. Pokédex main tileset (0x1FCFDA8) preserves original English POKéDEX logo,
+        #    localizes START МЕНЮ / SELECT ПОИСК and both START menu popups (0x1FD3904 / 0x1FD39F8)
+        comp_dex, comp_m4, comp_m5 = build_pokedex_main_tileset_and_menus(self.orig)
+        for blob in (comp_dex, comp_m4, comp_m5):
+            self.assertTrue(lz77_validate_vram_safe(blob, 0))
+        dec_dex, _ = lz77_decompress(comp_dex, 0)
+        orig_dex, _ = lz77_decompress(self.orig, 0x1FCFDA8)
+        self.assertEqual(len(dec_dex), 6656)
+        # Original English POKéDEX header tiles (referenced by main tilemap cols 14..21, rows 0..2) stay untouched!
+        orig_main_tm, _ = lz77_decompress(self.orig, 0x1FD3BBC)
+        for ty in range(3):
+            for tx in range(14, 22):
+                tid = struct.unpack_from("<H", orig_main_tm, (ty * 32 + tx) * 2)[0] & 0x3FF
+                self.assertEqual(
+                    dec_dex[tid * 32 : (tid + 1) * 32],
+                    orig_dex[tid * 32 : (tid + 1) * 32],
+                    f"POKéDEX logo tile {tid} was modified!",
+                )
+        # Menu tilemaps 0x1FD3904 and 0x1FD39F8 keep 768 B size and change from English
+        for addr, comp_m in ((0x1FD3904, comp_m4), (0x1FD39F8, comp_m5)):
+            dm, _ = lz77_decompress(comp_m, 0)
+            om, _ = lz77_decompress(self.orig, addr)
+            self.assertEqual(len(dm), 768)
+            self.assertNotEqual(dm, om)
+
+        spr0, spr1 = build_pokedex_list_sprites(self.orig)
+        for comp_s in (spr0, spr1):
+            self.assertTrue(lz77_validate_vram_safe(comp_s, 0))
+            ds, _ = lz77_decompress(comp_s, 0)
+            self.assertEqual(len(ds), 8192)
 
 
 if __name__ == "__main__":

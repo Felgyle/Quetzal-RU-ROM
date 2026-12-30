@@ -2,7 +2,7 @@
 #include "quetzal_declension.h"
 
 /* Fixed ROM address of our generated extended font & keyboard header */
-#define EXT_DATA_BASE  0x09FF7A00u
+#define EXT_DATA_BASE  0x09FF9000u
 
 typedef struct {
     u16 idx;
@@ -120,6 +120,8 @@ static u8 host_kb_col[3];
 #define gSpeciesInfo_base     (host_species_info)
 #else
 extern u32 call_orig_battle_str_expand(const u8 *src, u8 *dst);
+extern void call_orig_pokedex_stats_task(u8 taskId);
+extern void call_orig_buy_menu_task(u8 taskId);
 
 #define gGlyphInfo_pixels  ((u8 *)0x03003330u)
 #define gGlyphInfo_width   (*(volatile u8 *)0x030033B0u)
@@ -138,7 +140,19 @@ extern u32 call_orig_battle_str_expand(const u8 *src, u8 *dst);
 
 #define sNamingScreen (*(u8 **)0x0203BAE8u)
 #define gMain_newKeys (*(volatile u16 *)(0x03002660u + 0x2Eu))
+#define gMain_repKeys (*(volatile u16 *)(0x03002660u + 0x30u))
 #define gStringVar1   ((u8 *)0x02021CC4u)
+#define gStringVar4   ((u8 *)0x02021FC4u)
+#define gWindows_base ((const u8 *)0x02020004u)
+#define gTasks_base   ((u8 *)0x03005640u)
+#define F0_WIDTH_TABLE ((const u8 *)0x0930D5D0u)
+#define DexScreen_PrintInfoText_Q ((void (*)(const u8 *, u8, u8))0x08281941u)
+#define DexScreen_PrintInfoText_V ((void (*)(const u8 *, u8, u8))0x0811B279u)
+#define DexStats_PrintText        ((void (*)(u8, const u8 *, u8, u8))0x08281A99u)
+#define DexStats_PrintAbilName    ((void (*)(u8, const u8 *, u8, u8))0x08281B3Du)
+#define GetAbilityName_fn         ((const u8 *(*)(u16))0x080A564Du)
+#define DexStats_PrepSpecies_fn   ((u16 (*)(u16))0x08282699u)
+#define BuyMenuPrint              ((void (*)(u8, const u8 *, u8, u8, s8, u8))0x081535D1u)
 
 #define NS_STATE(ns)       (*(u8 *)((ns) + 0x1E10u))
 #define NS_BG0_WIN(ns)     (*(u8 *)((ns) + 0x1E11u))
@@ -664,6 +678,7 @@ static __attribute__((noinline)) u32 fc_arg_count(u8 sub) {
         || (sub >= 0x15u && sub <= 0x19u)) {
         return 0u;
     }
+    /* includes RU_TAG_CASE_EXT (0x1B) which takes 1 byte case_id */
     return 1u;
 }
 
@@ -892,12 +907,12 @@ static u8 battle_pid_to_gender_ctx(u8 pid, u8 fallback_ctx) {
     }
 }
 
-static __attribute__((noinline)) u32 resolve_nested_case_gen(const u8 **psrc, u8 *dst, u32 rem_cap) {
+static __attribute__((noinline)) u32 resolve_nested_case(const u8 **psrc, u8 case_id, u8 *dst, u32 rem_cap) {
     u8 seg_raw[96];
     u8 seg_plain[96];
     collect_case_gen_phrase(psrc, seg_raw, sizeof(seg_raw));
     u32 plen = ext_expand_dte_to_plain(seg_raw, seg_plain, sizeof(seg_plain));
-    return ru_decline_gen(seg_plain, plen, dst, rem_cap);
+    return ru_decline_case(seg_plain, plen, case_id, dst, rem_cap);
 }
 
 /* Resolve nested TAG_GENDER_MF / TAG_CASE_GEN (and optionally DTE tokens when expand_dte != 0)
@@ -943,7 +958,13 @@ static u32 resolve_nested_tags_and_dte(const u8 *src, u8 *dst, u32 dst_cap, u8 a
                 continue;
             }
             if (sub == RU_TAG_CASE_GEN) {
-                out += resolve_nested_case_gen(&src, dst + out, max_out - out + 1u);
+                out += resolve_nested_case(&src, RU_CASE_GEN, dst + out, max_out - out + 1u);
+                continue;
+            }
+            if (sub == RU_TAG_CASE_EXT) {
+                if (*src == 0xFFu) break;
+                u8 cid = *src++;
+                out += resolve_nested_case(&src, cid, dst + out, max_out - out + 1u);
                 continue;
             }
             u32 nargs = fc_arg_count(sub);
@@ -982,8 +1003,8 @@ static u32 resolve_nested_tags_and_dte(const u8 *src, u8 *dst, u32 dst_cap, u8 a
 u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth);
 
 /* Isolated noinline helper keeps recursive ext_str_expand_cap stack frames tiny (~32 B). */
-static __attribute__((noinline)) u32 str_expand_case_gen(
-    const u8 **psrc, u8 *out, u32 rem, u8 *p_last_ctx, u8 depth
+static __attribute__((noinline)) u32 str_expand_case(
+    const u8 **psrc, u8 case_id, u8 *out, u32 rem, u8 *p_last_ctx, u8 depth
 ) {
     u8 raw_tmp[96];
     u8 plain_tmp[128];
@@ -1006,11 +1027,11 @@ static __attribute__((noinline)) u32 str_expand_case_gen(
         collect_case_gen_phrase(psrc, raw_tmp, sizeof(raw_tmp));
     }
     u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
-    return ru_decline_gen(plain_tmp, plen, out, rem);
+    return ru_decline_case(plain_tmp, plen, case_id, out, rem);
 }
 
-/* Bounded StringExpandPlaceholders supporting TAG_CASE_GEN (0xFC 0x19) and TAG_GENDER_MF (0xFC 0x1A).
- * Returns pointer to the terminating 0xFF byte written inside dest. */
+/* Bounded StringExpandPlaceholders supporting TAG_CASE_GEN (0xFC 0x19), TAG_CASE_EXT (0xFC 0x1B <case>)
+ * and TAG_GENDER_MF (0xFC 0x1A). Returns pointer to the terminating 0xFF byte written inside dest. */
 u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth) {
     if (cap == 0u) return dest;
     u8 *out = dest;
@@ -1031,7 +1052,14 @@ u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth) {
             u8 sub = *src++;
             if (sub == RU_TAG_CASE_GEN) {
                 u32 rem = (u32)(limit - out) + 1u;
-                out += str_expand_case_gen(&src, out, rem, &last_ctx, depth);
+                out += str_expand_case(&src, RU_CASE_GEN, out, rem, &last_ctx, depth);
+                continue;
+            }
+            if (sub == RU_TAG_CASE_EXT) {
+                if (*src == 0xFFu) break;
+                u8 cid = *src++;
+                u32 rem = (u32)(limit - out) + 1u;
+                out += str_expand_case(&src, cid, out, rem, &last_ctx, depth);
                 continue;
             }
             if (sub == RU_TAG_GENDER_MF) {
@@ -1101,7 +1129,7 @@ static int src_needs_battle_hook(const u8 *src) {
         if (b == RU_TAG_PREFIX) {
             if (*src == 0xFFu) break;
             u8 sub = *src++;
-            if (sub == RU_TAG_CASE_GEN || sub == RU_TAG_GENDER_MF) return 1;
+            if (sub == RU_TAG_CASE_GEN || sub == RU_TAG_CASE_EXT || sub == RU_TAG_GENDER_MF) return 1;
             u32 nargs = fc_arg_count(sub);
             for (u32 k = 0u; k < nargs && *src != 0xFFu; k++) src++;
         }
@@ -1111,8 +1139,8 @@ static int src_needs_battle_hook(const u8 *src) {
 
 /* Isolated noinline helpers keep ext_battle_str_expand stack frame minimal and prevent
  * scratch buffers for TAG_CASE_GEN and plain 0xFD from coexisting on GBA IWRAM stack. */
-static __attribute__((noinline)) u32 battle_expand_case_gen(
-    const u8 **psrc, u8 *out, u32 rem, u8 *p_last_ctx
+static __attribute__((noinline)) u32 battle_expand_case(
+    const u8 **psrc, u8 case_id, u8 *out, u32 rem, u8 *p_last_ctx
 ) {
     u8 raw_tmp[128];
     u8 plain_tmp[128];
@@ -1133,7 +1161,7 @@ static __attribute__((noinline)) u32 battle_expand_case_gen(
         collect_case_gen_phrase(psrc, raw_tmp, sizeof(raw_tmp));
     }
     u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
-    return ru_decline_gen(plain_tmp, plen, out, rem);
+    return ru_decline_case(plain_tmp, plen, case_id, out, rem);
 }
 
 static __attribute__((noinline)) u32 battle_expand_plain_fd(
@@ -1180,7 +1208,14 @@ u32 ext_battle_str_expand(const u8 *src, u8 *dst) {
             u8 sub = *src++;
             if (sub == RU_TAG_CASE_GEN) {
                 u32 rem = (u32)(limit - out) + 1u;
-                out += battle_expand_case_gen(&src, out, rem, &last_ctx);
+                out += battle_expand_case(&src, RU_CASE_GEN, out, rem, &last_ctx);
+                continue;
+            }
+            if (sub == RU_TAG_CASE_EXT) {
+                if (*src == 0xFFu) break;
+                u8 cid = *src++;
+                u32 rem = (u32)(limit - out) + 1u;
+                out += battle_expand_case(&src, cid, out, rem, &last_ctx);
                 continue;
             }
             if (sub == RU_TAG_GENDER_MF) {
@@ -1264,3 +1299,481 @@ void ext_ns_print_title(void) {
     AddTextPrinterParameterized(win, 1u, buf, 8u, 1u, 0u, (void *)0);
     PutWindowTilemap(win);
 }
+
+/* ========================= POKÉDEX METRIC HEIGHT/WEIGHT & STATS SCROLL ========================= */
+
+/* Format native ROM decimeters (is_weight==0) or hectograms (is_weight!=0) into decimal-dot
+ * Russian PCS3 metric string (e.g. 7 -> "0.7 м", 202 -> "20.2 кг"; 0 -> "??.? м" / "???.? кг").
+ * Division-free so freestanding Thumb-1 requires zero libgcc helpers. */
+u32 ext_format_metric_value(u16 tenths, int is_weight, u8 *dst, u32 dst_cap) {
+    if (dst == (u8 *)0 || dst_cap == 0u) return 0u;
+    u32 max_out = dst_cap - 1u;
+    u32 pos = 0u;
+
+    if (tenths == 0u) {
+        static const u8 kUnkH[6] = { 0xACu, 0xACu, 0xADu, 0xACu, 0x00u, 0x91u };          /* ??.? м */
+        static const u8 kUnkW[8] = { 0xACu, 0xACu, 0xACu, 0xADu, 0xACu, 0x00u, 0x8Fu, 0x88u }; /* ???.? кг */
+        const u8 *u = is_weight ? kUnkW : kUnkH;
+        u32 ulen = is_weight ? 8u : 6u;
+        for (u32 i = 0u; i < ulen && pos < max_out; i++) dst[pos++] = u[i];
+        dst[pos] = 0xFFu;
+        return pos;
+    }
+
+    static const u16 kPow10[5] = { 10000u, 1000u, 100u, 10u, 1u };
+    u8 digits[5];
+    u32 rem = (u32)tenths;
+    for (u32 i = 0u; i < 5u; i++) {
+        u8 d = 0u;
+        u32 step = kPow10[i];
+        while (rem >= step) {
+            rem -= step;
+            d++;
+        }
+        digits[i] = d;
+    }
+
+    int started = 0;
+    for (u32 i = 0u; i < 4u; i++) {
+        if (digits[i] != 0u || i == 3u) started = 1;
+        if (started && pos < max_out) dst[pos++] = (u8)(0xA1u + digits[i]);
+    }
+    if (pos < max_out) dst[pos++] = 0xADu; /* '.' */
+    if (pos < max_out) dst[pos++] = (u8)(0xA1u + digits[4]);
+    if (pos < max_out) dst[pos++] = 0x00u; /* ' ' */
+    if (is_weight) {
+        if (pos < max_out) dst[pos++] = 0x8Fu; /* 'к' */
+        if (pos < max_out) dst[pos++] = 0x88u; /* 'г' */
+    } else {
+        if (pos < max_out) dst[pos++] = 0x91u; /* 'м' */
+    }
+    dst[pos] = 0xFFu;
+    return pos;
+}
+
+static u32 glyph_px_w(const u8 *widths, u8 b) {
+    u32 w = widths[b];
+    return (w != 0u) ? w : 5u;
+}
+
+/* Internal word-wrap pass: splits flattened plain PCS3 into lines fitting max_px (reserving
+ * bottom_reserve px on the last line of each page when bottom_reserve > 0).
+ * Writes sliced page lines into out_buf if out_buf != NULL; returns total line count. */
+static __attribute__((noinline)) u32 wrap_lines_pass(
+    const u8 *src,
+    const u8 *widths,
+    u32 max_px,
+    u32 bottom_reserve,
+    u8 lines_per_page,
+    u32 want_first,
+    u32 want_last,
+    u8 *out_buf,
+    u32 out_cap
+) {
+    u32 line_no = 0u;
+    u32 in_page = 0u;
+    u32 out_pos = 0u;
+    u32 out_max = (out_buf && out_cap > 0u) ? (out_cap - 1u) : 0u;
+    u32 space_w = glyph_px_w(widths, 0x00u);
+    const u8 *p = src;
+
+    while (*p != 0xFFu) {
+        while (*p == 0x00u || *p == 0xFEu || *p == 0xFAu || *p == 0xFBu) p++;
+        if (*p == 0xFFu) break;
+
+        u32 limit_px = max_px;
+        if (bottom_reserve > 0u && lines_per_page > 0u
+            && in_page + 1u == (u32)lines_per_page
+            && max_px > bottom_reserve) {
+            limit_px = max_px - bottom_reserve;
+        }
+
+        int emit = (out_buf != (u8 *)0 && line_no >= want_first && line_no < want_last);
+        if (emit && line_no > want_first && out_pos < out_max) {
+            out_buf[out_pos++] = 0xFEu;
+        }
+
+        u32 cur_px = 0u;
+        int has_word = 0;
+
+        while (*p != 0xFFu) {
+            const u8 *ws = p;
+            u32 w_px = 0u;
+            u32 w_len = 0u;
+            while (ws[w_len] != 0xFFu && ws[w_len] != 0x00u
+                   && ws[w_len] != 0xFEu && ws[w_len] != 0xFAu && ws[w_len] != 0xFBu) {
+                u8 c = ws[w_len];
+                if (c == 0xF5u || c == 0xF6u) {
+                    if (ws[w_len + 1u] == 0xFFu) break;
+                    w_px += 6u;
+                    w_len += 2u;
+                } else {
+                    w_px += glyph_px_w(widths, c);
+                    w_len += 1u;
+                }
+            }
+            if (w_len == 0u) {
+                p++;
+                continue;
+            }
+            u32 need = has_word ? (space_w + w_px) : w_px;
+            if (cur_px + need <= limit_px) {
+                if (has_word) {
+                    if (emit && out_pos < out_max) out_buf[out_pos++] = 0x00u;
+                    cur_px += space_w;
+                }
+                if (emit) {
+                    for (u32 k = 0u; k < w_len && out_pos < out_max; k++) out_buf[out_pos++] = ws[k];
+                }
+                cur_px += w_px;
+                p = ws + w_len;
+                has_word = 1;
+                while (*p == 0x00u || *p == 0xFEu || *p == 0xFAu || *p == 0xFBu) p++;
+            } else if (!has_word) {
+                /* Defer intact word to next full-width line when it only exceeded the shortened R:1/2 bottom line */
+                if (lines_per_page > 1u && limit_px < max_px && w_px <= max_px) {
+                    break;
+                }
+                /* Single unbroken word exceeds full max_px: break cleanly at last fitting glyph */
+                u32 k = 0u;
+                while (k < w_len) {
+                    u32 step = (ws[k] == 0xF5u || ws[k] == 0xF6u) ? 2u : 1u;
+                    u32 gw = (step == 2u) ? 6u : glyph_px_w(widths, ws[k]);
+                    if (k > 0u && cur_px + gw > limit_px) break;
+                    if (emit) {
+                        for (u32 j = 0u; j < step && out_pos < out_max; j++) out_buf[out_pos++] = ws[k + j];
+                    }
+                    cur_px += gw;
+                    k += step;
+                }
+                p = ws + (k > 0u ? k : 1u);
+                break;
+            } else {
+                break;
+            }
+        }
+        line_no++;
+        in_page++;
+        if (in_page >= (u32)lines_per_page) in_page = 0u;
+    }
+
+    if (out_buf != (u8 *)0 && out_cap > 0u) {
+        out_buf[out_pos] = 0xFFu;
+    }
+    return line_no;
+}
+
+/* Pixel-exact word-wrapper and multi-page slicer for fixed UI description windows.
+ * Returns total page count (>= 1). When total_pages > 1, reserves 24 px at the right end of
+ * each page's bottom line so a compact "1/2" page indicator never overlaps text. */
+u8 ext_wrap_and_slice_page(
+    const u8 *plain_src,
+    const u8 *font_widths,
+    u32 max_line_px,
+    u8 lines_per_page,
+    u8 page_idx,
+    u8 *out_buf,
+    u32 out_cap
+) {
+    if (out_buf == (u8 *)0 || out_cap == 0u) return 1u;
+    if (lines_per_page == 0u) lines_per_page = 1u;
+
+    u32 lines1 = wrap_lines_pass(plain_src, font_widths, max_line_px, 0u, lines_per_page, 0u, 0u, (u8 *)0, 0u);
+    if (lines1 <= (u32)lines_per_page) {
+        wrap_lines_pass(plain_src, font_widths, max_line_px, 0u, lines_per_page, 0u, (u32)lines_per_page, out_buf, out_cap);
+        return 1u;
+    }
+
+    u32 lines2 = wrap_lines_pass(plain_src, font_widths, max_line_px, 36u, lines_per_page, 0u, 0u, (u8 *)0, 0u);
+    u32 pages = 0u;
+    u32 rem_ln = lines2;
+    while (rem_ln > 0u) {
+        pages++;
+        if (rem_ln <= (u32)lines_per_page) break;
+        rem_ln -= (u32)lines_per_page;
+    }
+    if (pages == 0u) pages = 1u;
+    if (pages > 9u) pages = 9u;
+    u32 eff_page = ((u32)page_idx < pages) ? (u32)page_idx : 0u;
+    u32 first_ln = eff_page * (u32)lines_per_page;
+    wrap_lines_pass(
+        plain_src, font_widths, max_line_px, 36u, lines_per_page,
+        first_ln, first_ln + (u32)lines_per_page, out_buf, out_cap
+    );
+    return (u8)pages;
+}
+
+/* Shift Pokédex metric value X right by 6 px so Russian "РОСТ" (~23 px vs English "HT" 12 px)
+ * has clean breathing room while max "999.9 кг" (~44 px) stays well inside the info box. */
+u8 ext_pokedex_metric_x(u8 orig_x) {
+    return (orig_x <= 249u) ? (u8)(orig_x + 6u) : orig_x;
+}
+
+#ifndef QUETZAL_HOST_TEST
+void ext_pokedex_print_height_q(u16 dm, u8 x, u8 y) {
+    u8 buf[16];
+    ext_format_metric_value(dm, 0, buf, sizeof(buf));
+    DexScreen_PrintInfoText_Q(buf, ext_pokedex_metric_x(x), y);
+}
+
+void ext_pokedex_print_weight_q(u16 hg, u8 x, u8 y) {
+    u8 buf[16];
+    ext_format_metric_value(hg, 1, buf, sizeof(buf));
+    DexScreen_PrintInfoText_Q(buf, ext_pokedex_metric_x(x), y);
+}
+
+void ext_pokedex_print_height_v(u16 dm, u8 x, u8 y) {
+    u8 buf[16];
+    ext_format_metric_value(dm, 0, buf, sizeof(buf));
+    DexScreen_PrintInfoText_V(buf, ext_pokedex_metric_x(x), y);
+}
+
+void ext_pokedex_print_weight_v(u16 hg, u8 x, u8 y) {
+    u8 buf[16];
+    ext_format_metric_value(hg, 1, buf, sizeof(buf));
+    DexScreen_PrintInfoText_V(buf, ext_pokedex_metric_x(x), y);
+}
+
+static void format_r_page_ind(u8 *ind, u8 cur_page, u8 total_pages) {
+    u8 p = (cur_page < 9u) ? (u8)(cur_page + 1u) : 9u;
+    u8 t = (total_pages <= 9u) ? total_pages : 9u;
+    ind[0] = 0xCCu; /* 'R' (crisp high-contrast text on white boxes) */
+    ind[1] = 0xF0u; /* ':' */
+    ind[2] = (u8)(0xA1u + p);
+    ind[3] = 0xBAu; /* '/' */
+    ind[4] = (u8)(0xA1u + t);
+    ind[5] = 0xFFu;
+}
+
+static void draw_page_indicator(u8 winId, u32 win_px, u8 y, u8 cur_page, u8 total_pages) {
+    u8 ind[6];
+    format_r_page_ind(ind, cur_page, total_pages);
+    u8 x = (win_px > 34u) ? (u8)(win_px - 32u) : 0u;
+    DexStats_PrintText(winId, ind, x, y);
+}
+
+static u32 get_window_px(u8 winId) {
+    u32 w = (u32)gWindows_base[(u32)winId * 12u + 3u] * 8u;
+    return (w >= 48u && w <= 240u) ? w : 136u;
+}
+
+static s16 *task_data_ptr(u8 taskId) {
+    return (s16 *)(gTasks_base + (u32)taskId * 0x28u + 8u);
+}
+
+void ext_pokedex_stats_print_move_desc(u8 taskId) {
+    const u8 *dex_mem = *(const u8 *const *)0x0203EAECu;
+    u16 move_idx = *(const u16 *)(dex_mem + 0x1048u);
+    u16 move_id = ((const u16 *)0x0203EAF8u)[move_idx];
+    s16 *td = task_data_ptr(taskId);
+    const u8 *raw_desc;
+    if (td[5] == 0) {
+        const u8 *const *move_descs = (const u8 *const *)0x092EBF98u;
+        raw_desc = (move_id > 0u) ? move_descs[move_id - 1u] : (const u8 *)0;
+    } else {
+        const u8 *contest_moves = (const u8 *)0x0920D07Cu;
+        const u8 *const *contest_descs = (const u8 *const *)0x09203110u;
+        u8 eff = contest_moves[(u32)move_id * 8u];
+        raw_desc = contest_descs[eff];
+    }
+    if (!raw_desc) {
+        td[12] = 0;
+        return;
+    }
+
+    u8 plain[256];
+    ext_expand_dte_to_plain(raw_desc, plain, sizeof(plain));
+
+    u32 win_px = get_window_px(7u);
+    s16 move_key = (s16)((move_id & 0x7FFFu) | ((td[5] != 0) ? 0x8000u : 0u));
+    u8 cur_page = (td[14] == move_key) ? (u8)((u16)td[12] & 0xFFu) : 0u;
+    td[14] = move_key;
+    u8 total = ext_wrap_and_slice_page(plain, F0_WIDTH_TABLE, win_px - 10u, 2u, cur_page, gStringVar4, 256u);
+    if (cur_page >= total) cur_page = 0u;
+    td[12] = (s16)((u16)cur_page | ((u16)total << 8));
+
+    DexStats_PrintText(7u, gStringVar4, 5u, 5u);
+    if (total > 1u) {
+        draw_page_indicator(7u, win_px, 18u, cur_page, total);
+    }
+}
+
+void ext_pokedex_stats_print_abilities(u8 taskId) {
+    u16 species = *(const u16 *)(*(const u8 *const *)0x0203EAF4u);
+    DexStats_PrepSpecies_fn(species);
+    const u8 *dex_mem = *(const u8 *const *)0x0203EAECu;
+    const u8 *const *ab_descs = (const u8 *const *)0x08540674u;
+    s16 *td = task_data_ptr(taskId);
+    u32 win_px = get_window_px(9u);
+    s16 ab_key = (s16)((species & 0x7FFFu) | ((td[5] != 0) ? 0x8000u : 0u));
+    u8 cur_page = (td[15] == ab_key) ? (u8)((u16)td[13] & 0xFFu) : 0u;
+    td[15] = ab_key;
+    u8 max_pages = 1u;
+    u8 plain[192];
+
+    if (td[5] == 0) {
+        u16 ab1 = *(const u16 *)(dex_mem + 0x1072u);
+        u16 ab2 = *(const u16 *)(dex_mem + 0x1074u);
+        int has_two = (ab2 != 0u && ab2 != ab1);
+        u8 lpp = has_two ? 1u : 2u;
+
+        DexStats_PrintAbilName(9u, GetAbilityName_fn(ab1), 5u, 3u);
+        ext_expand_dte_to_plain(ab_descs[ab1], plain, sizeof(plain));
+        u8 p1 = ext_wrap_and_slice_page(plain, F0_WIDTH_TABLE, win_px - 10u, lpp, cur_page, gStringVar4, 192u);
+        DexStats_PrintText(9u, gStringVar4, 5u, 0x11u);
+        if (p1 > 1u) {
+            u8 cp = (cur_page < p1) ? cur_page : 0u;
+            draw_page_indicator(9u, win_px, has_two ? 0x11u : 0x1Eu, cp, p1);
+        }
+        if (p1 > max_pages) max_pages = p1;
+
+        if (has_two) {
+            DexStats_PrintAbilName(9u, GetAbilityName_fn(ab2), 5u, 0x21u);
+            ext_expand_dte_to_plain(ab_descs[ab2], plain, sizeof(plain));
+            u8 p2 = ext_wrap_and_slice_page(plain, F0_WIDTH_TABLE, win_px - 10u, 1u, cur_page, gStringVar4, 192u);
+            DexStats_PrintText(9u, gStringVar4, 5u, 0x2Fu);
+            if (p2 > 1u) {
+                u8 cp = (cur_page < p2) ? cur_page : 0u;
+                draw_page_indicator(9u, win_px, 0x2Fu, cp, p2);
+            }
+            if (p2 > max_pages) max_pages = p2;
+        }
+    } else {
+        u16 abh = *(const u16 *)(dex_mem + 0x1076u);
+        DexStats_PrintAbilName(9u, GetAbilityName_fn(abh), 5u, 3u);
+        ext_expand_dte_to_plain(ab_descs[abh], plain, sizeof(plain));
+        u8 ph = ext_wrap_and_slice_page(plain, F0_WIDTH_TABLE, win_px - 10u, 2u, cur_page, gStringVar4, 192u);
+        DexStats_PrintText(9u, gStringVar4, 5u, 0x11u);
+        if (ph > 1u) {
+            u8 cp = (cur_page < ph) ? cur_page : 0u;
+            draw_page_indicator(9u, win_px, 0x1Eu, cp, ph);
+        }
+        max_pages = ph;
+    }
+
+    if (cur_page >= max_pages) cur_page = 0u;
+    td[13] = (s16)((u16)cur_page | ((u16)max_pages << 8));
+}
+
+void ext_pokedex_stats_task(u8 taskId) {
+    s16 *td = task_data_ptr(taskId);
+    u16 nk = gMain_newKeys;
+
+    /* Clear cached page state when exiting STATS or switching Pokédex tabs (B / LEFT / RIGHT) */
+    if (nk & 0x0032u) {
+        td[12] = 0;
+        td[13] = 0;
+        td[14] = 0;
+        td[15] = 0;
+        call_orig_pokedex_stats_task(taskId);
+        return;
+    }
+
+    /* L (0x200) / R (0x100) / SELECT (0x004) scroll overflowing move & ability descriptions */
+    if (nk & 0x0304u) {
+        u8 m_cur = (u8)((u16)td[12] & 0xFFu);
+        u8 m_tot = (u8)(((u16)td[12] >> 8) & 0xFFu);
+        u8 a_cur = (u8)((u16)td[13] & 0xFFu);
+        u8 a_tot = (u8)(((u16)td[13] >> 8) & 0xFFu);
+        int back = (nk & 0x0200u) != 0u;
+        int did = 0;
+
+        if (m_tot > 1u) {
+            m_cur = back ? (u8)((m_cur == 0u) ? (m_tot - 1u) : (m_cur - 1u))
+                         : (u8)((m_cur + 1u < m_tot) ? (m_cur + 1u) : 0u);
+            td[12] = (s16)((u16)m_cur | ((u16)m_tot << 8));
+            FillWindowPixelBuffer(7u, 0u);
+            ext_pokedex_stats_print_move_desc(taskId);
+            CopyWindowToVram(7u, 2u);
+            did = 1;
+        }
+        if (a_tot > 1u) {
+            a_cur = back ? (u8)((a_cur == 0u) ? (a_tot - 1u) : (a_cur - 1u))
+                         : (u8)((a_cur + 1u < a_tot) ? (a_cur + 1u) : 0u);
+            td[13] = (s16)((u16)a_cur | ((u16)a_tot << 8));
+            FillWindowPixelBuffer(9u, 0u);
+            ext_pokedex_stats_print_abilities(taskId);
+            CopyWindowToVram(9u, 2u);
+            did = 1;
+        }
+        if (did) {
+            PlaySE(5u);
+            return;
+        }
+    }
+
+    call_orig_pokedex_stats_task(taskId);
+}
+
+/* ========================= POKÉ MART ITEM DESCRIPTION WRAP & PAGING ========================= */
+
+typedef struct {
+    const u8 *cur_desc;
+    u8 cur_page;
+    u8 total_pages;
+    u16 pad;
+} BuyMenuScrollState;
+
+#define BUY_MENU_SCROLL ((BuyMenuScrollState *)0x0203FDF0u)
+
+static void buy_menu_render_current_page(void) {
+    BuyMenuScrollState *st = BUY_MENU_SCROLL;
+    if (!st->cur_desc) return;
+
+    u8 plain[256];
+    ext_expand_dte_to_plain(st->cur_desc, plain, sizeof(plain));
+
+    u32 win_px = get_window_px(2u);
+    u32 max_px = (win_px > 8u) ? (win_px - 8u) : 104u;
+    u8 total = ext_wrap_and_slice_page(plain, F4_WIDTH_TABLE, max_px, 3u, st->cur_page, gStringVar4, 256u);
+    if (st->cur_page >= total) st->cur_page = 0u;
+    st->total_pages = total;
+
+    FillWindowPixelBuffer(2u, 0u);
+    BuyMenuPrint(2u, gStringVar4, 3u, 1u, 0, 0u);
+    if (total > 1u) {
+        u8 ind[6];
+        format_r_page_ind(ind, st->cur_page, total);
+        u8 ix = (win_px > 38u) ? (u8)(win_px - 36u) : 0u;
+        BuyMenuPrint(2u, ind, ix, 33u, 0, 0u);
+    }
+    CopyWindowToVram(2u, 2u);
+}
+
+void ext_buy_menu_print_desc(const u8 *raw_desc) {
+    BuyMenuScrollState *st = BUY_MENU_SCROLL;
+    if (st->cur_desc != raw_desc) {
+        st->cur_desc = raw_desc;
+        st->cur_page = 0u;
+    }
+    buy_menu_render_current_page();
+}
+
+void ext_task_buy_menu(u8 taskId) {
+    BuyMenuScrollState *st = BUY_MENU_SCROLL;
+    u16 nk = gMain_newKeys;
+
+    /* Reset scroll state when exiting buy menu (B); preserve on A so cancelling quantity keeps paging */
+    if (nk & 0x0002u) {
+        st->cur_desc = (const u8 *)0;
+        st->cur_page = 0u;
+        st->total_pages = 0u;
+        call_orig_buy_menu_task(taskId);
+        return;
+    }
+
+    /* L (0x200) / R (0x100) / SELECT (0x004) flip pages on multi-page item descriptions */
+    if ((nk & 0x0304u) && st->cur_desc != (const u8 *)0 && st->total_pages > 1u) {
+        int back = (nk & 0x0200u) != 0u;
+        u8 cur = st->cur_page;
+        u8 tot = st->total_pages;
+        st->cur_page = back ? (u8)((cur == 0u) ? (tot - 1u) : (cur - 1u))
+                            : (u8)((cur + 1u < tot) ? (cur + 1u) : 0u);
+        buy_menu_render_current_page();
+        PlaySE(5u);
+        return;
+    }
+
+    call_orig_buy_menu_task(taskId);
+}
+#endif

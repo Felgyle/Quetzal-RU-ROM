@@ -225,7 +225,7 @@
    ]
   ],
   "en": "“{FD:02}.”\\nNow isn’t that fitting?\\pThat battle with {FD:04} at the\\nend… You can’t describe it as anything\\lelse but “{FD:02}”!\\p{FD:03}’s disappointment comes across\\nloud and clear, I’d say!",
-  "ru": "“{FD:02}.”\\nРазве это не подходит?\\pТот бой с {FD:04} в\\nконце… Это нельзя описать никак иначе,\\nкроме как “{FD:02}”!\\pРазочарование {CASE:gen}{FD:03} ощущается\\nгромко и четко, я бы сказал!"
+  "ru": "“{FD:02}.”\\nРазве это не подходит?\\pТот бой с {FD:04} в\\nконце… Это нельзя описать никак иначе,\\lкроме как “{FD:02}”!\\pРазочарование {CASE:gen}{FD:03} ощущается\\nгромко и четко, я бы сказал!"
  },
  {
   "addr": "0x036F12D",
@@ -271,7 +271,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Great! Thank you!\\pOkay, here goes.\\nI just need quick answers, okay?",
-  "ru": "Отлично! Спасибо!\\nИтак, поехали.\\nМне нужны быстрые ответы, ладно?"
+  "ru": "Отлично! Спасибо!\\nИтак, поехали.\\lМне нужны быстрые ответы, ладно?"
  },
  {
   "addr": "0x036F2DA",
@@ -284,7 +284,7 @@
    ]
   ],
   "en": "When you first met {FD:02},\\nwhat did you feel?\\pHow would you describe your feelings\\nat the time?",
-  "ru": "Когда ты впервые встретил {FD:02},\\nчто ты почувствовал?\\pКак бы ты описал свои чувства\\nв тот момент?"
+  "ru": "Когда ты впервые встретил {CASE:acc}{FD:02},\\nчто ты почувствовал?\\pКак бы ты описал свои чувства\\nв тот момент?"
  },
  {
   "addr": "0x036F336",
@@ -322,7 +322,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Okay, that makes sense.\\pThe next question might be a little\\non the tough side.\\pHere goes…\\pWhat do POKéMON mean to you?",
-  "ru": "Ладно, это имеет смысл.\\pСледующий вопрос может быть немного\\nсложным.\\nИтак…\\pЧто для тебя значат покемоны?"
+  "ru": "Ладно, это имеет смысл.\\pСледующий вопрос может быть немного\\nсложным.\\lИтак…\\pЧто для тебя значат покемоны?"
  },
  {
   "addr": "0x036F46A",
@@ -330,7 +330,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I see!\\pHmhm…\\pOkay!\\nThanks for helping me out.\\pIt was fun and enlightening\\nchatting with you.\\pIt’s possible that our interview will\\nend up on TV. Tune in and check!\\pOkay, that’s all.\\nBye-bye!",
-  "ru": "Понятно!\\nХм-м…\\nЛадно!\\nСпасибо за помощь.\\nБыло весело и познавательно\\nпообщаться с тобой.\\pВозможно, наше интервью\\nпопадет на ТВ. Включай и проверяй!\\pНу вот и все.\\nПока-пока!"
+  "ru": "Понятно!\\nХм-м…\\lЛадно!\\lСпасибо за помощь.\\lБыло весело и познавательно\\lпообщаться с тобой.\\pВозможно, наше интервью\\nпопадет на ТВ. Включай и проверяй!\\pНу вот и все.\\nПока-пока!"
  },
  {
   "addr": "0x036F529",
@@ -376,7 +376,7 @@
    ]
   ],
   "en": "Wow, thank you!\\pOkay, then, please tell me anything\\nyou’d like about your {FD:02}.",
-  "ru": "Ого, спасибо!\\nТогда, пожалуйста, расскажи все,\\nчто хочешь, о своем {FD:02}."
+  "ru": "Ого, спасибо!\\nТогда, пожалуйста, расскажи все,\\lчто хочешь, о своем {FD:02}."
  },
  {
   "addr": "0x036F6D0",
@@ -389,7 +389,7 @@
    ]
   ],
   "en": "Wow…\\nThat’s an interesting account.\\pYou really are tight with {FD:02},\\naren’t you?\\pI get the feeling that your account\\nwill make a great TV story.\\pI promise that I’ll turn this into\\nan entertaining show.\\lKeep your eyes out for it.\\pOkay, that’s all.\\nBye-bye!",
-  "ru": "Ого…\\nЭто интересный рассказ.\\nТы действительно очень близок с {FD:02},\\nне так ли?\\pУ меня ощущение, что твой рассказ\\nстанет отличным сюжетом для ТВ.\\pОбещаю превратить это в\\nувлекательное шоу.\\lСледите за эфиром.\\pНу вот и все.\\nПока-пока!"
+  "ru": "Ого…\\nЭто интересный рассказ.\\lТы действительно очень близок с {FD:02},\\lне так ли?\\pУ меня ощущение, что твой рассказ\\nстанет отличным сюжетом для ТВ.\\pОбещаю превратить это в\\nувлекательное шоу.\\lСледите за эфиром.\\pНу вот и все.\\nПока-пока!"
  },
  {
   "addr": "0x036F7CD",
@@ -435,7 +435,7 @@
    ]
   ],
   "en": "We asked {FD:02}, “When you first\\nlaid eyes on your {FD:03}, what was\\lyour initial thought?”\\p“{FD:04}!”\\pYeahah! That’s a mighty fine shout!\\pDoesn’t it bring back memories of those\\ndays long gone by?",
-  "ru": "Мы спросили {FD:02}: “Когда ты впервые\\nувидел своего {FD:03}, какова была\\nтвоя первая мысль?”\\p“{FD:04}!”\\nЙе-е-ес! Вот это мощный крик!\\pРазве это не возвращает воспоминания\\nо тех давно ушедших днях?"
+  "ru": "Мы спросили {FD:02}: “Когда ты впервые\\nувидел своего {FD:03}, какова была\\lтвоя первая мысль?”\\p“{FD:04}!”\\nЙе-е-ес! Вот это мощный крик!\\pРазве это не возвращает воспоминания\\nо тех давно ушедших днях?"
  },
  {
   "addr": "0x036FA43",
@@ -460,7 +460,7 @@
    ]
   ],
   "en": "We asked {FD:02}, “If you were to\\nliken your {FD:03} to something,\\lit would be…”\\p… … … … … … … …\\p“{FD:04}!”\\pWhoah-oh, now that’s an original idea!\\pYou sure can sense the intensity of\\nfeeling the TRAINER has for\\l{FD:03}.",
-  "ru": "Мы спросили {FD:02}: “Если бы ты уподобил\\nсвоего {FD:03} чему-нибудь,\\nэто было бы…”\\p… … … … … … … …\\p“{FD:04}!”\\nУх ты, вот это оригинальная идея!\\pСразу чувствуется вся сила\\nчувств тренера к {FD:03}."
+  "ru": "Мы спросили {FD:02}: “Если бы ты уподобил\\nсвоего {FD:03} чему-нибудь,\\lэто было бы…”\\p… … … … … … … …\\p“{FD:04}!”\\nУх ты, вот это оригинальная идея!\\pСразу чувствуется вся сила\\nчувств тренера к {FD:03}."
  },
  {
   "addr": "0x036FB0B",
@@ -485,7 +485,7 @@
    ]
   ],
   "en": "And let’s see…\\nWhat was it about that {FD:03}\\lthat so attracted {FD:02}?\\p… … … … … … … …\\p“{FD:04}!”\\pWhoa! Such a spectacular declaration!\\pThe TRAINER’s love for the {FD:03}\\ncomes across loud and clear!",
-  "ru": "И посмотрим…\\nЧто же в этом {FD:03}\\nтак привлекло {FD:02}?\\p… … … … … … … …\\p“{FD:04}!”\\nОго! Какое эффектное заявление!\\pЛюбовь тренера к покемону {FD:03}\\nощущается громко и четко!"
+  "ru": "И посмотрим…\\nЧто же в этом {FD:03}\\lтак привлекло {FD:02}?\\p… … … … … … … …\\p“{FD:04}!”\\nОго! Какое эффектное заявление!\\pЛюбовь тренера к покемону {FD:03}\\nощущается громко и четко!"
  },
  {
   "addr": "0x036FBC1",
@@ -659,7 +659,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh, what an uplifting story!\\pI’ll be sure to get your story told\\non television.\\pIt should be aired sometime, I think,\\nso please look forward to it.",
-  "ru": "Ох, какая воодушевляющая история!\\pЯ обязательно сделаю так, чтобы её\\nпоказали по телевизору.\\nДумаю, скоро её пустят в эфир,\\nтак что жди с нетерпением."
+  "ru": "Ох, какая воодушевляющая история!\\pЯ обязательно сделаю так, чтобы её\\nпоказали по телевизору.\\lДумаю, скоро её пустят в эфир,\\lтак что жди с нетерпением."
  },
  {
   "addr": "0x0370394",
@@ -888,7 +888,7 @@
    ]
   ],
   "en": "Hi, there!\\pI’m a big fan of {FD:02}.\\nWhat’s your opinion of {FD:02}?",
-  "ru": "Привет!\\pЯ большой фанат {FD:02}.\\nКаково твоё мнение о {FD:02}?"
+  "ru": "Привет!\\pЯ большой фанат {CASE:gen}{FD:02}.\\nКаково твоё мнение о {CASE:pre}{FD:02}?"
  },
  {
   "addr": "0x0370B4D",
@@ -926,7 +926,7 @@
    ]
   ],
   "en": "I’m a big fan of {FD:02}.\\nWhat’s your opinion of {FD:02}?",
-  "ru": "Я большой фанат {FD:02}.\\nКаково твоё мнение о {FD:02}?"
+  "ru": "Я большой фанат {CASE:gen}{FD:02}.\\nКаково твоё мнение о {CASE:pre}{FD:02}?"
  },
  {
   "addr": "0x0370BDC",
@@ -965,7 +965,7 @@
    ]
   ],
   "en": "Oh, I see!\\nYou should meet {FD:02} sometime.\\lI’m sure you’ll become a fan, too!",
-  "ru": "О, понятно!\\nТебе стоит как-нибудь встретиться с\\n{FD:02}.\\lУверен, ты тоже станешь фанатом!"
+  "ru": "О, понятно!\\nТебе стоит как-нибудь встретиться с\\l{FD:02}.\\lУверен, ты тоже станешь фанатом!"
  },
  {
   "addr": "0x0370C87",
@@ -991,7 +991,7 @@
    ]
   ],
   "en": "There’s going to be a TV special on\\n{FD:02} very soon.\\pI hope you catch it!",
-  "ru": "Очень скоро выйдет специальный\\nтелевыпуск о {FD:02}.\\pНадеюсь, ты его посмотришь!"
+  "ru": "Очень скоро выйдет специальный\\nтелевыпуск о {CASE:pre}{FD:02}.\\pНадеюсь, ты его посмотришь!"
  },
  {
   "addr": "0x0370D42",
@@ -1044,7 +1044,7 @@
    ]
   ],
   "en": "TRAINER FAN CLUB\\n{FD:02} SPECIAL!\\pThis is a special presentation for\\nthe fans of {FD:02} all over HOENN!\\pToday, we ask the question, “What do\\npeople think of {FD:02}?”\\pWe posed the question to {FD:03}\\nas the TRAINER representative.\\pWe asked, “In one word, how would\\nyou describe {FD:02}?”\\pThe reply: “{FD:04}.”\\pKudos to {FD:03}!\\nWhat a perceptive opinion!\\p“{FD:04} {FD:02}.”\\nIt has such a nice ring to it!\\p{FD:03} also scored {FD:02}’s\\nstrength from 0 to 100.",
-  "ru": "Фан-клуб тренеров\\nспецвыпуск О {FD:02}!\\pЭто специальный показ для фанатов\\n{FD:02} со всего Хоэнна!\\pСегодня мы задаем вопрос: “Что люди\\nдумают о {FD:02}?”\\pМы задали этот вопрос {FD:03}\\nкак представителю тренеров.\\pМы спросили: “Как бы вы описали\\n{FD:02} одним словом?”\\pОтвет: “{FD:04}.”\\nПохвально, {FD:03}!\\nКакое проницательное мнение!\\p“{FD:04} {FD:02}.”\\nКак здорово звучит!\\n{FD:03} также оценил силу {CASE:gen}{FD:02}\\nпо шкале от 0 до 100."
+  "ru": "Фан-клуб тренеров\\nспецвыпуск О {FD:02}!\\pЭто специальный показ для фанатов\\n{FD:02} со всего Хоэнна!\\pСегодня мы задаем вопрос: “Что люди\\nдумают о {FD:02}?”\\pМы задали этот вопрос {FD:03}\\nкак представителю тренеров.\\pМы спросили: “Как бы вы описали\\n{FD:02} одним словом?”\\pОтвет: “{FD:04}.”\\nПохвально, {FD:03}!\\lКакое проницательное мнение!\\p“{FD:04} {FD:02}.”\\nКак здорово звучит!\\l{FD:03} также оценил силу {CASE:gen}{FD:02}\\lпо шкале от 0 до 100."
  },
  {
   "addr": "0x0370ED7",
@@ -1428,7 +1428,7 @@
    ]
   ],
   "en": "I must say that {FD:02} is quite\\na good nickname.\\pI hope that the TRAINER will continue\\nto treat {FD:02} with love.\\pThat’s it for today’s show.\\nMay we meet again.",
-  "ru": "Должен сказать, {FD:02} -\\nвесьма неплохое прозвище.\\pНадеюсь, тренер продолжит\\nотноситься к {FD:02} с любовью.\\pНа сегодня шоу закончено.\\nДо новых встреч."
+  "ru": "Должен сказать, {FD:02} -\\nвесьма неплохое прозвище.\\pНадеюсь, тренер продолжит\\nотноситься к {CASE:dat}{FD:02} с любовью.\\pНа сегодня шоу закончено.\\nДо новых встреч."
  },
  {
   "addr": "0x0371A16",
@@ -1518,7 +1518,7 @@
    ]
   ],
   "en": "{FD:03} ANGLER\\pANNOUNCER: Hello! Today, we’ll get tips\\non fishing for {FD:03}.\\pGURU, what advice can you give for\\ncatching {FD:03}?\\pGURU: Hm? Catching {FD:03}?\\nWell, let me tell you, use your fishing\\lROD with vigor!\\pDo you see {FD:02} over there?\\nSee how the ROD is handled?\\pThat TRAINER’s already caught\\n{FD:04} in a row.\\pANNOUNCER: It’s incredible!\\nIt looks like a storm…\\pSeeing technique of that caliber, I’m\\ngetting the itch to go fishing, too.\\pViewers, why not take this as a cue to\\ntry some {FD:03} fishing?\\pUntil our next broadcast, farewell and\\ngood fishing to you all!",
-  "ru": "Рыболов {FD:03}\\nведущий: Здравствуйте! Сегодня мы\\nполучим советы по ловле {FD:03}.\\pГуру, какой совет вы дадите для\\nпоимки {FD:03}?\\pГуру: Хм? Поимка {FD:03}?\\nЧто ж, скажу вам так: используйте\\nудичку с бодростью!\\pВидите вон того {FD:02}?\\nВидите, как он управляется с удичкой?\\pЭтот тренер поймал уже\\n{FD:04} подряд.\\pВедущий: Невероятно!\\nПохоже на шторм…\\pУвидев технику такого калибра, мне\\nи самому хочется порыбачить.\\pЗрители, почему бы не последовать\\nэтому примеру и не половить {FD:03}?\\nДо следующего эфира, прощайте и\\nхорошего вам улова!"
+  "ru": "Рыболов {FD:03}\\nведущий: Здравствуйте! Сегодня мы\\lполучим советы по ловле {FD:03}.\\pГуру, какой совет вы дадите для\\nпоимки {FD:03}?\\pГуру: Хм? Поимка {FD:03}?\\nЧто ж, скажу вам так: используйте\\lудичку с бодростью!\\pВидите вон того {FD:02}?\\nВидите, как он управляется с удичкой?\\pЭтот тренер поймал уже\\n{FD:04} подряд.\\pВедущий: Невероятно!\\nПохоже на шторм…\\pУвидев технику такого калибра, мне\\nи самому хочется порыбачить.\\pЗрители, почему бы не последовать\\nэтому примеру и не половить {FD:03}?\\lДо следующего эфира, прощайте и\\lхорошего вам улова!"
  },
  {
   "addr": "0x0371EE2",
@@ -1560,7 +1560,7 @@
    ]
   ],
   "en": "Oh!\\nSpeaking of {FD:02}…\\pBIG SIS, I saw the TRAINER with my very\\nown eyes!\\pBIG SIS: Oh, what did you see?\\pBIG BRO: Well, I had to go on a trip to\\n{FD:03}.\\pThat’s when I happened to come across\\n{FD:02}, who was trying to catch the\\lPOKéMON {FD:04}, but…",
-  "ru": "Ой!\\nКстати о {FD:02}…\\pСтаршая сестра, я видел этого\\nтренера собственными глазами!\\pСтаршая сестра: О, и что же ты видел?\\pСтарший брат: Ну, мне пришлось\\nпоехать в поездку в {FD:03}.\\pИ тут я случайно встретил {FD:02},\\nкоторый пытался поймать покемона\\n{FD:04}, но…"
+  "ru": "Ой!\\nКстати о {CASE:pre}{FD:02}…\\pСтаршая сестра, я видел этого\\nтренера собственными глазами!\\pСтаршая сестра: О, и что же ты видел?\\pСтарший брат: Ну, мне пришлось\\nпоехать в поездку в {FD:03}.\\pИ тут я случайно встретил {CASE:acc}{FD:02},\\nкоторый пытался поймать покемона\\l{CASE:acc}{FD:04}, но…"
  },
  {
   "addr": "0x037207C",
@@ -1598,7 +1598,7 @@
    ]
   ],
   "en": "But {FD:02} goofed and made the\\nPOKéMON faint!\\pIt ended up wasting this many\\nPOKé BALLS: {FD:03}!\\pYou should have seen the expression\\nof stunned dismay on {FD:02}’s face\\lwhen the POKéMON fainted!",
-  "ru": "Но {FD:02} оплошал и вырубил\\nПокемона!\\pВ итоге было потрачено столько\\nПокеболов: {FD:03}!\\pВы бы видели выражение изумления\\nи отчаяния на лице {CASE:gen}{FD:02},\\nкогда Покемон потерял сознание!"
+  "ru": "Но {FD:02} оплошал и вырубил\\nПокемона!\\pВ итоге было потрачено столько\\nПокеболов: {FD:03}!\\pВы бы видели выражение изумления\\nи отчаяния на лице {CASE:gen}{FD:02},\\lкогда Покемон потерял сознание!"
  },
  {
   "addr": "0x03721DB",
@@ -1611,7 +1611,7 @@
    ]
   ],
   "en": "BIG SIS: Hey, there!\\nThat’s not nice!\\pYou shouldn’t be laughing at other\\npeople’s misfortune!\\pOh, poor {FD:02}.\\nWhat a shame!\\pBIG BRO: That’s true!\\nSorry for laughing.",
-  "ru": "Старшая сестра: Эй, привет!\\nТак нехорошо!\\pНельзя смеяться над чужим\\nнесчастьем!\\pОх, бедный {FD:02}.\\nКакая жалость!\\nСтарший брат: Это точно!\\nПрости за смех."
+  "ru": "Старшая сестра: Эй, привет!\\nТак нехорошо!\\pНельзя смеяться над чужим\\nнесчастьем!\\pОх, бедный {FD:02}.\\nКакая жалость!\\lСтарший брат: Это точно!\\lПрости за смех."
  },
  {
   "addr": "0x037227E",
@@ -1624,7 +1624,7 @@
    ]
   ],
   "en": "BIG SIS: Bufufu…\\pBIG BRO: Hey!\\nYou just laughed, too!\\pBIG SIS: Huh?!\\pI didn’t laugh!\\nHonestly, I didn’t!\\pOh, poor {FD:02}.\\nWhat a shame!\\pBIG BRO: …",
-  "ru": "Старшая сестра: Буфуфу…\\pСтарший брат: Эй!\\nТы ведь тоже только что смеялась!\\pСтаршая сестра: Ась?!\\nЯ не смеялась!\\nЧестно, не смеялась!\\pОх, бедный {FD:02}.\\nКакая жалость!\\pСтарший брат: …"
+  "ru": "Старшая сестра: Буфуфу…\\pСтарший брат: Эй!\\nТы ведь тоже только что смеялась!\\pСтаршая сестра: Ась?!\\nЯ не смеялась!\\lЧестно, не смеялась!\\pОх, бедный {FD:02}.\\nКакая жалость!\\pСтарший брат: …"
  },
  {
   "addr": "0x037230D",
@@ -1716,7 +1716,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "BIG SIS: Wow! That’s so neat!\\pBut you know what they say, a POKéMON\\nthat takes a lot of effort to catch\\learns the love of its TRAINER!",
-  "ru": "Старшая сестра: Ого! Как здорово!\\pНо знаете что говорят: Покемон,\\nна поимку которого ушло много сил,\\nпознает любовь своего Тренера!"
+  "ru": "Старшая сестра: Ого! Как здорово!\\pНо знаете что говорят: Покемон,\\nна поимку которого ушло много сил,\\lпознает любовь своего Тренера!"
  },
  {
   "addr": "0x0372653",
@@ -1813,7 +1813,7 @@
    ]
   ],
   "en": "As far as I know, no TRAINER has ever\\ngiven the nickname {FD:03} to their\\l{FD:02}!\\pBIG BRO: That just goes to show what\\ngreat taste the TRAINER has in picking\\lnicknames!",
-  "ru": "Насколько мне известно, ни один Тренер\\nеще не давал прозвище {FD:03}\\nсвоему {FD:02}!\\pСтарший брат: Это лишь доказывает,\\nкакой у Тренера отличный вкус\\nна прозвища!"
+  "ru": "Насколько мне известно, ни один Тренер\\nеще не давал прозвище {FD:03}\\lсвоему {FD:02}!\\pСтарший брат: Это лишь доказывает,\\nкакой у Тренера отличный вкус\\lна прозвища!"
  },
  {
   "addr": "0x0372931",
@@ -1897,7 +1897,7 @@
    ]
   ],
   "en": "INTERVIEWER: The TRAINER bought\\n{FD:04} {FD:03}S? That’s a haul!\\pIf I may say so, {FD:02} must have\\nbeen stocking up for a long journey\\lto far-off places.\\pFor traveling, {FD:03}S are so\\nimportant!",
-  "ru": "Ведущий: Тренер купил\\n{FD:04} шт. {FD:03}?! Вот это улов!\\pЕсли позволите заметить, {FD:02},\\nвидимо, запасался в долгий путь\\nв далекие края.\\pВ путешествии {FD:03}\\nтак важны!"
+  "ru": "Ведущий: Тренер купил\\n{FD:04} шт. {FD:03}?! Вот это улов!\\pЕсли позволите заметить, {FD:02},\\nвидимо, запасался в долгий путь\\lв далекие края.\\pВ путешествии {FD:03}\\nтак важны!"
  },
  {
   "addr": "0x0372C79",
@@ -1948,7 +1948,7 @@
    ]
   ],
   "en": "INTERVIEWER: One time, I bought\\na whole lot of the item {FD:03}.\\pBut it turned out to be too many.\\nI ended up regretting it…\\pSince then, I only buy strictly what\\nI absolutely need…\\pOops!\\pThere’s no point talking about me!",
-  "ru": "Ведущий: Однажды я купил\\nцелую кучу предметов {FD:03}.\\nНо оказалось, что слишком много.\\nВ итоге я пожалел об этом…\\pС тех пор я покупаю строго то,\\nчто мне абсолютно необходимо…\\pОй!\\nНечего тут про меня говорить!"
+  "ru": "Ведущий: Однажды я купил\\nцелую кучу предметов {FD:03}.\\lНо оказалось, что слишком много.\\lВ итоге я пожалел об этом…\\pС тех пор я покупаю строго то,\\nчто мне абсолютно необходимо…\\pОй!\\nНечего тут про меня говорить!"
  },
  {
   "addr": "0x0372E48",
@@ -2078,7 +2078,7 @@
    ]
   ],
   "en": "INTERVIEWER: Hmm…\\nThat is amazing.\\pBut why would the TRAINER need to buy\\nso many?\\p… …\\pThe mystery deepens, but this is all\\nthe time we have today.\\lSee you on our next broadcast!\\pStill, {FD:02} is certainly an enigma…",
-  "ru": "Ведущий: Хмм…\\nЭто поразительно.\\pНо зачем Тренеру понадобилось\\nпокупать столько?\\p… …\\nТайна покрыта мраком, но наше время\\nна сегодня вышло.\\nУвидимся в следующем эфире!\\pИ все же {FD:02} - определенно загадка…"
+  "ru": "Ведущий: Хмм…\\nЭто поразительно.\\pНо зачем Тренеру понадобилось\\nпокупать столько?\\p… …\\nТайна покрыта мраком, но наше время\\lна сегодня вышло.\\lУвидимся в следующем эфире!\\pИ все же {FD:02} - определенно загадка…"
  },
  {
   "addr": "0x0373301",
@@ -2120,7 +2120,7 @@
    ]
   ],
   "en": "That remarkable feat must have been\\npossible because of the trust between\\lthe TRAINER and {FD:02}.",
-  "ru": "Этот замечательный подвиг стал\\nвозможен благодаря доверию\\nмежду Тренером и {FD:02}."
+  "ru": "Этот замечательный подвиг стал\\nвозможен благодаря доверию\\lмежду Тренером и {FD:02}."
  },
  {
   "addr": "0x03734A2",
@@ -2145,7 +2145,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "TODAY’S RIVAL TRAINER!\\pHello, fellow POKéMON TRAINERS!\\nHow are we all doing today?\\pToday, like every other day,\\nwe’ll examine one of our rivals!",
-  "ru": "Сегодняшний соперник-тренер!\\nПривет, товарищи Тренеры Покемонов!\\nКак у всех дела сегодня?\\pСегодня, как и в любой другой день,\\nмы изучим одного из наших соперников!"
+  "ru": "Сегодняшний соперник-тренер!\\nПривет, товарищи Тренеры Покемонов!\\lКак у всех дела сегодня?\\pСегодня, как и в любой другой день,\\nмы изучим одного из наших соперников!"
  },
  {
   "addr": "0x0373619",
@@ -2233,7 +2233,7 @@
    ]
   ],
   "en": "Today’s rival TRAINER is {FD:02},\\nwho’s on a ferry now.\\p{FD:02} has so far registered\\n{FD:03} POKéMON in the POKéDEX.",
-  "ru": "Сегодняшний соперник-Тренер - {FD:02},\\nкоторый сейчас на пароме.\\n{FD:02} зарегистрировал\\nуже {FD:03} Покемонов в Покедексе."
+  "ru": "Сегодняшний соперник-Тренер - {FD:02},\\nкоторый сейчас на пароме.\\l{FD:02} зарегистрировал\\lуже {FD:03} Покемонов в Покедексе."
  },
  {
   "addr": "0x03737A6",
@@ -2305,7 +2305,7 @@
    ]
   ],
   "en": "So, how did you measure up in\\ncomparison to {FD:02}?\\pThe adventure rolls on!\\pFellow TRAINERS!\\pLet’s all keep moving forward\\nand ahead of our rivals!",
-  "ru": "Ну как вы выглядите\\nв сравнении с {FD:02}?\\nПриключение продолжается!\\nТоварищи Тренеры!\\pДавайте и дальше двигаться вперед\\nи опережать наших соперников!"
+  "ru": "Ну как вы выглядите\\nв сравнении с {FD:02}?\\lПриключение продолжается!\\lТоварищи Тренеры!\\pДавайте и дальше двигаться вперед\\nи опережать наших соперников!"
  },
  {
   "addr": "0x0373985",
@@ -2359,7 +2359,7 @@
    ]
   ],
   "en": "Old man: {FD:02} {FD:03}\\nwas what {FD:04} from LITTLEROOT\\ltaught me as being trendy…",
-  "ru": "Старик: {FD:02} {FD:03} -\\nэто то, чему меня научил {FD:04}\\nиз литлрута как модному…"
+  "ru": "Старик: {FD:02} {FD:03} -\\nэто то, чему меня научил {FD:04}\\lиз литлрута как модному…"
  },
  {
   "addr": "0x0373BE2",
@@ -2380,7 +2380,7 @@
    ]
   ],
   "en": "Old man: {FD:02} {FD:03}\\nwas what {FD:04} from LITTLEROOT\\ltaught me as being trendy…",
-  "ru": "Старик: {FD:02} {FD:03} -\\nэто то, чему меня научил {FD:04}\\nиз литлрута как модному…"
+  "ru": "Старик: {FD:02} {FD:03} -\\nэто то, чему меня научил {FD:04}\\lиз литлрута как модному…"
  },
  {
   "addr": "0x0373C28",
@@ -2430,7 +2430,7 @@
    ]
   ],
   "en": "Old man: {FD:04}!\\nPlease, tell me something bigger than\\lthat {FD:02} {FD:03}!",
-  "ru": "Старик: {FD:04}!\\nПожалуйста, скажите мне что-нибудь\\nпокруче этого {FD:02} {FD:03}!"
+  "ru": "Старик: {FD:04}!\\nПожалуйста, скажите мне что-нибудь\\lпокруче этого {FD:02} {FD:03}!"
  },
  {
   "addr": "0x0373D3C",
@@ -2451,7 +2451,7 @@
    ]
   ],
   "en": "Old man: {FD:04}!\\nPlease, tell me something bigger than\\lthat {FD:02} {FD:03}!",
-  "ru": "Старик: {FD:04}!\\nПожалуйста, скажите мне что-нибудь\\nпокруче этого {FD:02} {FD:03}!"
+  "ru": "Старик: {FD:04}!\\nПожалуйста, скажите мне что-нибудь\\lпокруче этого {FD:02} {FD:03}!"
  },
  {
   "addr": "0x0373D7B",
@@ -2552,7 +2552,7 @@
    ]
   ],
   "en": "FIND THAT GAMER!\\pHey, all you gamers!\\nHow’s your {FD:03} spinning?\\pLike always, we’ll cast our spotlight\\non a rare TRAINER who’s visited the\\lGAME CORNER!\\pToday, our no. 1 gamer is…\\n{FD:02}!",
-  "ru": "Найди этого игрока!\\pЭй, все геймеры!\\nКак там ваше вращение {FD:03}?\\pКак всегда, в центре нашего внимания\\nредкий тренер, побывавший в\\nигровом автомате!\\lСегодня наш игрок N 1 -\\n{FD:02}!"
+  "ru": "Найди этого игрока!\\pЭй, все геймеры!\\nКак там ваше вращение {FD:03}?\\pКак всегда, в центре нашего внимания\\nредкий тренер, побывавший в\\lигровом автомате!\\lСегодня наш игрок N 1 -\\l{FD:02}!"
  },
  {
   "addr": "0x037423B",
@@ -2685,7 +2685,7 @@
    ]
   ],
   "en": "When {FD:02} encountered the rare\\n{FD:03}, the TRAINER sent out\\lthe POKéMON {FD:04}.",
-  "ru": "Когда {FD:02} встретил редкого\\n{FD:03}, тренер выпустил\\nпокемона {FD:04}."
+  "ru": "Когда {FD:02} встретил редкого\\n{FD:03}, тренер выпустил\\lпокемона {FD:04}."
  },
  {
   "addr": "0x03745C9",
@@ -2723,7 +2723,7 @@
    ]
   ],
   "en": "In that instant, {FD:03}\\nechoed with {FD:02}’s roars of\\ltriumphant joy.\\pI must say I’m a little envious of\\n{FD:02}. I’d love to roar, too.\\p…That ends the live feed from\\nthe happy scene!",
-  "ru": "В тот миг {FD:03}\\nотозвался торжествующим\\nрёвом {CASE:gen}{FD:02}.\\lДолжен признать, я немного завидую\\n{FD:02}. Я бы тоже хотел пореветь.\\p…На этом прямая трансляция\\nс радостного места завершается!"
+  "ru": "В тот миг {FD:03}\\nотозвался торжествующим\\lрёвом {CASE:gen}{FD:02}.\\lДолжен признать, я немного завидую\\l{FD:02}. Я бы тоже хотел пореветь.\\p…На этом прямая трансляция\\nс радостного места завершается!"
  },
  {
   "addr": "0x03746F7",
@@ -2773,7 +2773,7 @@
    ]
   ],
   "en": "When {FD:02} encountered the rare\\n{FD:03}, the TRAINER sent out\\lthe POKéMON {FD:04}.",
-  "ru": "Когда {FD:02} встретил редкого\\n{FD:03}, тренер выпустил\\nпокемона {FD:04}."
+  "ru": "Когда {FD:02} встретил редкого\\n{FD:03}, тренер выпустил\\lпокемона {FD:04}."
  },
  {
   "addr": "0x03747B1",
@@ -2828,7 +2828,7 @@
    ]
   ],
   "en": "In that instant, {FD:03}\\nechoed with {FD:02}’s shrieks of\\lfrustration…",
-  "ru": "В тот миг {FD:03}\\nотозвался криками\\nдосады {CASE:gen}{FD:02}…"
+  "ru": "В тот миг {FD:03}\\nотозвался криками\\lдосады {CASE:gen}{FD:02}…"
  },
  {
   "addr": "0x03748F3",
@@ -2853,7 +2853,7 @@
    ]
   ],
   "en": "However, {FD:02} seemed to run\\nout of POKé BALLS.\\pThe TRAINER had to break off\\nthe battle with the rare {FD:03}.\\pIn that instant, {FD:04}\\nechoed with {FD:02}’s shrieks of\\lfrustration…",
-  "ru": "Однако у {FD:02}, похоже,\\nзакончились покеболы.\\pТренеру пришлось прервать\\nбой с редким {FD:03}.\\pВ тот миг {FD:04}\\nотозвался криками\\nдосады {CASE:gen}{FD:02}…"
+  "ru": "Однако у {FD:02}, похоже,\\nзакончились покеболы.\\pТренеру пришлось прервать\\nбой с редким {FD:03}.\\pВ тот миг {FD:04}\\nотозвался криками\\lдосады {CASE:gen}{FD:02}…"
  },
  {
   "addr": "0x0374997",
@@ -2874,7 +2874,7 @@
    ]
   ],
   "en": "However, the {FD:03} fled without\\nwarning.\\pIn that instant, {FD:04}\\nechoed with {FD:02}’s shrieks of\\lfrustration…",
-  "ru": "Однако {FD:03} сбежал без\\nпредупреждения.\\pВ тот миг {FD:04}\\nотозвался криками\\nдосады {CASE:gen}{FD:02}…"
+  "ru": "Однако {FD:03} сбежал без\\nпредупреждения.\\pВ тот миг {FD:04}\\nотозвался криками\\lдосады {CASE:gen}{FD:02}…"
  },
  {
   "addr": "0x03749FA",
@@ -2904,7 +2904,7 @@
    ]
   ],
   "en": "Hello, folks!\\nIt’s time again for\\la SECRET BASE VISIT.\\pToday, we visit the SECRET BASE\\nof {FD:02}.\\pHow has {FD:02} personalized\\nthe SECRET BASE?\\pLet’s find out!\\n… … … … … …",
-  "ru": "Всем привет!\\nНастало время для\\nсекретной базы В гостях.\\pСегодня мы посетим секретную базу\\nтренера {FD:02}.\\pКак {FD:02} обустроил\\nсекретную базу?\\pДавайте узнаем!\\n… … … … … …"
+  "ru": "Всем привет!\\nНастало время для\\lсекретной базы В гостях.\\pСегодня мы посетим секретную базу\\nтренера {FD:02}.\\pКак {FD:02} обустроил\\nсекретную базу?\\pДавайте узнаем!\\n… … … … … …"
  },
  {
   "addr": "0x0374B11",
@@ -2917,7 +2917,7 @@
    ]
   ],
   "en": "Oh!\\nHow marvelous!\\pThis {FD:03}…\\nIt’s not what one would expect to\\lfind here!",
-  "ru": "О!\\nКак чудесно!\\pЭтот {FD:03}…\\nЗрители точно не ожидали\\nувидеть его здесь!"
+  "ru": "О!\\nКак чудесно!\\pЭтот {FD:03}…\\nЗрители точно не ожидали\\lувидеть его здесь!"
  },
  {
   "addr": "0x0374B5A",
@@ -3002,7 +3002,7 @@
    ]
   ],
   "en": "Oh!\\nHere comes {FD:02}!\\lLet’s challenge the TRAINER!\\p… … … … … …\\n… … … … … …",
-  "ru": "О!\\nА вот и {FD:02}!\\nВызовем тренера на бой!\\l… … … … … …\\n… … … … … …"
+  "ru": "О!\\nА вот и {FD:02}!\\lВызовем тренера на бой!\\l… … … … … …\\l… … … … … …"
  },
  {
   "addr": "0x0374E8D",
@@ -3031,7 +3031,7 @@
    ]
   ],
   "en": "Sigh…\\nI’ve got to hand it to {FD:02}.\\pThe TRAINER’s POKéMON were truly\\nworthy of the CHAMPION’s title.\\pThey gave ample proof of {FD:02}’s\\ntoughness as a TRAINER.\\pThat the {FD:03} knew the move\\n{FD:04}…\\pIt shows you what sort of a TRAINER\\n{FD:02} is.\\pCertainly, it was quite a lesson!",
-  "ru": "Эх…\\nПризнаю заслуги {FD:02}.\\pПокемоны тренера действительно\\nбыли достойны титула чемпиона.\\pОни стали ярким доказательством\\nстойкости {CASE:gen}{FD:02} как тренера.\\pТо, что {FD:03} знал приём\\n{FD:04}…\\nПоказывает, каким именно тренером\\nявляется {FD:02}.\\pКонечно, это был тот ещё урок!"
+  "ru": "Эх…\\nПризнаю заслуги {FD:02}.\\pПокемоны тренера действительно\\nбыли достойны титула чемпиона.\\pОни стали ярким доказательством\\nстойкости {CASE:gen}{FD:02} как тренера.\\pТо, что {FD:03} знал приём\\n{FD:04}…\\lПоказывает, каким именно тренером\\lявляется {FD:02}.\\pКонечно, это был тот ещё урок!"
  },
  {
   "addr": "0x0374F90",
@@ -3060,7 +3060,7 @@
    ]
   ],
   "en": "Aiyeeh!\\nI’ve got to hand it to {FD:02}.\\pThe TRAINER’s POKéMON were\\nmonstrously tough!\\pThey gave ample proof of {FD:02}’s\\ntenacity as a TRAINER.\\pThat the {FD:03} knew the move\\n{FD:04}…\\pIt shows you what sort of a TRAINER\\n{FD:02} is.\\pCertainly, it was quite a lesson!",
-  "ru": "Айяй!\\nПризнаю заслуги {FD:02}.\\pПокемоны тренера были\\nчудовищно сильны!\\pОни стали ярким доказательством\\nупорства {CASE:gen}{FD:02} как тренера.\\pТо, что {FD:03} знал приём\\n{FD:04}…\\nПоказывает, каким именно тренером\\nявляется {FD:02}.\\pКонечно, это был тот ещё урок!"
+  "ru": "Айяй!\\nПризнаю заслуги {FD:02}.\\pПокемоны тренера были\\nчудовищно сильны!\\pОни стали ярким доказательством\\nупорства {CASE:gen}{FD:02} как тренера.\\pТо, что {FD:03} знал приём\\n{FD:04}…\\lПоказывает, каким именно тренером\\lявляется {FD:02}.\\pКонечно, это был тот ещё урок!"
  },
  {
   "addr": "0x0375081",
@@ -3089,7 +3089,7 @@
    ]
   ],
   "en": "Wheeew!\\nI’ve got to hand it to {FD:02}.\\pThe TRAINER’s POKéMON were clearly\\nraised in a well-balanced manner.\\pThey gave ample proof of {FD:02}’s\\nthoughtfulness as a TRAINER.\\pThat the {FD:03} knew the move\\n{FD:04}…\\pIt shows you what sort of a TRAINER\\n{FD:02} is.\\pCertainly, it was quite a lesson!",
-  "ru": "Ух ты!\\nПризнаю заслуги {FD:02}.\\pПокемоны тренера были явно\\nвыращены сбалансированным образом.\\pОни стали ярким доказательством\\nпродуманности {CASE:gen}{FD:02} как тренера.\\pТо, что {FD:03} знал приём\\n{FD:04}…\\nПоказывает, каким именно тренером\\nявляется {FD:02}.\\pКонечно, это был тот ещё урок!"
+  "ru": "Ух ты!\\nПризнаю заслуги {FD:02}.\\pПокемоны тренера были явно\\nвыращены сбалансированным образом.\\pОни стали ярким доказательством\\nпродуманности {CASE:gen}{FD:02} как тренера.\\pТо, что {FD:03} знал приём\\n{FD:04}…\\lПоказывает, каким именно тренером\\lявляется {FD:02}.\\pКонечно, это был тот ещё урок!"
  },
  {
   "addr": "0x037518F",
@@ -3118,7 +3118,7 @@
    ]
   ],
   "en": "Well, well!\\nI’ve got to hand it to {FD:02}.\\pThe TRAINER’s POKéMON showed\\ngreat promise for future growth.\\pThey represented {FD:02}’s\\nhopes and dreams.\\pThat the {FD:03} knew the move\\n{FD:04}…\\pIt shows you what sort of a TRAINER\\n{FD:02} is.\\pCertainly, it was quite a lesson!",
-  "ru": "Ну надо же!\\nПризнаю заслуги {FD:02}.\\pПокемоны тренера показали\\nогромный потенциал для роста.\\pОни олицетворяли надежды\\nи мечты {CASE:gen}{FD:02}.\\pТо, что {FD:03} знал приём\\n{FD:04}…\\nПоказывает, каким именно тренером\\nявляется {FD:02}.\\pКонечно, это был тот ещё урок!"
+  "ru": "Ну надо же!\\nПризнаю заслуги {FD:02}.\\pПокемоны тренера показали\\nогромный потенциал для роста.\\pОни олицетворяли надежды\\nи мечты {CASE:gen}{FD:02}.\\pТо, что {FD:03} знал приём\\n{FD:04}…\\lПоказывает, каким именно тренером\\lявляется {FD:02}.\\pКонечно, это был тот ещё урок!"
  },
  {
   "addr": "0x0375287",
@@ -3131,7 +3131,7 @@
    ]
   ],
   "en": "I must say, what a superb SECRET BASE\\nit was!\\pViewers, if you have the chance,\\ndo visit {FD:02}’s SECRET BASE.\\pUntil next time, I bid you adieu!",
-  "ru": "Должен сказать, это была\\nвеликолепная секретная база!\\pЗрители, если у вас будет шанс,\\nобязательно посетите секретную базу {CASE:gen}{FD:02}.\\nДо новых встреч, прощайте!"
+  "ru": "Должен сказать, это была\\nвеликолепная секретная база!\\pЗрители, если у вас будет шанс,\\nобязательно посетите секретную базу {CASE:gen}{FD:02}.\\lДо новых встреч, прощайте!"
  },
  {
   "addr": "0x0375313",
@@ -3185,7 +3185,7 @@
    ]
   ],
   "en": "THE POKéMON BATTLE SEMINAR!\\pWe examine battles to see what\\nlessons we may learn from others.\\pToday’s case study is on {FD:02}’s\\nbattle.\\p{FD:02}’s {FD:03} was\\nbattling one {FD:04}…",
-  "ru": "Семинар ПО битвам покемонов!\\pМы разбираем бои, чтобы понять,\\nчему можно научиться у других.\\pСегодняшний разбор посвящён бою\\nтренера {CASE:gen}{FD:02}.\\pКогда {CASE:gen}{FD:02} выставил {FD:03},\\nпротивником был {FD:04}…"
+  "ru": "Семинар по битвам покемонов!\\pМы разбираем бои, чтобы понять,\\nчему можно научиться у других.\\pСегодняшний разбор посвящён бою\\nтренера {CASE:gen}{FD:02}.\\pКогда {CASE:gen}{FD:02} выставил {FD:03},\\nпротивником был {FD:04}…"
  },
  {
   "addr": "0x03755FD",
@@ -3206,7 +3206,7 @@
    ]
   ],
   "en": "And it used the move {FD:04}\\non the {FD:03}…\\pHmm… {FD:02}!\\nThat’s the wrong thing to do!",
-  "ru": "И он использовал приём {FD:04}\\nпротив {FD:03}…\\nХм… {FD:02}!\\nЭто было неверное решение!"
+  "ru": "И он использовал приём {FD:04}\\nпротив {FD:03}…\\lХм… {FD:02}!\\lЭто было неверное решение!"
  },
  {
   "addr": "0x0375647",
@@ -3291,7 +3291,7 @@
    ]
   ],
   "en": "So, in this situation, what should\\nthe TRAINER have used?\\p… … … … … …\\nThe move {FD:02}!\\pThe move {FD:02} would have been\\nabsolutely better than {FD:03}.\\pViewers, I urge you to learn from this\\ncase and battle with intelligence!\\pUntil next time, farewell!",
-  "ru": "Итак, в этой ситуации, что же\\nдолжен был использовать тренер?\\p… … … … … …\\nПриём {FD:02}!\\pПриём {FD:02} был бы\\nабсолютно лучше, чем {FD:03}.\\pЗрители, я призываю вас учиться на\\nэтом примере и сражаться с умом!\\nДо новых встреч, прощайте!"
+  "ru": "Итак, в этой ситуации, что же\\nдолжен был использовать тренер?\\p… … … … … …\\nПриём {FD:02}!\\pПриём {FD:02} был бы\\nабсолютно лучше, чем {FD:03}.\\pЗрители, я призываю вас учиться на\\nэтом примере и сражаться с умом!\\lДо новых встреч, прощайте!"
  },
  {
   "addr": "0x03757AD",
@@ -3320,7 +3320,7 @@
    ]
   ],
   "en": "All together now!\\nTRAINER FAN CLUB!\\pMC: How’s everyone groovin’?\\nToday, we’ve rounded up the fans of\\lthe hyper-popular TRAINER {FD:02}!\\pFANS: Wrooooooaaaaah!\\pFANS: {FD:02}!\\pMC: Everyone!\\nHow do you like {FD:02}?!\\pFANS: We love {FD:02}!\\pMC: What do you love about\\n{FD:02}?!",
-  "ru": "Все вместе!\\nФан-клуб тренеров!\\pМС: Как настроение, народ?\\nСегодня мы собрали фанатов\\nсуперпопулярного тренера {FD:02}!\\lФанаты: Уууууураааа!\\nФанаты: {FD:02}!\\pМС: Все!\\nКак вам {FD:02}?!и\\nфанаты: Мы любим {FD:02}!\\pМС: За что вы любите\\n{FD:02}?!"
+  "ru": "Все вместе!\\nФан-клуб тренеров!\\pМС: Как настроение, народ?\\nСегодня мы собрали фанатов\\lсуперпопулярного тренера {FD:02}!\\lФанаты: Уууууураааа!\\lФанаты: {FD:02}!\\pМС: Все!\\nКак вам {FD:02}?!и\\lфанаты: Мы любим {FD:02}!\\pМС: За что вы любите\\n{FD:02}?!"
  },
  {
   "addr": "0x03758A5",
@@ -4512,7 +4512,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor charged at a balloon!\\pIt burst!\\nOh, my goodness, it popped!\\pThe visitor appears startled by\\nthe sudden noise!",
-  "ru": "Посетитель бросился на воздушный шар!\\nОно лопнуло!\\nО боже, он лопнул!\\pПосетитель выглядит испуганным\\nвнезапным звуком!"
+  "ru": "Посетитель бросился на воздушный шар!\\nОно лопнуло!\\lО боже, он лопнул!\\pПосетитель выглядит испуганным\\nвнезапным звуком!"
  },
  {
   "addr": "0x0377981",
@@ -4552,7 +4552,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor is examining\\na GLASS ORNAMENT!\\pOh, no!\\pThe visitor is touching it!\\pIt’s getting covered with\\nfingerprints…",
-  "ru": "Посетитель рассматривает\\nстеклянное украшение!\\nО нет!\\pПосетитель прикасается к нему!\\nОно покрывается отпечатками пальцев…"
+  "ru": "Посетитель рассматривает\\nстеклянное украшение!\\lО нет!\\pПосетитель прикасается к нему!\\nОно покрывается отпечатками пальцев…"
  },
  {
   "addr": "0x0377B87",
@@ -4585,7 +4585,7 @@
    ]
   ],
   "en": "…Oh?\\pThe visitor is reaching for their own\\nBAG and rummaging about in it!\\pThe visitor pulled out\\none {FD:03}!\\pLook at the visitor smile while\\nholding up the {FD:03}!\\pIt’s like a TV commercial!",
-  "ru": "…О?\\nПосетитель тянется за собственной\\nсумкой и роется в ней!\\pПосетитель вытащил\\nодин {FD:03}!\\pПосмотрите, как посетитель улыбается,\\nподнимая {FD:03}!\\nПрямо как в телевизионной рекламе!"
+  "ru": "…О?\\nПосетитель тянется за собственной\\lсумкой и роется в ней!\\pПосетитель вытащил\\nодин {FD:03}!\\pПосмотрите, как посетитель улыбается,\\nподнимая {FD:03}!\\lПрямо как в телевизионной рекламе!"
  },
  {
   "addr": "0x0377CC6",
@@ -4609,7 +4609,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "…hugs it tight!\\pCould the visitor be feeling happy\\nabout something?",
-  "ru": "…крепко прижимает ее к себе!\\nМожет быть, посетитель чувствует себя\\nсчастливым?"
+  "ru": "…крепко прижимает ее к себе!\\nМожет быть, посетитель чувствует себя\\lсчастливым?"
  },
  {
   "addr": "0x0377D65",
@@ -4622,7 +4622,7 @@
    ]
   ],
   "en": "The visitor is chatting with\\n{FD:02}!\\pIt looks like they’re going to\\nhave a battle!\\pAnd…\\pIt’s the visitor!\\nThe visitor won an away match!\\pThe visitor is doing\\na victory dance!",
-  "ru": "Посетитель болтает с {FD:02}!\\nПохоже, они собираются сразиться!\\pИ…\\nЭто посетитель!\\nПосетитель выиграл выездной матч!\\pПосетитель танцует победный танец!"
+  "ru": "Посетитель болтает с {FD:02}!\\nПохоже, они собираются сразиться!\\pИ…\\nЭто посетитель!\\lПосетитель выиграл выездной матч!\\pПосетитель танцует победный танец!"
  },
  {
   "addr": "0x0377E10",
@@ -4639,7 +4639,7 @@
    ]
   ],
   "en": "The visitor is chatting with\\n{FD:02}!\\pIt looks like they’re going to\\nhave a battle!\\pAnd…\\pIt’s {FD:02}!\\nThe visitor has lost!\\pThe visitor looks dejected!",
-  "ru": "Посетитель болтает с {FD:02}!\\nПохоже, они собираются сразиться!\\pИ…\\nЭто {FD:02}!\\nПосетитель проиграл!\\nПосетитель выглядит расстроенным!"
+  "ru": "Посетитель болтает с {FD:02}!\\nПохоже, они собираются сразиться!\\pИ…\\nЭто {FD:02}!\\lПосетитель проиграл!\\lПосетитель выглядит расстроенным!"
  },
  {
   "addr": "0x0377E9F",
@@ -4693,7 +4693,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor stepped on\\na SPIN MAT!\\pIt looks like the visitor is dizzy!\\pThe visitor is tottering about!\\nLook out!",
-  "ru": "Посетитель наступил\\nна коврик-вертушку!\\pПохоже, у посетителя кружится голова!\\nПосетитель шатается!\\nОсторожно!"
+  "ru": "Посетитель наступил\\nна коврик-вертушку!\\pПохоже, у посетителя кружится голова!\\nПосетитель шатается!\\lОсторожно!"
  },
  {
   "addr": "0x037814B",
@@ -4701,7 +4701,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor is reaching for\\na SAND ORNAMENT!\\pOh!\\pIt crumbled!\\nIt’s fallen apart!\\pThe visitor looks sheepish\\nand guilty!",
-  "ru": "Посетитель тянется\\nк песчаной скульптуре!\\nОй!\\nОна рассыпалась!\\nОна развалилась на части!\\pПосетитель выглядит смущенным\\nи виноватым!"
+  "ru": "Посетитель тянется\\nк песчаной скульптуре!\\lОй!\\lОна рассыпалась!\\lОна развалилась на части!\\pПосетитель выглядит смущенным\\nи виноватым!"
  },
  {
   "addr": "0x03781C3",
@@ -4717,7 +4717,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor is staring at a BRICK!\\pPerhaps the visitor is thinking about\\nthe object on the BRICK.",
-  "ru": "Посетитель смотрит на кирпич!\\nВозможно, посетитель думает\\nоб объекте на кирпиче."
+  "ru": "Посетитель смотрит на кирпич!\\nВозможно, посетитель думает\\lоб объекте на кирпиче."
  },
  {
   "addr": "0x03782BC",
@@ -4749,7 +4749,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor is staring intently\\nat a TIRE!\\pCould the visitor be thinking about\\nthe kind of car that would use it?",
-  "ru": "Посетитель пристально смотрит\\nна покрышку!\\nНеужели посетитель думает о том,\\nкакой машине она может пригодиться?"
+  "ru": "Посетитель пристально смотрит\\nна покрышку!\\lНеужели посетитель думает о том,\\lкакой машине она может пригодиться?"
  },
  {
   "addr": "0x03784AB",
@@ -4762,7 +4762,7 @@
    ]
   ],
   "en": "The visitor climbed a STAND!\\pThe visitor is looking out across\\n{FD:02}’s BASE from high up!\\pAnd…\\pLets loose a roar!\\nThe visitor is roaring!",
-  "ru": "Посетитель забрался на подставку!\\nПосетитель смотрит с высоты\\nна базу игрока {CASE:gen}{FD:02}!\\pИ…\\nИздает рев!\\nПосетитель ревет!"
+  "ru": "Посетитель забрался на подставку!\\nПосетитель смотрит с высоты\\lна базу игрока {CASE:gen}{FD:02}!\\pИ…\\nИздает рев!\\lПосетитель ревет!"
  },
  {
   "addr": "0x0378532",
@@ -4770,7 +4770,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor charged headlong into\\na BREAKABLE DOOR!\\pThe visitor is laughing uproariously!",
-  "ru": "Посетитель сломя голову бросился\\nна ломающуюся дверь!\\nПосетитель громко смеется!"
+  "ru": "Посетитель сломя голову бросился\\nна ломающуюся дверь!\\lПосетитель громко смеется!"
  },
  {
   "addr": "0x037858C",
@@ -4794,7 +4794,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor is climbing the ladder\\non a SLIDE!\\pAnd…\\pThe visitor went back down\\nthe ladder!\\pDid the visitor suddenly chicken out?",
-  "ru": "Посетитель поднимается по лестнице\\nна горку!\\nИ…\\nПосетитель спустился обратно\\nпо лестнице!\\nНеужели посетитель внезапно струсил?"
+  "ru": "Посетитель поднимается по лестнице\\nна горку!\\lИ…\\lПосетитель спустился обратно\\lпо лестнице!\\lНеужели посетитель внезапно струсил?"
  },
  {
   "addr": "0x03786C4",
@@ -4802,7 +4802,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The visitor stepped on\\na JUMP MAT!\\pThe visitor jumped once!\\pJumped twice!\\pAnd a successful landing!\\pThe visitor is clapping!\\nWhat a solo performance!",
-  "ru": "Посетитель наступил\\nна коврик для прыжков!\\nПосетитель прыгнул раз!\\nПрыгнул два!\\nИ успешное приземление!\\pПосетитель аплодирует!\\nКакое сольное выступление!"
+  "ru": "Посетитель наступил\\nна коврик для прыжков!\\lПосетитель прыгнул раз!\\lПрыгнул два!\\lИ успешное приземление!\\pПосетитель аплодирует!\\nКакое сольное выступление!"
  },
  {
   "addr": "0x037875A",
@@ -4810,7 +4810,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "SAFARI FAN CLUB!\\pREPORTER: All right, mates!\\nTossing them SAFARI BALLS, are you?\\pYou can bet I am here in the SAFARI\\nZONE chock-full of amazing POKéMON!\\pLet’s get with it and have a chat with\\nthis good fellow of a SAFARI GUIDE!\\pAll right, mate, how are the visiting\\nTRAINERS looking?",
-  "ru": "Фан-клуб сафари!\\nРепортер: Ну что, дружище!\\nБросаете сафари-боллы?\\pЕще бы, я же здесь, в зоне сафари,\\nкишащей удивительными покемонами!\\nДавайте пообщаемся\\nс этим славным парнем - сафари-гидом!\\pНу что, приятель, как тут поживают\\nприбывающие тренеры?"
+  "ru": "Фан-клуб сафари!\\nРепортер: Ну что, дружище!\\lБросаете сафари-боллы?\\pЕще бы, я же здесь, в зоне сафари,\\nкишащей удивительными покемонами!\\lДавайте пообщаемся\\lс этим славным парнем - сафари-гидом!\\pНу что, приятель, как тут поживают\\nприбывающие тренеры?"
  },
  {
   "addr": "0x0378876",
@@ -4831,7 +4831,7 @@
    ]
   ],
   "en": "GUIDE: Everyone seems to be going\\nhard at it.\\p{FD:02} is doing especially well.\\pWhy, before, {FD:02} caught\\n{FD:03} POKéMON.",
-  "ru": "Гид: Кажется, все выкладываются\\nпо полной.\\n{FD:02} преуспевает особенно.\\nПодумать только, недавно {FD:02}\\nпоймал {FD:03} покемонов."
+  "ru": "Гид: Кажется, все выкладываются\\nпо полной.\\l{FD:02} преуспевает особенно.\\lПодумать только, недавно {FD:02}\\lпоймал {FD:03} покемонов."
  },
  {
   "addr": "0x03788E4",
@@ -4852,7 +4852,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The TRAINER didn’t use a single\\nPOKéBLOCK! Not a one!\\pThere’s an expert for you.",
-  "ru": "Этот тренер не использовал ни единого\\nпокеблока! Ни одного!\\nВот это настоящий эксперт."
+  "ru": "Этот тренер не использовал ни единого\\nпокеблока! Ни одного!\\lВот это настоящий эксперт."
  },
  {
   "addr": "0x0378970",
@@ -4865,7 +4865,7 @@
    ]
   ],
   "en": "REPORTER: Is that right, then?\\pSounds like our mate {FD:02}\\nis a stout SAFARI master!\\pGUIDE: I hope the TRAINER comes back\\nand shows us that great technique.",
-  "ru": "Репортер: Вот как?\\nПохоже, наш дружок {FD:02}\\n- заправский мастер сафари!\\nГид: Надеюсь, этот тренер вернется\\nи покажет нам свою великую технику."
+  "ru": "Репортер: Вот как?\\nПохоже, наш дружок {FD:02}\\l- заправский мастер сафари!\\lГид: Надеюсь, этот тренер вернется\\lи покажет нам свою великую технику."
  },
  {
   "addr": "0x0378A09",
@@ -4882,7 +4882,7 @@
    ]
   ],
   "en": "GUIDE: No one seems to be doing\\nvery well.\\p{FD:02} had it especially bad.\\pWhy, before, the TRAINER only\\nmanaged to catch {FD:03} POKéMON.",
-  "ru": "Гид: Похоже, дела у всех идут\\nневажно.\\n{FD:02} пришлось особенно туго.\\nПодумать только, недавно тренер\\nсумел поймать лишь {FD:03} покемонов."
+  "ru": "Гид: Похоже, дела у всех идут\\nневажно.\\l{FD:02} пришлось особенно туго.\\lПодумать только, недавно тренер\\lсумел поймать лишь {FD:03} покемонов."
  },
  {
   "addr": "0x0378A89",
@@ -4908,7 +4908,7 @@
    ]
   ],
   "en": "The TRAINER does use POKéBLOCKS.\\nUsed {FD:03} that time, I think.\\pBut, boy, I wish the TRAINER would\\nget a bit better at this.",
-  "ru": "Этот тренер использует покеблоки.\\nКажется, на этот раз использовал {FD:03}.\\nНо, честно говоря, хотелось бы,\\nчтобы тренер стал в этом получше."
+  "ru": "Этот тренер использует покеблоки.\\nКажется, на этот раз использовал {FD:03}.\\lНо, честно говоря, хотелось бы,\\lчтобы тренер стал в этом получше."
  },
  {
   "addr": "0x0378B82",
@@ -4929,7 +4929,7 @@
    ]
   ],
   "en": "REPORTER: Is that right, then?\\pSounds like our mate {FD:02}\\nneeds more SAFARI seasoning.\\pGUIDE: I hope the TRAINER visits\\nover and over to get the hang of it.",
-  "ru": "Репортер: Вот как?\\nПохоже, нашему дружку {FD:02}\\nеще нужно поучиться сафари.\\nГид: Надеюсь, тренер будет заглядывать\\nснова и снова, чтобы набить руку."
+  "ru": "Репортер: Вот как?\\nПохоже, нашему дружку {FD:02}\\lеще нужно поучиться сафари.\\lГид: Надеюсь, тренер будет заглядывать\\lснова и снова, чтобы набить руку."
  },
  {
   "addr": "0x0378C7A",
@@ -5008,7 +5008,7 @@
    ]
   ],
   "en": "Spectator: The {FD:03} didn’t do\\nwell in the primary judging, but it\\lcleaned up in the secondary judging!\\pIt was a miraculous comeback\\nfor that {FD:03}. Yippee!",
-  "ru": "Зритель: {FD:03} неважно выступил\\nв первичном судействе, зато отыгрался\\nво вторичном!\\nЭто было чудесное возвращение\\nдля этого {FD:03}. Ура!"
+  "ru": "Зритель: {FD:03} неважно выступил\\nв первичном судействе, зато отыгрался\\lво вторичном!\\lЭто было чудесное возвращение\\lдля этого {FD:03}. Ура!"
  },
  {
   "addr": "0x0378F8E",
@@ -5029,7 +5029,7 @@
    ]
   ],
   "en": "Spectator: The {FD:03} remained\\nconsistent throughout both primary\\land secondary judging.\\p{FD:04} and the {FD:03},\\nthey’re no ordinary combo!",
-  "ru": "Зритель: {FD:03} держался уверенно\\nна протяжении обоих этапов судейства -\\nкак первичного, так и вторичного.\\n{FD:04} и этот {FD:03} -\\nнеобычное комбо!"
+  "ru": "Зритель: {FD:03} держался уверенно\\nна протяжении обоих этапов судейства -\\lкак первичного, так и вторичного.\\l{FD:04} и этот {FD:03} -\\lнеобычное комбо!"
  },
  {
   "addr": "0x037900D",
@@ -5046,7 +5046,7 @@
    ]
   ],
   "en": "Spectator: In terms of being {FD:02},\\nthat {FD:03} was outstanding.\\pI hope it makes better appeals\\nnext time, though.",
-  "ru": "Зритель: С точки зрения стиля {FD:02}\\nэтот {FD:03} был великолеплен.\\nВпрочем, надеюсь, в следующий раз\\nего выступления будут лучше."
+  "ru": "Зритель: С точки зрения стиля {FD:02}\\nэтот {FD:03} был великолеплен.\\lВпрочем, надеюсь, в следующий раз\\lего выступления будут лучше."
  },
  {
   "addr": "0x0379079",
@@ -5080,7 +5080,7 @@
    ]
   ],
   "en": "Spectator: That {FD:03}’s appeal\\nstartled even me!\\p{FD:03}, you were awesome!",
-  "ru": "Зритель: Выступление этого {CASE:gen}{FD:03}\\nпоразило даже меня!\\n{FD:03}, ты был потрясающ!"
+  "ru": "Зритель: Выступление этого {CASE:gen}{FD:03}\\nпоразило даже меня!\\l{FD:03}, ты был потрясающ!"
  },
  {
   "addr": "0x0379149",
@@ -5093,7 +5093,7 @@
    ]
   ],
   "en": "Spectator: That {FD:03}’s combo\\nappeal was stunning!\\pIt’s shaken me to the core!",
-  "ru": "Зритель: Комбо-выступление\\nэтого {CASE:gen}{FD:03} было ошеломляющим!\\nОно потрясло меня до глубины души!"
+  "ru": "Зритель: Комбо-выступление\\nэтого {CASE:gen}{FD:03} было ошеломляющим!\\lОно потрясло меня до глубины души!"
  },
  {
   "addr": "0x0379195",
@@ -5266,7 +5266,7 @@
    ]
   ],
   "en": "Spectator: Even when the {FD:03}\\ntook a break from making appeals,\\lI couldn’t take my eyes off it.\\pI’m captivated by that {FD:03}.",
-  "ru": "Зритель: Даже когда {FD:03}\\nделал перерыв в выступлениях,\\nя не мог отвести от него глаз.\\nЯ очарован этим {FD:03}."
+  "ru": "Зритель: Даже когда {FD:03}\\nделал перерыв в выступлениях,\\lя не мог отвести от него глаз.\\lЯ очарован этим {FD:03}."
  },
  {
   "addr": "0x037939C",
@@ -5283,7 +5283,7 @@
    ]
   ],
   "en": "Spectator: When the {FD:03} was\\nstartled by another POKéMON’s appeal,\\lI was close to tears.\\p{FD:03}, you were resilient!\\nWay to go!",
-  "ru": "Зритель: Когда {FD:03} испугался\\nвыступления другого покемона,\\nя чуть не расплакался.\\n{FD:03}, ты проявил стойкость!\\nТак держать!"
+  "ru": "Зритель: Когда {FD:03} испугался\\nвыступления другого покемона,\\lя чуть не расплакался.\\l{FD:03}, ты проявил стойкость!\\lТак держать!"
  },
  {
   "addr": "0x0379416",
@@ -5792,7 +5792,7 @@
    ]
   ],
   "en": "We’ve battled {FD:01} before, but we\\ncan attest that the TRAINER has most\\ldefinitely improved from before.\\pI knew we were onto someone special\\nwhen we spotted this TRAINER!",
-  "ru": "Мы уже сражались с {FD:01} раньше, но можем\\nподтвердить, что тренер определенно\\lстал лучше, чем прежде.\\pЯ знал, что мы напали на след кого-то\\nособенного, когда заметили этого\\lтренера!"
+  "ru": "Мы уже сражались с {CASE:ins}{FD:01} раньше, но можем\\nподтвердить, что тренер определенно\\lстал лучше, чем прежде.\\pЯ знал, что мы напали на след кого-то\\nособенного, когда заметили этого\\lтренера!"
  },
  {
   "addr": "0x037AA0F",
@@ -5809,7 +5809,7 @@
    ]
   ],
   "en": "The best way to determine how strong\\na TRAINER is…\\pWell, the fastest way is to battle.\\nAnd so we began our investigation!\\p… …\\pThat’s how we ended up in battle\\nwith {FD:01}.\\pIn a dominating performance, we were\\nflattened, rolled up, and tossed aside!\\p{FD:01} is ruthlessly strong…\\pHere’s our impressions after having\\nbattled our featured TRAINER.",
-  "ru": "Лучший способ определить, насколько\\nсилен тренер…\\pЧто ж, самый быстрый способ - это\\nбитва. И поэтому мы начали наше\\lрасследование!\\p… …\\pВот так мы и оказались в битве с {FD:01}.\\pВ доминирующем стиле нас расплющили,\\nскрутили в бараний рог и отбросили в\\lсторону!\\p{FD:01} безжалостно силен…\\pВот наши впечатления после битвы с\\nнашим звездным тренером."
+  "ru": "Лучший способ определить, насколько\\nсилен тренер…\\pЧто ж, самый быстрый способ - это\\nбитва. И поэтому мы начали наше\\lрасследование!\\p… …\\pВот так мы и оказались в битве с {CASE:ins}{FD:01}.\\pВ доминирующем стиле нас расплющили,\\nскрутили в бараний рог и отбросили в\\lсторону!\\p{FD:01} безжалостно силен…\\pВот наши впечатления после битвы с\\nнашим звездным тренером."
  },
  {
   "addr": "0x037AB5F",
@@ -5973,7 +5973,7 @@
    ]
   ],
   "en": "MC: Excuse me!\\nThanks for joining us on live TV!\\pMay I congratulate you on your win?\\pWhat was the key factor in today’s\\nstunning victory?\\pBEAUTY: We gave it our best effort\\ntoday, my {FD:03} and I!\\pBut I’m sure we wouldn’t have made it\\nif it weren’t for all the help we\\lreceived leading up to the CONTEST!\\pMC: Do you have a special someone\\nwith whom you’d like to share your joy?\\lLet’s hear it live!\\pBEAUTY: Hey, out there!\\p{FD:04}! Are you watching?\\nWe did it!\\lThank you!",
-  "ru": "MC: Прошу прощения! Спасибо, что вы с\\nнами в прямом эфире!\\pМогу ли я поздравить вас с победой?\\nКаков был главный фактор сегодняшней\\lпотрясающей победы?\\pBEAUTY: Мы сегодня изо всех сил\\nстарались, я и мой {FD:03}!\\pНо уверена, мы бы не справились без\\nвсей помощи, которую получили в\\lпреддверии конкурса!\\pMC: Есть ли у вас кто-то особенный, с\\nкем бы вы хотели разделить свою\\lрадость? Давайте услышим это в прямом\\lэфире! BEAUTY: Эй, вы там! {FD:04}! Ты\\lсмотришь? Мы сделали это! Спасибо!"
+  "ru": "Ведущий: Прошу прощения! Спасибо, что\\nвы с нами в прямом эфире!\\pМогу ли я поздравить вас с победой?\\nКаков был главный фактор сегодняшней\\lпотрясающей победы?\\pBEAUTY: Мы сегодня изо всех сил\\nстарались, я и мой {FD:03}!\\pНо уверена, мы бы не справились без\\nвсей помощи, которую получили в\\lпреддверии конкурса!\\pMC: Есть ли у вас кто-то особенный, с\\nкем бы вы хотели разделить свою\\lрадость? Давайте услышим это в\\lпрямом эфире! BEAUTY: Эй, вы там! {FD:04}! Ты\\lсмотришь? Мы сделали это! Спасибо!"
  },
  {
   "addr": "0x037B3A2",
@@ -5990,7 +5990,7 @@
    ]
   ],
   "en": "MC: Excuse me!\\nThanks for joining us on live TV!\\pYou must be disappointed by that turn\\nof events. Do you have any comments?\\pBEAUTY: It’s heartbreaking…\\nMy {FD:03} and I, we did our best…\\pBut I feel like I’ve let down everyone\\nwho has supported us through this.\\pMC: I hate to say it, but the POKéMON’s\\ncoloration is a little wanting.\\pBEAUTY: {FD:04}, I’m so sorry…\\nI’ll do better next time, I swear…\\l…Sniff… Waaaaah!\\pSpectators: See that?\\nThe poor girl!\\pMC: Uh… Uh-oh…\\pUh… That’s all the time we have today!\\nThanks for tuning in!",
-  "ru": "MC: Прошу прощения! Спасибо, что вы с\\nнами в прямом эфире!\\pВы, должно быть, разочарованы таким\\nповоротом событий. У вас есть\\lкомментарии?\\pBEAUTY: Это душераздирающе… Мы с\\nмоим {FD:03} старались изо всех сил…\\pНо чувствую, что подвела всех, кто\\nподдерживал нас в этом.\\pMC: Уж извините, но окраска покемона\\nоставляет желать лучшего.\\pBEAUTY: {FD:04}, мне так жаль… В следующий\\nраз я справлюсь лучше, клянусь… …Шмыг…\\lУуууааа!\\pSpectators: Видали? Бедная девочка!\\pMC: Ээ… Ой-ой…\\pЭэ… На сегодня у нас всё! Спасибо, что\\nсмотрели!"
+  "ru": "Ведущий: Прошу прощения! Спасибо, что\\nвы с нами в прямом эфире!\\pВы, должно быть, разочарованы таким\\nповоротом событий. У вас есть\\lкомментарии?\\pBEAUTY: Это душераздирающе… Мы с\\nмоим {FD:03} старались изо всех сил…\\pНо чувствую, что подвела всех, кто\\nподдерживал нас в этом.\\pMC: Уж извините, но окраска покемона\\nоставляет желать лучшего.\\pBEAUTY: {FD:04}, мне так жаль… В следующий\\nраз я справлюсь лучше, клянусь…\\l…Шмыг… Ууууааа!\\pSpectators: Видали? Бедная девочка!\\pMC: Ээ… Ой-ой…\\pЭэ… На сегодня у нас всё! Спасибо, что\\nсмотрели!"
  },
  {
   "addr": "0x037B5A9",
@@ -6003,7 +6003,7 @@
    ]
   ],
   "en": "MC: Excuse me!\\nThanks for joining us on live TV!\\pHow did your CONTEST appearance go?\\pBEAUTY: Nothing went right…\\nFor some reason, my {FD:03}\\lcouldn’t attract any popularity.\\pMC: I hate to say it, but the POKéMON’s\\ncoloration is a little wanting.\\pBEAUTY: … … … … … …\\n…Sniff… Waaaaah!\\pSpectators: See that?\\nThe poor girl!\\pMC: Uh… Uh-oh…\\pUh… That’s all the time we have today!\\nThanks for tuning in!",
-  "ru": "MC: Прошу прощения! Спасибо, что вы с\\nнами в прямом эфире! Как прошло ваше\\lучастие в конкурсе? BEAUTY: Ничего не\\lвышло… По какой-то причине мой {FD:03} не смог\\lзавоевать никакой популярности.\\pMC: Уж извините, но окраска покемона\\nоставляет желать лучшего.\\pBEAUTY: … … … … … … …Шмыг… Ууууааа!\\pSpectators: Видали? Бедная девочка!\\pMC: Ээ… Ой-ой…\\pЭэ… На сегодня у нас всё! Спасибо, что\\nсмотрели!"
+  "ru": "Ведущий: Прошу прощения! Спасибо, что\\nвы с нами в прямом эфире! Как прошло\\lваше участие в конкурсе? BEAUTY:\\lНичего не вышло… По какой-то причине\\lмой {FD:03} не смог завоевать никакой\\lпопулярности.\\pMC: Уж извините, но окраска покемона\\nоставляет желать лучшего.\\pBEAUTY: … … … … … … …Шмыг… Ууууааа!\\pSpectators: Видали? Бедная девочка!\\pMC: Ээ… Ой-ой…\\pЭэ… На сегодня у нас всё! Спасибо, что\\nсмотрели!"
  },
  {
   "addr": "0x037BFB3",
@@ -6032,7 +6032,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Greetings!\\nIt’s time for POKéMON NEWS.\\pThis is the news you’ve all been\\nwaiting for!\\pSLATEPORT’S ENERGY GURU is going\\nfor it stupendously in the MARKET!\\pHe promises unbeatable bargain\\nprices on CALCIUM and PROTEIN!\\pAccording to the ENERGY GURU, he\\nstill has ample merchandise left.\\pWhy not visit SLATEPORT CITY for\\na most enjoyable shopping trip?\\pThat’s the news on POKéMON NEWS.",
-  "ru": "Привет!\\nПришло время новостей покемон.\\nЭто новости, которых вы все так ждали!\\pЭнергогуру из слэйпорта устраивает\\nграндиозную акцию на маркете!\\pОн обещает непревзойденные цены\\nсо скидкой на кальций и протеин!\\pПо словам энергогуру, у него\\nеще осталось немало товаров.\\pПочему бы не посетить город слэйпорт\\nради приятного шопинга?\\pТаковы новости в новостях покемон."
+  "ru": "Привет!\\nПришло время новостей покемон.\\lЭто новости, которых вы все так ждали!\\pЭнергогуру из слэйпорта устраивает\\nграндиозную акцию на маркете!\\pОн обещает непревзойденные цены\\nсо скидкой на кальций и протеин!\\pПо словам энергогуру, у него\\nеще осталось немало товаров.\\pПочему бы не посетить город слэйпорт\\nради приятного шопинга?\\pТаковы новости в новостях покемон."
  },
  {
   "addr": "0x037C42C",
@@ -6082,7 +6082,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Greetings!\\nIt’s time for POKéMON NEWS.\\pThis is the news you’ve all been\\nwaiting for!\\pLILYCOVE DEPARTMENT STORE’s clear-out\\nsale has finally arrived!\\pAll the thingamajigs and doodads that\\nyou’ve always dreamt about…\\pYou may be in for fateful encounters\\nwith them all!\\pThat’s the news on POKéMON NEWS.",
-  "ru": "Привет!\\nПришло время новостей покемон.\\nЭто новости, которых вы все так ждали!\\pРаспродажа в универмаге Лиликову\\nнаконец-то началась!\\pВсе те штуковины и вещицы,\\nо которых вы всегда мечтали…\\pВас могут ждать судьбоносные встречи\\nсо всеми ними!\\pТаковы новости в новостях покемон."
+  "ru": "Привет!\\nПришло время новостей покемон.\\lЭто новости, которых вы все так ждали!\\pРаспродажа в универмаге Лиликову\\nнаконец-то началась!\\pВсе те штуковины и вещицы,\\nо которых вы всегда мечтали…\\pВас могут ждать судьбоносные встречи\\nсо всеми ними!\\pТаковы новости в новостях покемон."
  },
  {
   "addr": "0x037C97B",
@@ -6090,7 +6090,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Greetings!\\nIt’s time for POKéMON NEWS.\\pThis is the news you’ve all been\\nwaiting for!\\pLILYCOVE DEPARTMENT STORE’s clear-out\\nsale has finally arrived!\\pAll the thingamajigs and doodads that\\nyou’ve always dreamt about…\\pYou may be in for fateful encounters\\nwith them all!\\pThat’s the news on POKéMON NEWS.",
-  "ru": "Привет!\\nПришло время новостей покемон.\\nЭто новости, которых вы все так ждали!\\pРаспродажа в универмаге Лиликову\\nнаконец-то началась!\\pВсе те штуковины и вещицы,\\nо которых вы всегда мечтали…\\pВас могут ждать судьбоносные встречи\\nсо всеми ними!\\pТаковы новости в новостях покемон."
+  "ru": "Привет!\\nПришло время новостей покемон.\\lЭто новости, которых вы все так ждали!\\pРаспродажа в универмаге Лиликову\\nнаконец-то началась!\\pВсе те штуковины и вещицы,\\nо которых вы всегда мечтали…\\pВас могут ждать судьбоносные встречи\\nсо всеми ними!\\pТаковы новости в новостях покемон."
  },
  {
   "addr": "0x037CAA7",
@@ -6359,7 +6359,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I’m the STORYTELLER.\\nI’ll tell you tales of legendary\\lTRAINERS.\\pWill you hear my tale?",
-  "ru": "Я сказитель.\\nЯ буду рассказывать тебе истории\\nо легендарных тренерах.\\pХочешь послушать мою историю?"
+  "ru": "Я сказитель.\\nЯ буду рассказывать тебе истории\\lо легендарных тренерах.\\pХочешь послушать мою историю?"
  },
  {
   "addr": "0x037D9B3",
@@ -6416,7 +6416,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Are you a TRAINER?\\pThen tell me, have you any tales that\\nare even remotely legendary?",
-  "ru": "Ты тренер?\\nТогда скажи, есть ли у тебя истории,\\nкоторые можно назвать легендарными?"
+  "ru": "Ты тренер?\\nТогда скажи, есть ли у тебя истории,\\lкоторые можно назвать легендарными?"
  },
  {
   "addr": "0x037DBE7",
@@ -6432,7 +6432,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I wish more people would be interested\\nin hearing my epic tales of legendary\\lTRAINERS.",
-  "ru": "Хотелось бы, чтобы больше людей\\nинтересовались моими эпическими\\nсказаниями о легендарных тренерах."
+  "ru": "Хотелось бы, чтобы больше людей\\nинтересовались моими эпическими\\lсказаниями о легендарных тренерах."
  },
  {
   "addr": "0x037DC96",
@@ -8085,7 +8085,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "F-fantastic!\\pYour profile, it’s wonderful!\\nIt really says what you’re about.\\pWhy, anyone hearing this profile would\\nbe captivated by you!\\pThank you!",
-  "ru": "Ф-фантастика!\\nТвой профиль просто чудесен!\\nОн отлично отражает твою суть.\\pВсякий, кто услышит этот профиль,\\nбудет очарован тобой!\\nСпасибо!"
+  "ru": "Ф-фантастика!\\nТвой профиль просто чудесен!\\lОн отлично отражает твою суть.\\pВсякий, кто услышит этот профиль,\\nбудет очарован тобой!\\lСпасибо!"
  },
  {
   "addr": "0x0380FD9",
@@ -8101,7 +8101,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Ah, it’s you!\\pWe were raising your POKéMON,\\nand my goodness, were we surprised!\\pYour POKéMON had an EGG!\\pWe don’t know how it got there,\\nbut your POKéMON had it.\\pYou do want it, yes?",
-  "ru": "А, это ты!\\pМы растили твоего покемона,\\nи о боже, как же мы удивились!\\nУ твоего покемона появилось яйцо!\\pМы не знаем, как оно там оказалось,\\nно твоему покемону оно досталось.\\lТебе ведь оно нужно, верно?"
+  "ru": "А, это ты!\\pМы растили твоего покемона,\\nи о боже, как же мы удивились!\\lУ твоего покемона появилось яйцо!\\pМы не знаем, как оно там оказалось,\\nно твоему покемону оно досталось.\\lТебе ведь оно нужно, верно?"
  },
  {
   "addr": "0x038111E",
@@ -8389,7 +8389,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Huh?\\nNow, now.\\pIf you leave that POKéMON with\\nme, you’ll be left with just one.\\pYou will be better off if you catch\\nsome more, I dare say.",
-  "ru": "А?\\nНу-ну.\\pЕсли ты оставишь этого покемона у\\nменя, у тебя останется всего один.\\nТебе будет лучше поймать\\nещё парочку, смею заметить."
+  "ru": "А?\\nНу-ну.\\pЕсли ты оставишь этого покемона у\\nменя, у тебя останется всего один.\\lТебе будет лучше поймать\\lещё парочку, смею заметить."
  },
  {
   "addr": "0x0382362",
@@ -8477,7 +8477,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "But you don’t have a POKéBLOCK CASE.\\pYou should get a POKéBLOCK CASE and then\\ncome see me.",
-  "ru": "Но у тебя нет контейнера покеблоков.\\nТебе нужно обзавестись им, а затем\\nприходить ко мне."
+  "ru": "Но у тебя нет контейнера покеблоков.\\nТебе нужно обзавестись им, а затем\\lприходить ко мне."
  },
  {
   "addr": "0x038271E",
@@ -8517,7 +8517,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "That’s too bad…\\pBut we’ll always be around whenever\\nyou get the urge to blend!",
-  "ru": "Очень жаль…\\nНо мы всегда здесь, когда\\nу тебя появится желание смешивать!"
+  "ru": "Очень жаль…\\nНо мы всегда здесь, когда\\lу тебя появится желание смешивать!"
  },
  {
   "addr": "0x0382800",
@@ -8549,7 +8549,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh, but wait a second here…\\nYou don’t have any BERRIES.\\pYou can’t make any POKéBLOCKS without\\nBERRIES…\\pWe’ll always be around whenever you\\nget hold of some BERRIES to blend.",
-  "ru": "Ох, но подожди секундочку…\\nУ тебя нет никаких ягод.\\pТы не сможешь сделать покеблоки без\\nягод…\\nМы всегда будем здесь, когда\\nу тебя появятся ягоды для смешивания."
+  "ru": "Ох, но подожди секундочку…\\nУ тебя нет никаких ягод.\\pТы не сможешь сделать покеблоки без\\nягод…\\lМы всегда будем здесь, когда\\lу тебя появятся ягоды для смешивания."
  },
  {
   "addr": "0x03829B2",
@@ -8557,7 +8557,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh, but wait a second here…\\nYour POKéBLOCK CASE is full.\\pYou should use some POKéBLOCKS and\\nthen come back.",
-  "ru": "Ох, но подожди секундочку…\\nТвой контейнер покеблоков полон.\\nТебе следует использовать покеблоки и\\nвернуться позже."
+  "ru": "Ох, но подожди секундочку…\\nТвой контейнер покеблоков полон.\\lТебе следует использовать покеблоки и\\lвернуться позже."
  },
  {
   "addr": "0x0382A16",
@@ -8621,7 +8621,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Your POKéBLOCK CASE is full,\\nit looks like.\\pYou should use some POKéBLOCKS up\\nand then come back.",
-  "ru": "Похоже, твой контейнер покеблоков\\nпереполнен.\\nТебе следует потратить покеблоки\\nи вернуться."
+  "ru": "Похоже, твой контейнер покеблоков\\nпереполнен.\\lТебе следует потратить покеблоки\\lи вернуться."
  },
  {
   "addr": "0x0382D06",
@@ -8629,7 +8629,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "You haven’t gotten a POKéBLOCK CASE\\nyet, it looks like.\\pYou need to get a POKéBLOCK CASE before\\nyou come back.",
-  "ru": "Похоже, у тебя ещё нет\\nконтейнера покеблоков.\\nТебе нужно раздобыть его перед тем,\\nкак возвращаться."
+  "ru": "Похоже, у тебя ещё нет\\nконтейнера покеблоков.\\lТебе нужно раздобыть его перед тем,\\lкак возвращаться."
  },
  {
   "addr": "0x0382D6D",
@@ -8768,7 +8768,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh?\\nYou don’t have any BERRIES?\\pWell, that won’t do at all now, will it?\\pIf you don’t mind leftovers, you can\\nhave one of my BERRIES.",
-  "ru": "Ох?\\nУ тебя нет никаких ягод?\\nНу, так дело не пойдет, верно?\\pЕсли не против остатков, можешь\\nвзять одну из моих ягод."
+  "ru": "Ох?\\nУ тебя нет никаких ягод?\\lНу, так дело не пойдет, верно?\\pЕсли не против остатков, можешь\\nвзять одну из моих ягод."
  },
  {
   "addr": "0x03830EA",
@@ -8784,7 +8784,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh?\\nYou don’t have any BERRIES?\\pIf I had some left over, I’d gladly\\ngive you one…\\pBut, I don’t have any to spare today.\\nSorry about that.",
-  "ru": "Ох?\\nУ тебя нет никаких ягод?\\nЕсли бы у меня оставались лишние, я бы с\\lрадостью отдал тебе…\\pНо сегодня у меня ничего нет.\\nИзвини."
+  "ru": "Ох?\\nУ тебя нет никаких ягод?\\lЕсли бы у меня оставались лишние, я бы с\\lрадостью отдал тебе…\\pНо сегодня у меня ничего нет.\\nИзвини."
  },
  {
   "addr": "0x03831B2",
@@ -12424,7 +12424,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "IVY: I started training POKéMON\\nbecause TYRA, my student mentor,\\ltaught me!",
-  "ru": "Айви: Я начал тренировать покемонов,\\nпотому что меня научила моя наставница\\nтрайра!"
+  "ru": "Айви: Я начал тренировать покемонов,\\nпотому что меня научила моя наставница\\lтрайра!"
  },
  {
   "addr": "0x0389F38",
@@ -12560,7 +12560,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "You!\\pMy MACHOP!\\pDemand a battle!",
-  "ru": "Ты!\\nМой мачоп!\\nТребует боя!"
+  "ru": "Ты!\\nМой мачоп!\\lТребует боя!"
  },
  {
   "addr": "0x038A30A",
@@ -12576,7 +12576,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "My MACHOP crew!\\pSo long as they seek power, I will\\ngrow strong with them!",
-  "ru": "Моя команда мачоп!\\nПока они ищут силу, я буду\\nстановиться с ними сильнее!"
+  "ru": "Моя команда мачоп!\\nПока они ищут силу, я буду\\lстановиться с ними сильнее!"
  },
  {
   "addr": "0x038A366",
@@ -13040,7 +13040,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "When you lay your eyes on my POKéMON’s\\ngorgeous fur, their beauty will render\\lyou helpless!",
-  "ru": "Когда ты взглянешь на великолепную\\nшерстку моих покемонов, их красота\\nсразит тебя наповал!"
+  "ru": "Когда ты взглянешь на великолепную\\nшерстку моих покемонов, их красота\\lсразит тебя наповал!"
  },
  {
   "addr": "0x038B1DF",
@@ -13128,7 +13128,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "POKéMON isn’t all about power.\\pPolishing a unique aspect of one’s\\ncharacter is another way of enjoying\\lPOKéMON.",
-  "ru": "Покемоны - это не только сила.\\pОттачивание уникальных черт характера\\n- это еще один способ наслаждаться\\nпокемонами."
+  "ru": "Покемоны - это не только сила.\\pОттачивание уникальных черт характера\\n- это еще один способ наслаждаться\\lпокемонами."
  },
  {
   "addr": "0x038B466",
@@ -13760,7 +13760,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "What’s so good about mimicry?\\pFufufu…\\nYou’ll never understand…",
-  "ru": "Что хорошего в подражании?\\nФу-фу-фу…\\nТебе никогда не понять…"
+  "ru": "Что хорошего в подражании?\\nФу-фу-фу…\\lТебе никогда не понять…"
  },
  {
   "addr": "0x038C85E",
@@ -14888,7 +14888,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "My POKéMON have never tasted defeat!\\nOn their next win, I’m entering them\\lin CONTESTS.",
-  "ru": "Мои покемоны ещё не проигрывали!\\nС их следующей победой я заявлю их\\nна конкурсы."
+  "ru": "Мои покемоны ещё не проигрывали!\\nС их следующей победой я заявлю их\\lна конкурсы."
  },
  {
   "addr": "0x038EAA9",
@@ -15288,7 +15288,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I have to tell you, BIRD POKéMON\\nare my obsession!\\pBirds are cool!\\nThey’re the best!",
-  "ru": "Должен сказать, птицы-покемоны -\\nэто моя мания!\\nПтицы круты!\\nОни лучшие!"
+  "ru": "Должен сказать, птицы-покемоны -\\nэто моя мания!\\lПтицы круты!\\lОни лучшие!"
  },
  {
   "addr": "0x038F621",
@@ -16464,7 +16464,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "A triathlon is long. But I guess the\\nroad to become the POKéMON CHAMPION\\lis also a long and grueling one.",
-  "ru": "Триатлон - это долго. Но путь к званию\\nчемпиона покемонов, наверное,\\nтоже долгий и изнурительный."
+  "ru": "Триатлон - это долго. Но путь к званию\\nчемпиона покемонов, наверное,\\lтоже долгий и изнурительный."
  },
  {
   "addr": "0x0391AC8",

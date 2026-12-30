@@ -20,7 +20,7 @@ from tools.dte_codec import (
     fc_token_len,
 )
 from tools.extract_rom_strings import extract_ctrl_sig
-from tools.rom_anchors import TAG_CASE_GEN, TAG_GENDER_MF
+from tools.rom_anchors import TAG_CASE_EXT, TAG_CASE_GEN, TAG_GENDER_MF
 
 # Exact 48 free 1-byte slots matching build_quetzal_ru_rom.py
 SLOTS: list[int] = (
@@ -63,7 +63,8 @@ for _ch, _code in zip(UNIQUE_CYR, SLOTS):
 _FORBIDDEN_PLAIN_BYTES: frozenset[int] = frozenset(DTE_1BYTE_CODES) | frozenset(DTE_PREFIXES) | frozenset({0xF5, 0xF6})
 
 _CTRL_RE = re.compile(r"\{(FC|FD|F8|F9|F7|RAW):([0-9A-Fa-f]+)(?::([0-9A-Fa-f]+))?\}")
-_CASE_TAG_RE = re.compile(r"\{CASE:(gen)\}")
+_CASE_TAG_RE = re.compile(r"\{CASE:(gen|dat|acc|ins|pre)\}")
+_CASE_NAME_TO_ID: dict[str, int] = {"gen": 0, "dat": 1, "acc": 2, "ins": 3, "pre": 4}
 _GENDER_TAG_RE = re.compile(r"\{G([0-7]?):([^|{}]*)\|([^|{}]*)\}")
 
 
@@ -126,7 +127,12 @@ def encode_pcs3_with_ctrl(
         if ch == "{":
             m_case = _CASE_TAG_RE.match(text, i)
             if m_case:
-                out.extend(TAG_CASE_GEN)
+                cname = m_case.group(1)
+                if cname == "gen":
+                    out.extend(TAG_CASE_GEN)
+                else:
+                    out.extend(TAG_CASE_EXT)
+                    out.append(_CASE_NAME_TO_ID[cname])
                 i = m_case.end()
                 continue
             m_gender = _GENDER_TAG_RE.match(text, i)
@@ -245,6 +251,9 @@ def measure_line_px(raw_bytes: bytes, f4_widths: Sequence[int]) -> int:
             sub = raw_bytes[i + 1]
             if sub == TAG_CASE_GEN[1]:
                 i += 2
+                continue
+            if sub == TAG_CASE_EXT[1]:
+                i += 3
                 continue
             if sub == TAG_GENDER_MF[1]:
                 if i + 5 <= n:

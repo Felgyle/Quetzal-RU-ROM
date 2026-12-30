@@ -16,6 +16,7 @@ from __future__ import annotations
 #   and 0xFC is disjoint from DTE_1BYTE_CODES, DTE_PREFIXES (0xF2..0xF4), and 0xF5/0xF6.
 TAG_CASE_GEN: tuple[int, int] = (0xFC, 0x19)
 TAG_GENDER_MF: tuple[int, int] = (0xFC, 0x1A)
+TAG_CASE_EXT: tuple[int, int] = (0xFC, 0x1B)  # 3-byte: 0xFC 0x1B <case_id: 0=GEN,1=DAT,2=ACC,3=INS,4=PRE>
 
 # Verified ROM hook/patch addresses (file offsets inside the 32 MB GBA ROM).
 HOOK_ADDRS: dict[str, int] = {
@@ -42,6 +43,17 @@ HOOK_ADDRS: dict[str, int] = {
     "std_dialog_wt_alt": 0x1115DD4,     # Alt standard dialog WindowTemplate (bg=0 l=2 t=15 w=26 h=4)
     "dexnav_wt": 0x1978BF0,             # DexNav WindowTemplates ([0] w=9 72px, [1] w=26 208px)
     "get_trainer_struct": 0x2A1CE0,     # GetTrainerStruct(u16 trainerId) dispatching 3 tables
+    "pokedex_copy_category": 0x25F8C8,  # CopyMonCategoryText(u16 dexNum, u8 *dst); +0x1A appends " POKéMON"
+    "pokedex_print_height": 0x281EEC,   # Quetzal Pokédex INFO DexScreen_PrintHeight(u16 dm, u8 x, u8 y)
+    "pokedex_print_weight": 0x282040,   # Quetzal Pokédex INFO DexScreen_PrintWeight(u16 hg, u8 x, u8 y)
+    "pokedex_vanilla_height": 0x11CD0C, # Vanilla Emerald Pokédex PrintHeight(u16 dm, u8 x, u8 y)
+    "pokedex_vanilla_weight": 0x11CE18, # Vanilla Emerald Pokédex PrintWeight(u16 hg, u8 x, u8 y)
+    "pokedex_stats_task": 0x282FA8,     # Quetzal Pokédex STATS per-frame input task (A/B/DPAD; L/R/SELECT free)
+    "pokedex_stats_move_desc": 0x283668,# Quetzal Pokédex STATS move description printer (winId=7)
+    "pokedex_stats_abilities": 0x2847F8,# Quetzal Pokédex STATS ability descriptions printer (winId=9)
+    "buy_menu_print_desc": 0x153138,    # BuyMenuPrintItemDescriptionAndShowItemIcon tail (winId=2, r4=desc)
+    "task_buy_menu": 0x153D7C,          # Task_BuyMenu(u8 taskId) main input loop (L/R/SELECT free)
+    "summary_evo_x": 0x29741E,          # Summary screen SELECT EVO print X immediate (movs r2, #54 -> #70)
 }
 
 # Exact original bytes at each HOOK_ADDRS entry so hooks never drift silently.
@@ -63,6 +75,17 @@ HOOK_OPCODES: dict[str, bytes] = {
     "std_dialog_wt_alt": bytes.fromhex("00020f1a040f9401"),
     "dexnav_wt": bytes.fromhex("00150409100f0100"),
     "get_trainer_struct": bytes.fromhex("00b50004020c0348"),
+    "pokedex_copy_category": bytes.fromhex("00b50b1c0004000c"),
+    "pokedex_print_height": bytes.fromhex("f0b54f464646c0b4"),
+    "pokedex_print_weight": bytes.fromhex("f0b557464e464546"),
+    "pokedex_vanilla_height": bytes.fromhex("f0b54f464646c0b4"),
+    "pokedex_vanilla_weight": bytes.fromhex("f0b557464e464546"),
+    "pokedex_stats_task": bytes.fromhex("70b582b00006060e"),
+    "pokedex_stats_move_desc": bytes.fromhex("10b50006000e1149"),
+    "pokedex_stats_abilities": bytes.fromhex("70b5041c2406240e"),
+    "buy_menu_print_desc": bytes.fromhex("0021b0f6e5fd0020"),
+    "task_buy_menu": bytes.fromhex("f0b557464e464546"),
+    "summary_evo_x": bytes.fromhex("36220623"),
 }
 
 # Inline stack-constructed WindowTemplate immediates inside AddStartMenuWindow @ 0x218120.
@@ -103,6 +126,10 @@ BATTLE_RAM: dict[str, int] = {
     "GetMonGender": 0x0809E82D,             # Thumb fn (0x09E82C)
     "GetGenderFromSpeciesAndPersonality": 0x0809E899,  # Thumb fn (0x09E898)
     "GetBattlerGender": 0x0806A609,         # Thumb fn (0x06A608)
+    "gWindows": 0x02020004,                 # Window[32], stride 12 (width@+3, height@+4, tileData@+8)
+    "gMain": 0x03002660,                    # Main struct (newKeys@+0x2E, newAndRepeatedKeys@+0x30)
+    "gTasks": 0x03005640,                   # Task[16], stride 0x28
+    "gPokedexEntries": 0x091C5BA8,          # PokedexEntry[] stride 12: ptr cat@+0, u16 dm@+4, u16 hg@+6, ptr desc@+8
 }
 
 # Additional fixed-stride trainer tables beyond base gTrainers (0x05107FC, 974 entries in tables_ru.json).

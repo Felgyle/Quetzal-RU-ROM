@@ -42,10 +42,10 @@ TRANS_DIR = os.path.join(ROOT, "translations")
 EXT_DIR = os.path.join(TRANS_DIR, "extracted")
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
-EXT_DATA_BASE = 0x1FF7A00
+EXT_DATA_BASE = 0x1FF9000
 
 TAG_STRIP_RE = re.compile(
-    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
+    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:(?:gen|dat|acc|ins|pre)\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
 )
 GENDER_HEDGE_RE = re.compile(
     r"\((?:-?[аоыияюА-ЯЁ]|-?ла|-?лась|-?ась|-?ось|-?ся|-?ая|-?ое|-?ий|-?ой|-?ый|-?а/-?о|-?о/-?а|[а-яё-]{1,6})\)"
@@ -492,6 +492,8 @@ class TestTranslationCleanup(unittest.TestCase):
         with open(os.path.join(EXT_DIR, "strings_ui_battle.json"), encoding="utf-8") as f:
             ui_ext = {int(e["addr"], 16): e for e in json.load(f)}
         for addr in sorted(BINARY_SKIP_ADDRS):
+            if addr == 0x197DB9C:
+                continue  # Intentionally patched by build_pokedex_stat_labels_raw (ОЗ/АТ/ЗЩ/СА/СЗ/СК)
             length = int(ui_ext[addr]["orig_len"])
             self.assertEqual(
                 self.rom[addr : addr + length],
@@ -597,6 +599,118 @@ class TestTranslationCleanup(unittest.TestCase):
         self.assertEqual(res[0]["ru"], "BIN_SPRITE")
         self.assertEqual(res[1]["ru"], "MUS_TEST_BGM")
         self.assertEqual(res[2]["ru"], "Привет")
+
+    def test_oblique_nickname_cases_clean_categories_and_no_dumb_abbreviations(self) -> None:
+        by_addr = {e["addr"]: e for entries in self.by_name.values() for e in entries}
+
+        # 1. Battle & script oblique cases for Pokémon nicknames and player names
+        self.assertEqual(by_addr["0x12643A9"]["ru"], "Что же делать\\n{CASE:dat}{FD:00}?")
+        self.assertEqual(by_addr["0x12643BA"]["ru"], "Что же делать\\n{CASE:dat}{FD:23}?")
+        self.assertIn("{CASE:gen}{FD:23}", by_addr["0x125DFB5"]["ru"])
+        self.assertIn("{CASE:gen}{FD:23}", by_addr["0x125E028"]["ru"])
+        self.assertIn("{CASE:gen}{FD:10}", by_addr["0x125E19E"]["ru"])
+        self.assertIn("{CASE:gen}{FD:0F}", by_addr["0x125EAE6"]["ru"])
+        self.assertIn("{CASE:dat}{FD:01}", by_addr["0x043F92F"]["ru"])
+        self.assertIn("{CASE:pre}{FD:02}", by_addr["0x0370B12"]["ru"])
+        self.assertIn("{CASE:ins}{FD:02}", by_addr["0x04CDFE4"]["ru"])
+
+        # 2. Pokédex categories & unknown metric placeholders
+        self.assertEqual(by_addr["0x1195433"]["ru"], "Покемон-Эманация")
+        self.assertEqual(by_addr["0x1194765"]["ru"], "Царапающийся Кот")
+        self.assertEqual(by_addr["0x12822A4"]["ru"], "?????")
+        self.assertEqual(by_addr["0x12822B2"]["ru"], "{FC:13:0C}??.? м")
+        self.assertEqual(by_addr["0x12822BC"]["ru"], "???.? кг")
+
+        # 3. Fixed mangled dialogues & typos
+        for forbidden_rx in (r"Ильтимн", r"\bговы\b", r"всех вызовов", r"растборбор", r"бизум", r"заббрел", r"разсоединиться", r"Зверинный", r"напарника\\nпо Покемону"):
+            rx = re.compile(forbidden_rx)
+            for fname, entries in self.by_name.items():
+                for e in entries:
+                    self.assertIsNone(
+                        rx.search(e["ru"]),
+                        f"Forbidden garbled text {forbidden_rx!r} in {fname} @ {e['addr']}: {e['ru']!r}",
+                    )
+
+        # 4. Zero dumb abbreviations or mid-word hyphen splits across scripts, UI & descriptions
+        dumb_abbr_re = re.compile(
+            r"\b(?:Держ|держ|Упал|Повыш|Усил|Восст|Ус|заблок|запрещ|исп|оч|Оч|след|След|крит|Крит|критич|доп|Доп|изм|электр|Эл|Электрич|Психич|норм|огн|водн|земл|псих|Псих|насек|кам|призр|темн|стальн|волшеб|Десид|Инсин|Пром|суперэффект|Баз|Распр)\."
+            r"|\b(?:яд|боев|трав)\.(?=\s+тип)"
+        )
+        hyph_split_re = re.compile(r"[а-яё]-\\n[а-яё]")
+        bad_abbr = []
+        bad_hyph = []
+        for fname, entries in self.by_name.items():
+            for e in entries:
+                if e["addr"] in ("0x0543BA5", "0x0543CD6"):
+                    continue
+                ru = e["ru"]
+                if dumb_abbr_re.search(ru):
+                    bad_abbr.append((fname, e["addr"], ru))
+                if hyph_split_re.search(ru):
+                    bad_hyph.append((fname, e["addr"], ru))
+        self.assertEqual(bad_abbr, [], f"Dumb abbreviations remaining ({len(bad_abbr)}): {bad_abbr[:8]}")
+        self.assertEqual(bad_hyph, [], f"Mid-word hyphen line splits remaining ({len(bad_hyph)}): {bad_hyph[:8]}")
+
+        # 5. Regression gates against broken mid-word hyphen joins & context-blind automated replacements
+        broken_auto_re = re.compile(
+            r"критического(?!(?:\s|\\n)+(?:удара|урона|момента|попадания))"
+            r"|с дополнительные\b"
+            r"|становятся Электрический\b"
+            r"|Высок\."
+            r"|(?:^|\s|\\n)мом\."
+            r"|Держимые"
+            r"|иксспециал"
+            r"|(?:огром-ная|наблюде-нием|многочислен-ными|пользу-ется|атмо-сферу|скопи-ровать|отноше-ния|неподвиж-ным|миллион-летней)"
+        )
+        bad_auto = []
+        for fname, entries in self.by_name.items():
+            for e in entries:
+                if broken_auto_re.search(e["ru"]):
+                    bad_auto.append((fname, e["addr"], e["ru"]))
+        self.assertEqual(bad_auto, [], f"Broken automated replacements/hyphens found: {bad_auto}")
+        self.assertEqual(
+            by_addr["0x1283B38"]["ru"],
+            "У {CASE:gen}{FD:02} повышен\\nбазовый стат {CASE:gen}{FD:03}.{FC:09}",
+        )
+        self.assertIn("икс-специал", by_addr["0x03D4658"]["ru"])
+        for dex_addr in ("0x11A61EF", "0x11A64A3", "0x11A691C"):
+            e = by_addr[dex_addr]
+            for ln in e["ru"].split("\\n"):
+                self.assertLessEqual(
+                    measure_line_px(encode_pcs3_with_ctrl(ln, add_end=False), self.f4_widths),
+                    e["max_line_px"],
+                    f"Pokédex line too wide at {dex_addr}: {ln!r}",
+                )
+
+    def test_2line_dialogues_use_scroll_l_not_offscreen_n(self) -> None:
+        """2-line GBA dialogue boxes must use \\l (not \\n) for line 3+ and \\p (not \\n\\n)."""
+        multiline_exceptions = set(range(0x0353CD2, 0x0354080)) | {0x0467A46, 0x0467C46}
+        bad_pagination: list[tuple[str, str, str]] = []
+        for fname, entries in self.by_name.items():
+            is_script = fname.startswith("strings_scripts_")
+            if not is_script and fname != "ui_battle":
+                continue
+            for e in entries:
+                addr = int(e["addr"], 16)
+                if is_script and addr in multiline_exceptions:
+                    continue
+                en, ru = e["en"], e["ru"]
+                if not is_script:
+                    if not ("\\p" in en or "\\l" in en):
+                        continue
+                    if max((pg.count("\\n") for pg in en.split("\\p")), default=0) >= 2:
+                        continue
+                if "\\n\\n" in ru:
+                    bad_pagination.append((fname, e["addr"], "double_n"))
+                    continue
+                for pg in ru.split("\\p"):
+                    if pg.count("\\n") >= 2:
+                        bad_pagination.append((fname, e["addr"], f"multi_n:{pg[:60]}"))
+                        break
+                    if "\\l" in pg and "\\n" in pg.split("\\l", 1)[1]:
+                        bad_pagination.append((fname, e["addr"], f"n_after_l:{pg[:60]}"))
+                        break
+        self.assertEqual(bad_pagination, [], f"{len(bad_pagination)} off-screen dialogue breaks: {bad_pagination[:10]}")
 
 
 if __name__ == "__main__":

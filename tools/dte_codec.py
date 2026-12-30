@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 import heapq
 import struct
 
-from tools.rom_anchors import TAG_CASE_GEN, TAG_GENDER_MF
+from tools.rom_anchors import TAG_CASE_EXT, TAG_CASE_GEN, TAG_GENDER_MF
 
 # 65 verified collision-free 1-byte DTE codes:
 # Excludes 0x00 (space), 0x1B ('é'), 0x2A ('°' in Magmortar/etc. Dex),
@@ -82,6 +82,8 @@ def fc_token_len(raw: bytes, pos: int) -> int:
     sub = raw[pos + 1]
     if sub == TAG_CASE_GEN[1]:
         return 2
+    if sub == TAG_CASE_EXT[1]:
+        return min(n - pos, 3)
     if sub == TAG_GENDER_MF[1]:
         if pos + 5 <= n:
             mlen = raw[pos + 3]

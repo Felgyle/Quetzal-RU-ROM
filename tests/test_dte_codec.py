@@ -657,8 +657,8 @@ int host_win_active(u8 winId) {{
             rom = f.read()
         self.assertEqual(len(rom), 33_554_432)
 
-        # Verify ExtHeader @ 0x1FF7A00 (40 bytes)
-        DATA_BASE = 0x1FF7A00
+        # Verify ExtHeader @ 0x1FF9000 (40 bytes)
+        DATA_BASE = 0x1FF9000
         GBA_ROM_BASE = 0x08000000
         _, _, _, _, _, _, _, _, dte_off_a, dte_blob_a, dte_num, _ = struct.unpack_from(
             "<HHIIIIIIIIHH", rom, DATA_BASE
@@ -875,6 +875,37 @@ void host_init(const u8 *bin, u16 num_entries) {{
                     expected.append(raw[i])
                     i += 1
             self.assertEqual(got, expected)
+
+    def test_case_ext_tags_roundtrip_and_dte_atomic(self) -> None:
+        from tools.dte_codec import fc_token_len
+        from tools.extract_rom_strings import extract_ctrl_sig
+        from tools.rom_anchors import TAG_CASE_EXT, TAG_CASE_GEN
+        from tools.validate_translations import encode_pcs3_with_ctrl, measure_line_px
+
+        for cname, expected_bytes in [
+            ("gen", bytes(TAG_CASE_GEN)),
+            ("dat", bytes((*TAG_CASE_EXT, 1))),
+            ("acc", bytes((*TAG_CASE_EXT, 2))),
+            ("ins", bytes((*TAG_CASE_EXT, 3))),
+            ("pre", bytes((*TAG_CASE_EXT, 4))),
+        ]:
+            s = f"Что же делать {{CASE:{cname}}}{{FD:00}}?"
+            raw = encode_pcs3_with_ctrl(s, add_end=True)
+            pos = raw.index(0xFC)
+            self.assertEqual(raw[pos : pos + len(expected_bytes)], expected_bytes)
+            self.assertEqual(fc_token_len(raw, pos), len(expected_bytes))
+            # Inline case tag does not pollute ctrl_sig
+            self.assertEqual(extract_ctrl_sig(raw), [(0xFD, 0x00)])
+            # Width ignores 0xFC 0x1B <case>
+            plain_raw = encode_pcs3_with_ctrl("Что же делать {FD:00}?", add_end=True)
+            widths = [6] * 256
+            self.assertEqual(measure_line_px(raw, widths), measure_line_px(plain_raw, widths))
+
+            # DTE must keep 0xFC 0x1B <case> atomic
+            tbl = build_dictionary([raw] * 10, 16)
+            comp = compress_pcs3(raw, tbl)
+            self.assertIn(expected_bytes, comp)
+            self.assertEqual(decompress_pcs3(comp, tbl), raw)
 
 
 if __name__ == "__main__":
