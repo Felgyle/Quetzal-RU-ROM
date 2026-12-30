@@ -42,7 +42,7 @@ TRANS_DIR = os.path.join(ROOT, "translations")
 EXT_DIR = os.path.join(TRANS_DIR, "extracted")
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
-EXT_DATA_BASE = 0x1FF8C00
+EXT_DATA_BASE = 0x1FF9000
 
 TAG_STRIP_RE = re.compile(
     r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:(?:gen|dat|acc|ins|pre)\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
@@ -492,6 +492,8 @@ class TestTranslationCleanup(unittest.TestCase):
         with open(os.path.join(EXT_DIR, "strings_ui_battle.json"), encoding="utf-8") as f:
             ui_ext = {int(e["addr"], 16): e for e in json.load(f)}
         for addr in sorted(BINARY_SKIP_ADDRS):
+            if addr == 0x197DB9C:
+                continue  # Intentionally patched by build_pokedex_stat_labels_raw (ОЗ/АТ/ЗЩ/СА/СЗ/СК)
             length = int(ui_ext[addr]["orig_len"])
             self.assertEqual(
                 self.rom[addr : addr + length],

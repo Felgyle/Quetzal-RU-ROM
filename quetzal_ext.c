@@ -1430,7 +1430,11 @@ static __attribute__((noinline)) u32 wrap_lines_pass(
                 has_word = 1;
                 while (*p == 0x00u || *p == 0xFEu || *p == 0xFAu || *p == 0xFBu) p++;
             } else if (!has_word) {
-                /* Single unbroken word exceeds limit_px: break cleanly at last fitting glyph */
+                /* Defer intact word to next full-width line when it only exceeded the shortened R:1/2 bottom line */
+                if (lines_per_page > 1u && limit_px < max_px && w_px <= max_px) {
+                    break;
+                }
+                /* Single unbroken word exceeds full max_px: break cleanly at last fitting glyph */
                 u32 k = 0u;
                 while (k < w_len) {
                     u32 step = (ws[k] == 0xF5u || ws[k] == 0xF6u) ? 2u : 1u;
@@ -1533,8 +1537,8 @@ void ext_pokedex_print_weight_v(u16 hg, u8 x, u8 y) {
 static void format_r_page_ind(u8 *ind, u8 cur_page, u8 total_pages) {
     u8 p = (cur_page < 9u) ? (u8)(cur_page + 1u) : 9u;
     u8 t = (total_pages <= 9u) ? total_pages : 9u;
-    ind[0] = 0xF8u; /* GBA keypad button icon prefix */
-    ind[1] = 0x03u; /* [R] button glyph */
+    ind[0] = 0xCCu; /* 'R' (crisp high-contrast text on white boxes) */
+    ind[1] = 0xF0u; /* ':' */
     ind[2] = (u8)(0xA1u + p);
     ind[3] = 0xBAu; /* '/' */
     ind[4] = (u8)(0xA1u + t);
@@ -1544,7 +1548,7 @@ static void format_r_page_ind(u8 *ind, u8 cur_page, u8 total_pages) {
 static void draw_page_indicator(u8 winId, u32 win_px, u8 y, u8 cur_page, u8 total_pages) {
     u8 ind[6];
     format_r_page_ind(ind, cur_page, total_pages);
-    u8 x = (win_px > 36u) ? (u8)(win_px - 34u) : 0u;
+    u8 x = (win_px > 34u) ? (u8)(win_px - 32u) : 0u;
     DexStats_PrintText(winId, ind, x, y);
 }
 

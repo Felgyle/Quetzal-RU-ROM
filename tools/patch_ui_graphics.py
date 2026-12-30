@@ -1067,8 +1067,8 @@ def build_money_koshelek_sprite(rom: bytes | bytearray) -> bytes:
     _ = rom
     grid = [[0] * 64 for _ in range(32)]
     label = "Кошелёк"
-    x = 18
-    y0 = 10
+    x = 21
+    y0 = 14
     # Gradient matching original MONEY @ 0x1F8CC3C: 15 (top yellow), 13 (mid gold), 14 (bottom orange),
     # 5 (dark outline), 2 (subtle bottom drop shadow).
     coords: dict[tuple[int, int], int] = {}
@@ -1172,8 +1172,8 @@ def build_pokedex_main_tileset(rom: bytes | bytearray) -> bytes:
     tiles = bytearray(orig_tiles)
     screen = _render_tilemap_to_screen(tiles, tmap, rows=20)
 
-    # 1. POKéDEX red header badge (cols 14..21 -> screen x=112..175, y=0..23; red interior x=118..170, y=5..19)
-    _clear_button_face(screen, 118, 5, 170, 19, 7)
+    # 1. POKéDEX red header badge (cols 14..21 -> screen x=112..175, y=0..23; red interior x=118..171, y=5..19)
+    _clear_button_face(screen, 118, 5, 171, 19, 7)
     w_top = _text_width("ПОКЕ", FONT_6_LOGO, gap=2)
     w_bot = _text_width("ДЕКС", FONT_6_LOGO, gap=2)
     _draw_shadowed_text(screen, "ПОКЕ", FONT_6_LOGO, 118 + (53 - w_top) // 2, 6, fg=1, shadow=None, gap=2)
@@ -1245,7 +1245,7 @@ _POKEDEX_TABS: tuple[tuple[str, int, int], ...] = (
 
 
 def _draw_tab_word(grid: list[list[int]], label: str, x0: int, x1: int, y0: int, active: bool) -> None:
-    _clear_button_face(grid, x0, y0 - 1, x1, y0 + 7, 7)
+    _clear_button_face(grid, x0, max(0, y0 - 2), x1, min(len(grid) - 1, y0 + 8), 7)
     tw = _text_width(label, FONT_7_NARROW, gap=1)
     avail = x1 - x0 + 1
     sx = x0 + max(1, (avail - tw) // 2)

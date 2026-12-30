@@ -40,7 +40,7 @@ from tools.validate_translations import (
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
-EXT_DATA_BASE = 0x1FF8C00
+EXT_DATA_BASE = 0x1FF9000
 
 _SECOND_TRAINER_RANGES = tuple((int(s["start"]), int(s["end"])) for s in SECOND_TRAINER_TABLES)
 _TAG_STRIP_RE = re.compile(
@@ -216,8 +216,10 @@ class TestE2ERomAudit(unittest.TestCase):
             self.orig[0x198D280:0x198D3B8],
             "Type-badge AnimCmd region 0x198D280..0x198D3B8 modified!",
         )
-        # Every BINARY_SKIP_ADDRS and SOUND_ID_RE entry must stay 100% byte-identical to untouched ROM
+        # Every BINARY_SKIP_ADDRS and SOUND_ID_RE entry (except 0x197DB9C raw 4bpp Pokédex stat bitmap) stays untouched
         for addr, e in self.ui_ext_map.items():
+            if addr == 0x197DB9C:
+                continue
             if addr in BINARY_SKIP_ADDRS or SOUND_ID_RE.match(e["text"]):
                 orig_len = int(e["orig_len"])
                 self.assertEqual(
@@ -290,12 +292,13 @@ class TestE2ERomAudit(unittest.TestCase):
                 if addr in HARDCODED_OVERRIDE_ADDRS:
                     continue
                 if ru_name == "strings_ui_battle_ru.json" and is_skip_ui_entry(addr, e["en"]):
-                    orig_len = int(e["orig_len"])
-                    self.assertEqual(
-                        self.rom[addr : addr + orig_len],
-                        self.orig[addr : addr + orig_len],
-                        f"Skipped binary/ID entry @ 0x{addr:07X} was modified!",
-                    )
+                    if addr != 0x197DB9C:
+                        orig_len = int(e["orig_len"])
+                        self.assertEqual(
+                            self.rom[addr : addr + orig_len],
+                            self.orig[addr : addr + orig_len],
+                            f"Skipped binary/ID entry @ 0x{addr:07X} was modified!",
+                        )
                     verified += 1
                     continue
                 if any(lo <= addr < hi for lo, hi in _SECOND_TRAINER_RANGES):
@@ -469,7 +472,7 @@ class TestE2ERomAudit(unittest.TestCase):
         cat_off = HOOK_ADDRS["pokedex_copy_category"] + 0x1A
         self.assertEqual(self.rom[cat_off : cat_off + 4], b"\x01\xbc\x00\x47")
 
-        # All 7 Pokédex metric & STATS scroll jump trampolines point into code range [0x09FF5300, 0x09FF8C00)
+        # All 9 Pokédex & Poké Mart jump trampolines point into code range [0x09FF5300, 0x09FF9000)
         for key in (
             "pokedex_print_height",
             "pokedex_print_weight",
@@ -478,6 +481,8 @@ class TestE2ERomAudit(unittest.TestCase):
             "pokedex_stats_task",
             "pokedex_stats_move_desc",
             "pokedex_stats_abilities",
+            "buy_menu_print_desc",
+            "task_buy_menu",
         ):
             off = HOOK_ADDRS[key]
             op0, op1, target = struct.unpack_from("<HHI", self.rom, off)
@@ -489,10 +494,33 @@ class TestE2ERomAudit(unittest.TestCase):
                 f"{key} target 0x{target:08X} outside code range",
             )
 
-        # All 25 badges in built ROM have col 30 == bg (right inner margin >= 1px) on text rows y=5..11
-        from tools.patch_ui_graphics import decode_4bpp_grid, lz77_decompress
+        # Poké Mart Кошелёк 64x32 OamData/SpriteSheet, Summary EVO X & ribbon, and Pokédex UI graphics in ROM
+        from tools.patch_ui_graphics import decode_4bpp_grid, lz77_decompress, lz77_validate_vram_safe
         from tools.rom_anchors import GFX_ANCHORS
 
+        self.assertEqual(self.rom[0x120D042:0x120D044], b"\x00\xC0")
+        self.assertEqual(struct.unpack_from("<H", self.rom, 0x120D070)[0], 0x0400)
+        money_ptr = struct.unpack_from("<I", self.rom, 0x120D06C)[0] - 0x08000000
+        self.assertTrue(lz77_validate_vram_safe(self.rom, money_ptr))
+        self.assertEqual(len(lz77_decompress(self.rom, money_ptr)[0]), 1024)
+
+        self.assertEqual(self.rom[HOOK_ADDRS["summary_evo_x"]], 0x46)
+        rib_ptr = struct.unpack_from("<I", self.rom, 0x296E98)[0] - 0x08000000
+        self.assertTrue(lz77_validate_vram_safe(self.rom, rib_ptr))
+        self.assertNotEqual(self.rom[0x197DB9C : 0x197DB9C + 2048], self.orig[0x197DB9C : 0x197DB9C + 2048])
+        for ptr_ref, exp_sz in (
+            (0x27DDA0, 6656),
+            (0x197E65C, 8192),
+            (0x197E664, 8192),
+            (0x282720, 6656),
+            (0x282760, 3072),
+            (0x2827A8, 4096),
+        ):
+            off = struct.unpack_from("<I", self.rom, ptr_ref)[0] - 0x08000000
+            self.assertTrue(lz77_validate_vram_safe(self.rom, off), f"VRAM-unsafe LZ77 @ ref 0x{ptr_ref:06X}")
+            self.assertEqual(len(lz77_decompress(self.rom, off)[0]), exp_sz)
+
+        # All 25 badges in built ROM have col 30 == bg (right inner margin >= 1px) on text rows y=5..11
         sheet, _ = lz77_decompress(self.rom, GFX_ANCHORS["starter_type_badges_0"]["off"])
         for badge_idx in range(25):
             grid = decode_4bpp_grid(sheet, badge_idx * 256, 256, 4)

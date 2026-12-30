@@ -943,18 +943,25 @@ class TestPhase2Hooks(unittest.TestCase):
         for line in out1.split(b"\xFE"):
             self.assertLessEqual(len(line) * 5, 120)
 
-        # Poké Mart 104 px 3-line wrap & paging check
+        # Poké Mart 104 px 3-line wrap & paging check: a normal word <= 104 px must NOT split
+        # mid-word just because the bottom line reserves space for R:1/2.
+        widths6 = bytes([6] * 256)
         mart_txt = encode_pcs3_1byte(
-            "Редкий шар, созданный в ознаменование какого-то важного памятного события и особых торжеств.",
+            "Редкий шар, созданный в ознаменование какого-то события.",
             add_end=True,
         )
-        mp0 = lib.host_wrap_page(mart_txt, widths, 104, 3, 0, dst, 256)
+        mp0 = lib.host_wrap_page(mart_txt, widths6, 104, 3, 0, dst, 256)
         self.assertGreaterEqual(mp0, 2)
-        mlines0 = dst.raw[: dst.raw.index(0xFF)].split(b"\xFE")
-        self.assertEqual(len(mlines0), 3)
-        self.assertLessEqual(len(mlines0[0]) * 5, 104)
-        self.assertLessEqual(len(mlines0[1]) * 5, 104)
-        self.assertLessEqual(len(mlines0[2]) * 5, 104 - 36)
+        p0_str = _decode_pcs3_plain(dst.raw[: dst.raw.index(0xFF)])
+        self.assertNotIn("ознаменован", p0_str)
+        mp1 = lib.host_wrap_page(mart_txt, widths6, 104, 3, 1, dst, 256)
+        self.assertEqual(mp1, mp0)
+        p1_str = _decode_pcs3_plain(dst.raw[: dst.raw.index(0xFF)])
+        self.assertIn("ознаменование", p1_str)
+
+        # Single-line-per-page (lpp=1) with a word > (max_px - reserve) must still terminate cleanly!
+        sp1 = lib.host_wrap_page(mart_txt, widths6, 104, 1, 0, dst, 256)
+        self.assertGreaterEqual(sp1, 2)
 
         giant = encode_pcs3_1byte("Абвгдежзийклмнопрстуфхцчшщъыьэюя", add_end=True)
         pg = lib.host_wrap_page(giant, widths, 60, 2, 0, dst, 256)
