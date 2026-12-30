@@ -580,6 +580,79 @@ class TestPhase2Hooks(unittest.TestCase):
         w_ext = lib.host_run_str_expand_cap(src_ext, dst_ext, 32)
         self.assertEqual(dst_ext.raw[: w_ext + 1], b"\xF5\xFD\xFF")
 
+    def test_nested_tags_inside_battle_placeholders(self) -> None:
+        """Shared Foe/Wild prefixes emitting TAG_GENDER_MF(ctx=ACTIVE=6) inside 0xFD placeholders."""
+        lib = self.lib
+        lib.host_reset()
+
+        # Species 1 = all-male (0x00), Species 2 = all-female (0xFE)
+        lib.host_set_species_ratio(1, 0x00)
+        lib.host_set_species_ratio(2, 0xFE)
+
+        def mk_gender_tag(ctx: int, male: str, female: str) -> bytes:
+            mb = encode_pcs3_1byte(male, add_end=False)
+            fb = encode_pcs3_1byte(female, add_end=False)
+            return bytes(TAG_GENDER_MF) + bytes([ctx, len(mb), len(fb)]) + mb + fb
+
+        # Shared prefix "{G6:Вражеский|Вражеская} " (ctx = RU_GENDER_CTX_ACTIVE = 6)
+        foe_active = mk_gender_tag(6, "Вражеский", "Вражеская") + encode_pcs3_1byte(" ", add_end=False)
+        ph_0f = foe_active + encode_pcs3_1byte("Сквиртл", add_end=False)
+        ph_10 = foe_active + encode_pcs3_1byte("Чикорита", add_end=False)
+        lib.host_set_placeholder(0x0F, ph_0f, len(ph_0f))
+        lib.host_set_placeholder(0x10, ph_10, len(ph_10))
+
+        # 1. No top-level tag in src: "{FD:0F} поразил {FD:10}!" with male attacker (0) & female target (1)
+        lib.host_set_battle_mon(0, 1, 0)  # male
+        lib.host_set_battle_mon(1, 2, 0)  # female
+        lib.host_set_battlers(0, 1, 0, 0)
+        src_untagged = (
+            b"\xFD\x0F"
+            + encode_pcs3_1byte(" поразил ", add_end=False)
+            + b"\xFD\x10"
+            + encode_pcs3_1byte("!", add_end=False)
+            + b"\xFF"
+        )
+        dst = ctypes.create_string_buffer(256)
+        n = lib.host_run_battle_expand(src_untagged, dst)
+        raw = dst.raw[:n]
+        self.assertEqual(raw[-1], 0xFF)
+        self.assertNotIn(bytes(TAG_GENDER_MF), raw)
+        self.assertEqual(_decode_pcs3_plain(raw), "Вражеский Сквиртл поразил Вражеская Чикорита!")
+
+        # 2. {CASE:gen}{FD:0F} with male attacker -> "Вражеского Сквиртла", female attacker -> "Вражеской Сквиртл"
+        src_gen = bytes(TAG_CASE_GEN) + b"\xFD\x0F\xFF"
+        n_m = lib.host_run_battle_expand(src_gen, dst)
+        raw_m = dst.raw[:n_m]
+        self.assertNotIn(bytes(TAG_GENDER_MF), raw_m)
+        self.assertNotIn(bytes(TAG_CASE_GEN), raw_m)
+        self.assertEqual(_decode_pcs3_plain(raw_m), "Вражеского Сквиртла")
+
+        lib.host_set_battle_mon(0, 2, 0)  # attacker now female
+        n_f = lib.host_run_battle_expand(src_gen, dst)
+        raw_f = dst.raw[:n_f]
+        self.assertNotIn(bytes(TAG_GENDER_MF), raw_f)
+        self.assertNotIn(bytes(TAG_CASE_GEN), raw_f)
+        self.assertEqual(_decode_pcs3_plain(raw_f), "Вражеской Сквиртл")
+
+        # 3. Plain {FD:0F} inside a tagged battle string: "{FD:0F} {G0:использовал|использовала} толчок!"
+        src_mixed = (
+            b"\xFD\x0F"
+            + encode_pcs3_1byte(" ", add_end=False)
+            + mk_gender_tag(0, "использовал", "использовала")
+            + encode_pcs3_1byte(" толчок!", add_end=False)
+            + b"\xFF"
+        )
+        n_mf = lib.host_run_battle_expand(src_mixed, dst)
+        raw_mf = dst.raw[:n_mf]
+        self.assertNotIn(bytes(TAG_GENDER_MF), raw_mf)
+        self.assertEqual(_decode_pcs3_plain(raw_mf), "Вражеская Сквиртл использовала толчок!")
+
+        lib.host_set_battle_mon(0, 1, 0)  # attacker back to male
+        n_mm = lib.host_run_battle_expand(src_mixed, dst)
+        raw_mm = dst.raw[:n_mm]
+        self.assertNotIn(bytes(TAG_GENDER_MF), raw_mm)
+        self.assertEqual(_decode_pcs3_plain(raw_mm), "Вражеский Сквиртл использовал толчок!")
+
     def test_start_menu_and_setup_menu_layout_patches(self) -> None:
         """Verify ROM trampolines for str_expand/battle_str_expand and Start/Setup menu coords."""
         self.assertEqual(len(self.rom), 33_554_432)

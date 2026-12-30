@@ -28,6 +28,7 @@ typedef int16_t  s16;
 #define RU_GENDER_CTX_SCRIPTING  3u  /* gBattleMons[gBattleScripting.battler] */
 #define RU_GENDER_CTX_PLAYER     4u  /* gSaveBlock2Ptr->playerGender (0=M, 1=F) */
 #define RU_GENDER_CTX_RIVAL      5u  /* opposite of playerGender */
+#define RU_GENDER_CTX_ACTIVE     6u  /* active placeholder's battler/trainer context */
 
 typedef struct {
     const u8 *nom;
