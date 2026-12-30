@@ -65,14 +65,15 @@ def _is_valid_pcs3_name(seg: bytes, allow_empty: bool = False) -> bool:
 
 class TestRomAnchors(unittest.TestCase):
     def test_tags_do_not_collide_with_native_codes(self) -> None:
-        from tools.rom_anchors import TAG_CASE_GEN, TAG_GENDER_MF
+        from tools.rom_anchors import TAG_CASE_EXT, TAG_CASE_GEN, TAG_GENDER_MF
 
         self.assertEqual(len(TAG_CASE_GEN), 2)
         self.assertEqual(len(TAG_GENDER_MF), 2)
-        self.assertNotEqual(TAG_CASE_GEN, TAG_GENDER_MF)
+        self.assertEqual(TAG_CASE_EXT, (0xFC, 0x1B))
+        self.assertEqual(len({TAG_CASE_GEN, TAG_GENDER_MF, TAG_CASE_EXT}), 3)
 
         forbidden_lead = set(DTE_1BYTE_CODES) | set(DTE_PREFIXES) | {0xF5, 0xF6, 0xFF}
-        for tag in (TAG_CASE_GEN, TAG_GENDER_MF):
+        for tag in (TAG_CASE_GEN, TAG_GENDER_MF, TAG_CASE_EXT):
             lead, sub = tag
             self.assertNotIn(lead, forbidden_lead)
             if lead == 0xFC:
@@ -81,7 +82,7 @@ class TestRomAnchors(unittest.TestCase):
             elif lead == 0xF7:
                 self.assertGreater(sub, 0x07)
 
-        targets = [list(TAG_CASE_GEN), list(TAG_GENDER_MF)]
+        targets = [list(TAG_CASE_GEN), list(TAG_GENDER_MF), list(TAG_CASE_EXT)]
         shard_paths = sorted(glob.glob("translations/extracted/strings_*.json"))
         self.assertGreater(len(shard_paths), 0)
         for p in shard_paths:
@@ -229,6 +230,14 @@ class TestRomAnchors(unittest.TestCase):
             "ns_page_swap",
             "start_menu_win_tmpl",
             "setup_menu_cols",
+            "pokedex_copy_category",
+            "pokedex_print_height",
+            "pokedex_print_weight",
+            "pokedex_vanilla_height",
+            "pokedex_vanilla_weight",
+            "pokedex_stats_task",
+            "pokedex_stats_move_desc",
+            "pokedex_stats_abilities",
         }
         self.assertTrue(required_hooks.issubset(HOOK_ADDRS.keys()))
         for key, addr in HOOK_ADDRS.items():
@@ -251,6 +260,14 @@ class TestRomAnchors(unittest.TestCase):
             "ns_swap_kb_page",
             "start_menu_win_tmpl",
             "get_trainer_struct",
+            "pokedex_copy_category",
+            "pokedex_print_height",
+            "pokedex_print_weight",
+            "pokedex_vanilla_height",
+            "pokedex_vanilla_weight",
+            "pokedex_stats_task",
+            "pokedex_stats_move_desc",
+            "pokedex_stats_abilities",
         ):
             hw = struct.unpack_from("<H", rom, HOOK_ADDRS[fn_key])[0]
             self.assertEqual(
@@ -293,6 +310,10 @@ class TestRomAnchors(unittest.TestCase):
             "gEnemyParty",
             "gSaveBlock2Ptr",
             "gSpeciesInfo_genderRatio",
+            "gWindows",
+            "gMain",
+            "gTasks",
+            "gPokedexEntries",
         }
         self.assertTrue(required_ram.issubset(BATTLE_RAM.keys()))
         self.assertGreater(len(DIALOG_MAX_PX), 0)

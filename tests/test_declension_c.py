@@ -64,6 +64,15 @@ class TestDeclensionC(unittest.TestCase):
         ]
         cls.lib.ru_decline_gen.restype = ctypes.c_uint32
 
+        cls.lib.ru_decline_case.argtypes = [
+            ctypes.c_char_p,
+            ctypes.c_uint32,
+            ctypes.c_uint8,
+            ctypes.c_char_p,
+            ctypes.c_uint32,
+        ]
+        cls.lib.ru_decline_case.restype = ctypes.c_uint32
+
         cls.lib.ru_select_gender_branch.argtypes = [
             ctypes.c_char_p,
             ctypes.c_uint32,
@@ -332,11 +341,60 @@ class TestDeclensionC(unittest.TestCase):
         self.assertEqual(self.lib.ru_select_gender_branch(m, len(m), f, len(f), 1, buf0, 0), 0)
         self.assertEqual(buf0.raw, b"\xAA" * 8)
 
+    def _decline_case(self, text: str, case_id: int, cap: int = 128, add_end_src: bool = False) -> bytes:
+        src = encode_pcs3_1byte(text, add_end=add_end_src)
+        buf = ctypes.create_string_buffer(b"\xAA" * (cap + 8), cap + 8)
+        written = self.lib.ru_decline_case(src, len(src), case_id, buf, cap)
+        raw = buf.raw
+        if cap > 0:
+            self.assertLess(written, cap, f"written={written} must be < dst_cap={cap}")
+            self.assertEqual(raw[written], 0xFF, f"Missing 0xFF terminator at index {written}")
+            self.assertEqual(raw[cap:], b"\xAA" * 8, "Buffer overflow past dst_cap!")
+        return raw[:written]
+
     def test_exceptions_symbol_exported(self) -> None:
         count = ctypes.c_uint32.in_dll(self.lib, "kDeclExceptionsCount").value
         self.assertGreater(count, 10)
         # Ensure kDeclExceptions symbol exists
         _ = ctypes.c_void_p.in_dll(self.lib, "kDeclExceptions")
+
+    def test_five_oblique_cases_nicknames_and_names(self) -> None:
+        # case_id: 0=GEN, 1=DAT, 2=ACC(anim), 3=INS, 4=PRE
+        rows = [
+            # (nom, GEN, DAT, ACC, INS, PRE)
+            ("Чмошник", "Чмошника", "Чмошнику", "Чмошника", "Чмошником", "Чмошнике"),
+            ("Бурмалд", "Бурмалда", "Бурмалду", "Бурмалда", "Бурмалдом", "Бурмалде"),
+            ("Оук", "Оука", "Оуку", "Оука", "Оуком", "Оуке"),
+            ("Бульбазавр", "Бульбазавра", "Бульбазавру", "Бульбазавра", "Бульбазавром", "Бульбазавре"),
+            ("ЧМОШНИК", "ЧМОШНИКА", "ЧМОШНИКУ", "ЧМОШНИКА", "ЧМОШНИКОМ", "ЧМОШНИКЕ"),
+            ("Аня", "Ани", "Ане", "Аню", "Аней", "Ане"),
+            ("Маша", "Маши", "Маше", "Машу", "Машей", "Маше"),
+            ("Катя", "Кати", "Кате", "Катю", "Катей", "Кате"),
+            ("Синтия", "Синтии", "Синтии", "Синтию", "Синтией", "Синтии"),
+            ("Кроль", "Кроля", "Кролю", "Кроля", "Кролем", "Кроле"),
+            ("Мышь", "Мыши", "Мыши", "Мышь", "Мышью", "Мыши"),
+            ("Боец", "Бойца", "Бойцу", "Бойца", "Бойцом", "Бойце"),
+            ("Пёс", "Пса", "Псу", "Пса", "Псом", "Псе"),
+            ("Лев", "Льва", "Льву", "Льва", "Львом", "Льве"),
+            ("Вражеский Сквиртл", "Вражеского Сквиртла", "Вражескому Сквиртлу", "Вражеского Сквиртла", "Вражеским Сквиртлом", "Вражеском Сквиртле"),
+            ("Дикая Пиджи", "Дикой Пиджи", "Дикой Пиджи", "Дикую Пиджи", "Дикой Пиджи", "Дикой Пиджи"),
+            # Indeclinables & Latin/digit nicknames stay untouched in all 5 cases
+            ("Риолу", "Риолу", "Риолу", "Риолу", "Риолу", "Риолу"),
+            ("Пикачу", "Пикачу", "Пикачу", "Пикачу", "Пикачу", "Пикачу"),
+            ("Иви", "Иви", "Иви", "Иви", "Иви", "Иви"),
+            ("Мэй", "Мэй", "Мэй", "Мэй", "Мэй", "Мэй"),
+            ("Блю", "Блю", "Блю", "Блю", "Блю", "Блю"),
+            ("Ash", "Ash", "Ash", "Ash", "Ash", "Ash"),
+            ("Pikachu2", "Pikachu2", "Pikachu2", "Pikachu2", "Pikachu2", "Pikachu2"),
+        ]
+        for nom, gen, dat, acc, ins, pre in rows:
+            for cid, exp in enumerate((gen, dat, acc, ins, pre)):
+                with self.subTest(nom=nom, case_id=cid):
+                    _assert_pcs3_eq(self, self._decline_case(nom, cid), exp, f"{nom} case={cid}")
+
+        # Unknown case_id >= 5 passes input through unchanged and respects tight cap
+        _assert_pcs3_eq(self, self._decline_case("Чмошник", 99), "Чмошник")
+        _assert_pcs3_eq(self, self._decline_case("Чмошник", 1, cap=5), "Чмош")
 
 
 if __name__ == "__main__":

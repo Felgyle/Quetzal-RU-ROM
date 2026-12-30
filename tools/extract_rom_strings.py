@@ -32,7 +32,7 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from tools.dte_codec import FC_ARG_LENGTHS, fc_token_len
-from tools.rom_anchors import SECOND_TRAINER_TABLES, TAG_CASE_GEN, TAG_GENDER_MF
+from tools.rom_anchors import SECOND_TRAINER_TABLES, TAG_CASE_EXT, TAG_CASE_GEN, TAG_GENDER_MF
 
 ORIG_ZIP = os.path.join(REPO_ROOT, "Quetzal English Alpha 9v1.zip")
 OUT_DIR = os.path.join(REPO_ROOT, "translations", "extracted")
@@ -136,7 +136,7 @@ def extract_ctrl_sig(raw_bytes: bytes) -> list[tuple[int, ...]]:
                 sig.append((0xFC,))
                 break
             sub = raw_bytes[i + 1]
-            if sub in (TAG_CASE_GEN[1], TAG_GENDER_MF[1]):
+            if sub in (TAG_CASE_GEN[1], TAG_CASE_EXT[1], TAG_GENDER_MF[1]):
                 i += fc_token_len(raw_bytes, i)
                 continue
             alen = FC_ARG_LENGTHS.get(sub, 0)

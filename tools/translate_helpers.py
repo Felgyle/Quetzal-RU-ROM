@@ -29,7 +29,7 @@ TRANS_DIR = os.path.join(ROOT_DIR, "translations")
 
 CTRL_RE = re.compile(r"\{(?:FC|FD|F7|F8|F9):[0-9A-F:]+\}")
 SANITIZE_KEEP_RE = re.compile(
-    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
+    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:(?:gen|dat|acc|ins|pre)\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
 )
 HAS_LATIN_WORD_RE = re.compile(r"[A-Za-z]{2,}")
 SAFE_CYR_SUBS = {

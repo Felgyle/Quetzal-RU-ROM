@@ -380,11 +380,72 @@ static int is_stop_word(const u8 *lo, u32 len) {
     return in_packed_list(kStopPacked, lo, len);
 }
 
-/* Decline a single non-hyphenated word.
+/* Emit exception entry in the requested case_id, deriving oblique forms from ex->gen stem. */
+static void emit_exception_case(
+    OutBuf *ob, const DeclException *ex, const u8 *orig_w, u32 wlen,
+    u8 case_id, int first_upper, int all_upper
+) {
+    if (ex->gen == (const u8 *)0 || ex->gen_len == 0u) {
+        out_put_raw(ob, orig_w, wlen);
+        return;
+    }
+    if (case_id == RU_CASE_GEN) {
+        for (u32 j = 0u; j < ex->gen_len; ++j) {
+            out_put_cased(ob, ex->gen[j], all_upper || (j == 0u && first_upper));
+        }
+        return;
+    }
+    u8 glast = ex->gen[ex->gen_len - 1u];
+    u32 slen = ex->gen_len - 1u;
+    u8 nom_last = ex->nom[ex->nom_len - 1u];
+
+    /* Feminine 3rd-declension -ь exceptions (gen ends in -и: тени, пыли, стали, крови...) */
+    if (glast == _i) {
+        if (case_id == RU_CASE_ACC) {
+            out_put_raw(ob, orig_w, wlen);
+            return;
+        }
+        if (case_id == RU_CASE_INS) {
+            out_put_raw(ob, orig_w, wlen);
+            out_put_cased(ob, _yu, all_upper);
+            return;
+        }
+        /* DAT & PRE == GEN (-и) */
+        for (u32 j = 0u; j < ex->gen_len; ++j) {
+            out_put_cased(ob, ex->gen[j], all_upper || (j == 0u && first_upper));
+        }
+        return;
+    }
+
+    /* Neuter -о exceptions have inanimate ACC == NOM */
+    if (case_id == RU_CASE_ACC && nom_last == _o) {
+        out_put_raw(ob, orig_w, wlen);
+        return;
+    }
+
+    /* Hard (-а) or soft (-я) oblique stem */
+    int soft = (glast == _ya);
+    for (u32 j = 0u; j < slen; ++j) {
+        out_put_cased(ob, ex->gen[j], all_upper || (j == 0u && first_upper));
+    }
+    if (case_id == RU_CASE_DAT) {
+        out_put_cased(ob, soft ? _yu : _u, all_upper);
+    } else if (case_id == RU_CASE_ACC) {
+        out_put_cased(ob, soft ? _ya : _a, all_upper);
+    } else if (case_id == RU_CASE_INS) {
+        out_put_cased(ob, soft ? _e : _o, all_upper);
+        out_put_cased(ob, _m, all_upper);
+    } else { /* RU_CASE_PRE */
+        out_put_cased(ob, _e, all_upper);
+    }
+}
+
+/* Decline a single non-hyphenated word into case_id (0=GEN,1=DAT,2=ACC,3=INS,4=PRE).
  * Returns 1 if a head noun or stop-word was encountered (caller stops declining),
  * or 0 if a leading adjective / abbreviation / non-Cyrillic token was emitted. */
 static int decline_simple_word(
     const u8 *w, u32 wlen,
+    u8 case_id,
     int prev_is_fem_adj,
     int has_next_word,
     OutBuf *ob,
@@ -444,13 +505,7 @@ static int decline_simple_word(
     for (u32 i = 0u; i < kDeclExceptionsCount; ++i) {
         const DeclException *ex = &kDeclExceptions[i];
         if (ex->nom_len == wlen && bytes_eq(lo, ex->nom, wlen)) {
-            if (ex->gen == (const u8 *)0 || ex->gen_len == 0u) {
-                out_put_raw(ob, w, wlen);
-            } else {
-                for (u32 j = 0u; j < ex->gen_len; ++j) {
-                    out_put_cased(ob, ex->gen[j], all_upper || (j == 0u && first_upper));
-                }
-            }
+            emit_exception_case(ob, ex, w, wlen, case_id, first_upper, all_upper);
             return 1;
         }
     }
@@ -461,25 +516,46 @@ static int decline_simple_word(
 
     /* 2. Adjective endings */
     if (wlen >= 4u) {
-        /* -ый / -ой (before noun) / -ое / -кий / -гий / -хий -> -ого */
+        /* Hard masc/neut: -ый / -ой (before noun) / -ое / -кий / -гий / -хий */
         if ((prev == _y && last == _j) ||
             (prev == _o && last == _j && has_next_word) ||
             (prev == _o && last == _e) ||
             (prev == _i && last == _j && (prev2 == _k || prev2 == _g || prev2 == _kh))) {
-            emit_stem_suf(ob, w, wlen - 2u, _o, _g, _o, all_upper);
+            if (case_id == RU_CASE_DAT) {
+                emit_stem_suf(ob, w, wlen - 2u, _o, _m, _u, all_upper);
+            } else if (case_id == RU_CASE_INS) {
+                u8 v = (prev2 == _k || prev2 == _g || prev2 == _kh) ? _i : _y;
+                emit_stem_suf(ob, w, wlen - 2u, v, _m, 0u, all_upper);
+            } else if (case_id == RU_CASE_PRE) {
+                emit_stem_suf(ob, w, wlen - 2u, _o, _m, 0u, all_upper);
+            } else { /* GEN or animate ACC */
+                emit_stem_suf(ob, w, wlen - 2u, _o, _g, _o, all_upper);
+            }
             return 0;
         }
-        /* -ее / -ший / -жий / -чий / -щий / -ний -> -его */
+        /* Soft masc/neut: -ее / -ший / -жий / -чий / -щий / -ний */
         if ((prev == _e && last == _e) ||
             (prev == _i && last == _j && (is_sibilant_lo(prev2) || prev2 == _n))) {
-            emit_stem_suf(ob, w, wlen - 2u, _e, _g, _o, all_upper);
+            if (case_id == RU_CASE_DAT) {
+                emit_stem_suf(ob, w, wlen - 2u, _e, _m, _u, all_upper);
+            } else if (case_id == RU_CASE_INS) {
+                emit_stem_suf(ob, w, wlen - 2u, _i, _m, 0u, all_upper);
+            } else if (case_id == RU_CASE_PRE) {
+                emit_stem_suf(ob, w, wlen - 2u, _e, _m, 0u, all_upper);
+            } else {
+                emit_stem_suf(ob, w, wlen - 2u, _e, _g, _o, all_upper);
+            }
             return 0;
         }
-        /* -ая -> -ой/-ей; -яя -> -ей */
+        /* Feminine: -ая / -яя */
         if ((prev == _a && last == _ya && (has_next_word || wlen >= 5u)) ||
             (prev == _ya && last == _ya)) {
-            u8 v = (prev == _ya || is_sibilant_lo(prev2)) ? _e : _o;
-            emit_stem_suf(ob, w, wlen - 2u, v, _j, 0u, all_upper);
+            if (case_id == RU_CASE_ACC) {
+                emit_stem_suf(ob, w, wlen - 2u, (prev == _ya) ? _yu : _u, _yu, 0u, all_upper);
+            } else {
+                u8 v = (prev == _ya || is_sibilant_lo(prev2)) ? _e : _o;
+                emit_stem_suf(ob, w, wlen - 2u, v, _j, 0u, all_upper);
+            }
             *out_is_fem_adj = 1;
             return 0;
         }
@@ -493,7 +569,17 @@ static int decline_simple_word(
 
     if (last == _o) {
         if (wlen >= 5u && lo[wlen - 4u] == _s && lo[wlen - 3u] == _t && prev == _v) {
-            emit_stem_suf(ob, w, wlen - 1u, _a, 0u, 0u, all_upper);
+            if (case_id == RU_CASE_ACC) {
+                out_put_raw(ob, w, wlen);
+            } else if (case_id == RU_CASE_DAT) {
+                emit_stem_suf(ob, w, wlen - 1u, _u, 0u, 0u, all_upper);
+            } else if (case_id == RU_CASE_INS) {
+                emit_stem_suf(ob, w, wlen - 1u, _o, _m, 0u, all_upper);
+            } else if (case_id == RU_CASE_PRE) {
+                emit_stem_suf(ob, w, wlen - 1u, _e, 0u, 0u, all_upper);
+            } else {
+                emit_stem_suf(ob, w, wlen - 1u, _a, 0u, 0u, all_upper);
+            }
         } else {
             out_put_raw(ob, w, wlen);
         }
@@ -501,10 +587,19 @@ static int decline_simple_word(
     }
 
     if (last == _e) {
-        if (prev == _ts) {
-            emit_stem_suf(ob, w, wlen - 1u, _a, 0u, 0u, all_upper);
-        } else if (prev == _i || prev == _sf) {
-            emit_stem_suf(ob, w, wlen - 1u, _ya, 0u, 0u, all_upper);
+        if (prev == _ts || prev == _i || prev == _sf) {
+            int soft = (prev != _ts);
+            if (case_id == RU_CASE_ACC) {
+                out_put_raw(ob, w, wlen);
+            } else if (case_id == RU_CASE_DAT) {
+                emit_stem_suf(ob, w, wlen - 1u, soft ? _yu : _u, 0u, 0u, all_upper);
+            } else if (case_id == RU_CASE_INS) {
+                emit_stem_suf(ob, w, wlen - 1u, _e, _m, 0u, all_upper);
+            } else if (case_id == RU_CASE_PRE) {
+                emit_stem_suf(ob, w, wlen - 1u, (prev == _i) ? _i : _e, 0u, 0u, all_upper);
+            } else {
+                emit_stem_suf(ob, w, wlen - 1u, soft ? _ya : _a, 0u, 0u, all_upper);
+            }
         } else {
             out_put_raw(ob, w, wlen);
         }
@@ -512,17 +607,42 @@ static int decline_simple_word(
     }
 
     if (last == _a) {
-        emit_stem_suf(ob, w, wlen - 1u, is_velar_or_sibilant_lo(prev) ? _i : _y, 0u, 0u, all_upper);
+        if (case_id == RU_CASE_GEN) {
+            emit_stem_suf(ob, w, wlen - 1u, is_velar_or_sibilant_lo(prev) ? _i : _y, 0u, 0u, all_upper);
+        } else if (case_id == RU_CASE_ACC) {
+            emit_stem_suf(ob, w, wlen - 1u, _u, 0u, 0u, all_upper);
+        } else if (case_id == RU_CASE_INS) {
+            u8 v = (is_sibilant_lo(prev) || prev == _ts) ? _e : _o;
+            emit_stem_suf(ob, w, wlen - 1u, v, _j, 0u, all_upper);
+        } else { /* DAT & PRE */
+            emit_stem_suf(ob, w, wlen - 1u, _e, 0u, 0u, all_upper);
+        }
         return 1;
     }
 
     if (last == _ya) {
-        emit_stem_suf(ob, w, wlen - 1u, _i, 0u, 0u, all_upper);
+        if (case_id == RU_CASE_GEN) {
+            emit_stem_suf(ob, w, wlen - 1u, _i, 0u, 0u, all_upper);
+        } else if (case_id == RU_CASE_ACC) {
+            emit_stem_suf(ob, w, wlen - 1u, _yu, 0u, 0u, all_upper);
+        } else if (case_id == RU_CASE_INS) {
+            emit_stem_suf(ob, w, wlen - 1u, _e, _j, 0u, all_upper);
+        } else { /* DAT & PRE: -ия -> -ии, else -е */
+            emit_stem_suf(ob, w, wlen - 1u, (prev == _i) ? _i : _e, 0u, 0u, all_upper);
+        }
         return 1;
     }
 
     if (last == _j) {
-        emit_stem_suf(ob, w, wlen - 1u, _ya, 0u, 0u, all_upper);
+        if (case_id == RU_CASE_DAT) {
+            emit_stem_suf(ob, w, wlen - 1u, _yu, 0u, 0u, all_upper);
+        } else if (case_id == RU_CASE_INS) {
+            emit_stem_suf(ob, w, wlen - 1u, _e, _m, 0u, all_upper);
+        } else if (case_id == RU_CASE_PRE) {
+            emit_stem_suf(ob, w, wlen - 1u, (prev == _i) ? _i : _e, 0u, 0u, all_upper);
+        } else { /* GEN & animate ACC */
+            emit_stem_suf(ob, w, wlen - 1u, _ya, 0u, 0u, all_upper);
+        }
         return 1;
     }
 
@@ -531,7 +651,25 @@ static int decline_simple_word(
             (wlen >= 5u && lo[wlen - 3u] == _s && prev == _t &&
              (lo[wlen - 4u] == _o || lo[wlen - 4u] == _e)) ||
             (wlen >= 4u && lo[wlen - 3u] == _z && prev == _n);
-        emit_stem_suf(ob, w, wlen - 1u, is_fem_soft ? _i : _ya, 0u, 0u, all_upper);
+        if (is_fem_soft) {
+            if (case_id == RU_CASE_ACC) {
+                out_put_raw(ob, w, wlen);
+            } else if (case_id == RU_CASE_INS) {
+                emit_stem_suf(ob, w, wlen, _yu, 0u, 0u, all_upper);
+            } else { /* GEN, DAT, PRE */
+                emit_stem_suf(ob, w, wlen - 1u, _i, 0u, 0u, all_upper);
+            }
+        } else {
+            if (case_id == RU_CASE_DAT) {
+                emit_stem_suf(ob, w, wlen - 1u, _yu, 0u, 0u, all_upper);
+            } else if (case_id == RU_CASE_INS) {
+                emit_stem_suf(ob, w, wlen - 1u, _e, _m, 0u, all_upper);
+            } else if (case_id == RU_CASE_PRE) {
+                emit_stem_suf(ob, w, wlen - 1u, _e, 0u, 0u, all_upper);
+            } else { /* GEN & animate ACC */
+                emit_stem_suf(ob, w, wlen - 1u, _ya, 0u, 0u, all_upper);
+            }
+        }
         return 1;
     }
 
@@ -541,19 +679,29 @@ static int decline_simple_word(
         return 1;
     }
 
-    emit_stem_suf(ob, w, wlen, _a, 0u, 0u, all_upper);
+    if (case_id == RU_CASE_DAT) {
+        emit_stem_suf(ob, w, wlen, _u, 0u, 0u, all_upper);
+    } else if (case_id == RU_CASE_INS) {
+        u8 v = (is_sibilant_lo(last) || last == _ts) ? _e : _o;
+        emit_stem_suf(ob, w, wlen, v, _m, 0u, all_upper);
+    } else if (case_id == RU_CASE_PRE) {
+        emit_stem_suf(ob, w, wlen, _e, 0u, 0u, all_upper);
+    } else { /* GEN & animate ACC */
+        emit_stem_suf(ob, w, wlen, _a, 0u, 0u, all_upper);
+    }
     return 1;
 }
 
 static int decline_token(
     const u8 *tok, u32 tlen,
+    u8 case_id,
     int prev_is_fem_adj,
     int has_next_word,
     OutBuf *ob,
     int *out_is_fem_adj
 ) {
     if (find_byte(tok, tlen, PCS3_HYPHEN) < 0) {
-        return decline_simple_word(tok, tlen, prev_is_fem_adj, has_next_word, ob, out_is_fem_adj);
+        return decline_simple_word(tok, tlen, case_id, prev_is_fem_adj, has_next_word, ob, out_is_fem_adj);
     }
 
     int last_stopped = 0;
@@ -571,6 +719,7 @@ static int decline_token(
             last_stopped = decline_simple_word(
                 tok + sub_start,
                 sub_len,
+                case_id,
                 prev_is_fem_adj,
                 is_last_sub ? has_next_word : 2,
                 ob,
@@ -589,7 +738,7 @@ static int decline_token(
     return last_stopped;
 }
 
-u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap) {
+u32 ru_decline_case(const u8 *src, u32 src_len, u8 case_id, u8 *dst, u32 dst_cap) {
     if (dst == (u8 *)0 || dst_cap == 0u) {
         return 0u;
     }
@@ -607,6 +756,12 @@ u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap) {
     u32 eff_len = 0u;
     while (eff_len < src_len && src[eff_len] != PCS3_END) {
         ++eff_len;
+    }
+
+    if (case_id >= RU_CASE_COUNT) {
+        out_put_raw(&ob, src, eff_len);
+        dst[ob.pos] = PCS3_END;
+        return ob.pos;
     }
 
     int head_done = 0;
@@ -636,7 +791,7 @@ u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap) {
         }
 
         int tok_is_fem_adj = 0;
-        if (decline_token(src + tok_start, tok_len, prev_is_fem_adj, (peek < eff_len), &ob, &tok_is_fem_adj)) {
+        if (decline_token(src + tok_start, tok_len, case_id, prev_is_fem_adj, (peek < eff_len), &ob, &tok_is_fem_adj)) {
             head_done = 1;
         }
         prev_is_fem_adj = tok_is_fem_adj;
@@ -644,6 +799,10 @@ u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap) {
 
     dst[ob.pos] = PCS3_END;
     return ob.pos;
+}
+
+u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap) {
+    return ru_decline_case(src, src_len, RU_CASE_GEN, dst, dst_cap);
 }
 
 u32 ru_select_gender_branch(

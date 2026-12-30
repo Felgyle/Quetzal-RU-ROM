@@ -15,12 +15,21 @@ typedef int16_t  s16;
 /* Shared binary wire-format constants for inline Russian declension & gender tags.
  * Consumed by quetzal_ext.c (runtime hooks) and tools/dte_codec.py / validate_translations.py.
  *
- * TAG_CASE_GEN  : 0xFC 0x19 (immediately before 0xFD <pid> or plain phrase)
+ * TAG_CASE_GEN  : 0xFC 0x19 (2-byte shorthand for GEN before 0xFD <pid> or plain phrase)
  * TAG_GENDER_MF : 0xFC 0x1A <ctx> <male_len> <female_len> <male_bytes...> <female_bytes...>
+ * TAG_CASE_EXT  : 0xFC 0x1B <case_id> (0=GEN, 1=DAT, 2=ACC, 3=INS, 4=PRE)
  */
 #define RU_TAG_PREFIX            0xFCu
 #define RU_TAG_CASE_GEN          0x19u
 #define RU_TAG_GENDER_MF         0x1Au
+#define RU_TAG_CASE_EXT          0x1Bu
+
+#define RU_CASE_GEN              0u
+#define RU_CASE_DAT              1u
+#define RU_CASE_ACC              2u
+#define RU_CASE_INS              3u
+#define RU_CASE_PRE              4u
+#define RU_CASE_COUNT            5u
 
 #define RU_GENDER_CTX_ATTACKER   0u  /* gBattleMons[gBattlerAttacker] */
 #define RU_GENDER_CTX_TARGET     1u  /* gBattleMons[gBattlerTarget] */
@@ -41,11 +50,15 @@ typedef struct {
 extern const DeclException kDeclExceptions[];
 extern const u32 kDeclExceptionsCount;
 
-/* Decline a plain 1-byte PCS3 phrase into Russian Genitive (GEN).
+/* Decline a plain 1-byte PCS3 phrase into Russian oblique case_id
+ * (RU_CASE_GEN=0, DAT=1, ACC=2, INS=3, PRE=4). Invalid case_id copies unchanged.
  * Stops at src_len or the first 0xFF byte.
  * Precondition: dst must not alias or overlap src.
  * Writes at most (dst_cap - 1) bytes plus a 0xFF terminator when dst_cap > 0.
  * Returns the number of written bytes excluding the 0xFF terminator. */
+u32 ru_decline_case(const u8 *src, u32 src_len, u8 case_id, u8 *dst, u32 dst_cap);
+
+/* Shorthand for ru_decline_case(src, src_len, RU_CASE_GEN, dst, dst_cap). */
 u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap);
 
 /* Copy female branch iff is_female == 1, otherwise masculine fallback.

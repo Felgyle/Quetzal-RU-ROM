@@ -172,7 +172,7 @@ class TestValidatorModule(unittest.TestCase):
 
         # 5. Malformed tags (including line breaks inside {G:...|...}) must be rejected
         for bad in (
-            "{CASE:dat}",
+            "{CASE:voc}",
             "{CASE:}",
             "{CASE:gen:extra}",
             "{G:onlyone}",
