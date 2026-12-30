@@ -657,8 +657,8 @@ int host_win_active(u8 winId) {{
             rom = f.read()
         self.assertEqual(len(rom), 33_554_432)
 
-        # Verify ExtHeader @ 0x1FF6400 (40 bytes)
-        DATA_BASE = 0x1FF6400
+        # Verify ExtHeader @ 0x1FF7A00 (40 bytes)
+        DATA_BASE = 0x1FF7A00
         GBA_ROM_BASE = 0x08000000
         _, _, _, _, _, _, _, _, dte_off_a, dte_blob_a, dte_num, _ = struct.unpack_from(
             "<HHIIIIIIIIHH", rom, DATA_BASE
@@ -694,7 +694,7 @@ int host_win_active(u8 winId) {{
             self.assertEqual(op0, 0x4B00, f"{label}: expected ldr r3,[pc,#0]")
             self.assertEqual(op1, 0x4718, f"{label}: expected bx r3")
             self.assertEqual(target & 1, 1, f"{label}: missing Thumb bit")
-            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF6400, f"{label}: target out of hook range")
+            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF7A00, f"{label}: target out of hook range")
 
     def test_full_788_entry_all_three_prefix_banks_python_and_c(self):
         """Verify full 788-entry dictionary across 1-byte and 0xF2/0xF3/0xF4 banks in Python & compiled C."""

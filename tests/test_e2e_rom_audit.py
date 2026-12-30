@@ -27,7 +27,7 @@ from tools.validate_translations import encode_pcs3_with_ctrl
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
-EXT_DATA_BASE = 0x1FF6400
+EXT_DATA_BASE = 0x1FF7A00
 
 HARDCODED_OVERRIDE_ADDRS = {
     0x1281E6B, 0x1281E74, 0x1281E7D, 0x19AA4C8, 0x19AA4D6,

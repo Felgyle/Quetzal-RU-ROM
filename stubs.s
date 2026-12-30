@@ -244,4 +244,45 @@ hook_ns_col_x:
     ldr  r3, =0x0815941B
     bx   r3
 
+@ ---------------------------------------------------------------------------
+@ 6. StringExpandPlaceholders hook (replaces 0x08009FDC..0x08009FE7)
+@    Entry: r0 = u8 *dest, r1 = const u8 *src
+@    Exit:  r0 = pointer to terminating 0xFF in dest
+@ ---------------------------------------------------------------------------
+.global hook_str_expand
+.thumb_func
+hook_str_expand:
+    push {lr}
+    bl   ext_str_expand
+    pop  {r3}
+    bx   r3
+
+@ ---------------------------------------------------------------------------
+@ 7. BattleStringExpandPlaceholdersToDisplayedString hook (0x081D612C..0x081D6135)
+@    Entry: r0 = const u8 *src, r1 = u8 *dst
+@    Exit:  r0 = expanded length including terminating 0xFF
+@ ---------------------------------------------------------------------------
+.global hook_battle_str_expand
+.thumb_func
+hook_battle_str_expand:
+    push {lr}
+    bl   ext_battle_str_expand
+    pop  {r3}
+    bx   r3
+
+@ ---------------------------------------------------------------------------
+@ 8. Trampoline back to original BattleStringExpandPlaceholders after prologue
+@    Replays original 10-byte prologue @ 0x081D612C..0x081D6135 and jumps to 0x081D6137
+@ ---------------------------------------------------------------------------
+.global call_orig_battle_str_expand
+.thumb_func
+call_orig_battle_str_expand:
+    push {r4, r5, r6, r7, lr}
+    mov  r7, r9
+    mov  r6, r8
+    push {r6, r7}
+    sub  sp, #32
+    ldr  r3, =0x081D6137
+    bx   r3
+
 .pool

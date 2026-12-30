@@ -1,19 +1,18 @@
 #include <stdint.h>
-
-typedef uint8_t  u8;
-typedef uint16_t u16;
-typedef uint32_t u32;
-typedef int8_t   s8;
-typedef int16_t  s16;
+#include "quetzal_declension.h"
 
 /* Fixed ROM address of our generated extended font & keyboard header */
-#define EXT_DATA_BASE  0x09FF6400u
+#define EXT_DATA_BASE  0x09FF7A00u
 
 typedef struct {
     u16 idx;
     u16 off;
 } F1MapEntry;
 
+#ifdef QUETZAL_HOST_TEST
+#define ExtHeader HostExtHeader
+#define EXT_HDR (&host_ext_hdr)
+#else
 typedef struct {
     u16 num_f9;
     u16 num_pages;
@@ -30,6 +29,7 @@ typedef struct {
 } ExtHeader;
 
 #define EXT_HDR ((const ExtHeader *)EXT_DATA_BASE)
+#endif
 
 /* Per-window DTE expansion state in verified unused EWRAM (0x0203FE00..0x0203FEFF, 256 B) */
 typedef struct {
@@ -37,14 +37,90 @@ typedef struct {
     const u8 *dict_ptr;
 } DteWindowState;
 
+#ifdef QUETZAL_HOST_TEST
+static DteWindowState host_dte_state[32];
+#define DTE_STATE_BASE       (host_dte_state)
+#else
 #define DTE_STATE_BASE       ((DteWindowState *)0x0203FE00u)
+#endif
 #define DTE_1BYTE_COUNT      65u
 #define DTE_2BYTE_PER_PREFIX 241u /* args 0x01..0xF1 */
 #define PRINTER_CUR_PTR(p)   ((const u8 **)(p))
 #define PRINTER_WIN_ID(p)    (((const u8 *)(p))[4] & 31u)
+#ifdef QUETZAL_HOST_TEST
+#define CALL_WIDTH_FN(fn, ch, jpn) ((void)(fn), (void)(ch), (void)(jpn), 6u)
+#else
 #define CALL_WIDTH_FN(fn, ch, jpn) (((u32 (*)(u32, u32))(fn))((ch), (jpn)))
+#endif
 
 /* Quetzal ROM functions & globals */
+#ifdef QUETZAL_HOST_TEST
+static u8 host_glyph_pixels[128];
+static u8 host_glyph_width;
+static u8 host_glyph_height;
+static u8 host_f4_widths[256];
+static u16 host_new_keys;
+static u8 host_kb_col[3];
+
+#define gGlyphInfo_pixels  (host_glyph_pixels)
+#define gGlyphInfo_width   (host_glyph_width)
+#define gGlyphInfo_height  (host_glyph_height)
+
+#define DecompressGlyphTile host_noop_decomp
+#define FillWindowPixelBuffer host_noop_u8_u8
+#define CopyWindowToVram   host_noop_u8_u8
+#define PutWindowTilemap   host_noop_u8
+#define AddTextPrinterParameterized3 host_noop_printer3
+#define AddTextPrinterParameterized  host_add_text_printer_param
+#define PlaySE host_noop_u16
+#define ScheduleBgCopyTilemapToVram host_noop_u8
+#define GetSpeciesName host_get_species_name
+#define GetExpandedPlaceholder host_get_expanded_placeholder
+#define call_orig_battle_str_expand host_orig_battle_str_expand
+
+#define sNamingScreen (host_ns_buf)
+#define gMain_newKeys (host_new_keys)
+#define gStringVar1   (host_string_var1)
+
+#define NS_STATE(ns)       (*(u8 *)((ns) + 0x1E10u))
+#define NS_BG0_WIN(ns)     (*(u8 *)((ns) + 0x1E11u))
+#define NS_BG1_WIN(ns)     (*(u8 *)((ns) + 0x1E12u))
+#define NS_INPUT_WIN(ns)   (*(u8 *)((ns) + 0x1E13u))
+#define NS_TITLE_WIN(ns)   (*(u8 *)((ns) + 0x1E14u))
+#define NS_TOPBAR_WIN(ns)  (*(u8 *)((ns) + 0x1E15u))
+#define NS_NAME_LEFT_OFF(ns) (*(const u16 *)((ns) + 0x1E16u))
+#define NS_CUR_PAGE(ns)    (*(u8 *)((ns) + 0x1E22u))
+#define NS_TEMPLATE(ns)    (host_ns_template)
+#define NS_TEMPLATE_TITLE(ns) (host_ns_title_ptr)
+#define NS_SPECIES(ns)     (*(const u16 *)((ns) + 0x1E34u))
+#define NS_MAX_CHARS(ns)   (NS_TEMPLATE(ns)[1])
+#define NS_TEXT_BUF(ns)    ((u8 *)((ns) + 0x1800u))
+
+#define NS_GetCursorPos    host_noop_s16p_s16p
+#define NS_SetCursorPos    host_noop_s16_s16
+#define NS_GetCursorArea   host_zero_void
+#define NS_SelectPressed   host_zero_void
+#define NS_BounceButton    host_noop_u8
+#define NS_UpdateDoneBtn   host_noop_void
+#define NS_SetCursorAnim   host_noop_u8_3
+#define NS_PrintUnderscores host_noop_void
+#define NS_OrigState2      host_zero_void
+
+#define F4_WIDTH_TABLE     (host_f4_widths)
+#define KB_BG_FILL         0xDDu
+#define KB_TEXT_COLOR      (host_kb_col)
+#define TOPBAR_TEXT_COLOR  (host_kb_col)
+
+#define gBattleMons_base      (host_battle_mons)
+#define gBattlerAttacker_val  (host_battler_attacker)
+#define gBattlerTarget_val    (host_battler_target)
+#define gEffectBattler_val    (host_effect_battler)
+#define gBattleScripting_base (host_battle_scripting)
+#define gSaveBlock2Ptr_val    (host_save_block2_ptr)
+#define gSpeciesInfo_base     (host_species_info)
+#else
+extern u32 call_orig_battle_str_expand(const u8 *src, u8 *dst);
+
 #define gGlyphInfo_pixels  ((u8 *)0x03003330u)
 #define gGlyphInfo_width   (*(volatile u8 *)0x030033B0u)
 #define gGlyphInfo_height  (*(volatile u8 *)0x030033B1u)
@@ -54,20 +130,27 @@ typedef struct {
 #define CopyWindowToVram   ((void (*)(u8, u8))0x08003719u)
 #define PutWindowTilemap   ((void (*)(u8))0x0800384Du)
 #define AddTextPrinterParameterized3 ((void (*)(u8, u8, u8, u8, const u8 *, s8, const u8 *))0x0821A605u)
+#define AddTextPrinterParameterized  ((void (*)(u8, u8, const u8 *, u8, u8, u8, void *))0x080046ADu)
 #define PlaySE ((void (*)(u16))0x080F3DA5u)
 #define ScheduleBgCopyTilemapToVram ((void (*)(u8))0x0800242Du)
+#define GetSpeciesName ((const u8 *(*)(u16))0x080A5599u)
+#define GetExpandedPlaceholder ((const u8 *(*)(u32))0x0800A19Du)
 
 #define sNamingScreen (*(u8 **)0x0203BAE8u)
 #define gMain_newKeys (*(volatile u16 *)(0x03002660u + 0x2Eu))
+#define gStringVar1   ((u8 *)0x02021CC4u)
 
 #define NS_STATE(ns)       (*(u8 *)((ns) + 0x1E10u))
 #define NS_BG0_WIN(ns)     (*(u8 *)((ns) + 0x1E11u))
 #define NS_BG1_WIN(ns)     (*(u8 *)((ns) + 0x1E12u))
 #define NS_INPUT_WIN(ns)   (*(u8 *)((ns) + 0x1E13u))
+#define NS_TITLE_WIN(ns)   (*(u8 *)((ns) + 0x1E14u))
 #define NS_TOPBAR_WIN(ns)  (*(u8 *)((ns) + 0x1E15u))
 #define NS_NAME_LEFT_OFF(ns) (*(const u16 *)((ns) + 0x1E16u))
 #define NS_CUR_PAGE(ns)    (*(u8 *)((ns) + 0x1E22u))
 #define NS_TEMPLATE(ns)    (*(const u8 **)((ns) + 0x1E28u))
+#define NS_TEMPLATE_TITLE(ns) (*(const u8 *const *)(NS_TEMPLATE(ns) + 8u))
+#define NS_SPECIES(ns)     (*(const u16 *)((ns) + 0x1E34u))
 #define NS_MAX_CHARS(ns)   (NS_TEMPLATE(ns)[1])
 #define NS_TEXT_BUF(ns)    ((u8 *)((ns) + 0x1800u))
 
@@ -85,6 +168,25 @@ typedef struct {
 #define KB_TEXT_COLOR      ((const u8 *)0x0920CD44u) /* {13, 1, 2} white on blue */
 #define TOPBAR_TEXT_COLOR  ((const u8 *)0x0920CD6Cu) /* {15, 1, 2} white on blue bar */
 #define NS_OrigState2      ((u8 (*)(void))0x08159AFDu)
+
+/* Verified battle & save RAM anchors (tools/rom_anchors.py BATTLE_RAM) */
+#define gBattleMons_base      ((const u8 *)0x0202305Cu)
+#define gBattlerAttacker_val  (*(const volatile u8 *)0x02023204u)
+#define gBattlerTarget_val    (*(const volatile u8 *)0x02023205u)
+#define gEffectBattler_val    (*(const volatile u8 *)0x02023207u)
+#define gBattleScripting_base ((const u8 *)0x020234F0u)
+#define gSaveBlock2Ptr_val    (*(const u8 *const *)0x030055C0u)
+#define gSpeciesInfo_base     ((const u8 *)0x085520A8u)
+#endif
+
+#define BATTLE_MON_STRIDE       0x60u
+#define BATTLE_MON_SPECIES_OFF  0x00u
+#define BATTLE_MON_PID_OFF      0x4Cu
+#define BATTLE_SCRIPT_BATTLER   0x17u
+#define SAVEBLOCK2_GENDER_OFF   0x08u
+#define SPECIES_INFO_STRIDE     0x24u
+#define SPECIES_INFO_RATIO_OFF  0x12u
+#define QUETZAL_MAX_SPECIES     1530u
 
 static inline int is_small_font_id(u32 fontId) {
     return (fontId == 0u || fontId == 8u || fontId == 11u);
@@ -509,35 +611,465 @@ static void step_page(int dir) {
     while (p < 0) p += n;
     while (p >= n) p -= n;
     NS_CUR_PAGE(ns) = (u8)p;
-    /* Keep BOTH front and back keyboard buffers synced to active page (zero 1-page lag!) */
+    /* Redraw both keyboard windows cleanly without entering vanilla state 4 vertical scroll */
     ext_ns_draw_kb_page(NS_BG0_WIN(ns), (u8)p);
     ext_ns_draw_kb_page(NS_BG1_WIN(ns), (u8)p);
     ScheduleBgCopyTilemapToVram(1u);
     ScheduleBgCopyTilemapToVram(2u);
+    NS_STATE(ns) = 2u;
+    PlaySE(5u);
 }
 
 void ext_ns_trigger_swap(void) {
-    step_page(1);
+    /* Vanilla 0x159468 = MoveCursorToOKButton (START / max-length jump to OK) */
     NS_SetCursorPos((s16)ext_ns_get_col_count(), 2);
 }
 
 u8 ext_ns_select_page_swap(void) {
     step_page(1);
-    NS_STATE(sNamingScreen) = 4u;
-    return 1u;
+    return 0u;
 }
 
 u8 ext_ns_state2_input(void) {
     u16 nk = gMain_newKeys;
     if (nk & 0x0100u) {                 /* R -> next page */
         step_page(1);
-        NS_STATE(sNamingScreen) = 4u;
         return 0u;
     }
     if (nk & 0x0200u) {                 /* L -> prev page */
         step_page(-1);
-        NS_STATE(sNamingScreen) = 4u;
         return 0u;
     }
     return NS_OrigState2();
+}
+
+/* ========================= DECLENSION, BATTLE SEX & PLACEHOLDER HOOKS ========================= */
+
+static u32 fc_arg_count(u8 sub) {
+    if (sub == 0x04u) return 3u;
+    if (sub == 0x0Bu) return 2u;
+    if (sub == 0x07u || sub == 0x09u || sub == 0x0Fu
+        || (sub >= 0x15u && sub <= 0x19u)) {
+        return 0u;
+    }
+    return 1u;
+}
+
+/* Expand 1-byte and 2-byte (0xF2..0xF4) DTE tokens into plain PCS3 bytes.
+ * Leaves 0xF5/0xF6 2-byte glyphs and 0xFC/0xFD/0xF7..0xFB control sequences intact.
+ * Always writes a 0xFF terminator when dst_cap > 0; returns written byte count (excl. 0xFF). */
+static u32 ext_expand_dte_to_plain(const u8 *src, u8 *dst, u32 dst_cap) {
+    if (dst_cap == 0u) return 0u;
+    u32 max_out = dst_cap - 1u;
+    u32 out = 0u;
+
+    while (*src != 0xFFu && out < max_out) {
+        u8 b = *src++;
+        /* 2-byte extended glyphs (0xF5 / 0xF6) */
+        if (b == 0xF5u || b == 0xF6u) {
+            if (*src == 0xFFu) break;
+            if (out + 2u > max_out) break;
+            dst[out++] = b;
+            dst[out++] = *src++;
+            continue;
+        }
+        /* 2-byte DTE dictionary token (0xF2..0xF4 + 0x01..0xF1) */
+        if (b >= 0xF2u && b <= 0xF4u) {
+            u8 arg = *src;
+            int idx = dte_2byte_idx(b, arg);
+            const u8 *entry = lookup_dte_entry(idx);
+            if (entry && entry[0] != 0xFFu) {
+                src++;
+                while (*entry != 0xFFu && out < max_out) {
+                    dst[out++] = *entry++;
+                }
+                continue;
+            }
+            dst[out++] = b;
+            continue;
+        }
+        /* Control codes 0xF7..0xFE copied atomically with their arg bytes */
+        if (b >= 0xF7u) {
+            if (b == 0xFCu) {
+                if (*src == 0xFFu) break;
+                u8 sub = *src++;
+                if (sub == RU_TAG_GENDER_MF) {
+                    if (src[0] == 0xFFu || src[1] == 0xFFu || src[2] == 0xFFu) break;
+                    u8 ctx = src[0], mlen = src[1], flen = src[2];
+                    u32 total = 5u + (u32)mlen + (u32)flen;
+                    if (out + total > max_out) break;
+                    dst[out++] = b;
+                    dst[out++] = sub;
+                    dst[out++] = ctx;
+                    dst[out++] = mlen;
+                    dst[out++] = flen;
+                    src += 3;
+                    for (u32 k = 0u; k < (u32)mlen + (u32)flen && *src != 0xFFu; k++) {
+                        dst[out++] = *src++;
+                    }
+                    continue;
+                }
+                u32 nargs = fc_arg_count(sub);
+                if (out + 2u + nargs > max_out) break;
+                dst[out++] = b;
+                dst[out++] = sub;
+                for (u32 k = 0u; k < nargs && *src != 0xFFu; k++) {
+                    dst[out++] = *src++;
+                }
+            } else if (b == 0xFDu || b == 0xF7u || b == 0xF8u || b == 0xF9u) {
+                if (*src == 0xFFu) break;
+                if (out + 2u > max_out) break;
+                dst[out++] = b;
+                dst[out++] = *src++;
+            } else {
+                dst[out++] = b;
+            }
+            continue;
+        }
+        /* 1-byte DTE dictionary token */
+        int idx = dte_1byte_idx(b);
+        if (idx >= 0) {
+            const u8 *entry = lookup_dte_entry(idx);
+            if (entry && entry[0] != 0xFFu) {
+                while (*entry != 0xFFu && out < max_out) {
+                    dst[out++] = *entry++;
+                }
+                continue;
+            }
+        }
+        dst[out++] = b;
+    }
+    dst[out] = 0xFFu;
+    return out;
+}
+
+static u8 lookup_battler_is_female(u8 battler) {
+    if (battler >= 4u) return 0u;
+    const u8 *mon = gBattleMons_base + (u32)battler * BATTLE_MON_STRIDE;
+    u16 species = (u16)((u16)mon[BATTLE_MON_SPECIES_OFF] | ((u16)mon[BATTLE_MON_SPECIES_OFF + 1u] << 8));
+    if (species == 0u || species >= QUETZAL_MAX_SPECIES) return 0u;
+    u8 ratio = gSpeciesInfo_base[(u32)species * SPECIES_INFO_STRIDE + SPECIES_INFO_RATIO_OFF];
+    if (ratio == 0xFFu || ratio == 0x00u) return 0u; /* genderless -> masculine fallback; all-male -> 0 */
+    if (ratio == 0xFEu) return 1u;                   /* all-female */
+    u8 pid_lo = mon[BATTLE_MON_PID_OFF];
+    return (pid_lo < ratio) ? 1u : 0u;
+}
+
+/* Biological-sex / trainer-gender resolver for TAG_GENDER_MF.
+ * Returns 1u iff female, 0u for male / genderless / unknown / out-of-bounds. */
+u8 ext_get_context_gender(u8 context) {
+    switch (context) {
+    case RU_GENDER_CTX_ATTACKER:
+        return lookup_battler_is_female(gBattlerAttacker_val);
+    case RU_GENDER_CTX_TARGET:
+        return lookup_battler_is_female(gBattlerTarget_val);
+    case RU_GENDER_CTX_EFFECT:
+        return lookup_battler_is_female(gEffectBattler_val);
+    case RU_GENDER_CTX_SCRIPTING:
+        return lookup_battler_is_female(gBattleScripting_base[BATTLE_SCRIPT_BATTLER]);
+    case RU_GENDER_CTX_PLAYER: {
+        const u8 *sb2 = gSaveBlock2Ptr_val;
+        if (!sb2) return 0u;
+        return (sb2[SAVEBLOCK2_GENDER_OFF] == 1u) ? 1u : 0u;
+    }
+    case RU_GENDER_CTX_RIVAL: {
+        const u8 *sb2 = gSaveBlock2Ptr_val;
+        if (!sb2) return 0u;
+        return (sb2[SAVEBLOCK2_GENDER_OFF] == 0u) ? 1u : 0u;
+    }
+    default:
+        return 0u;
+    }
+}
+
+/* Parse TAG_GENDER_MF payload (<ctx> <mlen> <flen> <male...> <female...>),
+ * advance *psrc safely without reading past 0xFF, and write selected branch to dst. */
+static u32 emit_gender_tag(const u8 **psrc, u8 *dst, u32 rem_cap) {
+    const u8 *s = *psrc;
+    if (*s == 0xFFu) return 0u;
+    u8 ctx = *s++;
+    if (*s == 0xFFu) { *psrc = s; return 0u; }
+    u8 mlen = *s++;
+    if (*s == 0xFFu) { *psrc = s; return 0u; }
+    u8 flen = *s++;
+
+    const u8 *male = s;
+    u32 actual_m = 0u;
+    while (actual_m < (u32)mlen && s[actual_m] != 0xFFu) actual_m++;
+    s += actual_m;
+
+    const u8 *female = s;
+    u32 actual_f = 0u;
+    while (actual_f < (u32)flen && s[actual_f] != 0xFFu) actual_f++;
+    s += actual_f;
+    *psrc = s;
+
+    u8 raw_branch[64];
+    u8 is_female = ext_get_context_gender(ctx);
+    ru_select_gender_branch(male, actual_m, female, actual_f, is_female, raw_branch, sizeof(raw_branch));
+    return ext_expand_dte_to_plain(raw_branch, dst, rem_cap);
+}
+
+/* Bounded StringExpandPlaceholders supporting TAG_CASE_GEN (0xFC 0x19) and TAG_GENDER_MF (0xFC 0x1A).
+ * Returns pointer to the terminating 0xFF byte written inside dest. */
+u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth) {
+    if (cap == 0u) return dest;
+    u8 *out = dest;
+    u8 *limit = dest + (cap - 1u);
+
+    while (*src != 0xFFu && out < limit) {
+        u8 b = *src++;
+        if (b == 0xF5u || b == 0xF6u || (b >= 0xF2u && b <= 0xF4u)) {
+            if (*src == 0xFFu) break;
+            if ((u32)(limit - out) < 2u) break;
+            *out++ = b;
+            *out++ = *src++;
+            continue;
+        }
+        if (b == RU_TAG_PREFIX) {
+            if (*src == 0xFFu) break;
+            u8 sub = *src++;
+            if (sub == RU_TAG_CASE_GEN) {
+                u8 raw_tmp[96];
+                u8 plain_tmp[128];
+                if (*src == 0xFDu && src[1] != 0xFFu) {
+                    src++;
+                    u8 pid = *src++;
+                    if (depth < 4u) {
+                        const u8 *pstr = GetExpandedPlaceholder((u32)pid);
+                        ext_str_expand_cap(raw_tmp, pstr, sizeof(raw_tmp), (u8)(depth + 1u));
+                    } else {
+                        raw_tmp[0] = 0xFFu;
+                    }
+                } else {
+                    u32 rpos = 0u;
+                    while (*src != 0xFFu && *src < 0xFAu && rpos < sizeof(raw_tmp) - 1u) {
+                        u8 c = *src++;
+                        if ((c == 0xF5u || c == 0xF6u || (c >= 0xF2u && c <= 0xF4u)) && *src != 0xFFu) {
+                            if (rpos + 2u >= sizeof(raw_tmp)) break;
+                            raw_tmp[rpos++] = c;
+                            raw_tmp[rpos++] = *src++;
+                        } else {
+                            raw_tmp[rpos++] = c;
+                        }
+                    }
+                    raw_tmp[rpos] = 0xFFu;
+                }
+                u32 plen = ext_expand_dte_to_plain(raw_tmp, plain_tmp, sizeof(plain_tmp));
+                u32 rem = (u32)(limit - out) + 1u;
+                u32 w = ru_decline_gen(plain_tmp, plen, out, rem);
+                out += w;
+                continue;
+            }
+            if (sub == RU_TAG_GENDER_MF) {
+                u32 rem = (u32)(limit - out) + 1u;
+                u32 w = emit_gender_tag(&src, out, rem);
+                out += w;
+                continue;
+            }
+            u32 nargs = fc_arg_count(sub);
+            if ((u32)(limit - out) < 2u + nargs) break;
+            *out++ = b;
+            *out++ = sub;
+            for (u32 k = 0u; k < nargs && *src != 0xFFu; k++) {
+                *out++ = *src++;
+            }
+            continue;
+        }
+        if (b == 0xFDu) {
+            if (*src == 0xFFu) break;
+            u8 pid = *src++;
+            if (depth < 4u) {
+                const u8 *pstr = GetExpandedPlaceholder((u32)pid);
+                u32 rem = (u32)(limit - out) + 1u;
+                out = ext_str_expand_cap(out, pstr, rem, (u8)(depth + 1u));
+            }
+            continue;
+        }
+        *out++ = b;
+    }
+    *out = 0xFFu;
+    return out;
+}
+
+static u32 infer_dest_cap(const u8 *dest) {
+#ifdef QUETZAL_HOST_TEST
+    (void)dest;
+    return 512u;
+#else
+    u32 a = (u32)dest;
+    if (a >= 0x02021CC4u && a < 0x02021DC4u) return 0x02021DC4u - a; /* gStringVar1 */
+    if (a >= 0x02021DC4u && a < 0x02021EC4u) return 0x02021EC4u - a; /* gStringVar2 */
+    if (a >= 0x02021EC4u && a < 0x02021FC4u) return 0x02021FC4u - a; /* gStringVar3 */
+    if (a >= 0x02021FC4u && a < 0x020223ACu) return 0x020223ACu - a; /* gStringVar4 */
+    if (a >= 0x02022D84u && a < 0x02022F14u) return 0x02022F14u - a; /* gDisplayedStringBattle */
+    return 512u;
+#endif
+}
+
+u8 *ext_str_expand(u8 *dest, const u8 *src) {
+    return ext_str_expand_cap(dest, src, infer_dest_cap(dest), 0u);
+}
+
+static int src_has_ru_tags(const u8 *src) {
+    while (*src != 0xFFu) {
+        u8 b = *src++;
+        if (b == 0xF5u || b == 0xF6u || (b >= 0xF2u && b <= 0xF4u) || b == 0xFDu) {
+            if (*src == 0xFFu) break;
+            src++;
+            continue;
+        }
+        if (b == RU_TAG_PREFIX) {
+            if (*src == 0xFFu) break;
+            u8 sub = *src++;
+            if (sub == RU_TAG_CASE_GEN || sub == RU_TAG_GENDER_MF) return 1;
+            u32 nargs = fc_arg_count(sub);
+            for (u32 k = 0u; k < nargs && *src != 0xFFu; k++) src++;
+        }
+    }
+    return 0;
+}
+
+/* Hook for BattleStringExpandPlaceholdersToDisplayedString(const u8 *src, u8 *dst).
+ * Fast-paths untagged strings directly to vanilla ROM expander.
+ * For strings containing TAG_CASE_GEN / TAG_GENDER_MF, expands each 0xFD placeholder via
+ * vanilla expander, expands any DTE tokens to plain PCS3, then runs ru_decline_gen / gender select. */
+u32 ext_battle_str_expand(const u8 *src, u8 *dst) {
+    if (!src_has_ru_tags(src)) {
+        return call_orig_battle_str_expand(src, dst);
+    }
+
+    u32 cap = 384u; /* fits cleanly inside 400-byte gDisplayedStringBattle (0x02022D84..0x02022F13) */
+    u8 *out = dst;
+    u8 *limit = dst + (cap - 1u);
+
+    while (*src != 0xFFu && out < limit) {
+        u8 b = *src++;
+        if (b == 0xF5u || b == 0xF6u || (b >= 0xF2u && b <= 0xF4u)) {
+            if (*src == 0xFFu) break;
+            if ((u32)(limit - out) < 2u) break;
+            *out++ = b;
+            *out++ = *src++;
+            continue;
+        }
+        if (b == RU_TAG_PREFIX) {
+            if (*src == 0xFFu) break;
+            u8 sub = *src++;
+            if (sub == RU_TAG_CASE_GEN) {
+                u8 raw_tmp[128];
+                u8 plain_tmp[128];
+                if (*src == 0xFDu && src[1] != 0xFFu) {
+                    u8 mini[3];
+                    src++;
+                    mini[0] = 0xFDu;
+                    mini[1] = *src++;
+                    mini[2] = 0xFFu;
+                    call_orig_battle_str_expand(mini, raw_tmp);
+                } else {
+                    u32 rpos = 0u;
+                    while (*src != 0xFFu && *src < 0xFAu && rpos < sizeof(raw_tmp) - 1u) {
+                        u8 c = *src++;
+                        if ((c == 0xF5u || c == 0xF6u || (c >= 0xF2u && c <= 0xF4u)) && *src != 0xFFu) {
+                            if (rpos + 2u >= sizeof(raw_tmp)) break;
+                            raw_tmp[rpos++] = c;
+                            raw_tmp[rpos++] = *src++;
+                        } else {
+                            raw_tmp[rpos++] = c;
+                        }
+                    }
+                    raw_tmp[rpos] = 0xFFu;
+                }
+                u32 plen = ext_expand_dte_to_plain(raw_tmp, plain_tmp, sizeof(plain_tmp));
+                u32 rem = (u32)(limit - out) + 1u;
+                u32 w = ru_decline_gen(plain_tmp, plen, out, rem);
+                out += w;
+                continue;
+            }
+            if (sub == RU_TAG_GENDER_MF) {
+                u32 rem = (u32)(limit - out) + 1u;
+                u32 w = emit_gender_tag(&src, out, rem);
+                out += w;
+                continue;
+            }
+            u32 nargs = fc_arg_count(sub);
+            if ((u32)(limit - out) < 2u + nargs) break;
+            *out++ = b;
+            *out++ = sub;
+            for (u32 k = 0u; k < nargs && *src != 0xFFu; k++) {
+                *out++ = *src++;
+            }
+            continue;
+        }
+        if (b == 0xFDu) {
+            if (*src == 0xFFu) break;
+            u8 mini[3];
+            u8 raw_tmp[128];
+            mini[0] = 0xFDu;
+            mini[1] = *src++;
+            mini[2] = 0xFFu;
+            call_orig_battle_str_expand(mini, raw_tmp);
+            for (u32 i = 0u; raw_tmp[i] != 0xFFu && out < limit; i++) {
+                *out++ = raw_tmp[i];
+            }
+            continue;
+        }
+        *out++ = b;
+    }
+    *out++ = 0xFFu;
+    return (u32)(out - dst);
+}
+
+/* Hook for NamingScreen_PrintPokemonTitle @ 0x159F3C.
+ * Fixes vanilla StringCopy(species) + StringAppendN(template->title) which produced "РиолуКличка ?".
+ * Works both with current "Кличка {FD:02}?" and Task 6 "Кличка {CASE:gen}{FD:02}?" without double-declining. */
+void ext_ns_print_title(void) {
+    u8 *ns = sNamingScreen;
+    const u8 *sp = GetSpeciesName(NS_SPECIES(ns));
+    const u8 *tmpl = NS_TEMPLATE_TITLE(ns);
+
+    u8 sp_plain[32];
+    u32 sp_len = ext_expand_dte_to_plain(sp, sp_plain, sizeof(sp_plain));
+
+    u8 tmpl_plain[48];
+    u32 tmpl_len = ext_expand_dte_to_plain(tmpl, tmpl_plain, sizeof(tmpl_plain));
+
+    int has_fd = 0;
+    int has_gen_tag = 0;
+    for (u32 i = 0u; i < tmpl_len; i++) {
+        if (tmpl_plain[i] == 0xFDu) has_fd = 1;
+        if (tmpl_plain[i] == RU_TAG_PREFIX && (i + 1u) < tmpl_len && tmpl_plain[i + 1u] == RU_TAG_CASE_GEN) {
+            has_gen_tag = 1;
+        }
+    }
+
+    u8 buf[64];
+    if (has_fd) {
+        u8 saved_sv1[32];
+        for (u32 i = 0u; i < 32u; i++) saved_sv1[i] = gStringVar1[i];
+
+        if (has_gen_tag) {
+            u32 n = sp_len < 31u ? sp_len : 31u;
+            for (u32 i = 0u; i < n; i++) gStringVar1[i] = sp_plain[i];
+            gStringVar1[n] = 0xFFu;
+        } else {
+            ru_decline_gen(sp_plain, sp_len, gStringVar1, 32u);
+        }
+
+        ext_str_expand_cap(buf, tmpl_plain, sizeof(buf), 0u);
+
+        for (u32 i = 0u; i < 32u; i++) gStringVar1[i] = saved_sv1[i];
+    } else {
+        /* Fallback: "Кличка <GEN(species)>?" */
+        static const u8 klichka_pfx[7] = { 0xC5u, 0x90u, 0x8Du, 0x97u, 0x8Fu, 0xD5u, 0x00u };
+        u32 pos = 0u;
+        for (u32 i = 0u; i < 7u; i++) buf[pos++] = klichka_pfx[i];
+        pos += ru_decline_gen(sp_plain, sp_len, buf + pos, sizeof(buf) - pos - 2u);
+        buf[pos++] = 0xACu; /* '?' */
+        buf[pos] = 0xFFu;
+    }
+
+    u8 win = NS_TITLE_WIN(ns);
+    FillWindowPixelBuffer(win, 0x11u);
+    AddTextPrinterParameterized(win, 1u, buf, 8u, 1u, 0u, (void *)0);
+    PutWindowTilemap(win);
 }

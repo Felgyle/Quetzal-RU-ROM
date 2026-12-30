@@ -26,6 +26,7 @@ Features:
 import zipfile, struct, subprocess, os, sys, json
 from extra_glyphs import EXTRA_F9_GLYPHS, EXTRA_F1_GLYPHS
 from tools.dte_codec import DteTable, build_dictionary, compress_pcs3, serialize_dte_table
+from tools.rom_anchors import HOOK_ADDRS
 from tools.validate_translations import (
     CHAR_TO_PCS3,
     CYR_SLOT,
@@ -42,7 +43,7 @@ LUA_F9   = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetz
 LUA_F1   = "/home/felgyle/Рабочий стол/Quetzal-RU-Overlay/fonts_quetzal_hp_f1.lua"
 
 CODE_BASE   = 0x1FF5300
-DATA_BASE   = 0x1FF6400
+DATA_BASE   = 0x1FF7A00
 CODE_BUDGET = DATA_BASE - CODE_BASE
 FREE_END    = 0x2000000
 
@@ -239,13 +240,15 @@ for idx, (lbl, chs) in enumerate(raw_pages):
     nonsp = sum(1 for c in chs if c != " ")
     print(f"  Page {idx+1:2d}/{NUM_PAGES} [{lbl:5s}] ({nonsp:2d} glyphs): {''.join(chs[:16])} | {''.join(chs[16:])}")
 
-# 6. Compile stubs.s + quetzal_ext.c -> raw binary at 0x09FF5300!
+# 6. Compile stubs.s + quetzal_ext.c + quetzal_declension.c -> raw binary at 0x09FF5300!
 def build_hook_bin():
     stubs_s = os.path.join(OUT_DIR, "stubs.s")
     ext_c   = os.path.join(OUT_DIR, "quetzal_ext.c")
+    decl_c  = os.path.join(OUT_DIR, "quetzal_declension.c")
     link_ld = os.path.join(OUT_DIR, "link.ld")
     o_stubs = "/tmp/q_stubs.o"
     o_ext   = "/tmp/q_ext.o"
+    o_decl  = "/tmp/q_decl.o"
     elf     = "/tmp/q_hook.elf"
     binp    = "/tmp/q_hook.bin"
 
@@ -253,13 +256,14 @@ def build_hook_bin():
         "clang", "--target=thumbv4t-none-eabi", "-mcpu=arm7tdmi", "-mthumb",
         "-c", stubs_s, "-o", o_stubs
     ])
+    for src_c, obj_o in ((ext_c, o_ext), (decl_c, o_decl)):
+        subprocess.check_call([
+            "clang", "--target=thumbv4t-none-eabi", "-mcpu=arm7tdmi", "-mthumb",
+            "-Os", "-ffreestanding", "-fno-builtin", "-fno-stack-protector",
+            "-Wall", "-Wextra", "-Werror", "-c", src_c, "-o", obj_o
+        ])
     subprocess.check_call([
-        "clang", "--target=thumbv4t-none-eabi", "-mcpu=arm7tdmi", "-mthumb",
-        "-Os", "-ffreestanding", "-fno-builtin", "-fno-stack-protector",
-        "-Wall", "-Wextra", "-c", ext_c, "-o", o_ext
-    ])
-    subprocess.check_call([
-        "ld.lld", "-T", link_ld, o_stubs, o_ext, "-o", elf
+        "ld.lld", "-T", link_ld, o_stubs, o_ext, o_decl, "-o", elf
     ])
     subprocess.check_call([
         "llvm-objcopy", "-O", "binary", elf, binp
@@ -284,6 +288,7 @@ def build_hook_bin():
 hook_bin, syms = build_hook_bin()
 for req in [
     "hook_render_fetch", "hook_render_decomp", "hook_width_loop", "hook_width_fd",
+    "hook_str_expand", "hook_battle_str_expand", "ext_get_context_gender", "ext_ns_print_title",
     "ext_render_fetch_next", "ext_measure_dte_width",
     "hook_ns_col_x", "ext_ns_get_page", "ext_ns_get_col_count", "ext_ns_get_char_at",
     "ext_ns_get_caret_pos", "ext_ns_add_char", "ext_ns_del_char", "ext_ns_print_buf", "ext_ns_draw_kb_page",
@@ -465,13 +470,15 @@ def write_jump_hook(rom_off, target_addr, total_bytes, label):
     print(f"  [HOOK] {label:20s} @ 0x{rom_off:06X} -> 0x{target_addr|1:08X} ({total_bytes}B)")
 
 print("\nInstalling hooks:")
-# Text rendering & width measurement (handles 0xF5/0xF6 everywhere including 0xFD placeholders!)
+# Text rendering, width measurement, declension & battle gender placeholder expansion hooks
 write_jump_hook(0x005A4C, syms["hook_render_fetch"],   12, "RenderText_fetch")
 write_jump_hook(0x005D48, syms["hook_render_decomp"],  10, "RenderText_decomp")
 write_jump_hook(0x00617C, syms["hook_width_loop"],      8, "GetStrWidth_loop")
 write_jump_hook(0x006204, syms["hook_width_fd"],       10, "GetStrWidth_FD")
+write_jump_hook(HOOK_ADDRS["str_expand"],        syms["hook_str_expand"],        12, "StrExpandPlaceh")
+write_jump_hook(HOOK_ADDRS["battle_str_expand"], syms["hook_battle_str_expand"], 10, "BattleStrExpand")
 
-# Naming Screen multi-page + 2-byte character support (trainer, Pokémon, Name Rater, box!)
+# Naming Screen multi-page + 2-byte character support + Pokémon title prompt fix
 write_jump_hook(0x158894, syms["ext_ns_get_page"],     18, "NS_GetCurPage")
 write_jump_hook(0x1588B4, syms["ext_ns_get_page"],     18, "NS_GetPageOrder")
 write_jump_hook(0x1589D8, syms["ext_ns_state2_input"],     16, "NS_State2_Input")
@@ -479,6 +486,7 @@ write_jump_hook(0x1593F0, syms["hook_ns_col_x"],           20, "NS_SetCursorColX
 write_jump_hook(0x159468, syms["ext_ns_trigger_swap"],     12, "NS_TriggerSwap")
 write_jump_hook(0x1595B0, syms["ext_ns_get_col_count"],    12, "NS_GetColCount")
 write_jump_hook(0x159C34, syms["ext_ns_select_page_swap"], 16, "NS_SelectSwap")
+write_jump_hook(HOOK_ADDRS["ns_title_fn"], syms["ext_ns_print_title"], 12, "NS_PrintTitle")
 write_jump_hook(0x15A07C, syms["ext_ns_get_char_at"],      12, "NS_GetCharAt")
 write_jump_hook(0x15A0B0, syms["ext_ns_get_caret_pos"],    12, "NS_GetCaretPos")
 write_jump_hook(0x15A148, syms["ext_ns_del_char"],         12, "NS_DelTextChar")
@@ -486,6 +494,26 @@ write_jump_hook(0x15A1A4, syms["ext_ns_add_char"],         12, "NS_AddTextChar")
 write_jump_hook(0x15A374, syms["ext_ns_print_buf"],        12, "NS_PrintBuf")
 write_jump_hook(0x15A448, syms["ext_ns_draw_kb_page"],     12, "NS_DrawKbPage")
 write_jump_hook(0x15A554, syms["ext_ns_print_top_bar"],    12, "NS_PrintTopBar")
+
+# Disable legacy English ’s / 'is' appender helper @ HOOK_ADDRS["legacy_apos_fn"]
+_apos_off = HOOK_ADDRS["legacy_apos_fn"]
+assert rom[_apos_off:_apos_off + 4] == b"\x30\xb5\x04\x1c", f"Unexpected bytes at legacy_apos_fn 0x{_apos_off:06X}"
+rom[_apos_off:_apos_off + 4] = b"\x70\x47\xc0\x46"  # bx lr; nop
+print(f"  [PATCH] LegacyApos_disable  @ 0x{_apos_off:06X} (bx lr; no more 's append)")
+
+# Widen Start Menu window (AddStartMenuWindow @ 0x218120): left 22->21, width 7->8 (56px text budget)
+_sm_off = HOOK_ADDRS["start_menu_win_tmpl"]
+assert rom[_sm_off + 0x20:_sm_off + 0x22] == b"\x16\x21", "Unexpected Start Menu left opcode"
+assert rom[_sm_off + 0x24:_sm_off + 0x26] == b"\x07\x23", "Unexpected Start Menu width opcode"
+rom[_sm_off + 0x20:_sm_off + 0x22] = b"\x15\x21"  # movs r1, #21
+rom[_sm_off + 0x24:_sm_off + 0x26] = b"\x08\x23"  # movs r3, #8
+print(f"  [PATCH] StartMenu_widen     @ 0x{_sm_off:06X} (left=21, width=8 -> 64px / 56px text)")
+
+# Shift New Game Setup menu left-column label X from 8 -> 4 px for extra Russian label headroom
+assert rom[0x28B9F0:0x28B9F2] == b"\x08\x22" and rom[0x28BA18:0x28BA1A] == b"\x08\x22"
+rom[0x28B9F0:0x28B9F2] = b"\x04\x22"  # movs r2, #4
+rom[0x28BA18:0x28BA1A] = b"\x04\x22"  # movs r2, #4
+print("  [PATCH] SetupMenu_leftX     @ 0x28B9F0/0x28BA18 (x=8 -> x=4 px)")
 
 # NOP old (currentPage + 1) % 3 in HandlePageSwap (0x158CFE..0x158D17 = 26 bytes)
 rom[0x158CFE:0x158D18] = struct.pack("<H", 0x46C0) * 13

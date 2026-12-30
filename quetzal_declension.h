@@ -12,6 +12,23 @@ typedef int8_t   s8;
 typedef int16_t  s16;
 #endif
 
+/* Shared binary wire-format constants for inline Russian declension & gender tags.
+ * Consumed by quetzal_ext.c (runtime hooks) and tools/dte_codec.py / validate_translations.py.
+ *
+ * TAG_CASE_GEN  : 0xFC 0x19 (immediately before 0xFD <pid> or plain phrase)
+ * TAG_GENDER_MF : 0xFC 0x1A <ctx> <male_len> <female_len> <male_bytes...> <female_bytes...>
+ */
+#define RU_TAG_PREFIX            0xFCu
+#define RU_TAG_CASE_GEN          0x19u
+#define RU_TAG_GENDER_MF         0x1Au
+
+#define RU_GENDER_CTX_ATTACKER   0u  /* gBattleMons[gBattlerAttacker] */
+#define RU_GENDER_CTX_TARGET     1u  /* gBattleMons[gBattlerTarget] */
+#define RU_GENDER_CTX_EFFECT     2u  /* gBattleMons[gEffectBattler] */
+#define RU_GENDER_CTX_SCRIPTING  3u  /* gBattleMons[gBattleScripting.battler] */
+#define RU_GENDER_CTX_PLAYER     4u  /* gSaveBlock2Ptr->playerGender (0=M, 1=F) */
+#define RU_GENDER_CTX_RIVAL      5u  /* opposite of playerGender */
+
 typedef struct {
     const u8 *nom;
     const u8 *gen; /* NULL or gen_len == 0 => indeclinable */
