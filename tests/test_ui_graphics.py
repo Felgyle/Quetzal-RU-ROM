@@ -80,6 +80,58 @@ class TestLz77Codec(unittest.TestCase):
             self.assertEqual(decomp, sample)
             self.assertEqual(consumed, len(comp))
 
+    def test_lz77_validate_rejects_disp_1_truncated_and_overshoot(self) -> None:
+        from tools.patch_ui_graphics import lz77_decompress, lz77_validate_vram_safe
+
+        # Valid LZ77 0x10 stream with disp == 1 backreference (1 literal 0xAA + len=4, disp=1 -> 5 bytes)
+        disp1_stream = b"\x10\x05\x00\x00\x40\xAA\x10\x00"
+        decomp, consumed = lz77_decompress(disp1_stream, 0)
+        self.assertEqual(decomp, b"\xAA" * 5)
+        self.assertEqual(consumed, len(disp1_stream))
+        self.assertFalse(lz77_validate_vram_safe(disp1_stream, 0))
+
+        # Truncated streams (missing flag byte, missing literal bytes, missing match second byte)
+        for bad in (
+            b"\x10\x04\x00\x00",
+            b"\x10\x04\x00\x00\x00\x11\x22",
+            b"\x10\x05\x00\x00\x20\xAA\xBB\x00",
+        ):
+            self.assertFalse(lz77_validate_vram_safe(bad, 0), f"Accepted truncated stream {bad.hex()}")
+
+        # Length overshoot: header expects 4 bytes, 2 literals + (len=3, disp=2) yields 5 bytes
+        overshoot_stream = b"\x10\x04\x00\x00\x20\xAA\xBB\x00\x01"
+        self.assertFalse(lz77_validate_vram_safe(overshoot_stream, 0))
+
+    def test_lz77_boundary_lengths_and_4096_window(self) -> None:
+        from tools.patch_ui_graphics import (
+            lz77_compress_vram,
+            lz77_decompress,
+            lz77_validate_vram_safe,
+        )
+
+        # Tiny boundary lengths: 0, 1, 2, 3 bytes
+        for sample in (b"", b"\x42", b"\x42\x42", b"\x42\x42\x42"):
+            comp = lz77_compress_vram(sample)
+            self.assertEqual(comp[0], 0x10)
+            self.assertTrue(lz77_validate_vram_safe(comp, 0), f"VRAM-unsafe for len={len(sample)}")
+            decomp, consumed = lz77_decompress(comp, 0)
+            self.assertEqual(decomp, sample)
+            self.assertEqual(consumed, len(comp))
+
+        # > 4096-byte buffers with repeating 16-byte patterns spaced 4095, 4096, and 4097 bytes apart
+        pat = bytes(range(0xA0, 0xB0))
+        # Build non-repeating filler using deterministic LCG bytes disjoint from pat's 3-byte prefix
+        filler = bytes(((i * 73 + 19) & 0x7F) for i in range(4200))
+        for spacing in (4095, 4096, 4097):
+            buf = pat + filler[: spacing - len(pat)] + pat
+            self.assertEqual(len(buf), spacing + len(pat))
+            comp = lz77_compress_vram(buf)
+            self.assertEqual(comp[0], 0x10)
+            self.assertTrue(lz77_validate_vram_safe(comp, 0), f"VRAM-unsafe at spacing={spacing}")
+            decomp, consumed = lz77_decompress(comp, 0)
+            self.assertEqual(decomp, buf, f"Roundtrip mismatch at spacing={spacing}")
+            self.assertEqual(consumed, len(comp))
+
 
 class TestUiGraphicsPatching(unittest.TestCase):
     @classmethod

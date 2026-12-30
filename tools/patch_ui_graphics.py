@@ -694,10 +694,20 @@ def build_dexnav_ui(rom: bytes | bytearray) -> tuple[bytes, bytes]:
     tiles = bytearray(orig_tiles)
     tmap = bytearray(orig_tmap)
 
-    # Unlink shared tile 94 at (tx=25, ty=11) inside HIDDEN ABILITY -> unused tile 162
+    # Verify tilemap invariant before unlinking shared tile 94 at (tx=25, ty=11) -> unused tile 162
+    entry_25_11 = struct.unpack_from("<H", orig_tmap, (11 * 32 + 25) * 2)[0]
+    if (entry_25_11 & 0x3FF) != 94:
+        raise ValueError(
+            f"Expected DexNav tilemap (25, 11) to reference tile 94, got {entry_25_11 & 0x3FF}"
+        )
+    orig_tmap_tids = {
+        struct.unpack_from("<H", orig_tmap, idx * 2)[0] & 0x3FF
+        for idx in range(len(orig_tmap) // 2)
+    }
+    if 162 in orig_tmap_tids:
+        raise ValueError("DexNav tile 162 is already referenced in orig_tmap; cannot unlink tile 94 into it")
     # Copy tile 94's original pixels into tile 162 first so surrounding rows stay identical.
     tiles[162 * 32 : 163 * 32] = tiles[94 * 32 : 95 * 32]
-    entry_25_11 = struct.unpack_from("<H", tmap, (11 * 32 + 25) * 2)[0]
     struct.pack_into("<H", tmap, (11 * 32 + 25) * 2, (entry_25_11 & ~0x3FF) | 162)
 
     # Render full 240x160 screen from tilemap + tileset
@@ -780,11 +790,22 @@ def build_dexnav_ui(rom: bytes | bytearray) -> tuple[bytes, bytes]:
         + [(tx, 15) for tx in range(12, 17)]                     # HIDDEN
         + [(tx, ty) for ty in (14, 15) for tx in range(20, 24)]  # ITEMS
     )
+    modified_coord_set = set(modified_tile_coords)
+    outside_tids = {
+        struct.unpack_from("<H", tmap, (ty * 32 + tx) * 2)[0] & 0x3FF
+        for ty in range(20)
+        for tx in range(32)
+        if (tx, ty) not in modified_coord_set
+    }
     for tx, ty in modified_tile_coords:
         entry = struct.unpack_from("<H", tmap, (ty * 32 + tx) * 2)[0]
         if entry & 0x0C00:
             raise ValueError(f"Unexpected flipped tile in DexNav text region at ({tx}, {ty}): 0x{entry:04X}")
         tid = entry & 0x3FF
+        if tid in outside_tids:
+            raise ValueError(
+                f"DexNav write-back tile {tid} at ({tx}, {ty}) is also referenced outside modified regions"
+            )
         tile_g = [[screen[ty * 8 + py][tx * 8 + px] for px in range(8)] for py in range(8)]
         tiles[tid * 32 : (tid + 1) * 32] = _encode_single_tile(tile_g)
 
