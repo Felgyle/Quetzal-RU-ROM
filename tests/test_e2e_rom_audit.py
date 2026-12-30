@@ -45,7 +45,7 @@ EXT_DATA_BASE = 0x1FF7A00
 
 _SECOND_TRAINER_RANGES = tuple((int(s["start"]), int(s["end"])) for s in SECOND_TRAINER_TABLES)
 _TAG_STRIP_RE = re.compile(
-    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}"
+    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
 )
 _EN_RUN_RE = re.compile(r"\b[A-Za-z]{2,}\b(?:[\s,.'’\"!?:;-]+\b[A-Za-z]{2,}\b){3,}")
 _EN_HARDWARE_ALLOWLIST = (

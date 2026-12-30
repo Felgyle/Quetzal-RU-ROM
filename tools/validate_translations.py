@@ -64,7 +64,7 @@ _FORBIDDEN_PLAIN_BYTES: frozenset[int] = frozenset(DTE_1BYTE_CODES) | frozenset(
 
 _CTRL_RE = re.compile(r"\{(FC|FD|F8|F9|F7|RAW):([0-9A-Fa-f]+)(?::([0-9A-Fa-f]+))?\}")
 _CASE_TAG_RE = re.compile(r"\{CASE:(gen)\}")
-_GENDER_TAG_RE = re.compile(r"\{G([0-6]?):([^|{}]*)\|([^|{}]*)\}")
+_GENDER_TAG_RE = re.compile(r"\{G([0-7]?):([^|{}]*)\|([^|{}]*)\}")
 
 
 def encode_pcs3_1byte(text: str, add_end: bool = True) -> bytes:

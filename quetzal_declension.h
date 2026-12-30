@@ -29,6 +29,7 @@ typedef int16_t  s16;
 #define RU_GENDER_CTX_PLAYER     4u  /* gSaveBlock2Ptr->playerGender (0=M, 1=F) */
 #define RU_GENDER_CTX_RIVAL      5u  /* opposite of playerGender */
 #define RU_GENDER_CTX_ACTIVE     6u  /* active placeholder's battler/trainer context */
+#define RU_GENDER_CTX_OPPONENT1  7u  /* GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT = 1) */
 
 typedef struct {
     const u8 *nom;

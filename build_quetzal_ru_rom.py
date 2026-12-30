@@ -536,6 +536,12 @@ assert rom[0x15A508:0x15A50A] == b"\x00\x78", f"Unexpected bytes at 0x15A508: {r
 rom[0x15A508:0x15A50A] = b"\x00\x20"
 print("  [PATCH] NS_SwapPage_bg      @ 0x15A508 (movs r0, #0 -> always clean blue tilemap)")
 
+# Force SetCursorPos columnCount = 8 for ALL 21 pages (fixes OOB read of sColumnCounts[3] @ 0x120CC68
+# where index 3 = 0 teleported the pink cursor sprite to x=0 on page 4/21 ABC!)
+assert rom[0x1593E8:0x1593EC] == b"\x00\x19\x00\x78", f"Unexpected bytes at 0x1593E8: {rom[0x1593E8:0x1593EC].hex()}"
+rom[0x1593E8:0x1593EC] = b"\x08\x20\xc0\x46"  # movs r0, #8; nop
+print("  [PATCH] NS_SetCursor_colCnt @ 0x1593E8 (movs r0, #8; nop -> no OOB x=0 jump on page>=3)")
+
 # 12. Patch core UI, start/region menu, naming screen labels, Mom's dialog, battle strings, and all 11 core tables
 free_ptr = 0x1FF5190
 overflow_start = align4(cur)

@@ -617,6 +617,15 @@ static void step_page(int dir) {
     ScheduleBgCopyTilemapToVram(1u);
     ScheduleBgCopyTilemapToVram(2u);
     NS_STATE(ns) = 2u;
+#ifndef QUETZAL_HOST_TEST
+    {
+        /* Update right-side mode tab sprite: 0=АБВ (tag 4), 2=абв (tag 5), 1=СИМ (tag 6)
+         * r1=spr[2] (24x8 label text sprite), r2=spr[3] (button frame bg palette) */
+        u8 *gspr = (u8 *)0x02020630u;
+        u8 tab_mode = (p == 0 || p == 3) ? 0u : ((p == 1 || p == 4) ? 2u : 1u);
+        ((void (*)(u8, void *, void *))0x081597F9u)(tab_mode, gspr + 2u * 0x44u, gspr + 3u * 0x44u);
+    }
+#endif
     PlaySE(5u);
 }
 
@@ -777,6 +786,17 @@ u8 ext_get_context_gender(u8 context) {
         if (!sb2) return 0u;
         return (sb2[SAVEBLOCK2_GENDER_OFF] == 0u) ? 1u : 0u;
     }
+    case RU_GENDER_CTX_OPPONENT1: {
+#ifndef QUETZAL_HOST_TEST
+        const u8 *pos = (const u8 *)0x0202304Eu;
+        u8 cnt = *(const u8 *)0x02023044u;
+        if (cnt > 4u) cnt = 4u;
+        for (u8 i = 0u; i < cnt; i++) {
+            if (pos[i] == 1u) return lookup_battler_is_female(i);
+        }
+#endif
+        return lookup_battler_is_female(1u);
+    }
     default:
         return 0u;
     }
@@ -844,6 +864,8 @@ static __attribute__((noinline)) u32 emit_gender_tag(const u8 **psrc, u8 *dst, u
  * Returns fallback_ctx for non-battler placeholders (moves, items, buffers) to preserve last_ctx. */
 static u8 battle_pid_to_gender_ctx(u8 pid, u8 fallback_ctx) {
     switch (pid) {
+    case 0x06u:
+        return RU_GENDER_CTX_OPPONENT1;
     case 0x0Eu:
     case 0x0Fu:
     case 0x18u:

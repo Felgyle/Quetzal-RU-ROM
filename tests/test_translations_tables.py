@@ -177,7 +177,7 @@ class TestValidatorModule(unittest.TestCase):
             "{CASE:gen:extra}",
             "{G:onlyone}",
             "{G:a|b|c}",
-            "{G7:он|она}",
+            "{G8:он|она}",
             "{G99:он|она}",
             "{G:unclosed",
             "{CASE:gen",

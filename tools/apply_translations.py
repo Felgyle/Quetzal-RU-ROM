@@ -604,7 +604,12 @@ MANUAL_ADDR_OVERRIDES: dict[str, str] = {
     "0x1981759": "Приёмы наставников за значки.",
     "0x198184D": "Браслет Динамакса в начале.",
     "0x198186F": "Браслет Динамакса в {FC:01:07}{FC:01:08}постгейме.",
-    "0x19818B5": "Терра-Сфера в {FC:01:07}{FC:01:08}постгейме.",
+    "0x19818B5": "Тера-сфера в {FC:01:07}{FC:01:08}постгейме.",
+    "0x1981897": "Разблокировать Тера-сферу в начале.",
+    "0x035DB29": "Как весело дуть в стеклянную флейту,\\nпока мой босс разговаривает.\\pФух-фух! Пых-пых!",
+    "0x125FFE2": "{G7:Появился дикий|Появилась дикая} {FD:06}!\\p",
+    "0x125FFF5": "{G7:Появился дикий|Появилась дикая} {FD:06}!\\p",
+    "0x1260008": "{G7:Появился дикий|Появилась дикая} {FD:06}!{FC:08:7F}",
     "0x19819DC": "Только для случайных встреч,\\nтренеров или стартовых.",
     "0x1981A1E": "Только для случайных встреч,\\nтренеров или стартовых.",
     "0x1981F10": "В команде есть покемоны не типа\\n{FD:02}. Смените “Только один тип”\\nили отмените, чтобы подготовить\\nотряд перед путешествием.",
@@ -872,7 +877,7 @@ def _sub_radiant(m: re.Match[str]) -> str:
 def _apply_canonical_terms(ru: str) -> str:
     # Split on escape/control tokens so \nОАК or \pНУЗЛОК boundaries are never masked by 'n'/'l'/'p'
     tok_re = re.compile(
-        r"(\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}|\\[nlp])"
+        r"(\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}|\\[nlp])"
     )
     parts = tok_re.split(ru)
     out: list[str] = []
@@ -1006,7 +1011,7 @@ def _normalize_prose_caps(ru: str) -> str:
     """Convert jarring ALL-CAPS Cyrillic words in NPC dialogue/Pokédex/descriptions to natural Russian casing."""
     # Split preserving tags & escape sequences
     token_re = re.compile(
-        r"(\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-6]?:[^|{}]*\|[^|{}]*\}|\\[nlp])"
+        r"(\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}|\\[nlp])"
     )
     parts = token_re.split(ru)
     out: list[str] = []

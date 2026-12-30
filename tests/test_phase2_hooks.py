@@ -706,6 +706,26 @@ class TestPhase2Hooks(unittest.TestCase):
         w_f8 = lib.host_run_str_expand_cap(src_f8, dst_trunc, 64)
         self.assertEqual(dst_trunc.raw[: w_f8 + 1], b"\xF8\xFD\xFF")
 
+        # 8. {FD:06} (opponent mon 1) resolves to RU_GENDER_CTX_OPPONENT1 (female vs male wild intro)
+        lib.host_set_battle_mon(0, 1, 0)  # player = male
+        lib.host_set_battle_mon(1, 2, 0)  # opponent1 = female
+        lib.host_set_battlers(0, 0, 0, 0)
+        pidgey_b = encode_pcs3_1byte("Пиджи", add_end=False)
+        lib.host_set_placeholder(0x06, pidgey_b, len(pidgey_b))
+        src_wild = (
+            mk_gender_tag(7, "Появился дикий", "Появилась дикая")
+            + encode_pcs3_1byte(" ", add_end=False)
+            + b"\xFD\x06"
+            + encode_pcs3_1byte("!", add_end=False)
+            + b"\xFF"
+        )
+        n_wf = lib.host_run_battle_expand(src_wild, dst)
+        self.assertEqual(_decode_pcs3_plain(dst.raw[:n_wf]), "Появилась дикая Пиджи!")
+
+        lib.host_set_battle_mon(1, 1, 0)  # opponent1 = male
+        n_wm = lib.host_run_battle_expand(src_wild, dst)
+        self.assertEqual(_decode_pcs3_plain(dst.raw[:n_wm]), "Появился дикий Пиджи!")
+
     def test_start_menu_and_setup_menu_layout_patches(self) -> None:
         """Verify ROM trampolines for str_expand/battle_str_expand and Start/Setup menu coords."""
         self.assertEqual(len(self.rom), 33_554_432)
@@ -730,6 +750,9 @@ class TestPhase2Hooks(unittest.TestCase):
         # Setup menu left column X = 4 (@0x28B9F0 and @0x28BA18)
         self.assertEqual(self.rom[0x28B9F0:0x28B9F2], b"\x04\x22", "Setup menu left X (selected) != 4")
         self.assertEqual(self.rom[0x28BA18:0x28BA1A], b"\x04\x22", "Setup menu left X (normal) != 4")
+
+        # Naming Screen SetCursorPos colCount forced to 8 for all 21 pages (@0x1593E8)
+        self.assertEqual(self.rom[0x1593E8:0x1593EC], b"\x08\x20\xc0\x46", "NS SetCursorPos colCount != 8")
 
 
 if __name__ == "__main__":
