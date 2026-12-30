@@ -649,6 +649,37 @@ class TestTranslationCleanup(unittest.TestCase):
         self.assertEqual(bad_abbr, [], f"Dumb abbreviations remaining ({len(bad_abbr)}): {bad_abbr[:8]}")
         self.assertEqual(bad_hyph, [], f"Mid-word hyphen line splits remaining ({len(bad_hyph)}): {bad_hyph[:8]}")
 
+        # 5. Regression gates against broken mid-word hyphen joins & context-blind automated replacements
+        broken_auto_re = re.compile(
+            r"критического(?!(?:\s|\\n)+(?:удара|урона|момента|попадания))"
+            r"|с дополнительные\b"
+            r"|становятся Электрический\b"
+            r"|Высок\."
+            r"|(?:^|\s|\\n)мом\."
+            r"|Держимые"
+            r"|иксспециал"
+            r"|(?:огром-ная|наблюде-нием|многочислен-ными|пользу-ется|атмо-сферу|скопи-ровать|отноше-ния|неподвиж-ным|миллион-летней)"
+        )
+        bad_auto = []
+        for fname, entries in self.by_name.items():
+            for e in entries:
+                if broken_auto_re.search(e["ru"]):
+                    bad_auto.append((fname, e["addr"], e["ru"]))
+        self.assertEqual(bad_auto, [], f"Broken automated replacements/hyphens found: {bad_auto}")
+        self.assertEqual(
+            by_addr["0x1283B38"]["ru"],
+            "У {CASE:gen}{FD:02} повышен\\nбазовый стат {CASE:gen}{FD:03}.{FC:09}",
+        )
+        self.assertIn("икс-специал", by_addr["0x03D4658"]["ru"])
+        for dex_addr in ("0x11A61EF", "0x11A64A3", "0x11A691C"):
+            e = by_addr[dex_addr]
+            for ln in e["ru"].split("\\n"):
+                self.assertLessEqual(
+                    measure_line_px(encode_pcs3_with_ctrl(ln, add_end=False), self.f4_widths),
+                    e["max_line_px"],
+                    f"Pokédex line too wide at {dex_addr}: {ln!r}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

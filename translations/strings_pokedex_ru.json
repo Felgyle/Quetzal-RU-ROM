@@ -11749,7 +11749,7 @@
     "max_line_px": 211,
     "ctrl_sig": [],
     "en": "A lifelong jungle dweller from 100 million\\nyears ago, its skull is as hard as iron. \\nIt would snap obstructing trees with\\nheadbutts.",
-    "ru": "Обитатель джунглей из эпохи\\n100-миллион-летней давности с черепом\\nкрепким как сталь. Он раскалывал\\nмешающие деревья ударами головы."
+    "ru": "Обитатель джунглей, живший сто\\nмиллионов лет назад. Его крепкий\\nкак сталь череп раскалывал\\nмешающие деревья ударами головы."
   },
   {
     "addr": "0x11A5887",
@@ -11869,7 +11869,7 @@
     "max_line_px": 199,
     "ctrl_sig": [],
     "en": "It lives in shallow tidal pools.\\nGastrodon once had a huge shell for\\nprotection in ancient times. There are\\ntraces of it left in its cells.",
-    "ru": "Он обитает на мелководье у приливов.\\nВ древности у Гастродона была\\nогром-ная раковина для защиты. В его\\nклетках сохранились следы этого."
+    "ru": "Он обитает на мелководье у приливов.\\nВ древности у Гастродона была\\nогромная раковина для защиты. В его\\nклетках сохранились следы этого."
   },
   {
     "addr": "0x11A60E0",
@@ -11893,7 +11893,7 @@
     "max_line_px": 200,
     "ctrl_sig": [],
     "en": "Even while under careful observation,\\nlarge flocks of Drifblim flying at dusk\\nwill inexplicably disappear from view.\\nNo one knows where they go.",
-    "ru": "Даже под самым тщательным наблюде-нием\\nкрупные стаи Дрифблима, летящие в\\nсумерках, необъяснимо исчезают из виду.\\nНикто не знает, куда они улетают."
+    "ru": "Даже под тщательным наблюдением\\nкрупные стаи Дрифблима, летящие в\\nсумерках, необъяснимо исчезают.\\nНикто не знает, куда они улетают."
   },
   {
     "addr": "0x11A6280",
@@ -11925,7 +11925,7 @@
     "max_line_px": 199,
     "ctrl_sig": [],
     "en": "Becoming active at night, it is known\\nto swarm with numerous Murkrow in tow.\\nIt is said that it never forgives the\\nmistakes of its cronies.",
-    "ru": "Проявляя активность по ночам, он любит\\nсобираться в стаи с многочислен-ными\\nМуркроу. Говорят, он никогда не\\nпрощает ошибок своим приспешникам."
+    "ru": "Проявляя активность по ночам, он\\nсобирается в стаи с многочисленными\\nМуркроу. Говорят, он никогда не\\nпрощает ошибок своим приспешникам."
   },
   {
     "addr": "0x11A64A3",
@@ -11933,7 +11933,7 @@
     "max_line_px": 193,
     "ctrl_sig": [],
     "en": "It is a very fickle Pokémon, which is \\nvery popular among some. It claws its\\nTrainer’s nose if it isn’t fed and\\npurrs when affectionate.",
-    "ru": "Этот очень капризный Покемон пользу-ется\\nпопулярностью у некоторых. Он царапает\\nнос Тренера, если его не покормить, и\\nмурлычет от нежности."
+    "ru": "Этот капризный Покемон пользуется\\nпопулярностью у многих. Он царапает\\nнос Тренера, если его не покормить,\\nи мурлычет от нежности."
   },
   {
     "addr": "0x11A652C",
@@ -11989,7 +11989,7 @@
     "max_line_px": 218,
     "ctrl_sig": [],
     "en": "Bonsly prefers an arid atmosphere.\\nIn order to adjust the level of fluids\\nin its body, it exudes water from its eyes.\\nThis makes it appear to be crying.",
-    "ru": "Бонсли предпочитает засушливую\\nатмо-сферу. Чтобы регулировать\\nуровень жидкости в теле, он выделяет\\nводу из глаз, создавая видимость плача."
+    "ru": "Бонсли предпочитает засушливую\\nатмосферу. Чтобы регулировать\\nуровень жидкости в теле, он выделяет\\nводу из глаз, создавая видимость плача."
   },
   {
     "addr": "0x11A691C",
@@ -11997,7 +11997,7 @@
     "max_line_px": 192,
     "ctrl_sig": [],
     "en": "In an attempt to confuse its enemy,\\nit mimics the enemy’s movements.\\nOnce mimicked, the foe cannot take\\nits eyes off this Pokémon.",
-    "ru": "Пытаясь сбить с толку врага, он повторяет\\nего движения. Стоит скопи-ровать врага,\\nкак тот уже не сможет оторвать взгляд от\\nэтого Покемона."
+    "ru": "Пытаясь сбить с толку врага, он\\nповторяет его движения. Стоит\\nскопировать врага, как тот не может\\nоторвать взгляд от этого Покемона."
   },
   {
     "addr": "0x11A699F",
@@ -12005,7 +12005,7 @@
     "max_line_px": 196,
     "ctrl_sig": [],
     "en": "It carries a round white rock in its\\nbelly pouch. If it gets along well with\\nsomeone, it will sometimes give that\\nperson the rock.",
-    "ru": "Он носит круглый белый камень в сумке\\nна животе. Если у него хорошие\\nотноше-ния с кем-то, он может\\nподарить этот камень человеку."
+    "ru": "Он носит круглый белый камень в сумке\\nна животе. Если у него хорошие\\nотношения с кем-то, он может\\nподарить этот камень человеку."
   },
   {
     "addr": "0x11A6A22",
@@ -12037,7 +12037,7 @@
     "max_line_px": 213,
     "ctrl_sig": [],
     "en": "Shiny objects are its passion. It can be\\nfound in its cave, scarcely moving,\\nits gaze fixed on the jewels it’s amassed\\nor Carbink it has caught.",
-    "ru": "Его страсть - блестящие вещи. Его можно\\nнайти в пещере почти неподвиж-ным,\\nуставившимся на накопленные\\nдрагоценности или пойманных Карбинков."
+    "ru": "Его страсть - блестящие вещи. Его можно\\nнайти в пещере почти неподвижным,\\nуставившимся на накопленные\\nдрагоценности или пойманных Карбинков."
   },
   {
     "addr": "0x11A6C59",

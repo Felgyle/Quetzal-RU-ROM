@@ -406,6 +406,15 @@ static void emit_exception_case(
             return;
         }
         if (case_id == RU_CASE_INS) {
+            if (ex->nom_len == 4u && ex->nom[0] == _p && ex->nom[1] == _u
+                && ex->nom[2] == _t && ex->nom[3] == _sf) {
+                for (u32 j = 0u; j < slen; ++j) {
+                    out_put_cased(ob, ex->gen[j], all_upper || (j == 0u && first_upper));
+                }
+                out_put_cased(ob, _yo, all_upper);
+                out_put_cased(ob, _m, all_upper);
+                return;
+            }
             out_put_raw(ob, orig_w, wlen);
             out_put_cased(ob, _yu, all_upper);
             return;
@@ -562,7 +571,7 @@ static int decline_simple_word(
     }
 
     /* 3. Noun endings */
-    if (last == _i || last == _u || last == _yu || last == _eh || last == _y) {
+    if (last == _i || last == _u || last == _yu || last == _eh || last == _y || last == _yo) {
         out_put_raw(ob, w, wlen);
         return 1;
     }
