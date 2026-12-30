@@ -1,0 +1,304 @@
+"""Unit and ROM-level regression tests for tools/patch_ui_graphics.py (Task 5)."""
+from __future__ import annotations
+
+import struct
+import unittest
+import zipfile
+
+from tools.rom_anchors import GFX_ANCHORS
+
+ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
+
+_ORIG_ROM_CACHE: bytes | None = None
+
+# Anchors that are pure non-text icons and must remain untouched.
+NON_TEXT_GFX_ANCHORS = {
+    "dexnav_radar_icon",
+    "dexnav_circle_icon",
+    "dexnav_x_icon",
+}
+
+# All anchors expected to be patched in-place by patch_ui_graphics().
+PATCHED_GFX_ANCHORS = [k for k in GFX_ANCHORS if k not in NON_TEXT_GFX_ANCHORS]
+
+
+def load_orig_rom() -> bytes:
+    global _ORIG_ROM_CACHE
+    if _ORIG_ROM_CACHE is None:
+        with zipfile.ZipFile(ORIG_ZIP, "r") as z:
+            name = [n for n in z.namelist() if n.lower().endswith(".gba")][0]
+            _ORIG_ROM_CACHE = z.read(name)
+    return _ORIG_ROM_CACHE
+
+
+def _decode_badge_grid(sheet: bytes, badge_idx: int) -> list[list[int]]:
+    base = badge_idx * 256
+    grid = [[0] * 32 for _ in range(16)]
+    for t in range(8):
+        tx = (t % 4) * 8
+        ty = (t // 4) * 8
+        tb = base + t * 32
+        for py in range(8):
+            for px4 in range(4):
+                b = sheet[tb + py * 4 + px4]
+                grid[ty + py][tx + px4 * 2] = b & 0xF
+                grid[ty + py][tx + px4 * 2 + 1] = (b >> 4) & 0xF
+    return grid
+
+
+def _nibble_set(data: bytes) -> set[int]:
+    out: set[int] = set()
+    for b in data:
+        out.add(b & 0xF)
+        out.add((b >> 4) & 0xF)
+    return out
+
+
+class TestLz77Codec(unittest.TestCase):
+    def test_lz77_roundtrip_and_vram_safe_disp_ge_2(self) -> None:
+        from tools.patch_ui_graphics import (
+            lz77_compress_vram,
+            lz77_decompress,
+            lz77_validate_vram_safe,
+        )
+
+        samples = [
+            b"\x00" * 64,
+            b"\xAA" * 128,  # Single-byte run must NEVER emit disp == 1
+            bytes(range(256)) * 2,
+            b"\x11\x22" * 50 + b"\x33\x44\x55" * 40 + b"\xFF" * 33,
+            b"ABCD",
+        ]
+        for sample in samples:
+            comp = lz77_compress_vram(sample)
+            self.assertEqual(comp[0], 0x10)
+            self.assertTrue(
+                lz77_validate_vram_safe(comp, 0),
+                "LZ77 stream emitted VRAM-unsafe disp == 1 match",
+            )
+            decomp, consumed = lz77_decompress(comp, 0)
+            self.assertEqual(decomp, sample)
+            self.assertEqual(consumed, len(comp))
+
+
+class TestUiGraphicsPatching(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        from tools.patch_ui_graphics import patch_ui_graphics
+
+        cls.orig = load_orig_rom()
+        cls.patched = bytearray(cls.orig)
+        cls.report = patch_ui_graphics(cls.patched, cls.orig)
+
+    def test_rom_size_unchanged_and_no_out_of_slot_writes(self) -> None:
+        self.assertEqual(len(self.patched), len(self.orig))
+        allowed_ranges = [
+            (GFX_ANCHORS[name]["off"], GFX_ANCHORS[name]["off"] + GFX_ANCHORS[name]["size"])
+            for name in PATCHED_GFX_ANCHORS
+        ]
+        # Verify every modified byte lies inside one of the patched GFX_ANCHORS slots
+        mask = bytearray(len(self.orig))
+        for start, end in allowed_ranges:
+            mask[start:end] = b"\x01" * (end - start)
+        for i in range(len(self.orig)):
+            if self.patched[i] != self.orig[i]:
+                self.assertEqual(
+                    mask[i],
+                    1,
+                    f"Unexpected byte modification outside GFX_ANCHORS slots at 0x{i:07X}",
+                )
+
+    def test_existing_naming_screen_buttons_unchanged_and_clean(self) -> None:
+        from tools.patch_ui_graphics import (
+            NS_BACK_LEN,
+            NS_BACK_OFF,
+            NS_OK_LEN,
+            NS_OK_OFF,
+            NS_SELECT_LEN,
+            NS_SELECT_OFF,
+            build_back_button,
+            build_ok_button,
+            build_select_button,
+        )
+
+        self.assertIn("ns_back_button", self.report)
+        self.assertIn("ns_ok_button", self.report)
+        self.assertIn("ns_select_button", self.report)
+
+        for off, length, builder in (
+            (NS_BACK_OFF, NS_BACK_LEN, build_back_button),
+            (NS_OK_OFF, NS_OK_LEN, build_ok_button),
+            (NS_SELECT_OFF, NS_SELECT_LEN, build_select_button),
+        ):
+            expected = builder(self.orig)
+            self.assertEqual(len(expected), length)
+            self.assertEqual(bytes(self.patched[off : off + length]), expected)
+            self.assertNotEqual(expected, self.orig[off : off + length])
+            self.assertTrue(_nibble_set(expected).issubset(_nibble_set(self.orig[off : off + length])))
+
+    def test_all_gfx_anchors_valid_and_within_budget(self) -> None:
+        from tools.patch_ui_graphics import lz77_decompress, lz77_validate_vram_safe
+
+        for name, info in GFX_ANCHORS.items():
+            off = info["off"]
+            slot_size = info["size"]
+            orig_slice = self.orig[off : off + slot_size]
+            new_slice = bytes(self.patched[off : off + slot_size])
+
+            if name in NON_TEXT_GFX_ANCHORS:
+                self.assertEqual(new_slice, orig_slice, f"Non-text icon {name} should not be modified")
+                continue
+
+            self.assertNotEqual(new_slice, orig_slice, f"{name} was not modified from untouched English ROM")
+
+            if info["compressed"]:
+                self.assertEqual(new_slice[0], 0x10, f"{name} missing LZ77 0x10 header")
+                decomp_hdr = struct.unpack_from("<I", new_slice, 0)[0] >> 8
+                self.assertEqual(decomp_hdr, info["decomp_size"], f"{name} header decomp size mismatch")
+                self.assertTrue(
+                    lz77_validate_vram_safe(new_slice, 0),
+                    f"{name} contains VRAM-unsafe disp == 1 LZ77 match",
+                )
+                orig_dec, _ = lz77_decompress(orig_slice, 0)
+                new_dec, comp_len = lz77_decompress(new_slice, 0)
+                self.assertEqual(len(new_dec), info["decomp_size"], f"{name} decomp length mismatch")
+                self.assertLessEqual(
+                    comp_len,
+                    slot_size,
+                    f"{name} compressed size {comp_len} exceeds original slot {slot_size}",
+                )
+                self.assertNotEqual(new_dec, orig_dec, f"{name} decompressed data unchanged")
+                # Trailing slack inside original slot must be cleanly zero-padded
+                self.assertEqual(
+                    new_slice[comp_len:],
+                    b"\x00" * (slot_size - comp_len),
+                    f"{name} trailing slot slack not zero-padded",
+                )
+                if name == "dexnav_ui_extra":
+                    # Verify every tilemap u16 entry references a valid tile (< 176) and palette 0
+                    for idx in range(0, len(new_dec), 2):
+                        entry = struct.unpack_from("<H", new_dec, idx)[0]
+                        self.assertLess(entry & 0x3FF, 176, f"dexnav_ui_extra invalid tile id at {idx}")
+                        self.assertEqual((entry >> 12) & 0xF, 0, f"dexnav_ui_extra unexpected palette at {idx}")
+                else:
+                    self.assertTrue(
+                        _nibble_set(new_dec).issubset(_nibble_set(orig_dec)),
+                        f"{name} introduced palette indices outside original set: "
+                        f"{_nibble_set(new_dec) - _nibble_set(orig_dec)}",
+                    )
+            else:
+                self.assertEqual(len(new_slice), slot_size, name)
+                self.assertTrue(
+                    _nibble_set(new_slice).issubset(_nibble_set(orig_slice)),
+                    f"{name} introduced palette indices outside original set: "
+                    f"{_nibble_set(new_slice) - _nibble_set(orig_slice)}",
+                )
+
+    def test_naming_screen_mode_tabs_localized(self) -> None:
+        for name in ("ns_tab_upper", "ns_tab_lower", "ns_tab_others"):
+            self.assertIn(name, self.report)
+            info = GFX_ANCHORS[name]
+            off, sz = self.report[name]
+            self.assertEqual(off, info["off"])
+            self.assertEqual(sz, info["size"])
+
+    def test_dexnav_preserves_a_button_icon_and_updates_all_labels(self) -> None:
+        from tools.patch_ui_graphics import lz77_decompress
+
+        info_main = GFX_ANCHORS["dexnav_ui_main"]
+        orig_tiles, _ = lz77_decompress(self.orig, info_main["off"])
+        new_tiles, _ = lz77_decompress(self.patched, info_main["off"])
+
+        # (A) button icon lives at screen x=220..227, y=19..26 (tiles 28/40 right half + tiles 29/41).
+        # Note: x=216 (col 0 of tiles 28/40) is the right edge of English 'H' in 'SEARCH' and must be cleared to bg 9.
+        for tid in (29, 41):
+            self.assertEqual(
+                new_tiles[tid * 32 : (tid + 1) * 32],
+                orig_tiles[tid * 32 : (tid + 1) * 32],
+                f"DexNav (A) button icon tile {tid} was unexpectedly altered",
+            )
+        # Right half (px 4..7 = bytes 2..3 per row) of tiles 28 and 40 must remain identical
+        for tid in (28, 40):
+            for py in range(8):
+                off_row = tid * 32 + py * 4
+                self.assertEqual(
+                    new_tiles[off_row + 2 : off_row + 4],
+                    orig_tiles[off_row + 2 : off_row + 4],
+                    f"DexNav (A) button icon left half in tile {tid} row {py} was altered",
+                )
+
+        # Each of the 8 DexNav English text regions must have modified pixels:
+        # WATER (5..8,15..18), SEARCH (22..27,34..39), LAND (48..50,55..57),
+        # SEARCH LEVEL (70..77,82..89), HIDDEN ABILITY (92..99,100..108,162),
+        # BEACH (120..123), HIDDEN (130..134), ITEMS (116..119,137..140)
+        label_tile_groups = {
+            "WATER": [5, 6, 7, 8, 15, 16, 17, 18],
+            "SEARCH": [22, 23, 24, 25, 26, 27, 34, 35, 36, 37, 38, 39],
+            "LAND": [48, 49, 50, 55, 56, 57],
+            "SEARCH_LEVEL": list(range(70, 78)) + list(range(82, 90)),
+            "HIDDEN_ABILITY": list(range(92, 100)) + list(range(100, 109)) + [162],
+            "BEACH": [120, 121, 122, 123],
+            "HIDDEN": [130, 131, 132, 133, 134],
+            "ITEMS": [116, 117, 118, 119, 137, 138, 139, 140],
+        }
+        for label, tids in label_tile_groups.items():
+            changed = any(
+                new_tiles[t * 32 : (t + 1) * 32] != orig_tiles[t * 32 : (t + 1) * 32]
+                for t in tids
+            )
+            self.assertTrue(changed, f"DexNav label region {label} was not updated")
+
+    def test_all_four_starter_type_badge_sheets_preserve_icons_and_palettes(self) -> None:
+        from tools.patch_ui_graphics import lz77_decompress
+
+        orig_sheet0, _ = lz77_decompress(self.orig, GFX_ANCHORS["starter_type_badges_0"]["off"])
+
+        for sheet_idx in range(4):
+            key = f"starter_type_badges_{sheet_idx}"
+            self.assertIn(key, self.report)
+            new_sheet, _ = lz77_decompress(self.patched, GFX_ANCHORS[key]["off"])
+            self.assertEqual(len(new_sheet), 6400)
+
+            for badge_idx in range(25):
+                orig_g = _decode_badge_grid(orig_sheet0, badge_idx)
+                new_g = _decode_badge_grid(new_sheet, badge_idx)
+
+                # Per-badge palette preservation
+                orig_pal = {v for row in orig_g for v in row}
+                new_pal = {v for row in new_g for v in row}
+                self.assertTrue(
+                    new_pal.issubset(orig_pal),
+                    f"{key} badge {badge_idx} used illegal palette indices {new_pal - orig_pal}",
+                )
+
+                # Left icon artwork (x=0..10) and top/bottom/right outer frame MUST be identical
+                for y in range(16):
+                    self.assertEqual(
+                        new_g[y][:11],
+                        orig_g[y][:11],
+                        f"{key} badge {badge_idx} corrupted left icon on row {y}",
+                    )
+                    self.assertEqual(
+                        new_g[y][31],
+                        orig_g[y][31],
+                        f"{key} badge {badge_idx} corrupted right border on row {y}",
+                    )
+                for y in (0, 1, 2, 3, 4, 12, 13, 14, 15):
+                    self.assertEqual(
+                        new_g[y],
+                        orig_g[y],
+                        f"{key} badge {badge_idx} corrupted outer frame on row {y}",
+                    )
+
+                # Right text area (x=11..30, y=5..11) MUST be updated from English sheet 0
+                orig_txt = [orig_g[y][11:31] for y in range(5, 12)]
+                new_txt = [new_g[y][11:31] for y in range(5, 12)]
+                self.assertNotEqual(
+                    new_txt,
+                    orig_txt,
+                    f"{key} badge {badge_idx} text area unchanged from English",
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()

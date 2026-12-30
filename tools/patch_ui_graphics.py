@@ -1,21 +1,38 @@
 #!/usr/bin/env python3
 """
-Patch uncompressed 4bpp GBA UI graphics in Pokémon Quetzal Alpha 9v1 in-place:
+Patch baked-in 4bpp GBA UI graphics (raw and LZ77 0x10) in Pokémon Quetzal Alpha 9v1 in-place:
 - Naming Screen right-side button sprites (0x120CF90 sprite sheet table):
-  - tag=0 @ 0x1FE4D24 (40x24, 480 B): "BACK" -> "СТЕР", "B BUTTON" -> "КНОПКА B"
+  - tag=0 @ 0x1FE4D24 (40x24, 480 B): "BACK" -> "СТЕР", "B BUTTON" -> "КН. B"
   - tag=1 @ 0x1FE4F04 (40x24, 480 B): "OK" -> "ОК", "START ▶" -> "СТАРТ ▶"
   - tag=2 @ 0x1FE4AA4 (40x32, 640 B): "SELECT ▶" -> "ВЫБОР ▶"
+- Naming Screen mode tab sprites (0x120CFB0..0x120CFC0):
+  - tag=4 @ 0x1FE50E4 (24x8, 96 B): "UPPER" -> "АБВ"
+  - tag=5 @ 0x1FE5184 (24x8, 96 B): "lower" -> "абв"
+  - tag=6 @ 0x1FE5224 (24x8, 96 B): "others" -> "СИМ"
+- DexNav UI tileset & tilemap (LZ77 0x10, in-place):
+  - dexnav_ui_main @ 0x1977F2C (176 tiles, 5632 B decomp):
+    WATER->ВОДА, SEARCH->ПОИСК, LAND->СУША, SEARCH LEVEL->УР. ПОИСКА,
+    HIDDEN ABILITY->СКР. СПОС., BEACH->БЕРЕГ, HIDDEN->СКРЫТ., ITEMS->ПРЕДМ.
+  - dexnav_ui_extra @ 0x1978680 (32x20 tilemap, 1280 B decomp):
+    unlinks shared tile 94 at (25, 11) -> unused tile 162 for clean HIDDEN ABILITY editing.
+- Starter Select / global 25-badge type icon sheets (LZ77 0x10, in-place, all 4 variant slots):
+  - starter_type_badges_0..3 @ 0x1F86330..0x1F884A4 (25 x 32x16 badges, 6400 B decomp):
+    localizes all 18 types + ?? MYST (-> ?? ТАЙН.) + Stellar + 5 Contest badges
+    while preserving every left icon artwork, rounded border, and per-badge palette.
 """
 from __future__ import annotations
 
+from collections import defaultdict
 import struct
 
-NS_BACK_OFF = 0x1FE4D24
-NS_BACK_LEN = 480
-NS_OK_OFF = 0x1FE4F04
-NS_OK_LEN = 480
-NS_SELECT_OFF = 0x1FE4AA4
-NS_SELECT_LEN = 640
+from tools.rom_anchors import GFX_ANCHORS
+
+NS_BACK_OFF = GFX_ANCHORS["ns_btn_back"]["off"]
+NS_BACK_LEN = GFX_ANCHORS["ns_btn_back"]["size"]
+NS_OK_OFF = GFX_ANCHORS["ns_btn_ok"]["off"]
+NS_OK_LEN = GFX_ANCHORS["ns_btn_ok"]["size"]
+NS_SELECT_OFF = GFX_ANCHORS["ns_btn_select"]["off"]
+NS_SELECT_LEN = GFX_ANCHORS["ns_btn_select"]["size"]
 
 # Crisp 5-row uppercase Russian/ASCII pixel font for small button labels (y=1..5 inside 7px strip)
 FONT_5 = {
@@ -52,6 +69,392 @@ FONT_7 = {
     "Д": ["00110", "01010", "01010", "01010", "11111", "10001", "00000"],
 }
 
+# 7-row 5px crisp uppercase Cyrillic for 24x8 Naming Screen mode tabs ("АБВ", "СИМ")
+FONT_7_TAB = {
+    "А": [
+        "01110",
+        "10001",
+        "10001",
+        "11111",
+        "10001",
+        "10001",
+        "10001",
+    ],
+    "Б": [
+        "11111",
+        "10000",
+        "10000",
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+    ],
+    "В": [
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+    ],
+    "С": [
+        "01110",
+        "10001",
+        "10000",
+        "10000",
+        "10000",
+        "10001",
+        "01110",
+    ],
+    "И": [
+        "10001",
+        "10001",
+        "10011",
+        "10101",
+        "11001",
+        "10001",
+        "10001",
+    ],
+    "М": [
+        "10001",
+        "11011",
+        "10101",
+        "10101",
+        "10001",
+        "10001",
+        "10001",
+    ],
+}
+
+# 7-row lowercase Cyrillic for 24x8 Naming Screen "lower" tab ("абв")
+FONT_7_TAB_LOWER = {
+    "а": [
+        "00000",
+        "00000",
+        "01110",
+        "00001",
+        "01111",
+        "10001",
+        "01111",
+    ],
+    "б": [
+        "00111",
+        "01000",
+        "10000",
+        "11110",
+        "10001",
+        "10001",
+        "01110",
+    ],
+    "в": [
+        "00000",
+        "00000",
+        "11110",
+        "10001",
+        "11110",
+        "10001",
+        "11110",
+    ],
+}
+
+# 7-row 4-5px uppercase Cyrillic font matching DexNav section headers and sidebar bars
+FONT_7_DEX = {
+    "А": ["0110", "1001", "1001", "1111", "1001", "1001", "1001"],
+    "Б": ["1111", "1000", "1000", "1110", "1001", "1001", "1110"],
+    "В": ["1110", "1001", "1001", "1110", "1001", "1001", "1110"],
+    "Г": ["1111", "1000", "1000", "1000", "1000", "1000", "1000"],
+    "Д": ["01110", "01010", "01010", "01010", "01010", "11111", "10001"],
+    "Е": ["1111", "1000", "1000", "1110", "1000", "1000", "1111"],
+    "И": ["1001", "1001", "1011", "1011", "1101", "1101", "1001"],
+    "К": ["1001", "1001", "1010", "1100", "1010", "1001", "1001"],
+    "М": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+    "О": ["0110", "1001", "1001", "1001", "1001", "1001", "0110"],
+    "П": ["1111", "1001", "1001", "1001", "1001", "1001", "1001"],
+    "Р": ["1110", "1001", "1001", "1110", "1000", "1000", "1000"],
+    "С": ["0110", "1001", "1000", "1000", "1000", "1001", "0110"],
+    "Т": ["111", "010", "010", "010", "010", "010", "010"],
+    "У": ["1001", "1001", "1001", "0111", "0001", "1001", "0110"],
+    "Ы": ["10001", "10001", "10001", "11101", "10101", "10101", "11101"],
+    ".": ["0", "0", "0", "0", "0", "0", "1"],
+    " ": ["0", "0", "0", "0", "0", "0", "0"],
+}
+
+# 7-row narrow (3-5px) crisp uppercase Cyrillic for 32x16 type badges & narrow DexNav LAND label
+FONT_7_NARROW = {
+    "А": ["010", "101", "101", "111", "101", "101", "101"],
+    "Б": ["111", "100", "100", "110", "101", "101", "110"],
+    "В": ["110", "101", "101", "110", "101", "101", "110"],
+    "Г": ["111", "100", "100", "100", "100", "100", "100"],
+    "Д": ["0110", "0101", "0101", "0101", "0101", "1111", "1001"],
+    "Е": ["111", "100", "100", "110", "100", "100", "111"],
+    "Ж": ["10101", "10101", "01110", "00100", "01110", "10101", "10101"],
+    "З": ["110", "001", "001", "010", "001", "001", "110"],
+    "И": ["1001", "1001", "1011", "1011", "1101", "1101", "1001"],
+    "Й": ["0110", "0000", "1001", "1011", "1101", "1001", "1001"],
+    "К": ["101", "101", "110", "110", "110", "101", "101"],
+    "Л": ["011", "011", "101", "101", "101", "101", "101"],
+    "М": ["1001", "1111", "1111", "1001", "1001", "1001", "1001"],
+    "Н": ["101", "101", "101", "111", "101", "101", "101"],
+    "О": ["010", "101", "101", "101", "101", "101", "010"],
+    "П": ["111", "101", "101", "101", "101", "101", "101"],
+    "Р": ["110", "101", "101", "110", "100", "100", "100"],
+    "С": ["011", "100", "100", "100", "100", "100", "011"],
+    "Т": ["111", "010", "010", "010", "010", "010", "010"],
+    "У": ["101", "101", "101", "011", "001", "001", "110"],
+    "Ф": ["00100", "01110", "10101", "10101", "01110", "00100", "00100"],
+    "Х": ["101", "101", "101", "010", "101", "101", "101"],
+    "Ш": ["10101", "10101", "10101", "10101", "10101", "10101", "11111"],
+    "Ь": ["100", "100", "100", "110", "101", "101", "110"],
+    "Э": ["110", "001", "001", "011", "001", "001", "110"],
+    "Я": ["011", "101", "101", "011", "101", "101", "101"],
+    ".": ["0", "0", "0", "0", "0", "0", "1"],
+}
+
+# 8-row 2px-thick bold Cyrillic matching DexNav green "SEARCH" button -> "ПОИСК"
+FONT_8_BOLD = {
+    "П": [
+        "1111111",
+        "1111111",
+        "1100011",
+        "1100011",
+        "1100011",
+        "1100011",
+        "1100011",
+        "1100011",
+    ],
+    "О": [
+        "0111110",
+        "1111111",
+        "1100011",
+        "1100011",
+        "1100011",
+        "1100011",
+        "1111111",
+        "0111110",
+    ],
+    "И": [
+        "1100011",
+        "1100011",
+        "1100111",
+        "1101111",
+        "1111011",
+        "1110011",
+        "1100011",
+        "1100011",
+    ],
+    "С": [
+        "0111110",
+        "1111111",
+        "1100000",
+        "1100000",
+        "1100000",
+        "1100000",
+        "1111111",
+        "0111110",
+    ],
+    "К": [
+        "1100011",
+        "1100110",
+        "1101100",
+        "1111000",
+        "1111100",
+        "1100110",
+        "1100011",
+        "1100011",
+    ],
+}
+
+# All 25 badges in starter_type_badges_0..3 (0..18 standard types + 9 ???/MYST + 19 Stellar + 20..24 Contest)
+TYPE_BADGE_LABELS_RU: tuple[str, ...] = (
+    "НОРМ",   # 0: NORM
+    "БОЕВ.",  # 1: FIGHT
+    "ПОЛЕТ",  # 2: FLYIN
+    "ЯДОВ.",  # 3: POISO
+    "ЗЕМЛ.",  # 4: GROUN
+    "КАМН.",  # 5: ROCK
+    "ЖУК",    # 6: BUG
+    "ПРИЗ.",  # 7: GHOST
+    "СТАЛЬ",  # 8: STEEL
+    "ТАЙН.",  # 9: ?? MYST (left icon has ??)
+    "ОГОНЬ",  # 10: FIRE
+    "ВОДА",   # 11: WATER
+    "ТРАВА",  # 12: GRAS
+    "ЭЛЕКТ",  # 13: ELECT
+    "ПСИХ.",  # 14: PSYCH
+    "ЛЕД",    # 15: ICE
+    "ДРАК.",  # 16: DRAGO
+    "ТЬМА",   # 17: DARK
+    "ФЕЯ",    # 18: FAIRY
+    "ЗВЕЗ.",  # 19: STELL
+    "КРУТ.",  # 20: COOL
+    "КРАС.",  # 21: BEAUT
+    "МИЛ.",   # 22: CUTE
+    "УМН.",   # 23: SMART
+    "СИЛА",   # 24: TOUGH
+)
+
+
+# ---------------------------------------------------------------------------
+# GBA BIOS-compatible LZ77 0x10 codec (VRAM-safe: disp >= 2 always enforced)
+# ---------------------------------------------------------------------------
+
+def lz77_decompress(buf: bytes | bytearray, off: int = 0) -> tuple[bytes, int]:
+    """Decompress GBA LZ77 0x10 stream starting at buf[off]. Returns (data, consumed_len)."""
+    if buf[off] != 0x10:
+        raise ValueError(f"Expected LZ77 0x10 header at 0x{off:X}, got 0x{buf[off]:02X}")
+    decomp_len = struct.unpack_from("<I", buf, off)[0] >> 8
+    out = bytearray()
+    pos = off + 4
+    while len(out) < decomp_len:
+        flags = buf[pos]
+        pos += 1
+        for bit in range(8):
+            if len(out) >= decomp_len:
+                break
+            if flags & (0x80 >> bit):
+                b1 = buf[pos]
+                b2 = buf[pos + 1]
+                pos += 2
+                length = (b1 >> 4) + 3
+                disp = (((b1 & 0x0F) << 8) | b2) + 1
+                if disp > len(out):
+                    raise ValueError(f"LZ77 backreference disp={disp} exceeds output len={len(out)}")
+                for _ in range(length):
+                    out.append(out[-disp])
+            else:
+                out.append(buf[pos])
+                pos += 1
+    return bytes(out), pos - off
+
+
+def lz77_validate_vram_safe(buf: bytes | bytearray, off: int = 0) -> bool:
+    """Return True iff buf[off:] is a valid LZ77 0x10 stream with disp >= 2 on every match."""
+    if off + 4 > len(buf) or buf[off] != 0x10:
+        return False
+    decomp_len = struct.unpack_from("<I", buf, off)[0] >> 8
+    out_len = 0
+    pos = off + 4
+    while out_len < decomp_len:
+        if pos >= len(buf):
+            return False
+        flags = buf[pos]
+        pos += 1
+        for bit in range(8):
+            if out_len >= decomp_len:
+                break
+            if flags & (0x80 >> bit):
+                if pos + 2 > len(buf):
+                    return False
+                b1 = buf[pos]
+                b2 = buf[pos + 1]
+                pos += 2
+                length = (b1 >> 4) + 3
+                disp = (((b1 & 0x0F) << 8) | b2) + 1
+                if disp < 2 or disp > out_len:
+                    return False
+                out_len += length
+            else:
+                if pos >= len(buf):
+                    return False
+                pos += 1
+                out_len += 1
+    return out_len == decomp_len
+
+
+def lz77_compress_vram(data: bytes | bytearray) -> bytes:
+    """Optimal-DP GBA BIOS LZ77UnCompVram-safe compressor (min_len=3, max_len=18, 2 <= disp <= 4096)."""
+    raw = bytes(data)
+    n = len(raw)
+    header = struct.pack("<I", 0x10 | (n << 8))
+    if n == 0:
+        return header
+
+    # Step 1: For each position i, find the longest valid match with 2 <= disp <= 4096 and 3 <= length <= 18
+    best_len = [0] * n
+    best_disp = [0] * n
+    buckets: dict[bytes, list[int]] = defaultdict(list)
+
+    for i in range(n):
+        if i + 3 <= n:
+            key = raw[i : i + 3]
+            cand_list = buckets.get(key)
+            if cand_list:
+                max_l = min(18, n - i)
+                bl = 0
+                bd = 0
+                # Scan most recent candidates first for speed; keep window <= 4096 and disp >= 2
+                for idx in range(len(cand_list) - 1, -1, -1):
+                    p = cand_list[idx]
+                    disp = i - p
+                    if disp > 4096:
+                        break
+                    if disp < 2:
+                        continue
+                    l = 3
+                    while l < max_l and raw[p + l] == raw[i + l]:
+                        l += 1
+                    if l > bl:
+                        bl = l
+                        bd = disp
+                        if bl == max_l:
+                            break
+                best_len[i] = bl
+                best_disp[i] = bd
+            buckets[key].append(i)
+
+    # Step 2: Exact minimum-bit backward DP (literal = 9 bits, match = 17 bits)
+    cost = [0] * (n + 1)
+    choice_len = [1] * n
+    choice_disp = [0] * n
+    for i in range(n - 1, -1, -1):
+        best_c = 9 + cost[i + 1]
+        best_l = 1
+        best_d = 0
+        bl = best_len[i]
+        if bl >= 3:
+            bd = best_disp[i]
+            for l in range(3, bl + 1):
+                c = 17 + cost[i + l]
+                if c < best_c:
+                    best_c = c
+                    best_l = l
+                    best_d = bd
+        cost[i] = best_c
+        choice_len[i] = best_l
+        choice_disp[i] = best_d
+
+    # Step 3: Emit GBA LZ77 0x10 flag-packed bitstream
+    out = bytearray(header)
+    pos = 0
+    while pos < n:
+        flag_idx = len(out)
+        out.append(0)
+        flags = 0
+        for bit in range(8):
+            if pos >= n:
+                break
+            l = choice_len[pos]
+            if l >= 3:
+                disp = choice_disp[pos]
+                flags |= 0x80 >> bit
+                d_enc = disp - 1
+                b1 = ((l - 3) << 4) | ((d_enc >> 8) & 0x0F)
+                b2 = d_enc & 0xFF
+                out.append(b1)
+                out.append(b2)
+                pos += l
+            else:
+                out.append(raw[pos])
+                pos += 1
+        out[flag_idx] = flags
+
+    return bytes(out)
+
+
+# ---------------------------------------------------------------------------
+# 4bpp tile helpers
+# ---------------------------------------------------------------------------
 
 def decode_4bpp_grid(rom: bytes | bytearray, off: int, size_bytes: int, tiles_per_row: int) -> list[list[int]]:
     ntiles = size_bytes // 32
@@ -85,6 +488,27 @@ def encode_4bpp_grid(grid: list[list[int]], size_bytes: int, tiles_per_row: int)
     return bytes(out)
 
 
+def _decode_single_tile(data: bytes | bytearray, tid: int) -> list[list[int]]:
+    base = tid * 32
+    g = [[0] * 8 for _ in range(8)]
+    for py in range(8):
+        for px4 in range(4):
+            b = data[base + py * 4 + px4]
+            g[py][px4 * 2] = b & 0xF
+            g[py][px4 * 2 + 1] = (b >> 4) & 0xF
+    return g
+
+
+def _encode_single_tile(tile: list[list[int]]) -> bytes:
+    out = bytearray(32)
+    for py in range(8):
+        for px4 in range(4):
+            lo = tile[py][px4 * 2] & 0xF
+            hi = tile[py][px4 * 2 + 1] & 0xF
+            out[py * 4 + px4] = lo | (hi << 4)
+    return bytes(out)
+
+
 def _text_width(text: str, font: dict[str, list[str]], gap: int = 1) -> int:
     if not text:
         return 0
@@ -115,7 +539,6 @@ def _draw_outlined_text(
 
     h_lim = len(grid)
     w_lim = len(grid[0])
-    # Draw 1px outline (4-neighborhood) then optional right-shadow, then fg
     for px, py in coords:
         for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
             nx, ny = px + ox, py + oy
@@ -130,11 +553,50 @@ def _draw_outlined_text(
             grid[py][px] = fg
 
 
+def _draw_shadowed_text(
+    grid: list[list[int]],
+    text: str,
+    font: dict[str, list[str]],
+    x_start: int,
+    y_start: int,
+    fg: int,
+    shadow: int | None = None,
+    gap: int = 1,
+) -> None:
+    """Draw crisp pixel text with optional GBA-style bottom-right drop shadow (right, down, down-right)."""
+    x = x_start
+    coords: set[tuple[int, int]] = set()
+    for ch in text:
+        bmp = font[ch]
+        w = len(bmp[0])
+        for dy, row in enumerate(bmp):
+            for dx, bit in enumerate(row):
+                if bit == "1":
+                    coords.add((x + dx, y_start + dy))
+        x += w + gap
+
+    h_lim = len(grid)
+    w_lim = len(grid[0])
+    if shadow is not None:
+        for px, py in coords:
+            for ox, oy in ((1, 0), (0, 1), (1, 1)):
+                nx, ny = px + ox, py + oy
+                if 0 <= nx < w_lim and 0 <= ny < h_lim and (nx, ny) not in coords:
+                    grid[ny][nx] = shadow
+    for px, py in coords:
+        if 0 <= px < w_lim and 0 <= py < h_lim:
+            grid[py][px] = fg
+
+
 def _clear_button_face(grid: list[list[int]], x0: int, y0: int, x1: int, y1: int, bg: int) -> None:
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
             grid[y][x] = bg
 
+
+# ---------------------------------------------------------------------------
+# 1. Existing Naming Screen right-side buttons (kept byte-identical)
+# ---------------------------------------------------------------------------
 
 def build_back_button(rom: bytes | bytearray) -> bytes:
     """Replace 'BACK' / 'B BUTTON' with 'СТЕР' / 'КН. B' preserving exact palette & frame."""
@@ -176,25 +638,295 @@ def build_select_button(rom: bytes | bytearray) -> bytes:
     return encode_4bpp_grid(grid, NS_SELECT_LEN, 5)
 
 
-def patch_ui_graphics(rom: bytearray, orig_rom: bytes | bytearray | None = None) -> dict[str, tuple[int, int]]:
-    """Patch Naming Screen button graphics in-place inside mutable ROM bytearray."""
-    src = orig_rom if orig_rom is not None else rom
-    # Verify sprite table pointers at 0x120CF90 still point to expected offsets
-    expected = [(0, NS_BACK_OFF, NS_BACK_LEN), (1, NS_OK_OFF, NS_OK_LEN), (2, NS_SELECT_OFF, NS_SELECT_LEN)]
-    for idx, exp_off, exp_len in expected:
-        sp, ssz, stag = struct.unpack_from("<IHH", src, 0x120CF90 + idx * 8)
-        if sp - 0x08000000 != exp_off or ssz != exp_len or stag != idx:
-            raise ValueError(f"Unexpected Naming Screen sprite entry {idx}: ptr=0x{sp:08X} sz={ssz} tag={stag}")
+# ---------------------------------------------------------------------------
+# 2. Naming Screen mode tab buttons (24x8 raw 4bpp = 96 B each)
+# ---------------------------------------------------------------------------
 
-    patches = {
+def _build_ns_mode_tab(
+    label: str,
+    font: dict[str, list[str]],
+    bg: int,
+    fg: int,
+    shadow: int,
+    gap: int = 2,
+) -> bytes:
+    grid = [[bg] * 24 for _ in range(8)]
+    tw = _text_width(label, font, gap=gap)
+    # Reserve 1px on the right for drop shadow
+    x0 = max(0, (24 - (tw + 1)) // 2)
+    _draw_shadowed_text(grid, label, font, x0, 0, fg=fg, shadow=shadow, gap=gap)
+    return encode_4bpp_grid(grid, 96, 3)
+
+
+def build_tab_upper(rom: bytes | bytearray) -> bytes:
+    """Replace 'UPPER' (24x8, bg=7, fg=1, shadow=6) with 'АБВ'."""
+    _ = rom
+    return _build_ns_mode_tab("АБВ", FONT_7_TAB, bg=7, fg=1, shadow=6, gap=2)
+
+
+def build_tab_lower(rom: bytes | bytearray) -> bytes:
+    """Replace 'lower' (24x8, bg=9, fg=1, shadow=8) with 'абв'."""
+    _ = rom
+    return _build_ns_mode_tab("абв", FONT_7_TAB_LOWER, bg=9, fg=1, shadow=8, gap=2)
+
+
+def build_tab_others(rom: bytes | bytearray) -> bytes:
+    """Replace 'others' (24x8, bg=11, fg=1, shadow=10) with 'СИМ'."""
+    _ = rom
+    return _build_ns_mode_tab("СИМ", FONT_7_TAB, bg=11, fg=1, shadow=10, gap=2)
+
+
+# ---------------------------------------------------------------------------
+# 3. DexNav UI tileset & tilemap (LZ77 0x10)
+# ---------------------------------------------------------------------------
+
+def build_dexnav_ui(rom: bytes | bytearray) -> tuple[bytes, bytes]:
+    """Localize all 8 DexNav BG text labels in dexnav_ui_main + dexnav_ui_extra.
+
+    Returns (compressed_main, compressed_extra), both VRAM-safe LZ77 0x10 streams.
+    """
+    main_info = GFX_ANCHORS["dexnav_ui_main"]
+    extra_info = GFX_ANCHORS["dexnav_ui_extra"]
+
+    orig_tiles, _ = lz77_decompress(rom, main_info["off"])
+    orig_tmap, _ = lz77_decompress(rom, extra_info["off"])
+
+    tiles = bytearray(orig_tiles)
+    tmap = bytearray(orig_tmap)
+
+    # Unlink shared tile 94 at (tx=25, ty=11) inside HIDDEN ABILITY -> unused tile 162
+    # Copy tile 94's original pixels into tile 162 first so surrounding rows stay identical.
+    tiles[162 * 32 : 163 * 32] = tiles[94 * 32 : 95 * 32]
+    entry_25_11 = struct.unpack_from("<H", tmap, (11 * 32 + 25) * 2)[0]
+    struct.pack_into("<H", tmap, (11 * 32 + 25) * 2, (entry_25_11 & ~0x3FF) | 162)
+
+    # Render full 240x160 screen from tilemap + tileset
+    screen = [[0] * 240 for _ in range(160)]
+    for ty in range(20):
+        for tx in range(30):
+            entry = struct.unpack_from("<H", tmap, (ty * 32 + tx) * 2)[0]
+            tid = entry & 0x3FF
+            hflip = (entry >> 10) & 1
+            vflip = (entry >> 11) & 1
+            tile_g = _decode_single_tile(tiles, tid)
+            for py in range(8):
+                sy = 7 - py if vflip else py
+                for px in range(8):
+                    sx = 7 - px if hflip else px
+                    screen[ty * 8 + py][tx * 8 + px] = tile_g[sy][sx]
+
+    # 1. WATER -> ВОДА (tx=1..4, ty=1..2; x=12..36, y=14..21; bg=10/A, wave=7 at y=20..21)
+    for y in range(14, 22):
+        for x in range(12, 37):
+            # Restore clean light blue water bg=10 (preserve wave ripples 7 on y=20..21)
+            if y >= 20 and screen[y][x] == 7:
+                continue
+            screen[y][x] = 10
+    _draw_shadowed_text(screen, "ВОДА", FONT_7_DEX, x_start=12, y_start=14, fg=15, shadow=4, gap=1)
+
+    # 2. SEARCH -> ПОИСК (tx=21..27, ty=2..3; x=169..217, y=19..26; bg=9, bold 2px white=15)
+    # Note: x=216 (col 0 of tx=27) was the right edge of 'H'; (A) icon starts at x=220 and is untouched!
+    _clear_button_face(screen, 169, 19, 217, 26, 9)
+    bw = _text_width("ПОИСК", FONT_8_BOLD, gap=2)
+    _draw_shadowed_text(
+        screen,
+        "ПОИСК",
+        FONT_8_BOLD,
+        x_start=170 + (48 - bw) // 2,
+        y_start=19,
+        fg=15,
+        shadow=None,
+        gap=2,
+    )
+
+    # 3. LAND -> СУША (tx=0..2, ty=6..7; x=3..23, y=55..62; bg=9, preserve dark grass 6 tufts on y=60..62)
+    for y in range(55, 63):
+        for x in range(3, 24):
+            if y >= 60 and screen[y][x] == 6:
+                continue
+            screen[y][x] = 9
+    _draw_shadowed_text(screen, "СУША", FONT_7_NARROW, x_start=4, y_start=55, fg=15, shadow=4, gap=1)
+
+    # 4. SEARCH LEVEL -> УР. ПОИСКА (tx=20..27, ty=8..9; x=162..223, y=71..77; bg=5, fg=15)
+    _clear_button_face(screen, 162, 71, 223, 77, 5)
+    _draw_shadowed_text(screen, "УР. ПОИСКА", FONT_7_DEX, x_start=163, y_start=71, fg=15, shadow=None, gap=1)
+
+    # 5. HIDDEN ABILITY -> СКР. СПОС. (tx=20..28, ty=11..12; x=162..231, y=95..101; bg=5, fg=15)
+    _clear_button_face(screen, 162, 95, 231, 101, 5)
+    _draw_shadowed_text(screen, "СКР. СПОС.", FONT_7_DEX, x_start=163, y_start=95, fg=15, shadow=None, gap=1)
+
+    # 6. BEACH -> БЕРЕГ (tx=1..4, ty=15; x=11..38, y=120..127; bg=12/C for y=120..125, 8 for y=126..127)
+    _clear_button_face(screen, 11, 120, 38, 125, 12)
+    _clear_button_face(screen, 11, 126, 38, 127, 8)
+    _draw_shadowed_text(screen, "БЕРЕГ", FONT_7_DEX, x_start=12, y_start=120, fg=15, shadow=4, gap=1)
+
+    # 7. HIDDEN -> СКРЫТ. (tx=12..16, ty=15; x=99..135, y=120..127; bg=5 for y=120..125, 2 for y=126..127)
+    _clear_button_face(screen, 99, 120, 135, 125, 5)
+    _clear_button_face(screen, 99, 126, 135, 127, 2)
+    _draw_shadowed_text(screen, "СКРЫТ.", FONT_7_DEX, x_start=101, y_start=120, fg=15, shadow=4, gap=1)
+
+    # 8. ITEMS -> ПРЕДМ. (tx=20..23, ty=14..15; x=162..191, y=119..125; bg=5, fg=15)
+    _clear_button_face(screen, 162, 119, 191, 125, 5)
+    _draw_shadowed_text(screen, "ПРЕДМ.", FONT_7_DEX, x_start=163, y_start=119, fg=15, shadow=None, gap=1)
+
+    # Write back ONLY the modified unshared tile rectangles into `tiles`
+    modified_tile_coords: list[tuple[int, int]] = (
+        [(tx, ty) for ty in (1, 2) for tx in range(1, 5)]        # WATER
+        + [(tx, ty) for ty in (2, 3) for tx in range(21, 28)]    # SEARCH (incl. tx=27 col 0 cleanup)
+        + [(tx, ty) for ty in (6, 7) for tx in range(0, 3)]      # LAND
+        + [(tx, ty) for ty in (8, 9) for tx in range(20, 28)]    # SEARCH LEVEL
+        + [(tx, ty) for ty in (11, 12) for tx in range(20, 29)]  # HIDDEN ABILITY
+        + [(tx, 15) for tx in range(1, 5)]                       # BEACH
+        + [(tx, 15) for tx in range(12, 17)]                     # HIDDEN
+        + [(tx, ty) for ty in (14, 15) for tx in range(20, 24)]  # ITEMS
+    )
+    for tx, ty in modified_tile_coords:
+        entry = struct.unpack_from("<H", tmap, (ty * 32 + tx) * 2)[0]
+        if entry & 0x0C00:
+            raise ValueError(f"Unexpected flipped tile in DexNav text region at ({tx}, {ty}): 0x{entry:04X}")
+        tid = entry & 0x3FF
+        tile_g = [[screen[ty * 8 + py][tx * 8 + px] for px in range(8)] for py in range(8)]
+        tiles[tid * 32 : (tid + 1) * 32] = _encode_single_tile(tile_g)
+
+    comp_main = lz77_compress_vram(tiles)
+    comp_extra = lz77_compress_vram(tmap)
+
+    if len(comp_main) > main_info["size"]:
+        raise ValueError(f"dexnav_ui_main compressed {len(comp_main)} B > slot {main_info['size']} B")
+    if len(comp_extra) > extra_info["size"]:
+        raise ValueError(f"dexnav_ui_extra compressed {len(comp_extra)} B > slot {extra_info['size']} B")
+
+    return comp_main, comp_extra
+
+
+# ---------------------------------------------------------------------------
+# 4. Starter Select / global 25-badge type icon sheets (LZ77 0x10)
+# ---------------------------------------------------------------------------
+
+def build_starter_type_badges_sheet(rom: bytes | bytearray) -> bytes:
+    """Build localized Russian 25-badge 32x16 type sheet (6400 B decomp) and compress with VRAM-safe LZ77."""
+    base_info = GFX_ANCHORS["starter_type_badges_0"]
+    orig_sheet, _ = lz77_decompress(rom, base_info["off"])
+    out_sheet = bytearray(orig_sheet)
+
+    for badge_idx, label in enumerate(TYPE_BADGE_LABELS_RU):
+        base = badge_idx * 256
+        grid = decode_4bpp_grid(orig_sheet, base, 256, 4)
+
+        # Read exact per-badge background and foreground palette indices from original badge
+        bg = grid[3][15]
+        fg_set = {grid[y][x] for y in range(5, 12) for x in range(12, 31) if grid[y][x] != bg}
+        if len(fg_set) != 1:
+            raise ValueError(f"Badge {badge_idx} ({label}) expected 1 text fg color, got {sorted(fg_set)}")
+        fg = next(iter(fg_set))
+
+        # Clear x=11..30, y=5..11 and center text in x=12..30 (19px) so x=11 always separates text from icon
+        _clear_button_face(grid, 11, 5, 30, 11, bg)
+        tw = _text_width(label, FONT_7_NARROW, gap=1)
+        if tw > 19:
+            raise ValueError(f"Type badge {badge_idx} label {label!r} width {tw}px > 19px budget")
+        x0 = 12 + (19 - tw) // 2
+        _draw_shadowed_text(grid, label, FONT_7_NARROW, x_start=x0, y_start=5, fg=fg, shadow=None, gap=1)
+
+        out_sheet[base : base + 256] = encode_4bpp_grid(grid, 256, 4)
+
+    comp = lz77_compress_vram(out_sheet)
+    min_slot = min(GFX_ANCHORS[f"starter_type_badges_{i}"]["size"] for i in range(4))
+    if len(comp) > min_slot:
+        raise ValueError(f"starter_type_badges compressed {len(comp)} B > smallest slot {min_slot} B")
+    return comp
+
+
+# ---------------------------------------------------------------------------
+# Main patcher entry point
+# ---------------------------------------------------------------------------
+
+def _verify_anchor_pointer(src: bytes | bytearray, name: str) -> None:
+    info = GFX_ANCHORS[name]
+    tbl_ptr = info.get("tbl_ptr")
+    if tbl_ptr is None:
+        return
+    ptr_val = struct.unpack_from("<I", src, tbl_ptr)[0]
+    expected_ptr = 0x08000000 + info["off"]
+    if ptr_val != expected_ptr:
+        raise ValueError(
+            f"Unexpected pointer for {name} at 0x{tbl_ptr:07X}: got 0x{ptr_val:08X}, expected 0x{expected_ptr:08X}"
+        )
+
+
+def _write_lz77_in_place(rom: bytearray, name: str, comp: bytes) -> tuple[int, int]:
+    info = GFX_ANCHORS[name]
+    off = info["off"]
+    slot_size = info["size"]
+    if len(comp) > slot_size:
+        raise ValueError(f"{name}: compressed {len(comp)} B exceeds slot {slot_size} B")
+    if not lz77_validate_vram_safe(comp, 0):
+        raise ValueError(f"{name}: LZ77 stream failed VRAM-safety (disp >= 2) check")
+    rom[off : off + len(comp)] = comp
+    if len(comp) < slot_size:
+        rom[off + len(comp) : off + slot_size] = b"\x00" * (slot_size - len(comp))
+    return (off, len(comp))
+
+
+def patch_ui_graphics(rom: bytearray, orig_rom: bytes | bytearray | None = None) -> dict[str, tuple[int, int]]:
+    """Patch Naming Screen, DexNav, and Starter Type Badge graphics in-place inside mutable ROM bytearray."""
+    src = orig_rom if orig_rom is not None else rom
+
+    # Verify Naming Screen sprite table entries (tags 0, 1, 2, 4, 5, 6)
+    expected_ns = [
+        (0, "ns_btn_back", 0x120CF90),
+        (1, "ns_btn_ok", 0x120CF98),
+        (2, "ns_btn_select", 0x120CFA0),
+        (4, "ns_tab_upper", 0x120CFB0),
+        (5, "ns_tab_lower", 0x120CFB8),
+        (6, "ns_tab_others", 0x120CFC0),
+    ]
+    for exp_tag, anchor_name, entry_off in expected_ns:
+        info = GFX_ANCHORS[anchor_name]
+        sp, ssz, stag = struct.unpack_from("<IHH", src, entry_off)
+        if sp - 0x08000000 != info["off"] or ssz != info["size"] or stag != exp_tag:
+            raise ValueError(
+                f"Unexpected Naming Screen sprite entry {anchor_name} (tag {exp_tag}): "
+                f"ptr=0x{sp:08X} sz={ssz} tag={stag}"
+            )
+
+    for anchor_name in (
+        "dexnav_ui_main",
+        "dexnav_ui_extra",
+        "starter_type_badges_0",
+        "starter_type_badges_1",
+        "starter_type_badges_2",
+        "starter_type_badges_3",
+    ):
+        _verify_anchor_pointer(src, anchor_name)
+
+    report: dict[str, tuple[int, int]] = {}
+
+    # 1. Existing Naming Screen right-side buttons (keep exact keys & byte output)
+    raw_patches = {
         "ns_back_button": (NS_BACK_OFF, build_back_button(src)),
         "ns_ok_button": (NS_OK_OFF, build_ok_button(src)),
         "ns_select_button": (NS_SELECT_OFF, build_select_button(src)),
+        # 2. Naming Screen mode tab buttons
+        "ns_tab_upper": (GFX_ANCHORS["ns_tab_upper"]["off"], build_tab_upper(src)),
+        "ns_tab_lower": (GFX_ANCHORS["ns_tab_lower"]["off"], build_tab_lower(src)),
+        "ns_tab_others": (GFX_ANCHORS["ns_tab_others"]["off"], build_tab_others(src)),
     }
-    report: dict[str, tuple[int, int]] = {}
-    for name, (off, data) in patches.items():
+    for name, (off, data) in raw_patches.items():
         rom[off : off + len(data)] = data
         report[name] = (off, len(data))
+
+    # 3. DexNav UI tileset + tilemap (LZ77 0x10 in-place)
+    comp_dex_main, comp_dex_extra = build_dexnav_ui(src)
+    report["dexnav_ui_main"] = _write_lz77_in_place(rom, "dexnav_ui_main", comp_dex_main)
+    report["dexnav_ui_extra"] = _write_lz77_in_place(rom, "dexnav_ui_extra", comp_dex_extra)
+
+    # 4. Starter Select / global 25-badge type icon sheets (all 4 variant slots in-place)
+    comp_badges = build_starter_type_badges_sheet(src)
+    for i in range(4):
+        key = f"starter_type_badges_{i}"
+        report[key] = _write_lz77_in_place(rom, key, comp_badges)
+
     return report
 
 
@@ -206,13 +938,17 @@ def _preview_ascii(data: bytes, tpr: int) -> str:
 
 if __name__ == "__main__":
     import zipfile
+
     ORIG_ZIP = "/home/felgyle/Рабочий стол/Quetzal English Alpha 9v1.zip"
     with zipfile.ZipFile(ORIG_ZIP, "r") as z:
         orig = z.read([n for n in z.namelist() if n.lower().endswith(".gba")][0])
-    for title, data in [
-        ("BACK -> СТЕР / КН. B", build_back_button(orig)),
-        ("OK -> ОК / СТАРТ▶", build_ok_button(orig)),
-        ("SELECT -> ВЫБОР▶", build_select_button(orig)),
+    for title, data, tpr in [
+        ("BACK -> СТЕР / КН. B", build_back_button(orig), 5),
+        ("OK -> ОК / СТАРТ▶", build_ok_button(orig), 5),
+        ("SELECT -> ВЫБОР▶", build_select_button(orig), 5),
+        ("UPPER -> АБВ", build_tab_upper(orig), 3),
+        ("lower -> абв", build_tab_lower(orig), 3),
+        ("others -> СИМ", build_tab_others(orig), 3),
     ]:
         print(f"=== {title} ===")
-        print(_preview_ascii(data, 5))
+        print(_preview_ascii(data, tpr))
