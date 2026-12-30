@@ -1497,29 +1497,35 @@ u8 ext_wrap_and_slice_page(
     return (u8)pages;
 }
 
+/* Shift Pokédex metric value X right by 6 px so Russian "РОСТ" (~23 px vs English "HT" 12 px)
+ * has clean breathing room while max "999.9 кг" (~44 px) stays well inside the info box. */
+u8 ext_pokedex_metric_x(u8 orig_x) {
+    return (orig_x <= 249u) ? (u8)(orig_x + 6u) : orig_x;
+}
+
 #ifndef QUETZAL_HOST_TEST
 void ext_pokedex_print_height_q(u16 dm, u8 x, u8 y) {
     u8 buf[16];
     ext_format_metric_value(dm, 0, buf, sizeof(buf));
-    DexScreen_PrintInfoText_Q(buf, x, y);
+    DexScreen_PrintInfoText_Q(buf, ext_pokedex_metric_x(x), y);
 }
 
 void ext_pokedex_print_weight_q(u16 hg, u8 x, u8 y) {
     u8 buf[16];
     ext_format_metric_value(hg, 1, buf, sizeof(buf));
-    DexScreen_PrintInfoText_Q(buf, x, y);
+    DexScreen_PrintInfoText_Q(buf, ext_pokedex_metric_x(x), y);
 }
 
 void ext_pokedex_print_height_v(u16 dm, u8 x, u8 y) {
     u8 buf[16];
     ext_format_metric_value(dm, 0, buf, sizeof(buf));
-    DexScreen_PrintInfoText_V(buf, x, y);
+    DexScreen_PrintInfoText_V(buf, ext_pokedex_metric_x(x), y);
 }
 
 void ext_pokedex_print_weight_v(u16 hg, u8 x, u8 y) {
     u8 buf[16];
     ext_format_metric_value(hg, 1, buf, sizeof(buf));
-    DexScreen_PrintInfoText_V(buf, x, y);
+    DexScreen_PrintInfoText_V(buf, ext_pokedex_metric_x(x), y);
 }
 
 static void draw_page_indicator(u8 winId, u32 win_px, u8 y, u8 cur_page, u8 total_pages) {

@@ -40,11 +40,11 @@ from tools.validate_translations import (
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
-EXT_DATA_BASE = 0x1FF7A00
+EXT_DATA_BASE = 0x1FF8C00
 
 _SECOND_TRAINER_RANGES = tuple((int(s["start"]), int(s["end"])) for s in SECOND_TRAINER_TABLES)
 _TAG_STRIP_RE = re.compile(
-    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:gen\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
+    r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:(?:gen|dat|acc|ins|pre)\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
 )
 _EN_RUN_RE = re.compile(r"\b[A-Za-z]+\b(?:[\s,.'’\"!?:;-]+\b[A-Za-z]+\b){3,}")
 _EN_HARDWARE_ALLOWLIST = (
@@ -453,6 +453,52 @@ class TestE2ERomAudit(unittest.TestCase):
             raw = rom_bytes(addr)
             w = measure_line_px(raw, self.f4_widths)
             self.assertLessEqual(w, DIALOG_MAX_PX["dialog_box_safe"], f"SELECT tip @ 0x{addr:07X} = {w}px > 200px")
+
+        # 5-case battle prompt, clean Pokédex categories & e-mail decompressed straight from ROM
+        self.assertEqual(rom_bytes(0x12643A9), encode_pcs3_with_ctrl("Что же делать\\n{CASE:dat}{FD:00}?", add_end=True))
+        self.assertEqual(rom_bytes(0x12643BA), encode_pcs3_with_ctrl("Что же делать\\n{CASE:dat}{FD:23}?", add_end=True))
+        self.assertEqual(rom_bytes(0x1195433), encode_pcs3_with_ctrl("Покемон-Эманация", add_end=True))
+        self.assertEqual(rom_bytes(0x1194765), encode_pcs3_with_ctrl("Царапающийся Кот", add_end=True))
+        self.assertEqual(rom_bytes(0x12822B2), encode_pcs3_with_ctrl("{FC:13:0C}??.? м", add_end=True))
+        self.assertEqual(rom_bytes(0x12822BC), encode_pcs3_with_ctrl("???.? кг", add_end=True))
+        self.assertIn(encode_pcs3_with_ctrl("Элитные тренеры", add_end=False), rom_bytes(0x043F4CA))
+
+    def test_pokedex_metric_category_scroll_hooks_and_refined_badges_in_rom(self) -> None:
+        """Verify Pokédex metric, category-suffix removal, STATS scroll hooks & badge margins in built ROM."""
+        # CopyMonCategoryText+0x1A @ 0x25F8E2 patched to pop {r0}; bx r0
+        cat_off = HOOK_ADDRS["pokedex_copy_category"] + 0x1A
+        self.assertEqual(self.rom[cat_off : cat_off + 4], b"\x01\xbc\x00\x47")
+
+        # All 7 Pokédex metric & STATS scroll jump trampolines point into code range [0x09FF5300, 0x09FF8C00)
+        for key in (
+            "pokedex_print_height",
+            "pokedex_print_weight",
+            "pokedex_vanilla_height",
+            "pokedex_vanilla_weight",
+            "pokedex_stats_task",
+            "pokedex_stats_move_desc",
+            "pokedex_stats_abilities",
+        ):
+            off = HOOK_ADDRS[key]
+            op0, op1, target = struct.unpack_from("<HHI", self.rom, off)
+            self.assertEqual(op0, 0x4B00, f"{key} missing ldr r3,[pc,#0]")
+            self.assertEqual(op1, 0x4718, f"{key} missing bx r3")
+            self.assertEqual(target & 1, 1, f"{key} missing Thumb bit")
+            self.assertTrue(
+                0x09FF5300 <= (target & ~1) < 0x08000000 + EXT_DATA_BASE,
+                f"{key} target 0x{target:08X} outside code range",
+            )
+
+        # All 25 badges in built ROM have col 30 == bg (right inner margin >= 1px) on text rows y=5..11
+        from tools.patch_ui_graphics import decode_4bpp_grid, lz77_decompress
+        from tools.rom_anchors import GFX_ANCHORS
+
+        sheet, _ = lz77_decompress(self.rom, GFX_ANCHORS["starter_type_badges_0"]["off"])
+        for badge_idx in range(25):
+            grid = decode_4bpp_grid(sheet, badge_idx * 256, 256, 4)
+            bg = grid[3][15]
+            for y in range(5, 12):
+                self.assertEqual(grid[y][30], bg, f"Built ROM badge #{badge_idx} touches right edge at row {y}")
 
 
 if __name__ == "__main__":

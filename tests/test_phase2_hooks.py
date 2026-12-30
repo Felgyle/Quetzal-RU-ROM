@@ -268,6 +268,10 @@ u32 host_format_metric(u16 tenths, int is_weight, u8 *dst, u32 cap) {
     return ext_format_metric_value(tenths, is_weight, dst, cap);
 }
 
+u8 host_metric_x(u8 orig_x) {
+    return ext_pokedex_metric_x(orig_x);
+}
+
 u8 host_wrap_page(const u8 *src, const u8 *widths, u32 max_px, u8 lpp, u8 page, u8 *dst, u32 cap) {
     return ext_wrap_and_slice_page(src, widths, max_px, lpp, page, dst, cap);
 }
@@ -887,6 +891,16 @@ class TestPhase2Hooks(unittest.TestCase):
                 w = lib.host_format_metric(val, is_wt, dst, 64)
                 self.assertEqual(dst.raw[w], 0xFF)
                 self.assertEqual(_decode_pcs3_plain(dst.raw[:w]), exp)
+
+        # Metric X offset clears Russian "РОСТ" label (~23 px vs English "HT" 12 px)
+        # while keeping max "999.9 кг" (~44 px) inside the 236 px Quetzal info box.
+        lib.host_metric_x.argtypes = [ctypes.c_uint8]
+        lib.host_metric_x.restype = ctypes.c_uint8
+        qx = lib.host_metric_x(0xB4)
+        self.assertGreaterEqual(qx, 185, f"Quetzal metric x={qx} crowds РОСТ ending at 177")
+        self.assertLessEqual(qx + 44, 234, f"Quetzal metric x={qx} risks clipping 999.9 кг")
+        vx = lib.host_metric_x(0x81)
+        self.assertGreaterEqual(vx, 134, f"Vanilla metric x={vx} overlaps РОСТ ending at 131")
 
     def test_pokedex_stats_word_wrap_and_paging(self) -> None:
         """Runtime word-wrapper keeps every line within max_px and slices multi-page text cleanly."""

@@ -657,8 +657,8 @@ int host_win_active(u8 winId) {{
             rom = f.read()
         self.assertEqual(len(rom), 33_554_432)
 
-        # Verify ExtHeader @ 0x1FF7A00 (40 bytes)
-        DATA_BASE = 0x1FF7A00
+        # Verify ExtHeader @ 0x1FF8C00 (40 bytes)
+        DATA_BASE = 0x1FF8C00
         GBA_ROM_BASE = 0x08000000
         _, _, _, _, _, _, _, _, dte_off_a, dte_blob_a, dte_num, _ = struct.unpack_from(
             "<HHIIIIIIIIHH", rom, DATA_BASE
