@@ -202,6 +202,7 @@ extern void call_orig_buy_menu_task(u8 taskId);
 #define BATTLE_MON_PID_OFF      0x4Cu
 #define BATTLE_SCRIPT_BATTLER   0x17u
 #define SAVEBLOCK2_GENDER_OFF   0x08u
+#define SAVEBLOCK2_PRONOUN_OFF  0x0Eu /* 2-byte ARM alignment padding before u32 playTimeHours @ 0x10 */
 #define SPECIES_INFO_STRIDE     0x24u
 #define SPECIES_INFO_RATIO_OFF  0x12u
 #define QUETZAL_MAX_SPECIES     1530u
@@ -784,6 +785,24 @@ static u8 lookup_battler_is_female(u8 battler) {
     return (pid_lo < ratio) ? 1u : 0u;
 }
 
+/* Player pronoun stored in verified SaveBlock2+0x0E padding byte:
+ *   0 = legacy/unset -> fall back to SaveBlock2->playerGender (0 -> ♂, 1 -> ♀)
+ *   1 = ♂ (RU_PRONOUN_MASC), 2 = ♀ (RU_PRONOUN_FEM), 3 = ⚥ (RU_PRONOUN_PLUR), 4 = 🜬 (RU_PRONOUN_INDECL) */
+u8 ext_get_player_pronoun(void) {
+    const u8 *sb2 = gSaveBlock2Ptr_val;
+    if (!sb2) return RU_PRONOUN_MASC;
+    u8 raw = sb2[SAVEBLOCK2_PRONOUN_OFF];
+    if (raw >= 1u && raw <= 4u) return (u8)(raw - 1u);
+    return (sb2[SAVEBLOCK2_GENDER_OFF] == 1u) ? RU_PRONOUN_FEM : RU_PRONOUN_MASC;
+}
+
+u8 ext_player_decl_mode(void) {
+    u8 p = ext_get_player_pronoun();
+    if (p == RU_PRONOUN_FEM) return RU_DECL_MODE_FEM;
+    if (p == RU_PRONOUN_INDECL) return RU_DECL_MODE_INDECL;
+    return RU_DECL_MODE_DEFAULT;
+}
+
 /* Biological-sex / trainer-gender resolver for TAG_GENDER_MF.
  * Returns 1u iff female, 0u for male / genderless / unknown / out-of-bounds. */
 u8 ext_get_context_gender(u8 context) {
@@ -796,11 +815,8 @@ u8 ext_get_context_gender(u8 context) {
         return lookup_battler_is_female(gEffectBattler_val);
     case RU_GENDER_CTX_SCRIPTING:
         return lookup_battler_is_female(gBattleScripting_base[BATTLE_SCRIPT_BATTLER]);
-    case RU_GENDER_CTX_PLAYER: {
-        const u8 *sb2 = gSaveBlock2Ptr_val;
-        if (!sb2) return 0u;
-        return (sb2[SAVEBLOCK2_GENDER_OFF] == 1u) ? 1u : 0u;
-    }
+    case RU_GENDER_CTX_PLAYER:
+        return (ext_get_player_pronoun() == RU_PRONOUN_FEM) ? 1u : 0u;
     case RU_GENDER_CTX_RIVAL: {
         const u8 *sb2 = gSaveBlock2Ptr_val;
         if (!sb2) return 0u;
@@ -1012,10 +1028,11 @@ static __attribute__((noinline)) u32 str_expand_case(
     u8 plain_tmp[128];
     const u8 *src = *psrc;
     u8 pctx = *p_last_ctx;
+    int is_player_fd = 0;
     if (*src == 0xFDu && src[1] != 0xFFu) {
         src++;
         u8 pid = *src++;
-        if (pid == 0x01u) pctx = RU_GENDER_CTX_PLAYER;
+        if (pid == 0x01u) { pctx = RU_GENDER_CTX_PLAYER; is_player_fd = 1; }
         else if (pid == 0x06u) pctx = RU_GENDER_CTX_RIVAL;
         *p_last_ctx = pctx;
         if (depth < 4u) {
@@ -1029,7 +1046,8 @@ static __attribute__((noinline)) u32 str_expand_case(
         collect_case_gen_phrase(psrc, raw_tmp, sizeof(raw_tmp));
     }
     u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
-    return ru_decline_case(plain_tmp, plen, case_id, out, rem);
+    u8 dmode = is_player_fd ? ext_player_decl_mode() : RU_DECL_MODE_DEFAULT;
+    return ru_decline_case_with_mode(plain_tmp, plen, case_id, dmode, out, rem);
 }
 
 /* Bounded StringExpandPlaceholders supporting TAG_CASE_GEN (0xFC 0x19), TAG_CASE_EXT (0xFC 0x1B <case>)
@@ -1148,11 +1166,13 @@ static __attribute__((noinline)) u32 battle_expand_case(
     u8 plain_tmp[128];
     const u8 *src = *psrc;
     u8 pctx = *p_last_ctx;
+    int is_player_fd = 0;
     if (*src == 0xFDu && src[1] != 0xFFu) {
         u8 mini[3];
         src++;
         u8 pid = *src++;
         pctx = battle_pid_to_gender_ctx(pid, *p_last_ctx);
+        if (pid == 0x23u) is_player_fd = 1;
         *p_last_ctx = pctx;
         mini[0] = 0xFDu;
         mini[1] = pid;
@@ -1163,7 +1183,8 @@ static __attribute__((noinline)) u32 battle_expand_case(
         collect_case_gen_phrase(psrc, raw_tmp, sizeof(raw_tmp));
     }
     u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
-    return ru_decline_case(plain_tmp, plen, case_id, out, rem);
+    u8 dmode = is_player_fd ? ext_player_decl_mode() : RU_DECL_MODE_DEFAULT;
+    return ru_decline_case_with_mode(plain_tmp, plen, case_id, dmode, out, rem);
 }
 
 static __attribute__((noinline)) u32 battle_expand_plain_fd(

@@ -40,6 +40,15 @@ typedef int16_t  s16;
 #define RU_GENDER_CTX_ACTIVE     6u  /* active placeholder's battler/trainer context */
 #define RU_GENDER_CTX_OPPONENT1  7u  /* GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT = 1) */
 
+#define RU_PRONOUN_MASC          0u  /* ♂ Он/его */
+#define RU_PRONOUN_FEM           1u  /* ♀ Она/её */
+#define RU_PRONOUN_PLUR          2u  /* ⚥ Они/их */
+#define RU_PRONOUN_INDECL        3u  /* 🜬 Именное */
+
+#define RU_DECL_MODE_DEFAULT     0u  /* standard Russian declension (general / ♂ / ⚥) */
+#define RU_DECL_MODE_FEM         1u  /* feminine player: hard consonant & -й indeclinable; -а/-я 1st; -ь 3rd */
+#define RU_DECL_MODE_INDECL      2u  /* 🜬 Именное: strictly unchanged in all cases */
+
 typedef struct {
     const u8 *nom;
     const u8 *gen; /* NULL or gen_len == 0 => indeclinable */
@@ -49,6 +58,12 @@ typedef struct {
 
 extern const DeclException kDeclExceptions[];
 extern const u32 kDeclExceptionsCount;
+
+/* Decline a plain 1-byte PCS3 phrase into Russian oblique case_id using decl_mode
+ * (RU_DECL_MODE_DEFAULT=0, RU_DECL_MODE_FEM=1, RU_DECL_MODE_INDECL=2). */
+u32 ru_decline_case_with_mode(
+    const u8 *src, u32 src_len, u8 case_id, u8 decl_mode, u8 *dst, u32 dst_cap
+);
 
 /* Decline a plain 1-byte PCS3 phrase into Russian oblique case_id
  * (RU_CASE_GEN=0, DAT=1, ACC=2, INS=3, PRE=4). Invalid case_id copies unchanged.

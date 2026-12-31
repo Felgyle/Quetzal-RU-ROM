@@ -100,6 +100,8 @@ typedef struct {
     uintptr_t dte_blob_addr;
     u16 dte_num_entries;
     u16 dte_reserved;
+    u16 glyph_u16_intersex;
+    u16 glyph_u16_nonbinary;
 } HostExtHeader;
 
 HostExtHeader host_ext_hdr;
@@ -530,6 +532,46 @@ class TestPhase2Hooks(unittest.TestCase):
 
         # Unknown context -> masculine fallback 0
         self.assertEqual(lib.ext_get_context_gender(99), 0)
+
+    def test_player_pronoun_storage_and_str_expand(self) -> None:
+        """SaveBlock2+0x0E stores 0=legacy, 1=♂, 2=♀, 3=⚥, 4=🜬 and drives {CASE:...}{FD:01}."""
+        lib = self.lib
+        lib.ext_get_player_pronoun.argtypes = []
+        lib.ext_get_player_pronoun.restype = ctypes.c_uint8
+        lib.ext_player_decl_mode.argtypes = []
+        lib.ext_player_decl_mode.restype = ctypes.c_uint8
+        lib.host_reset()
+
+        sb2 = (ctypes.c_uint8 * 0x20).in_dll(lib, "host_save_block2")
+        # Legacy .sav (sb2[0x0E] == 0): falls back to playerGender (0 -> ♂, 1 -> ♀)
+        sb2[0x08] = 0
+        sb2[0x0E] = 0
+        self.assertEqual(lib.ext_get_player_pronoun(), 0)
+        self.assertEqual(lib.ext_player_decl_mode(), 0)
+        sb2[0x08] = 1
+        self.assertEqual(lib.ext_get_player_pronoun(), 1)
+        self.assertEqual(lib.ext_player_decl_mode(), 1)
+
+        # Explicit 1..4 override playerGender independently
+        for raw, exp_p, exp_mode in ((1, 0, 0), (2, 1, 1), (3, 2, 0), (4, 3, 2)):
+            sb2[0x08] = 0
+            sb2[0x0E] = raw
+            self.assertEqual(lib.ext_get_player_pronoun(), exp_p)
+            self.assertEqual(lib.ext_player_decl_mode(), exp_mode)
+
+        # Verify ext_str_expand({CASE:ins}{FD:01}) for "Бурмалд" and "Анна" across all 4 pronouns
+        src_ins = bytes(TAG_CASE_EXT) + bytes([3, 0xFD, 0x01, 0xFF])
+        for name, expected_by_raw in (
+            ("Бурмалд", {1: "Бурмалдом", 2: "Бурмалд", 3: "Бурмалдом", 4: "Бурмалд"}),
+            ("Анна", {1: "Анной", 2: "Анной", 3: "Анной", 4: "Анна"}),
+        ):
+            nb = encode_pcs3_1byte(name, add_end=False)
+            lib.host_set_placeholder(1, nb, len(nb))
+            for raw, exp in expected_by_raw.items():
+                sb2[0x0E] = raw
+                out = ctypes.create_string_buffer(64)
+                lib.ext_str_expand(out, src_ins)
+                self.assertEqual(_decode_pcs3_plain(out.raw), exp, f"name={name} pronoun_raw={raw}")
 
     def test_dte_plus_tag_safety(self) -> None:
         """Review Focus #1, #2, #3: DTE expanded before ru_decline_gen, gender branch & cap safety."""

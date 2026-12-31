@@ -399,6 +399,58 @@ class TestDeclensionC(unittest.TestCase):
         _assert_pcs3_eq(self, self._decline_case("Чмошник", 99), "Чмошник")
         _assert_pcs3_eq(self, self._decline_case("Чмошник", 1, cap=5), "Чмош")
 
+    def _decline_mode(self, text: str, case_id: int, mode: int, cap: int = 128) -> bytes:
+        fn = self.lib.ru_decline_case_with_mode
+        fn.argtypes = [ctypes.c_char_p, ctypes.c_uint32, ctypes.c_uint8, ctypes.c_uint8, ctypes.c_char_p, ctypes.c_uint32]
+        fn.restype = ctypes.c_uint32
+        src = encode_pcs3_1byte(text, add_end=False)
+        buf = ctypes.create_string_buffer(b"\xAA" * (cap + 8), cap + 8)
+        written = fn(src, len(src), case_id, mode, buf, cap)
+        self.assertLess(written, cap)
+        self.assertEqual(buf.raw[written], 0xFF)
+        self.assertEqual(buf.raw[cap:], b"\xAA" * 8)
+        return buf.raw[:written]
+
+    def test_four_pronoun_declension_modes(self) -> None:
+        # Modes: 0=DEFAULT (♂/⚥), 1=FEM (♀), 2=INDECL (🜬)
+        # Cases: 0=GEN, 1=DAT, 2=ACC, 3=INS, 4=PRE
+        # 1. RU_DECL_MODE_FEM (1): consonant & -й names stay indeclinable; -а/-я use 1st; -ь uses 3rd fem
+        fem_cases = [
+            ("Бурмалд", 3, "Бурмалд"),
+            ("Бурмалд", 0, "Бурмалд"),
+            ("Лиф", 3, "Лиф"),
+            ("Дон", 3, "Дон"),
+            ("Джой", 3, "Джой"),
+            ("Анна", 0, "Анны"),
+            ("Анна", 3, "Анной"),
+            ("Саша", 3, "Сашей"),
+            ("Адель", 0, "Адели"),
+            ("Адель", 3, "Аделью"),
+            ("Риолу", 3, "Риолу"),
+        ]
+        for nom, cid, exp in fem_cases:
+            with self.subTest(mode="FEM", nom=nom, cid=cid):
+                _assert_pcs3_eq(self, self._decline_mode(nom, cid, 1), exp)
+
+        # 2. RU_DECL_MODE_DEFAULT (0): masculine/natural declension
+        def_cases = [
+            ("Бурмалд", 3, "Бурмалдом"),
+            ("Анна", 3, "Анной"),
+            ("Саша", 3, "Сашей"),
+            ("Адель", 3, "Аделем"),
+            ("Андрей", 3, "Андреем"),
+            ("Риолу", 3, "Риолу"),
+        ]
+        for nom, cid, exp in def_cases:
+            with self.subTest(mode="DEFAULT", nom=nom, cid=cid):
+                _assert_pcs3_eq(self, self._decline_mode(nom, cid, 0), exp)
+
+        # 3. RU_DECL_MODE_INDECL (2): strictly unchanged in ALL 5 cases for ANY name
+        for nom in ("Бурмалд", "Анна", "Саша", "Адель", "Андрей", "Риолу"):
+            for cid in range(5):
+                with self.subTest(mode="INDECL", nom=nom, cid=cid):
+                    _assert_pcs3_eq(self, self._decline_mode(nom, cid, 2), nom)
+
 
 if __name__ == "__main__":
     unittest.main()

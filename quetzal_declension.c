@@ -643,6 +643,10 @@ static int decline_simple_word(
     }
 
     if (last == _j) {
+        if (prev_is_fem_adj) {
+            out_put_raw(ob, w, wlen);
+            return 1;
+        }
         if (case_id == RU_CASE_DAT) {
             emit_stem_suf(ob, w, wlen - 1u, _yu, 0u, 0u, all_upper);
         } else if (case_id == RU_CASE_INS) {
@@ -747,7 +751,9 @@ static int decline_token(
     return last_stopped;
 }
 
-u32 ru_decline_case(const u8 *src, u32 src_len, u8 case_id, u8 *dst, u32 dst_cap) {
+u32 ru_decline_case_with_mode(
+    const u8 *src, u32 src_len, u8 case_id, u8 decl_mode, u8 *dst, u32 dst_cap
+) {
     if (dst == (u8 *)0 || dst_cap == 0u) {
         return 0u;
     }
@@ -767,14 +773,14 @@ u32 ru_decline_case(const u8 *src, u32 src_len, u8 case_id, u8 *dst, u32 dst_cap
         ++eff_len;
     }
 
-    if (case_id >= RU_CASE_COUNT) {
+    if (case_id >= RU_CASE_COUNT || decl_mode == RU_DECL_MODE_INDECL) {
         out_put_raw(&ob, src, eff_len);
         dst[ob.pos] = PCS3_END;
         return ob.pos;
     }
 
     int head_done = 0;
-    int prev_is_fem_adj = 0;
+    int prev_is_fem_adj = (decl_mode == RU_DECL_MODE_FEM) ? 1 : 0;
     u32 i = 0u;
 
     while (i < eff_len) {
@@ -808,6 +814,10 @@ u32 ru_decline_case(const u8 *src, u32 src_len, u8 case_id, u8 *dst, u32 dst_cap
 
     dst[ob.pos] = PCS3_END;
     return ob.pos;
+}
+
+u32 ru_decline_case(const u8 *src, u32 src_len, u8 case_id, u8 *dst, u32 dst_cap) {
+    return ru_decline_case_with_mode(src, src_len, case_id, RU_DECL_MODE_DEFAULT, dst, dst_cap);
 }
 
 u32 ru_decline_gen(const u8 *src, u32 src_len, u8 *dst, u32 dst_cap) {
