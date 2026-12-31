@@ -450,6 +450,10 @@ class TestTranslationCleanup(unittest.TestCase):
             for e in entries:
                 if "{FC:11" in e["ru"] or "{FC:12" in e["ru"] or "{FC:13" in e["ru"]:
                     continue
+                # Quetzal's Summary screen auto-wraps long move descriptions (0x12D9030..0x12EBEEC) dynamically
+                # when EN itself is a single unwrapped paragraph (no \n); skip single-line 200px check for those.
+                if name == "descriptions" and "\\n" not in e["en"] and "\\n" not in e["ru"]:
+                    continue
                 w = measure_line_px(encode_pcs3_with_ctrl(e["ru"], add_end=True), ws)
                 if w > DIALOG_MAX_PX["dialog_box_safe"]:
                     dialog_over.append((name, e["addr"], w, e["ru"][:70]))
