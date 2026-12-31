@@ -333,6 +333,25 @@ FONT_8_BOLD = {
     ],
 }
 
+# Chunky 2px-stroke 8px-tall bold Cyrillic font matching vanilla Pokédex top tabs (INFO/AREA/STATS/EVO/CRY/SIZE).
+FONT_8_BOLD_TAB: dict[str, list[str]] = {
+    "А": ["011110", "111111", "110011", "110011", "111111", "111111", "110011", "110011"],
+    "В": ["111110", "111111", "110011", "111110", "111110", "110011", "111111", "111110"],
+    "Е": ["11111", "11111", "11000", "11110", "11110", "11000", "11111", "11111"],
+    "З": ["11110", "11111", "00011", "01110", "01110", "00011", "11111", "11110"],
+    "И": ["110011", "110111", "110111", "111111", "111111", "111011", "111011", "110011"],
+    "К": ["11011", "11011", "11110", "11100", "11100", "11110", "11011", "11011"],
+    "М": ["1100011", "1110111", "1111111", "1101011", "1101011", "1100011", "1100011", "1100011"],
+    "Н": ["11011", "11011", "11011", "11111", "11111", "11011", "11011", "11011"],
+    "О": ["01110", "11111", "11011", "11011", "11011", "11011", "11111", "01110"],
+    "Р": ["11110", "11111", "11011", "11111", "11110", "11000", "11000", "11000"],
+    "С": ["01110", "11111", "11011", "11000", "11000", "11011", "11111", "01110"],
+    "Т": ["111111", "111111", "001100", "001100", "001100", "001100", "001100", "001100"],
+    "Ф": ["001100", "011110", "111111", "101101", "101101", "111111", "011110", "001100"],
+    "Ы": ["1100011", "1100011", "1100011", "1111011", "1111011", "1101011", "1111011", "1111011"],
+    "Э": ["01110", "11111", "11011", "00111", "00111", "11011", "11111", "01110"],
+}
+
 # Crisp 5x9 uppercase Cyrillic font for Pokédex START menu popup (0x1FCFDA8 / 0x1FD3904 / 0x1FD39F8)
 # Matches exact 9px cap height (y=3..11) and 1px shadow style of vanilla 'BACK TO LIST'.
 FONT_9_MENU: dict[str, list[str]] = {
@@ -1311,39 +1330,62 @@ def build_pokedex_list_sprites(rom: bytes | bytearray) -> tuple[bytes, bytes]:
 
 
 _POKEDEX_TABS: tuple[tuple[str, int, int], ...] = (
-    ("ИНФО", 21, 47),
-    ("ЗОНЫ", 56, 84),
-    ("СТАТЫ", 92, 127),
-    ("ЭВО", 136, 157),
-    ("КРИК", 165, 186),
-    ("РОСТ", 194, 220),
+    ("ИНФО", 20, 48),
+    ("АРЕА", 55, 84),
+    ("СТАТЫ", 91, 128),
+    ("ЭВО", 135, 157),
+    ("РЫК", 164, 186),
+    ("РАЗМ", 193, 221),
 )
 
 
 def _draw_tab_word(grid: list[list[int]], label: str, x0: int, x1: int, y0: int, active: bool) -> None:
-    _clear_button_face(grid, x0, max(0, y0 - 2), x1, min(len(grid) - 1, y0 + 8), 7)
-    tw = _text_width(label, FONT_7_NARROW, gap=1)
+    _clear_button_face(grid, x0, max(0, y0 - 1), x1, min(len(grid) - 1, y0 + 9), 7)
+    tw = _text_width(label, FONT_8_BOLD_TAB, gap=1)
     avail = x1 - x0 + 1
     sx = x0 + max(1, (avail - tw) // 2)
     fg = 1 if active else 6
     outline = 15 if active else 9
-    _draw_outlined_text(grid, label, FONT_7_NARROW, sx, y0, fg=fg, outline=outline, shadow=None, gap=1)
+    # Full 8-neighbor bold outline matching vanilla INFO/AREA/STATS/EVO/CRY/SIZE
+    x = sx
+    coords: set[tuple[int, int]] = set()
+    for ch in label:
+        bmp = FONT_8_BOLD_TAB[ch]
+        w = len(bmp[0])
+        for dy, row in enumerate(bmp):
+            for dx, bit in enumerate(row):
+                if bit == "1":
+                    coords.add((x + dx, y0 + dy))
+        x += w + 1
+    h_lim = len(grid)
+    w_lim = len(grid[0])
+    for px, py in coords:
+        for ox in (-1, 0, 1):
+            for oy in (-1, 0, 1):
+                if ox == 0 and oy == 0:
+                    continue
+                nx, ny = px + ox, py + oy
+                if 0 <= nx < w_lim and 0 <= ny < h_lim and (nx, ny) not in coords:
+                    grid[ny][nx] = outline
+    for px, py in coords:
+        if 0 <= px < w_lim and 0 <= py < h_lim:
+            grid[py][px] = fg
 
 
 def _patch_tab_bar_in_tileset(tiles: bytearray, tmap: bytes | bytearray) -> None:
     screen = _render_tilemap_to_screen(tiles, tmap, rows=2)
     for label, x0, x1 in _POKEDEX_TABS:
         # Detect active (contains white=1 or black=15) vs inactive (pink=6 / maroon=9)
-        sample_cols = {screen[y][x] for y in range(3, 12) for x in range(x0, x1 + 1)}
+        sample_cols = {screen[y][x] for y in range(3, 11) for x in range(x0, x1 + 1)}
         active = bool(sample_cols & {1, 15})
-        _draw_tab_word(screen, label, x0, x1, y0=4, active=active)
+        _draw_tab_word(screen, label, x0, x1, y0=3, active=active)
     coords = [(tx, ty) for ty in (0, 1) for tx in range(2, 28)]
     # Never overwrite pure-red separator tile 7 or arrow tiles at cols 0..1 / 28..29
     _write_back_tile_rect(tiles, tmap, screen, coords, skip_tids={7})
 
 
 def build_pokedex_top_tab_tilesets(rom: bytes | bytearray) -> dict[int, bytes]:
-    """Localize top tab bar (ИНФО/ЗОНЫ/СТАТЫ/ЭВО/КРИК/РОСТ) across all 3 Pokédex subscreen tilesets."""
+    """Localize top tab bar (ИНФО/АРЕА/СТАТЫ/ЭВО/РЫК/РАЗМ) in chunky bold Cyrillic across all 3 Pokédex subscreen tilesets."""
     specs = [
         (0x1FD1A60, [0x1FD3E08, 0x1FD3FAC]),
         (0x1FD2184, [0x1FD4308]),
@@ -1366,7 +1408,7 @@ def build_pokedex_top_tab_tilesets(rom: bytes | bytearray) -> dict[int, bytes]:
                     for px in range(8):
                         area_g[py][tx * 8 + px] = top_t[py][px]
                         area_g[8 + py][tx * 8 + px] = bot_t[py][px]
-            _draw_tab_word(area_g, "ЗОНЫ", 0, 29, y0=4, active=True)
+            _draw_tab_word(area_g, "АРЕА", 0, 31, y0=3, active=True)
             for tx in range(4):
                 t_top = [[area_g[py][tx * 8 + px] for px in range(8)] for py in range(8)]
                 t_bot = [[area_g[8 + py][tx * 8 + px] for px in range(8)] for py in range(8)]
@@ -1453,6 +1495,17 @@ def patch_extended_ui_graphics(
     report["pokedex_list_spr1"] = _write_or_repoint_lz77(
         rom, orig_rom, 0x1FD13D4, spr1, [0x197E664], alloc_fn
     )
+
+    # 5. Pokédex 3 subscreen top-tab tilesets in chunky bold Russian font (ИНФО/АРЕА/СТАТЫ/ЭВО/РЫК/РАЗМ)
+    tab_refs = {
+        0x1FD1A60: [0x282720, 0x282740],
+        0x1FD2184: [0x282760, 0x282780],
+        0x1FD2504: [0x2827A8, 0x2827D4],
+    }
+    for t_addr, comp_t in build_pokedex_top_tab_tilesets(orig_rom).items():
+        report[f"pokedex_tabs_{t_addr:07X}"] = _write_or_repoint_lz77(
+            rom, orig_rom, t_addr, comp_t, tab_refs[t_addr], alloc_fn
+        )
 
     return report
 

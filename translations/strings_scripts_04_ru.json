@@ -1,5 +1,224 @@
 [
  {
+  "addr": "0x036E2A8",
+  "orig_len": 131,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    2
+   ]
+  ],
+  "en": "Anyway, when the TRAINER {FD:02}\\nentered the POKéMON in a CONTEST,\\lwe managed to get a few impassioned\\lquotes about the trusty partner.",
+  "ru": "В общем, когда тренер {FD:02} выставил\\nпокемона на конкурс, нам удалось\\lзаписать несколько страстных цитат об\\lэтом верном партнере."
+ },
+ {
+  "addr": "0x036E32B",
+  "orig_len": 187,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    2
+   ],
+   [
+    253,
+    3
+   ],
+   [
+    253,
+    2
+   ],
+   [
+    253,
+    4
+   ],
+   [
+    253,
+    2
+   ]
+  ],
+  "en": "Asked about the CONTEST afterwards,\\n{FD:02} happily replied with a huge\\lgrin, “{FD:03}!”\\pWell, sure, {FD:02}’s POKéMON came in\\nnumber {FD:04} in the CONTEST.\\pThat line perfectly suits {FD:02}\\nright now, I’d say!",
+  "ru": "На вопрос о конкурсе после выступления\\n{FD:02} с широкой улыбкой\\lрадостно ответил: “{FD:03}!”\\pНу конечно, покемон тренера {CASE:gen}{FD:02}\\nзанял {FD:04}-е место в конкурсе.\\pЯ бы сказал, что эта фраза\\nсейчас идеально подходит {FD:02}!"
+ },
+ {
+  "addr": "0x036E3E6",
+  "orig_len": 198,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    2
+   ],
+   [
+    253,
+    3
+   ],
+   [
+    253,
+    2
+   ],
+   [
+    253,
+    4
+   ],
+   [
+    253,
+    2
+   ]
+  ],
+  "en": "Asked about the CONTEST afterwards,\\n{FD:02} replied with a tinge of\\lbitterness, “{FD:03}.”\\pWell, sure, {FD:02}’s POKéMON came in\\nnumber {FD:04} in the CONTEST.\\p{FD:02}’s disappointment comes across\\nloud and clear, I’d say!",
+  "ru": "Спросив о конкурсе после, {FD:02} ответил с\\nоттенком горечи: “{FD:03}”.pНу конечно,\\lпокемон {CASE:gen}{FD:02} занял {FD:04}-е место в\\lконкурсе.pРазочарование {CASE:gen}{FD:02} ощущается\\lгромко и четко, я бы сказал!"
+ },
+ {
+  "addr": "0x036E4AC",
+  "orig_len": 191,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    2
+   ],
+   [
+    253,
+    3
+   ],
+   [
+    253,
+    4
+   ],
+   [
+    253,
+    3
+   ],
+   [
+    253,
+    2
+   ]
+  ],
+  "en": "Wouldn’t you also like to know what\\n{FD:02} imagines {FD:03} to be?\\pYou bet we did!\\nSo we asked, of course!\\pThe answer is all perfectly condensed:\\n“{FD:04}!”\\pThat’s what the concept of {FD:03}\\nrepresents to {FD:02}!",
+  "ru": "Разве тебе тоже не хотелось бы узнать,\\nчто {FD:02} воображает о {FD:03}?\\pЕще как хотелось!\\nТак что мы, конечно, спросили!\\pОтвет полностью сгущен:\\n“{FD:04}!”\\pВот что концепция {FD:03}\\nпредставляет для {FD:02}!"
+ },
+ {
+  "addr": "0x036E56B",
+  "orig_len": 56,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    3
+   ],
+   [
+    253,
+    2
+   ],
+   [
+    253,
+    4
+   ]
+  ],
+  "en": "The last move {FD:03} used by\\nthe {FD:02} is entirely about\\l“{FD:04}”!",
+  "ru": "Последний прием {FD:03}, использованный\\n{FD:02}, полностью посвящен\\l“{FD:04}”!"
+ },
+ {
+  "addr": "0x036E5A3",
+  "orig_len": 138,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    2
+   ],
+   [
+    253,
+    3
+   ],
+   [
+    253,
+    2
+   ]
+  ],
+  "en": "Bravo, {FD:02}!\\nBravo, {FD:03}!\\pI hope we can count on seeing\\n{FD:02} scale even greater heights!\\pThat’s all the time we have!\\nUntil next time, see you!",
+  "ru": "Браво, {FD:02}! Браво, {FD:03}!\\pНадеюсь, мы сможем рассчитывать на\\nто, что {FD:02} покорит еще большие высоты!\\pНа этом у нас все! До новых встреч,\\nувидимся!"
+ },
+ {
+  "addr": "0x036E62D",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    2
+   ]
+  ],
+  "en": "Introducing the TRAINER’s {FD:02}!",
+  "ru": "Представляем покемона тренера {FD:02}!"
+ },
+ {
+  "addr": "0x036E64B",
+  "orig_len": 182,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hello! You’re the TRAINER who just had\\na battle, right?\\pI’m gathering interviews with TRAINERS\\nall over the place.\\pMay I get a few words from you about\\nyour impressions on battling?",
+  "ru": "Привет! Ты тот тренер, у которого\\nтолько что был бой, верно?\\pЯ собираю интервью с тренерами\\nповсюду.\\pМогу я услышать несколько слов о твоих\\nвпечатлениях от сражений?"
+ },
+ {
+  "addr": "0x036E701",
+  "orig_len": 146,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You will? Really?\\nThank you!\\lThen, uh…\\pHow did things turn out in\\nthe BATTLE TOWER today?\\pWere you satisfied with the battle?\\nOr are you unhappy?",
+  "ru": "Правда?\\nСпасибо!\\lТогда, эм…\\pКак обстоят дела в\\nбоевой башне сегодня?\\pТы доволен боем?\\nИли недоволен?"
+ },
+ {
+  "addr": "0x036E793",
+  "orig_len": 98,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh…\\nSorry we disturbed you.\\pPlease give us an interview the next\\ntime you visit the BATTLE TOWER.",
+  "ru": "Ох… Извините, что побеспокоили.\\pПожалуйста, дайте нам интервью в\\nследующий раз, когда посетите боевую\\lбашню."
+ },
+ {
+  "addr": "0x036E7F5",
+  "orig_len": 115,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Well, of course!\\pThat unmistakable look of satisfaction\\non your face…\\pIt’s obvious that you’ve had a great\\nbattle.",
+  "ru": "Ну конечно!\\pЭто безошибочное выражение\\nудовлетворения на твоем лице…\\pОчевидно, что у тебя был отличный бой."
+ },
+ {
+  "addr": "0x036E868",
+  "orig_len": 89,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, I see…\\pWell, it certainly is difficult to make a\\nbattle turn out exactly as planned.",
+  "ru": "О, понятно…\\pНу, конечно, сложно сделать так, чтобы\\nбой прошел точно по плану."
+ },
+ {
+  "addr": "0x036E8C1",
+  "orig_len": 131,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, oh, may I ask one more question?\\pIf you were to describe your\\nimpressions about this battle with\\lone saying, what would it be?",
+  "ru": "О, о, могу ли я задать еще один вопрос?\\pЕсли бы ты описал свои впечатления\\nоб этом бое одним изречением, каким\\lбы оно было?"
+ },
+ {
+  "addr": "0x036E944",
+  "orig_len": 114,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, that is stunningly cool!\\pThat’s a great line!\\nI hope you’ll do great next time, too.\\pI hope to see you again!",
+  "ru": "О, это потрясающе круто! Отличная\\nреплика! Надеюсь, в следующий раз тебе\\lтоже повезет.\\pНадеюсь увидеться снова!"
+ },
+ {
+  "addr": "0x036E9B6",
+  "orig_len": 132,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, I see…\\pStill, being the silent type is also\\ncool, isn’t it?\\pI hope you’ll give me the opportunity\\nto share your thoughts again!",
+  "ru": "О, понятно…\\pИ все же быть молчаливым тоже\\nкруто, не правда ли?\\pНадеюсь, ты еще предоставишь мне\\nвозможность узнать твои мысли!"
+ },
+ {
   "addr": "0x036EA3A",
   "orig_len": 45,
   "max_line_px": 208,
@@ -16385,125 +16604,5 @@
   "ctrl_sig": [],
   "en": "When I’m surrounded by the blue sea\\nand sky, it feels as if time slows down.",
   "ru": "Когда меня окружают синее море\\nи небо, кажется, что время замедляется."
- },
- {
-  "addr": "0x039179C",
-  "orig_len": 44,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "EVER GRANDE CITY is still a long ways\\naway…",
-  "ru": "Эвер-гранд еще очень далеко…"
- },
- {
-  "addr": "0x03917C8",
-  "orig_len": 44,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "My first victory seems to be far\\naway, too…",
-  "ru": "Моя первая победа, похоже,\\nтоже где-то далеко…"
- },
- {
-  "addr": "0x03917F4",
-  "orig_len": 63,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "My whole life has been about losing,\\nbut I will never give up!",
-  "ru": "Вся моя жизнь состояла из поражений,\\nно я никогда не сдамся!"
- },
- {
-  "addr": "0x0391892",
-  "orig_len": 67,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m still feeling good. I’ll keep on\\nswimming to EVER GRANDE CITY.",
-  "ru": "Я все еще бодр. Буду плыть дальше\\nк эвер-гранду."
- },
- {
-  "addr": "0x03918D5",
-  "orig_len": 36,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’ve yet to taste my first victory…",
-  "ru": "Я еще не вкусил первой победы…"
- },
- {
-  "addr": "0x03918F9",
-  "orig_len": 67,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’ll eventually reach EVER GRANDE CITY\\nwhere I can eventually win…",
-  "ru": "В конце концов я доберусь до\\nэвер-гранда, где наконец смогу\\lпобедить…"
- },
- {
-  "addr": "0x039193C",
-  "orig_len": 117,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You have to swim, cycle, and then run\\na marathon in a triathlon.\\pIt’s a grueling race that consists\\nof three events.",
-  "ru": "В триатлоне нужно плыть, ехать на\\nвелосипеде, а затем бежать марафон.\\pЭто изнурительная гонка,\\nсостоящая из трёх этапов."
- },
- {
-  "addr": "0x03919B1",
-  "orig_len": 35,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A POKéMON battle is grueling, too…",
-  "ru": "Битва покемонов - тоже дело\\nизнурительное…"
- },
- {
-  "addr": "0x03919D4",
-  "orig_len": 66,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I have to ride a BIKE next, but…\\nI’m about to throw in the towel…",
-  "ru": "Дальше мне ехать на велосипеде, но…\\nЯ уже готов сдаться…"
- },
- {
-  "addr": "0x0391A5E",
-  "orig_len": 106,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A triathlon is long. But I guess the\\nroad to become the POKéMON CHAMPION\\lis also a long and grueling one.",
-  "ru": "Триатлон - это долго. Но путь к званию\\nчемпиона покемонов, наверное,\\lтоже долгий и изнурительный."
- },
- {
-  "addr": "0x0391AC8",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A POKéMON battle really is harsh\\nand unforgiving…",
-  "ru": "Битва покемонов действительно сурова\\nи беспощадна…"
- },
- {
-  "addr": "0x0391AFA",
-  "orig_len": 63,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You should give serious thought to\\nchallenges on VICTORY ROAD.",
-  "ru": "Тебе стоит серьезно подумать о\\nиспытаниях на дороге победы."
- },
- {
-  "addr": "0x0391B39",
-  "orig_len": 93,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "We’ve been working so hard to mount\\na POKéMON LEAGUE challenge…\\pWe can’t afford to lose now!",
-  "ru": "Мы так упорно трудились, чтобы бросить\\nвызов лиге покемонов…\\pМы не можем проиграть сейчас!"
- },
- {
-  "addr": "0x0391B96",
-  "orig_len": 28,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh!\\nHow could this happen?!",
-  "ru": "Ой!\\nКак такое могло случиться?!"
- },
- {
-  "addr": "0x0391BB2",
-  "orig_len": 68,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "After all I’ve done to get here,\\nI won’t give up after one setback.",
-  "ru": "После всего, что я сделал, чтобы\\nдобраться сюда, я не сдамся после\\lодной осечки."
  }
 ]

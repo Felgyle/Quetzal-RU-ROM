@@ -1,5 +1,125 @@
 [
  {
+  "addr": "0x039179C",
+  "orig_len": 44,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "EVER GRANDE CITY is still a long ways\\naway…",
+  "ru": "Эвер-гранд еще очень далеко…"
+ },
+ {
+  "addr": "0x03917C8",
+  "orig_len": 44,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My first victory seems to be far\\naway, too…",
+  "ru": "Моя первая победа, похоже,\\nтоже где-то далеко…"
+ },
+ {
+  "addr": "0x03917F4",
+  "orig_len": 63,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My whole life has been about losing,\\nbut I will never give up!",
+  "ru": "Вся моя жизнь состояла из поражений,\\nно я никогда не сдамся!"
+ },
+ {
+  "addr": "0x0391892",
+  "orig_len": 67,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m still feeling good. I’ll keep on\\nswimming to EVER GRANDE CITY.",
+  "ru": "Я все еще бодр. Буду плыть дальше\\nк эвер-гранду."
+ },
+ {
+  "addr": "0x03918D5",
+  "orig_len": 36,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’ve yet to taste my first victory…",
+  "ru": "Я еще не вкусил первой победы…"
+ },
+ {
+  "addr": "0x03918F9",
+  "orig_len": 67,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’ll eventually reach EVER GRANDE CITY\\nwhere I can eventually win…",
+  "ru": "В конце концов я доберусь до\\nэвер-гранда, где наконец смогу\\lпобедить…"
+ },
+ {
+  "addr": "0x039193C",
+  "orig_len": 117,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You have to swim, cycle, and then run\\na marathon in a triathlon.\\pIt’s a grueling race that consists\\nof three events.",
+  "ru": "В триатлоне нужно плыть, ехать на\\nвелосипеде, а затем бежать марафон.\\pЭто изнурительная гонка,\\nсостоящая из трёх этапов."
+ },
+ {
+  "addr": "0x03919B1",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "A POKéMON battle is grueling, too…",
+  "ru": "Битва покемонов - тоже дело\\nизнурительное…"
+ },
+ {
+  "addr": "0x03919D4",
+  "orig_len": 66,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I have to ride a BIKE next, but…\\nI’m about to throw in the towel…",
+  "ru": "Дальше мне ехать на велосипеде, но…\\nЯ уже готов сдаться…"
+ },
+ {
+  "addr": "0x0391A5E",
+  "orig_len": 106,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "A triathlon is long. But I guess the\\nroad to become the POKéMON CHAMPION\\lis also a long and grueling one.",
+  "ru": "Триатлон - это долго. Но путь к званию\\nчемпиона покемонов, наверное,\\lтоже долгий и изнурительный."
+ },
+ {
+  "addr": "0x0391AC8",
+  "orig_len": 50,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "A POKéMON battle really is harsh\\nand unforgiving…",
+  "ru": "Битва покемонов действительно сурова\\nи беспощадна…"
+ },
+ {
+  "addr": "0x0391AFA",
+  "orig_len": 63,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You should give serious thought to\\nchallenges on VICTORY ROAD.",
+  "ru": "Тебе стоит серьезно подумать о\\nиспытаниях на дороге победы."
+ },
+ {
+  "addr": "0x0391B39",
+  "orig_len": 93,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "We’ve been working so hard to mount\\na POKéMON LEAGUE challenge…\\pWe can’t afford to lose now!",
+  "ru": "Мы так упорно трудились, чтобы бросить\\nвызов лиге покемонов…\\pМы не можем проиграть сейчас!"
+ },
+ {
+  "addr": "0x0391B96",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh!\\nHow could this happen?!",
+  "ru": "Ой!\\nКак такое могло случиться?!"
+ },
+ {
+  "addr": "0x0391BB2",
+  "orig_len": 68,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "After all I’ve done to get here,\\nI won’t give up after one setback.",
+  "ru": "После всего, что я сделал, чтобы\\nдобраться сюда, я не сдамся после\\lодной осечки."
+ },
+ {
   "addr": "0x0391BF6",
   "orig_len": 37,
   "max_line_px": 208,
@@ -19267,140 +19387,5 @@
   "ctrl_sig": [],
   "en": "Did you come to get KURT to make\\nsome BALLS?\\pA lot of people do just that.",
   "ru": "Вы пришли к курту, чтобы сделать\\nнесколько шаров?\\lМногие так и делают."
- },
- {
-  "addr": "0x03C4812",
-  "orig_len": 154,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Cut through AZALEA and you’ll be\\nin ILEX FOREST.\\pBut these skinny trees make it\\nimpossible to get through.\\pThe CHARCOAL MAN’s POKéMON\\ncan CUT down trees.",
-  "ru": "Пройдите сквозь азалию, и окажетесь\\nв лесе илекс.\\lНо эти тощие деревья мешают\\lпройти насквозь.\\lПокемон мастера угля\\lможет рубить деревья."
- },
- {
-  "addr": "0x03C48D5",
-  "orig_len": 43,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ILEX FOREST is restless!\\pWhat is going on?",
-  "ru": "Лес илекс неспокоен!\\nЧто происходит?"
- },
- {
-  "addr": "0x03C4900",
-  "orig_len": 30,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "{FD:01}, here’s your GS BALL back!",
-  "ru": "{FD:01}, вот твой золотой шар обратно!"
- },
- {
-  "addr": "0x03C491E",
-  "orig_len": 49,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Could you go see why ILEX FOREST\\nis so restless?",
-  "ru": "Не мог бы ты проверить, почему лес\\nилекс так неспокоен?"
- },
- {
-  "addr": "0x03C494F",
-  "orig_len": 60,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "AZALEA TOWN\\nWhere People and POKéMON Live in\\lHappy Harmony.",
-  "ru": "Город азалия\\nЛюди и покемоны живут здесь в\\lсчастливой гармонии."
- },
- {
-  "addr": "0x03C498B",
-  "orig_len": 13,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "KURT’S HOUSE",
-  "ru": "Дом курта"
- },
- {
-  "addr": "0x03C4998",
-  "orig_len": 75,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "AZALEA TOWN\\nPOKéMON GYM\\pLEADER: BUGSY\\pThe Walking Bug POKéMON\\nEncyclopedia",
-  "ru": "Город азалия\\nпокемон-зал\\pЛидер: Багси\\nЖивая энциклопедия\\lпокемонов-насекомых"
- },
- {
-  "addr": "0x03C49E3",
-  "orig_len": 167,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "SLOWPOKE WELL\\pAlso known as the RAINMAKER WELL.\\pLocals believe that a SLOWPOKE’s\\nyawn summons rain.\\pRecords show that a SLOWPOKE’s\\nyawn ended a drought 400 years ago.",
-  "ru": "Колодец слоупока\\nТакже известный как колодец дождя.\\lМестные верят, что зевок слоупока\\lпризывает дождь.\\lЗаписи гласят, что зевок слоупока\\lостановил засуху 400 лет назад."
- },
- {
-  "addr": "0x03C4A8A",
-  "orig_len": 14,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "CHARCOAL KILN",
-  "ru": "Угольная печь"
- },
- {
-  "addr": "0x03C4A98",
-  "orig_len": 36,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ILEX FOREST\\pEnter through the gate.",
-  "ru": "Лес илекс\\nВход через ворота."
- },
- {
-  "addr": "0x03C53D7",
-  "orig_len": 19,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "AZALEA POKéMON GYM",
-  "ru": "Азалийский покемон-зал"
- },
- {
-  "addr": "0x03C53EA",
-  "orig_len": 55,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "AZALEA TOWN POKéMON GYM\\pBUGSY’S CERTIFIED TRAINERS:\\n{FD:01}",
-  "ru": "Покемон-зал города азалия\\nсертифицированные тренеры Багси:\\l{FD:01}"
- },
- {
-  "addr": "0x03C5421",
-  "orig_len": 242,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m BUGSY!\\pI never lose when it comes\\nto bug POKéMON.\\pMy research is going to make me the\\nauthority on bug POKéMON!\\pFor example, did you know\\nthat the move CUT is\\lactually a BUG-type move?\\pLet me demonstrate all I’ve\\nlearned from my studies.",
-  "ru": "Я сэйтд!\\pЯ никогда не проигрываю, когда дело\\nкасается покемонов-насекомых.\\pМои исследования сделают меня главным\\nавторитетом по покемонам-насекомым!\\pНапример, знаешь ли ты, что приём\\nразрез - это на самом деле приём\\lнасекомого типа?\\pПозволь мне продемонстрировать всё,\\nчему я научился в своих изысканиях."
- },
- {
-  "addr": "0x03C557D",
-  "orig_len": 23,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "{FD:01} received HIVEBADGE.",
-  "ru": "{FD:01} получил насекомый значок."
- },
- {
-  "addr": "0x03C5594",
-  "orig_len": 210,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Do you know the benefits\\nof HIVEBADGE?\\pIf you have it, POKéMON up\\nto L30 will obey you,\\leven traded ones.\\pPOKéMON that know CUT will be able\\nto use it outside of battle too.\\pHere, I also want you to\\nhave this.",
-  "ru": "Знаешь ли ты о преимуществах\\nнасекомого значка?\\pЕсли он у тебя есть, покемоны\\nдо Ур. 30 будут слушаться тебя, \\lаже обноменные.\\pПокемоны, знающие разрез, смогут\\nиспользовать его и вне битвы.\\pВот, я также хочу, чтобы это\\nбыло у тебя."
  }
 ]

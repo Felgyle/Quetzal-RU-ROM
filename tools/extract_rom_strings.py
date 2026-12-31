@@ -1126,6 +1126,7 @@ def _extract_pointer_strings(
         (b"\x85\x00", 2),  # bufferstring 0, <ptr>
         (b"\x85\x01", 2),  # bufferstring 1, <ptr>
         (b"\x85\x02", 2),  # bufferstring 2, <ptr>
+        (b"\x9b", 1),      # messageautoscroll <ptr>
         (b"\xd4", 1),      # pokenavcall <ptr>
     )
     for lo, hi in SCRIPT_SCAN_RANGES:
@@ -1148,12 +1149,12 @@ def _extract_pointer_strings(
             if idx == -1 or idx + 18 > hi:
                 break
             tb_type = rom[idx + 1]
-            if tb_type <= 9:
+            if tb_type <= 15:
                 tid = struct.unpack_from("<H", rom, idx + 2)[0]
-                if tid < 1200:
+                if tid < 1200 or 0x1000 <= tid < 0x1500 or 0x2000 <= tid < 0x2500:
                     if tb_type in (3, 9):
                         ptr_offs = (6,)
-                    elif tb_type in (4, 6, 7, 8):
+                    elif tb_type in (4, 6, 7, 8, 12, 14):
                         ptr_offs = (6, 10, 14)
                     else:
                         ptr_offs = (6, 10)

@@ -264,7 +264,7 @@ class TestGlossaryRu(unittest.TestCase):
         self.assertEqual(g["terms"]["Blue"], "Блю")
         self.assertEqual(g["terms"]["May"], "Мэй")
         self.assertEqual(g["terms"]["Fight"], "Бой")
-        self.assertEqual(g["terms"]["Radiant"], "Сияющий")
+        self.assertEqual(g["terms"]["Radiant"], "Лучистый")
 
         # Forbidden legacy typos absent from glossary
         glossary_blob = json.dumps(g, ensure_ascii=False)
@@ -277,7 +277,7 @@ class TestGlossaryRu(unittest.TestCase):
         self.assertEqual(lut["exp"], "Опыт")
         self.assertEqual(lut["nuzlocke"], "Назлок")
         self.assertEqual(lut["oak"], "Оук")
-        self.assertEqual(lut["radiant"], "Сияющий")
+        self.assertEqual(lut["radiant"], "Лучистый")
         self.assertEqual(lut["fight"], "Бой")
         self.assertEqual(lut["blue"], "Блю")
         self.assertEqual(lut["may"], "Мэй")

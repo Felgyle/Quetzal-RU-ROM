@@ -1,5 +1,148 @@
 [
  {
+  "addr": "0x03C4812",
+  "orig_len": 154,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Cut through AZALEA and you’ll be\\nin ILEX FOREST.\\pBut these skinny trees make it\\nimpossible to get through.\\pThe CHARCOAL MAN’s POKéMON\\ncan CUT down trees.",
+  "ru": "Пройдите сквозь азалию, и окажетесь\\nв лесе илекс.\\lНо эти тощие деревья мешают\\lпройти насквозь.\\lПокемон мастера угля\\lможет рубить деревья."
+ },
+ {
+  "addr": "0x03C48D5",
+  "orig_len": 43,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "ILEX FOREST is restless!\\pWhat is going on?",
+  "ru": "Лес илекс неспокоен!\\nЧто происходит?"
+ },
+ {
+  "addr": "0x03C4900",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    1
+   ]
+  ],
+  "en": "{FD:01}, here’s your GS BALL back!",
+  "ru": "{FD:01}, вот твой золотой шар обратно!"
+ },
+ {
+  "addr": "0x03C491E",
+  "orig_len": 49,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Could you go see why ILEX FOREST\\nis so restless?",
+  "ru": "Не мог бы ты проверить, почему лес\\nилекс так неспокоен?"
+ },
+ {
+  "addr": "0x03C494F",
+  "orig_len": 60,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "AZALEA TOWN\\nWhere People and POKéMON Live in\\lHappy Harmony.",
+  "ru": "Город азалия\\nЛюди и покемоны живут здесь в\\lсчастливой гармонии."
+ },
+ {
+  "addr": "0x03C498B",
+  "orig_len": 13,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "KURT’S HOUSE",
+  "ru": "Дом курта"
+ },
+ {
+  "addr": "0x03C4998",
+  "orig_len": 75,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "AZALEA TOWN\\nPOKéMON GYM\\pLEADER: BUGSY\\pThe Walking Bug POKéMON\\nEncyclopedia",
+  "ru": "Город азалия\\nпокемон-зал\\pЛидер: Багси\\nЖивая энциклопедия\\lпокемонов-насекомых"
+ },
+ {
+  "addr": "0x03C49E3",
+  "orig_len": 167,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "SLOWPOKE WELL\\pAlso known as the RAINMAKER WELL.\\pLocals believe that a SLOWPOKE’s\\nyawn summons rain.\\pRecords show that a SLOWPOKE’s\\nyawn ended a drought 400 years ago.",
+  "ru": "Колодец слоупока\\nТакже известный как колодец дождя.\\lМестные верят, что зевок слоупока\\lпризывает дождь.\\lЗаписи гласят, что зевок слоупока\\lостановил засуху 400 лет назад."
+ },
+ {
+  "addr": "0x03C4A8A",
+  "orig_len": 14,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "CHARCOAL KILN",
+  "ru": "Угольная печь"
+ },
+ {
+  "addr": "0x03C4A98",
+  "orig_len": 36,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "ILEX FOREST\\pEnter through the gate.",
+  "ru": "Лес илекс\\nВход через ворота."
+ },
+ {
+  "addr": "0x03C53D7",
+  "orig_len": 19,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "AZALEA POKéMON GYM",
+  "ru": "Азалийский покемон-зал"
+ },
+ {
+  "addr": "0x03C53EA",
+  "orig_len": 55,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    1
+   ]
+  ],
+  "en": "AZALEA TOWN POKéMON GYM\\pBUGSY’S CERTIFIED TRAINERS:\\n{FD:01}",
+  "ru": "Покемон-зал города азалия\\nсертифицированные тренеры Багси:\\l{FD:01}"
+ },
+ {
+  "addr": "0x03C5421",
+  "orig_len": 242,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m BUGSY!\\pI never lose when it comes\\nto bug POKéMON.\\pMy research is going to make me the\\nauthority on bug POKéMON!\\pFor example, did you know\\nthat the move CUT is\\lactually a BUG-type move?\\pLet me demonstrate all I’ve\\nlearned from my studies.",
+  "ru": "Я сэйтд!\\pЯ никогда не проигрываю, когда дело\\nкасается покемонов-насекомых.\\pМои исследования сделают меня главным\\nавторитетом по покемонам-насекомым!\\pНапример, знаешь ли ты, что приём\\nразрез - это на самом деле приём\\lнасекомого типа?\\pПозволь мне продемонстрировать всё,\\nчему я научился в своих изысканиях."
+ },
+ {
+  "addr": "0x03C5513",
+  "orig_len": 106,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Whoa, amazing! You’re an\\nexpert on POKéMON!\\pMy research isn’t complete\\nyet.\\pOK, you win. Take this\\nBADGE.",
+  "ru": "Ого, потрясающе! Ты настоящий\\nзнаток покемонов!\\pМоё исследование ещё\\nне закончено.\\pЛадно, твоя взяла. Возьми\\nэтот значок."
+ },
+ {
+  "addr": "0x03C557D",
+  "orig_len": 23,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    1
+   ]
+  ],
+  "en": "{FD:01} received HIVEBADGE.",
+  "ru": "{FD:01} получил насекомый значок."
+ },
+ {
+  "addr": "0x03C5594",
+  "orig_len": 210,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Do you know the benefits\\nof HIVEBADGE?\\pIf you have it, POKéMON up\\nto L30 will obey you,\\leven traded ones.\\pPOKéMON that know CUT will be able\\nto use it outside of battle too.\\pHere, I also want you to\\nhave this.",
+  "ru": "Знаешь ли ты о преимуществах\\nнасекомого значка?\\pЕсли он у тебя есть, покемоны\\nдо Ур. 30 будут слушаться тебя, \\lаже обноменные.\\pПокемоны, знающие разрез, смогут\\nиспользовать его и вне битвы.\\pВот, я также хочу, чтобы это\\nбыло у тебя."
+ },
+ {
   "addr": "0x03C5666",
   "orig_len": 121,
   "max_line_px": 208,
@@ -14,6 +157,22 @@
   "ctrl_sig": [],
   "en": "Bug POKéMON are deep. There are\\nmany mysteries to be explored.\\pStudy your favorites thoroughly.",
   "ru": "Покемоны-насекомые очень глубоки.\\nЗдесь ещё столько неразгаданных тайн.\\pИзучай своих любимчиков как следует."
+ },
+ {
+  "addr": "0x03C5835",
+  "orig_len": 65,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Bug POKéMON evolve young. So they\\nget stronger that much faster.",
+  "ru": "Покемоны-жуки эволюционируют\\nрано, поэтому быстрее крепнут."
+ },
+ {
+  "addr": "0x03C5876",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Just evolving isn’t enough!",
+  "ru": "Одной эволюции мало!"
  },
  {
   "addr": "0x03C5892",
@@ -48,12 +207,44 @@
   "ru": "Они такие классные, но большинство\\nдевочек не любят покемонов-насекомых.\\pНе знаю почему…"
  },
  {
+  "addr": "0x03C5960",
+  "orig_len": 95,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You saved all the SLOWPOKE?\\nWhew, you’re mighty!\\pBut my grown-up POKéMON are\\npretty tough too!",
+  "ru": "Ты G4:спас спасла всех Слоупоков?\\nУх ты, вот это мощь!\\pНо мои взрослые покемоны\\nтоже не промах!"
+ },
+ {
+  "addr": "0x03C59BF",
+  "orig_len": 9,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Urrgggh!",
+  "ru": "Уррргх!"
+ },
+ {
   "addr": "0x03C59C8",
   "orig_len": 42,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I guess I should teach them\\nbetter moves…",
   "ru": "Наверное, мне стоит научить их\\nприёмам получше…"
+ },
+ {
+  "addr": "0x03C59F2",
+  "orig_len": 49,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "AMY: Hi! Are you challenging\\nthe LEADER? No way!",
+  "ru": "Эми: Привет! Бросаешь вызов\\nлидеру? Ну уж нет!"
+ },
+ {
+  "addr": "0x03C5A23",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "AMY & MAY: Oh, double\\ngoodness!",
+  "ru": "Эми и Мэй: Ой, двойная\\nпрелесть!"
  },
  {
   "addr": "0x03C5A43",
@@ -567,6 +758,22 @@
   "ru": "Ты сделал это, да?\\nТеперь ты чемпион джохто."
  },
  {
+  "addr": "0x03C8093",
+  "orig_len": 47,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I just got access to use DRAGON-\\ntype POKéMON!",
+  "ru": "Мне только недавно доверили\\nдраконьих покемонов!"
+ },
+ {
+  "addr": "0x03C80C2",
+  "orig_len": 33,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Rats! If only I had a DRAGONITE!",
+  "ru": "Чёрт! Был бы у меня Драгонит!"
+ },
+ {
   "addr": "0x03C80E3",
   "orig_len": 88,
   "max_line_px": 208,
@@ -575,12 +782,44 @@
   "ru": "Члены нашего клана повелителей\\nдраконов могут использовать\\lпокемонов-драконов только после того,\\lкак наш мастер разрешит это."
  },
  {
+  "addr": "0x03C813B",
+  "orig_len": 73,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I can’t allow a nameless trainer\\npast me!\\pCLAIR would be livid if I did!",
+  "ru": "Я не пропущу безымянного\\nтренера мимо себя!\\pКлэр была бы в ярости!"
+ },
+ {
+  "addr": "0x03C8184",
+  "orig_len": 14,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Awww… I lost…",
+  "ru": "Эх… Не вышло…"
+ },
+ {
   "addr": "0x03C8192",
   "orig_len": 33,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Uh-oh… CLAIR is going to be mad…",
   "ru": "Ой-ой… Клэйр будет злиться…"
+ },
+ {
+  "addr": "0x03C81B3",
+  "orig_len": 69,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Your first battle against dragons?\\pI’ll show you how tough they are!",
+  "ru": "Первый бой против драконов?\\pЯ покажу, насколько они сильны!"
+ },
+ {
+  "addr": "0x03C81F8",
+  "orig_len": 24,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My dragon POKéMON lost?",
+  "ru": "Мои покемоны-драконы уступили?"
  },
  {
   "addr": "0x03C8210",
@@ -613,6 +852,22 @@
   "ctrl_sig": [],
   "en": "I know my short-comings now.\\pThanks for showing me!",
   "ru": "Теперь я знаю свои недостатки.\\nСпасибо, что указал на них!"
+ },
+ {
+  "addr": "0x03C82B9",
+  "orig_len": 113,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Dragons are sacred POKéMON.\\pThey are full of life energy.\\pIf you’re not serious, you won’t\\nbe able to beat them.",
+  "ru": "Драконы - священные покемоны.\\pОни полны жизненной энергии.\\pБез серьёзного настроя\\nтебе их не одолеть."
+ },
+ {
+  "addr": "0x03C832A",
+  "orig_len": 11,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Way to go!",
+  "ru": "Так держать!"
  },
  {
   "addr": "0x03C8335",
@@ -800,6 +1055,14 @@
   "ru": "…………………………\\p…О, это ты.\\pЯ пришёл в поисках легендарных\\nпокемонов, которые, как говорят,\\lздесь обитают.\\pНо здесь ничего нет!\\nНичего, после всех усилий\\lприйти в эту дыру?\\lНи за что!\\lЭто во всем виноват ты!"
  },
  {
+  "addr": "0x03C8E2A",
+  "orig_len": 76,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "...Humph!\\pI only lost because my\\nPOKéMON are incredibly weak.\\pHow pathetic.",
+  "ru": "…Хмф!\\pПоражение лишь из-за того, что\\nмои покемоны до ужаса слабы.\\pКак жалко."
+ },
+ {
   "addr": "0x03C8E76",
   "orig_len": 74,
   "max_line_px": 208,
@@ -816,12 +1079,36 @@
   "ru": "Хм!\\nЧто ты делаешь, падая в яму?\\lВот это гений!\\lПоделом тебе!"
  },
  {
+  "addr": "0x03C8F7F",
+  "orig_len": 79,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Don’t worry!\\pWe fire-breathers know the true\\npower of fire better than anyone!",
+  "ru": "Не переживай!\\pМы, укротители пламени, знаем\\nистинную силу огня лучше всех!"
+ },
+ {
+  "addr": "0x03C8FCE",
+  "orig_len": 33,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Thanks for such a heated battle!",
+  "ru": "Спасибо за жаркий бой!"
+ },
+ {
   "addr": "0x03C8FEF",
   "orig_len": 112,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The reason this tower’s burned is\\nthat it was hit by lightning.\\pThe fire I’m breathing is tiny\\nin comparison...",
   "ru": "Причина, по которой эта башня сгорела,\\nзаключается в том, что в неё ударила\\lмолния. Огонь, который выдыхаю я,\\lпросто крошечный по сравнению с этим…"
+ },
+ {
+  "addr": "0x03C905F",
+  "orig_len": 72,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m practicing my stealing in the\\nBURNED TOWER! Don’t try\\lthis at home!",
+  "ru": "Я тренируюсь воровать прямо в\\nСгоревшей башне! Не повторяйте\\lэто дома!"
  },
  {
   "addr": "0x03C90B9",
@@ -919,6 +1206,14 @@
   "ctrl_sig": [],
   "en": "… … … … … … … …\\pYou got a POKéMON at the LAB.\\pWhat a waste.\\nA wimp like you.\\p… … … … … … … …\\pDon’t you get what I’m saying?\\nWell, I too, have a good POKéMON.\\pI’ll show you what I mean!",
   "ru": "… … … … … … … …\\nТы получил покемона в лаборатории.\\lКакая трата.\\lТакой слабак, как ты.\\l… … … … … … … …\\lТы что, не понимаешь, о чём я?\\lНу, у меня тоже есть хороший покемон.\\lЯ покажу тебе, что я имею в виду!"
+ },
+ {
+  "addr": "0x03C9A8B",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Humph. Are you happy you won?",
+  "ru": "Хмф. G4:Доволен Довольна победой?"
  },
  {
   "addr": "0x03C9AA9",
@@ -1162,6 +1457,14 @@
   "ru": "Эюзин: Йо, {FD:01}. Разве это был не суйкун\\nтолько что? Я лишь успел мельком\\lвзглянуть, но мне показалось, что\\lсуйкун бежит по волнам. Суйкун\\lпрекрасен и велик. И он мчится по\\lгородам и дорогам с просто\\lпотрясающей скоростью. Это чудесно…\\lЯ хочу увидеть суйкун вблизи… Я решил. Я\\lсражусь с тобой как тренер, чтобы\\lзаслужить уважение суйкуна! Давай, {FD:01}.\\lСразимся сейчас!"
  },
  {
+  "addr": "0x03CA8DB",
+  "orig_len": 33,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I hate to admit it, but you win.",
+  "ru": "Противно признавать, но победа\\nза тобой."
+ },
+ {
   "addr": "0x03CA8FC",
   "orig_len": 164,
   "max_line_px": 208,
@@ -1342,6 +1645,22 @@
   "ru": "Кажется, у тебя тоже сильная связь\\nс твоего покемонами!"
  },
  {
+  "addr": "0x03CB183",
+  "orig_len": 33,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "We martial artists fear nothing!",
+  "ru": "Мы, мастера боя, ничего\\nне боимся!"
+ },
+ {
+  "addr": "0x03CB1A4",
+  "orig_len": 17,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "That’s shocking!",
+  "ru": "Вот это потрясение!"
+ },
+ {
   "addr": "0x03CB1B5",
   "orig_len": 41,
   "max_line_px": 208,
@@ -1372,6 +1691,22 @@
   "ctrl_sig": [],
   "en": "I lost! I’m speechless!",
   "ru": "Я проиграл! У меня нет слов!"
+ },
+ {
+  "addr": "0x03CB258",
+  "orig_len": 43,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My raging fists will shatter your\\nPOKéMON!",
+  "ru": "Мои яростные кулаки сокрушат\\nтвоих покемонов!"
+ },
+ {
+  "addr": "0x03CB283",
+  "orig_len": 17,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I got shattered!",
+  "ru": "Меня сокрушили!"
  },
  {
   "addr": "0x03CB294",
@@ -1600,6 +1935,22 @@
   "ru": "{FD:01}… Значит, ты здесь.\\pЕсли думаешь, что сможешь со мной\\nтягаться, приходи в боевой додзе в\\lСаффроне."
  },
  {
+  "addr": "0x03CC793",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You! How dare you enter\\nuninvited!",
+  "ru": "Эй ты! Как ты смеешь входить\\nбез приглашения!"
+ },
+ {
+  "addr": "0x03CC7B6",
+  "orig_len": 10,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "S-strong!",
+  "ru": "К-какая сила!"
+ },
+ {
   "addr": "0x03CC7C0",
   "orig_len": 98,
   "max_line_px": 208,
@@ -1608,12 +1959,44 @@
   "ru": "Святилище впереди - дом\\nмастера нашего клана драконов.\\lПросто так туда заходить нельзя!"
  },
  {
+  "addr": "0x03CC822",
+  "orig_len": 26,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You shouldn’t be in here!",
+  "ru": "Тебе здесь не место!"
+ },
+ {
+  "addr": "0x03CC83C",
+  "orig_len": 18,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh yikes, I lost!",
+  "ru": "Ой, беда, поражение!"
+ },
+ {
   "addr": "0x03CC84E",
   "orig_len": 156,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Soon I’m going to get permission\\nfrom our MASTER to use dragons.\\pWhen I do, I’m going to become an\\nadmirable dragon trainer and gain\\lour MASTER’s approval.",
   "ru": "Скоро я получу разрешение от\\nнашего мастера использовать драконов.\\pТогда я стану достойным тренером\\nдраконов и заслужу одобрение мастера."
+ },
+ {
+  "addr": "0x03CC8EA",
+  "orig_len": 31,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "It’s a stranger we don’t know.",
+  "ru": "Какой-то незнакомец…"
+ },
+ {
+  "addr": "0x03CC909",
+  "orig_len": 9,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Ouchies.",
+  "ru": "Ой-ой-ой."
  },
  {
   "addr": "0x03CC912",
@@ -2129,6 +2512,22 @@
   "ru": "Понятно…\\pТвоё путешествие завело тебя\\nв далёкие края.\\pТы видел куда больше, чем\\nвидел я.\\pЯ даже завидую тебе…"
  },
  {
+  "addr": "0x03CE92F",
+  "orig_len": 126,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I spent the spring with my\\nPOKéMON.\\pThen summer, fall, and winter...\\pThen spring came again.\\nWe’ve been together a long time.",
+  "ru": "Весна прошла рядом с моими\\nпокемонами.\\pЗатем лето, осень и зима…\\pИ снова настала весна.\\nМы вместе уже очень давно."
+ },
+ {
+  "addr": "0x03CE9AD",
+  "orig_len": 39,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Wins and losses--I’ve known\\nthem both.",
+  "ru": "Победы и поражения -\\nмне знакомо и то, и другое."
+ },
+ {
   "addr": "0x03CE9D4",
   "orig_len": 29,
   "max_line_px": 208,
@@ -2161,12 +2560,44 @@
   "ru": "Мы сражаемся Покемонами Призрачного\\nтипа.\\pОбычные атаки не могут причинить им\\nвреда!"
  },
  {
+  "addr": "0x03CEA6C",
+  "orig_len": 13,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I shall win!",
+  "ru": "Победа будет за мной!"
+ },
+ {
+  "addr": "0x03CEA79",
+  "orig_len": 18,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I... I... I lost!",
+  "ru": "Я… я… у меня не вышло!"
+ },
+ {
   "addr": "0x03CEA8B",
   "orig_len": 55,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The one who wants to win the\\nmost is the one who will!",
   "ru": "Побеждает тот, кто сильнее\\nвсех жаждет победы!"
+ },
+ {
+  "addr": "0x03CEAC2",
+  "orig_len": 61,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Stumped by our dark corridors?\\nDefeat me if you want a hint!",
+  "ru": "G4:Заплутал Заплутала в тёмных\\nкоридорах? Победи меня - дам\\lподсказку!"
+ },
+ {
+  "addr": "0x03CEAFF",
+  "orig_len": 10,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Wha-what?",
+  "ru": "Ч-что?!"
  },
  {
   "addr": "0x03CEB09",
@@ -2417,6 +2848,14 @@
   "ctrl_sig": [],
   "en": "Huh? Who are you?\\nYou dare to get in my way?",
   "ru": "Э? Ты ещё кто?\\nСмеешь вставать у меня на пути?"
+ },
+ {
+  "addr": "0x03CFEE9",
+  "orig_len": 41,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, no!\\nYou make me look like a\\lvillain!",
+  "ru": "О нет!\\nИз-за тебя я выгляжу\\lнастоящим злодеем!"
  },
  {
   "addr": "0x03CFF12",
@@ -2833,7 +3272,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "You have eight minutes and thirty\\nSAFARI BALLS.\\pYou may catch up to five POKéMON.\\nYour highest-scoring catch will be\\lentered automatically.\\pYou keep every catch, even if\\nyou are eliminated.\\pLevel, IVs, rarity, catch rate,\\nshiny and radiant all affect score.",
-  "ru": "У тебя есть восемь минут и тридцать\\nсафари-боллов.\\pТы можешь поймать до пяти покемонов.\\nТвой лучший улов будет засчитан\\lавтоматически.\\pВсе пойманные остаются у тебя, даже\\nесли ты выбыл. Уровень, ИВ, редкость,\\lшанс поимки, блестящие и сияющие\\lвлияют на очковый счет."
+  "ru": "У тебя есть восемь минут и тридцать\\nсафари-болов.\\pТы можешь поймать до пяти покемонов.\\nТвой лучший улов будет засчитан\\lавтоматически.\\pВсе пойманные остаются у тебя, даже\\nесли ты выбыл.\\pУровень, IV, редкость, шанс поимки,\\nшайни и лучистые влияют на счёт."
  },
  {
   "addr": "0x03D1EA7",
@@ -4114,6 +4553,22 @@
   "ru": "Интересно, мои покемоны считают\\nменя милой?"
  },
  {
+  "addr": "0x03D64A5",
+  "orig_len": 84,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I like cute POKéMON better than\\nstrong POKéMON.\\pBut I have strong and cute POKéMON!",
+  "ru": "Мне милые покемоны нравятся\\nбольше, чем сильные.\\pНо у меня они и сильные,\\nи милые!"
+ },
+ {
+  "addr": "0x03D64F9",
+  "orig_len": 16,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, no, no, no!",
+  "ru": "О нет, нет, нет!"
+ },
+ {
   "addr": "0x03D6509",
   "orig_len": 103,
   "max_line_px": 208,
@@ -4130,12 +4585,44 @@
   "ru": "О нет. Ты заставил Уитни плакать.\\nНичего. Скоро она перестанет.\\lОна всегда плачет, когда проигрывает."
  },
  {
+  "addr": "0x03D65CA",
+  "orig_len": 70,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, you are a cute little trainer!\\pI like you, but I won’t hold back!",
+  "ru": "О, какой милый юный тренер!\\pТы мне нравишься, но пощады\\nне жди!"
+ },
+ {
+  "addr": "0x03D6610",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Let’s see… Oops, it’s over?",
+  "ru": "Поглядим… Ой, уже всё?"
+ },
+ {
   "addr": "0x03D662C",
   "orig_len": 46,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Wow, you must be good to beat me!\\nKeep it up!",
   "ru": "Ого, ты должно быть силен, раз\\nпобедил меня!\\lТак держать!"
+ },
+ {
+  "addr": "0x03D665A",
+  "orig_len": 47,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Give it your best shot, or I’ll take\\nyou down!",
+  "ru": "Выложись на полную, иначе я\\nтебя разгромлю!"
+ },
+ {
+  "addr": "0x03D6689",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "No! Oh, MEOWTH, I’m so sorry!",
+  "ru": "Нет! Ох, Мяут, прости меня!"
  },
  {
   "addr": "0x03D66A7",
@@ -4167,7 +4654,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Have you heard of RADIANT\\nPOKéMON?\\pTheir colors can be altered by\\nmany different palette filters.\\pThese filters can affect both\\nnormal and Shiny color palettes.",
-  "ru": "Слышал ли ты о сияющих покемонах? Их\\nцвета можно менять с помощью\\lразличных фильтров палитры. Эти\\lфильтры могут влиять как на обычную,\\lтак и на сияющую палитру цветов."
+  "ru": "Слышал ли ты о лучистых\\nпокемонах?\\pИх цвета можно менять с помощью\\nразличных фильтров палитры.\\pЭти фильтры могут влиять как на\\nобычную, так и на шайни палитру."
  },
  {
   "addr": "0x03D6941",
@@ -4482,6 +4969,14 @@
   "ru": "Мы наконец-то захватили радиобашню!\\pТеперь каждый сможет прочувствовать\\nвесь ужас команды Ракета!\\pМы покажем вам, как мы страшны!"
  },
  {
+  "addr": "0x03D7A4E",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Too strong! I’m sorry boss…",
+  "ru": "Слишком сильно! Простите, босс…"
+ },
+ {
   "addr": "0x03D7A6A",
   "orig_len": 69,
   "max_line_px": 208,
@@ -4773,6 +5268,22 @@
   "ru": "Мы не позволим вам сорвать планы\\nнашего возвращения!"
  },
  {
+  "addr": "0x03D846A",
+  "orig_len": 74,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "We’re TEAM ROCKET, the exploiters\\nof POKéMON!\\pWe love being evil! Scared?",
+  "ru": "Мы - Команда R, эксплуататоры\\nпокемонов!\\pНам нравится творить зло!\\nСтрашно?"
+ },
+ {
+  "addr": "0x03D84B4",
+  "orig_len": 25,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You think you’re a hero?",
+  "ru": "Думаешь, ты здесь герой?"
+ },
+ {
   "addr": "0x03D84CD",
   "orig_len": 52,
   "max_line_px": 208,
@@ -4781,12 +5292,44 @@
   "ru": "Мы не всегда злые. Мы просто делаем\\nвсе, что захотим."
  },
  {
+  "addr": "0x03D8501",
+  "orig_len": 31,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hey, hey! Keep out of our way!",
+  "ru": "Эй, эй! Не путайся под ногами!"
+ },
+ {
+  "addr": "0x03D8520",
+  "orig_len": 18,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Arggh. I give up.",
+  "ru": "Арргх. Я сдаюсь."
+ },
+ {
   "addr": "0x03D8532",
   "orig_len": 99,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Our EXECUTIVES are trying to take\\nthis place over.\\pThey have some big plan. I wonder\\nwhat that is?",
   "ru": "Наши руководители пытаются захватить\\nэто место.\\pУ них есть какой-то грандиозный\\nплан. Интересно, какой?"
+ },
+ {
+  "addr": "0x03D8595",
+  "orig_len": 90,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hahaha!\\pHow boring. It was far too easy\\nto take over this place!\\pCome on, keep me amused!",
+  "ru": "Ха-ха-ха!\\pСкукота. Захватить это место\\nоказалось проще простого!\\pНу же, развлеки меня!"
+ },
+ {
+  "addr": "0x03D85EF",
+  "orig_len": 16,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Wh-who are you?",
+  "ru": "К-кто ты?"
  },
  {
   "addr": "0x03D85FF",
@@ -4906,12 +5449,44 @@
   "ru": "Вы были просто великолепны!"
  },
  {
+  "addr": "0x03D8B57",
+  "orig_len": 79,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’ve been given strict orders.\\pI’m to crush anyone who challenges\\nTEAM ROCKET!",
+  "ru": "Мне отдан строгий приказ:\\pсокрушить любого, кто бросит\\nвызов Команде R!"
+ },
+ {
+  "addr": "0x03D8BA6",
+  "orig_len": 7,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "What?!",
+  "ru": "Что?!"
+ },
+ {
   "addr": "0x03D8BAD",
   "orig_len": 50,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I failed in my duties…\\pARCHER will be so upset...",
   "ru": "Я не справился со своими\\nобязанностями…\\pАрчер будет так расстроен…"
+ },
+ {
+  "addr": "0x03D8BDF",
+  "orig_len": 50,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "It feels great ordering POKéMON\\nto commit crimes.",
+  "ru": "Как же приятно заставлять\\nпокемонов творить преступления."
+ },
+ {
+  "addr": "0x03D8C11",
+  "orig_len": 16,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You’re kidding!",
+  "ru": "Да ладно!"
  },
  {
   "addr": "0x03D8C21",
@@ -4946,12 +5521,44 @@
   "ru": "Что?! Вы прошли мимо наших людей\\nв подземелье?\\pКак вы смогли?"
  },
  {
+  "addr": "0x03D8CEF",
+  "orig_len": 46,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "An unknown child wandering here?\\pWho are you?",
+  "ru": "Незнакомый ребёнок бродит тут?\\pКто ты?"
+ },
+ {
+  "addr": "0x03D8D1D",
+  "orig_len": 29,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Tch! I took you too lightly!",
+  "ru": "Тц! Зря я тебя недооцениваю!"
+ },
+ {
   "addr": "0x03D8D3A",
   "orig_len": 66,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Bwahahaha…\\pI can transmit as strong a signal\\nas I need from here.",
   "ru": "Бвахахаха…\\pЯ могу передавать сигнал любой\\nнужной мне мощности отсюда."
+ },
+ {
+  "addr": "0x03D8E7A",
+  "orig_len": 265,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "PROTON: Now wait just one second!\\pAren’t you the one who got in our\\nway at SLOWPOKE WELL?\\pI see... You’re doing all this\\nbecause you want to make me angry.\\lBe careful!\\pBut since you seem to wish it, I’ll\\nshow you the full extent of a TEAM\\lROCKET EXECUTIVE’s wrath!",
+  "ru": "Протон: Постой-ка секунду!\\pНе ты ли G4:помешал помешала нам\\nв Колодце Слоупоков?\\pЯсно… Ты делаешь всё это,\\nчтобы вывести меня из себя.\\lОсторожнее!\\pРаз ты так этого хочешь, я\\nпокажу тебе всю мощь гнева\\lадминистратора Команды R!"
+ },
+ {
+  "addr": "0x03D8F83",
+  "orig_len": 8,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Phew...",
+  "ru": "Фух…"
  },
  {
   "addr": "0x03D8F8B",
@@ -5002,6 +5609,22 @@
   "ru": "Мэри: Пожалуйста, настраивайтесь на\\nшоу разговоры О покемонах проф. Оука!"
  },
  {
+  "addr": "0x03D913C",
+  "orig_len": 87,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You plan to rescue the DIRECTOR?\\pThat won’t be possible because I’m\\ngoing to beat you!",
+  "ru": "Планируешь спасти директора?\\pНе выйдет, потому что сейчас\\nя тебя разгромлю!"
+ },
+ {
+  "addr": "0x03D9193",
+  "orig_len": 18,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "No! Unbelievable!",
+  "ru": "Нет! Невероятно!"
+ },
+ {
   "addr": "0x03D91A5",
   "orig_len": 34,
   "max_line_px": 208,
@@ -5010,12 +5633,44 @@
   "ru": "Я не верю! Меня победили!"
  },
  {
+  "addr": "0x03D9289",
+  "orig_len": 88,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Don’t I think POKéMON are cute?\\pI’ll think my POKéMON are cute--\\pafter they beat yours!",
+  "ru": "Считаю ли я покемонов милыми?\\pЯ назову своих покемонов милыми -\\pпосле того, как они побьют твоих!"
+ },
+ {
+  "addr": "0x03D92E1",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, no! They’re so useless!",
+  "ru": "О нет! Какие же они бесполезные!"
+ },
+ {
   "addr": "0x03D92FD",
   "orig_len": 51,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I love my beautiful self!\\pWho cares about POKéMON?",
   "ru": "Я люблю себя такую красивую!\\pКому какое дело до покемонов?"
+ },
+ {
+  "addr": "0x03D9330",
+  "orig_len": 64,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Most excellent.\\pThis RADIO TOWER will fulfill our\\ngrand design.",
+  "ru": "Превосходно.\\pЭта Радиобашня воплотит наш\\nвеликий замысел."
+ },
+ {
+  "addr": "0x03D9370",
+  "orig_len": 39,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hmmm…\\pAll grand plans come with snags.",
+  "ru": "Хм-м…\\pВ любом великом плане\\nбывают накладки."
  },
  {
   "addr": "0x03D9397",
@@ -5082,6 +5737,22 @@
   "ru": "Босс спрятал директора в\\nподземном складе.\\pОн находится в самом конце\\nподземелья.\\pВы можете использовать подвальный\\nключ, чтобы добраться до\\lподземного склада.\\pНо сомневаюсь, что вы зайдете так\\nдалеко."
  },
  {
+  "addr": "0x03D9946",
+  "orig_len": 120,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Remember me from the HIDEOUT in\\nMAHOGANY TOWN?\\pMy boss scolded me but I’m stronger.\\pI lost then, but I won’t this time.",
+  "ru": "Помнишь меня по убежищу в\\nМахогани-Таун?\\pБосс меня отчитал, но теперь\\nу меня больше сил.\\pТогда не повезло, но сейчас\\nя не уступлю."
+ },
+ {
+  "addr": "0x03D99BE",
+  "orig_len": 81,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "This can’t be happening!\\pI fought hard, but I still lost…\\pI’m so sorry GIOVANNI…",
+  "ru": "Не может быть!\\pМы бились изо всех сил,\\nи всё равно поражение…\\pПростите меня, Джованни…"
+ },
+ {
   "addr": "0x03D9A0F",
   "orig_len": 124,
   "max_line_px": 208,
@@ -5101,6 +5772,14 @@
   "ctrl_sig": [],
   "en": "Oh? You managed to get this far?\\pYou must be quite the trainer.\\pWe intend to take over this RADIO\\nSTATION and announce our comeback.\\pThat should bring our boss GIOVANNI\\nback from his solitary training.\\pWe are going to regain our former\\nglory...\\pI won’t allow you to interfere with\\nour meticulous plans!",
   "ru": "Ого? Тебе удалось зайти так далеко?\\pДолжно быть, ты отличный тренер. Мы\\nнамерены захватить эту радиостанцию и\\lобъявить о нашем возвращении.\\pЭто должно вернуть нашего босса\\nджиованни из его уединенной\\lтренировки. Мы собираемся вернуть\\lнашу былой славу… Я не позволю вам\\lмешать нашим тщательным планам!"
+ },
+ {
+  "addr": "0x03D9BBA",
+  "orig_len": 26,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "No! Forgive me, GIOVANNI!",
+  "ru": "Нет! Простите меня, Джованни!"
  },
  {
   "addr": "0x03D9BD4",
@@ -5217,6 +5896,22 @@
   "ru": "Внизу есть магазины…\\nНо там есть и тренеры.\\pМне страшно спускаться туда."
  },
  {
+  "addr": "0x03DA3D3",
+  "orig_len": 75,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "How did you get this far?\\pI guess it can’t be helped. I’ll\\ndispose of you.",
+  "ru": "Как тебе удалось зайти так\\nдалеко?\\pЧто ж, ничего не поделаешь.\\nПридётся от тебя избавиться."
+ },
+ {
+  "addr": "0x03DA41E",
+  "orig_len": 19,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I got disposed of…",
+  "ru": "Избавились от меня…"
+ },
+ {
   "addr": "0x03DA431",
   "orig_len": 93,
   "max_line_px": 208,
@@ -5247,6 +5942,22 @@
   "ctrl_sig": [],
   "en": "I lost…\\pPlease forgive me, GIOVANNI!",
   "ru": "Я проиграл…\\nПожалуйста, прости меня, джиованни!"
+ },
+ {
+  "addr": "0x03DA50D",
+  "orig_len": 64,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hyuck-hyuck-hyuck! Look who it is!\\pReady? I’m really tough now!",
+  "ru": "Хы-хы-хы! Гляньте, кто тут!\\pГотовься! Теперь у меня силища!"
+ },
+ {
+  "addr": "0x03DA54D",
+  "orig_len": 163,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hyuck-hyuck-hyuck! You’re so good!\\pThis TEAM ROCKET thing is just\\na job, but I can see it hurts others.\\pThat’s it, I’m leaving.\\pThank you so much. Sorry GIOVANNI!",
+  "ru": "Хы-хы-хы! Ну и мастерство!\\pКоманда R - просто работа,\\nно я вижу, что она вредит другим.\\pВсё, я ухожу.\\pОгромное спасибо.\\nПростите, Джованни!"
  },
  {
   "addr": "0x03DA5F0",
@@ -5289,6 +6000,14 @@
   "ru": "Стоять!\\nЯ видел тебя, поэтому увязался\\lза тобой.\\lТы мне не нужен под ногами, пока\\lя разбираюсь с командой Ракета.\\p…Подожди секунду. Ты же побеждал\\nменя раньше, не так ли?\\lЭто была просто случайность.\\pЯ тренировал свою команду, и теперь\\nя верну свой долг!"
  },
  {
+  "addr": "0x03DAF64",
+  "orig_len": 105,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "…Why… Why do I lose?\\pI’ve assembled the toughest POKéMON.\\pI didn’t ease up on the gas.\\pSo why do I lose?",
+  "ru": "…Почему… Почему опять проигрыш?\\pУ меня самые крепкие покемоны.\\pЯ ни на миг не сбавляю темп.\\pТак почему же поражение?"
+ },
+ {
   "addr": "0x03DAFCD",
   "orig_len": 329,
   "max_line_px": 208,
@@ -5297,12 +6016,44 @@
   "ru": "…Я не понимаю… Правда ли то, что сказал\\nэтот Ланс? Что я неправильно\\lобращаюсь с покемонами? Любовь…\\lДоверие… Неужели именно их мне не\\lхватает? Неужели они мешают мне\\lпобеждать? Я… Я просто не понимаю. Но\\lна этом все не закончится. Не сейчас.\\lНе из-за этого. Я не откажусь от своей\\lмечты стать лучшим тренером покемонов\\lв мире!"
  },
  {
+  "addr": "0x03DB18B",
+  "orig_len": 68,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Open one shutter, another closes.\\pBet you can’t get where you want!",
+  "ru": "Откроешь одну заслонку -\\nдругая закроется.\\pСпорим, тебе ни за что не пройти!"
+ },
+ {
+  "addr": "0x03DB1CF",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Drat! I was sunk by indecision!",
+  "ru": "Чёрт! Нерешительность подвела!"
+ },
+ {
   "addr": "0x03DB1EF",
   "orig_len": 72,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I’m confused too… The switch on the\\nend is the one to press first, but…",
   "ru": "Я тоже запутался… Переключатель на\\nконце нужно нажать первым, но…"
+ },
+ {
+  "addr": "0x03DB237",
+  "orig_len": 93,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Kwahaha!\\pConfounded by the shutters, are we?\\pI’ll let you in on a secret if you\\ncan beat me!",
+  "ru": "Ква-ха-ха!\\pЗаслонки сбили с толку, да?\\pОткрою один секрет, если\\nсможешь меня победить!"
+ },
+ {
+  "addr": "0x03DB294",
+  "orig_len": 17,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Uwww… I blew it.",
+  "ru": "У-у-у… Полный провал."
  },
  {
   "addr": "0x03DB2A5",
@@ -5337,6 +6088,22 @@
   "ru": "Грабь и продавай! Это же основы\\nпреступности, малыш!"
  },
  {
+  "addr": "0x03DB357",
+  "orig_len": 81,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "They ditched this project before they\\nfinished.\\pI’m searching for leftover loot.",
+  "ru": "Они бросили эту стройку,\\nне закончив её.\\pЯ ищу, чем бы поживиться."
+ },
+ {
+  "addr": "0x03DB3A8",
+  "orig_len": 14,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Over the top!",
+  "ru": "Перебор!"
+ },
+ {
   "addr": "0x03DB3B6",
   "orig_len": 85,
   "max_line_px": 208,
@@ -5345,12 +6112,44 @@
   "ru": "Подземный склад?\\pЗачем тебе туда?\\pТам ничего нет."
  },
  {
+  "addr": "0x03DB40B",
+  "orig_len": 76,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I don’t care if you’re lost.\\pYou show up here, you’re nothing but\\na victim!",
+  "ru": "Мне плевать, если ты\\n G4:заблудился заблудилась .\\pПоявиться здесь - значит стать\\nжертвой!"
+ },
+ {
+  "addr": "0x03DB457",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Urk! Yeah, think you’re cool, huh?",
+  "ru": "Урк! Воображаешь себя круче всех?"
+ },
+ {
   "addr": "0x03DB47A",
   "orig_len": 52,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "You must have ice in your veins to\\ndis TEAM ROCKET.",
   "ru": "Нужно иметь лед в венах, чтобы\\nпротивостоять команде Ракета."
+ },
+ {
+  "addr": "0x03DB4AE",
+  "orig_len": 109,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Are you lost? No, you can’t be.\\pYou don’t have that scared look.\\pI’ll give you something to be\\nscared about!",
+  "ru": "G4:Заблудился Заблудилась ? Нет, вряд\\nли.\\pУ тебя совсем не испуганный вид.\\pСейчас я дам тебе повод испугаться!"
+ },
+ {
+  "addr": "0x03DB51B",
+  "orig_len": 15,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "How could you?",
+  "ru": "Как ты смеешь?"
  },
  {
   "addr": "0x03DB52A",
@@ -5457,6 +6256,22 @@
   "ru": "Похоже, мне придется играть честно…"
  },
  {
+  "addr": "0x03DBA52",
+  "orig_len": 105,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Do you consider type alignments in\\nbattle?\\pIf you know your type advantages,\\nyou’ll do better in battle.",
+  "ru": "Учитываешь ли ты типы покемонов\\nв бою?\\pЗная преимущества типов,\\nты будешь сражаться лучше."
+ },
+ {
+  "addr": "0x03DBABB",
+  "orig_len": 12,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Ow, ow, ow!",
+  "ru": "Ай, ай, ай!"
+ },
+ {
   "addr": "0x03DBAC7",
   "orig_len": 71,
   "max_line_px": 208,
@@ -5465,12 +6280,44 @@
   "ru": "Я знаю соотношение типов покемонов.\\pНо я использую покемонов только\\nодного типа."
  },
  {
+  "addr": "0x03DBB0E",
+  "orig_len": 63,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My POKéMON just got a haircut!\\pI’ll show you how strong it is!",
+  "ru": "Моего покемона только постригли!\\pСейчас покажу, какой он сильный!"
+ },
+ {
+  "addr": "0x03DBB4D",
+  "orig_len": 9,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Aiyeeee!",
+  "ru": "Ай-я-яй!"
+ },
+ {
   "addr": "0x03DBB56",
   "orig_len": 59,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Your POKéMON will like you more if\\nyou give them haircuts.",
   "ru": "Твой покемон полюбит тебя сильнее,\\nесли ты будешь стричь его."
+ },
+ {
+  "addr": "0x03DBB91",
+  "orig_len": 62,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I think you have some rare POKéMON\\nwith you.\\pLet me see them!",
+  "ru": "Думаю, у тебя с собой есть\\nредкие покемоны.\\pДай-ка на них взглянуть!"
+ },
+ {
+  "addr": "0x03DBBCF",
+  "orig_len": 33,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Gaah! I lost! That makes me mad!",
+  "ru": "Га-ах! Поражение! Как это бесит!"
  },
  {
   "addr": "0x03DBBF0",
@@ -5813,6 +6660,22 @@
   "ru": "Фух, ну и ну!\\p{FD:01}, это было фантастически. Спасибо!\\pЛегенды об этом храме оказались\\nправдой.\\pЯ вдохновлен тем, что только что\\nувидел.\\pЭто побуждает меня создавать лучшие\\nпокеболы! Я ухожу!"
  },
  {
+  "addr": "0x03DD274",
+  "orig_len": 63,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Don’t sneak up on me like that!\\pYou frightened a POKéMON away!",
+  "ru": "Не подкрадывайся так!\\pИз-за тебя покемон сбежал!"
+ },
+ {
+  "addr": "0x03DD2B3",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I hadn’t seen that POKéMON before…",
+  "ru": "Таких покемонов видеть ещё\\nне доводилось…"
+ },
+ {
   "addr": "0x03DD2D6",
   "orig_len": 121,
   "max_line_px": 208,
@@ -5891,6 +6754,27 @@
   "ctrl_sig": [],
   "en": "At the POKéMON LEAGUE, you’ll get\\ntested by the ELITE FOUR.\\pYou have to beat them all. If you\\nlose, you have to start all over!",
   "ru": "В лиге покемонов тебя испытает\\nэлитная четвёрка.\\pТебе нужно победить их всех. Если ты\\nпроиграешь, придется начинать сначала!"
+ },
+ {
+  "addr": "0x03DD72F",
+  "orig_len": 105,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    1
+   ]
+  ],
+  "en": "You won the JOHTO LEAGUE, but this\\nisn’t over.\\pMy POKéMON and I are still training.\\p{FD:01}! I challenge you!",
+  "ru": "Ты G4:покорил покорила Лигу Джото,\\nно на этом всё не заканчивается.\\pМы с покемонами всё ещё\\nтренируемся.\\p{FD:01}! Я бросаю тебе вызов!"
+ },
+ {
+  "addr": "0x03DD798",
+  "orig_len": 14,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "…\\pOK--I lost…",
+  "ru": "…\\pЛадно - я уступаю…"
  },
  {
   "addr": "0x03DD7A6",
@@ -6052,6 +6936,22 @@
   "ru": "Меня не обманули глаза? Я видел\\nкрасного гьяродоса в озере…\\pНо разве гьяродосы не должны\\nбыть синими?"
  },
  {
+  "addr": "0x03DE00C",
+  "orig_len": 46,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Let me battle with the POKéMON I\\njust caught!",
+  "ru": "Сразимся покемоном, которого\\nудалось только что поймать!"
+ },
+ {
+  "addr": "0x03DE03A",
+  "orig_len": 63,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I might be an expert angler, but\\nI stink as a POKéMON trainer…",
+  "ru": "Рыбак из меня, может, и профи,\\nно тренер покемонов никудышный…"
+ },
+ {
   "addr": "0x03DE079",
   "orig_len": 52,
   "max_line_px": 208,
@@ -6084,12 +6984,44 @@
   "ru": "Почему я не могу поймать нормальных\\nпокемонов?"
  },
  {
+  "addr": "0x03DE122",
+  "orig_len": 85,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "If a trainer spots another trainer,\\nhe has to make a challenge.\\pThat is our destiny.",
+  "ru": "Если тренер встречает другого\\nтренера, он обязан бросить вызов.\\pТакова наша судьба."
+ },
+ {
+  "addr": "0x03DE177",
+  "orig_len": 19,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Whew… Good battle.",
+  "ru": "Фух… Славная битва."
+ },
+ {
   "addr": "0x03DE18A",
   "orig_len": 69,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "POKéMON and their trainer become\\npowerful through constant battling.",
   "ru": "Покемоны и их Тренеры становятся\\nсильнее благодаря постоянным боям."
+ },
+ {
+  "addr": "0x03DE1CF",
+  "orig_len": 103,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "What happened to the red\\nGYARADOS?\\pIt’s gone?\\pOh, darn. I came here for\\nnothing?\\pI know--let’s battle!",
+  "ru": "Что случилось с красным\\nГярадосом?\\pОн исчез?\\pВот досада. Получается, путь\\nбыл напрасным?\\pПридумал - давай сразимся!"
+ },
+ {
+  "addr": "0x03DE236",
+  "orig_len": 12,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Good going!",
+  "ru": "Отличная работа!"
  },
  {
   "addr": "0x03DE242",
@@ -6297,6 +7229,14 @@
   "ru": "Покемоны переживают множество\\nсобытий в своей жизни, совсем как мы.\\pЯ тоже повидал и перенес многое в своей\\nжизни.\\pПоскольку я старше, позволь мне\\nпоказать тебе, что я имею в виду.\\pЯ общаюсь с покемонами с тех пор, как\\nты еще не родился.\\pМеня нелегко победить.\\pЯ, Прайс - зимний тренер -\\nпродемонстрирую свою мощь!"
  },
  {
+  "addr": "0x03DEF1D",
+  "orig_len": 136,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Ah, I am impressed by your\\nprowess.\\pWith your strong will, I know you\\nwill overcome all life’s obstacles.\\pYou are worthy of this BADGE!",
+  "ru": "Ах, твоё мастерство поистине\\nвпечатляет.\\pС такой силой воли ты одолеешь\\nлюбые преграды в жизни.\\pТы по праву заслуживаешь\\nэтот значок!"
+ },
+ {
   "addr": "0x03DEFA5",
   "orig_len": 26,
   "max_line_px": 208,
@@ -6350,12 +7290,44 @@
   "ru": "Прайс - это что-то, но ты -\\nвообще нечто!\\pЭто был жаркий бой,\\nсоединивший поколения!"
  },
  {
+  "addr": "0x03DF3E1",
+  "orig_len": 51,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’ll freeze your POKéMON,\\nso you can’t do a thing!",
+  "ru": "Я заморожу твоих покемонов -\\nты и пошевелиться не сможешь!"
+ },
+ {
+  "addr": "0x03DF414",
+  "orig_len": 29,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Darn. I couldn’t do a thing.",
+  "ru": "Чёрт. Ничего не вышло."
+ },
+ {
   "addr": "0x03DF431",
   "orig_len": 60,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I think there’s a move a\\nPOKéMON can use while it’s\\lfrozen.",
   "ru": "Я думаю, есть приём,\\nкоторый покемон может использовать,\\lбудучи замороженным."
+ },
+ {
+  "addr": "0x03DF46D",
+  "orig_len": 90,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "This GYM has a slippery floor.\\pIt’s fun, isn’t it?\\pBut hey--we’re not playing\\ngames here!",
+  "ru": "В этом зале скользкий пол.\\pВесело, правда?\\pНо эй - мы здесь не в игрушки\\nиграем!"
+ },
+ {
+  "addr": "0x03DF4C7",
+  "orig_len": 31,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Do you see how serious we are?",
+  "ru": "Видишь, как мы настроены?"
  },
  {
   "addr": "0x03DF4E6",
@@ -6390,12 +7362,44 @@
   "ru": "Секрет силы Прайса…\\pОн ежедневно медитирует под\\nводопадом, чтобы укрепить свой разум и\\lтело."
  },
  {
+  "addr": "0x03DF5BA",
+  "orig_len": 69,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "To get to PRYCE, our GYM LEADER,\\nyou need to think before you skate.",
+  "ru": "Чтобы добраться до лидера\\nПрайса, просчитай свой путь."
+ },
+ {
+  "addr": "0x03DF5FF",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I wouldn’t lose to you in skiing!",
+  "ru": "На лыжах ты меня не обгонишь!"
+ },
+ {
   "addr": "0x03DF621",
   "orig_len": 66,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "If you don’t skate with precision,\\nyou won’t get far in this GYM.",
   "ru": "Если не будешь кататься точно,\\nдалеко в этом зале не продвинешься."
+ },
+ {
+  "addr": "0x03DF663",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Check out my parallel turn!",
+  "ru": "Оцени мой параллельный поворот!"
+ },
+ {
+  "addr": "0x03DF67F",
+  "orig_len": 26,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "No! You made me wipe out!",
+  "ru": "Нет! Из-за тебя занос и падение!"
  },
  {
   "addr": "0x03DF699",
@@ -6640,12 +7644,44 @@
   "ru": "Некоторое время назад этот каратэка\\nвызывал меня на бой.\\lОн был чертовски хорош.\\lОн просто отделал нас в пух и прах.\\lОн пошел дальше вглубь, сказав,\\lчто это для тренировок.\\lИнтересно, как он там?"
  },
  {
+  "addr": "0x03E0461",
+  "orig_len": 11,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hey! HUGH!",
+  "ru": "Эй! Хью!"
+ },
+ {
+  "addr": "0x03E046C",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I mistook you for someone\\nelse…",
+  "ru": "Ой, мне показалось, это другой\\nчеловек…"
+ },
+ {
   "addr": "0x03E048C",
   "orig_len": 133,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I came to explore MT.MORTAR,\\nbut I got separated from my\\lpartner…\\pDid you run into a trainer\\nwho uses a SEADRA that knows\\lWATERFALL?",
   "ru": "Я пришел исследовать гороу, но\\nотбился от своего напарника…\\pТы не встречал тренера,\\nкоторый использует сидру,\\lзнающую водопад?"
+ },
+ {
+  "addr": "0x03E05A8",
+  "orig_len": 12,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Yo! MARKUS!",
+  "ru": "Йоу! Маркус!"
+ },
+ {
+  "addr": "0x03E05B4",
+  "orig_len": 36,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Sorry, my mistake.\\nI misjudged you.",
+  "ru": "Прости, моя ошибка.\\nМы ошиблись в оценке."
  },
  {
   "addr": "0x03E05D8",
@@ -6670,6 +7706,14 @@
   "ctrl_sig": [],
   "en": "Hey!\\pI am the KARATE KING!\\nI train alone here in the dark!\\pYou! Battle with me!\\nHwaaarggh!",
   "ru": "Эй!\\nЯ - Король каратэ!\\lЯ тренируюсь здесь в темноте один!\\lТы! Сразись со мной!\\lХвааарггх!"
+ },
+ {
+  "addr": "0x03E07F9",
+  "orig_len": 23,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Waaaarggh!\\nI’m beaten!",
+  "ru": "Ва-а-аргх!\\nМеня одолели!"
  },
  {
   "addr": "0x03E0810",
@@ -6734,6 +7778,14 @@
   "ctrl_sig": [],
   "en": ".........................\\n.........................",
   "ru": "…………………….\\n……………………."
+ },
+ {
+  "addr": "0x03E0DD2",
+  "orig_len": 5,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "...!",
+  "ru": "…!"
  },
  {
   "addr": "0x03E0FB6",
@@ -6896,6 +7948,22 @@
   "ru": "Многому предстоит научиться.\\nНапример… Существует 50 видов ТМ.\\lОбмененные покемоны растут в уровне\\lбыстрее."
  },
  {
+  "addr": "0x03E17B0",
+  "orig_len": 78,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My POKéMON are simply darling.\\pLet me tell you how proud my\\ndarlings make me.",
+  "ru": "Мои покемоны просто прелесть.\\pКак же сильно я горжусь\\nсвоими милашками!"
+ },
+ {
+  "addr": "0x03E17FE",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I can beat you in pride, but…",
+  "ru": "В гордости мне нет равных, но…"
+ },
+ {
   "addr": "0x03E181C",
   "orig_len": 46,
   "max_line_px": 208,
@@ -6904,12 +7972,44 @@
   "ru": "Должен сказать, твои покемоны\\nтоже весьма милые."
  },
  {
+  "addr": "0x03E184A",
+  "orig_len": 81,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "We adore our POKéMON, even if they\\ndislike us.\\pThat’s what being a FAN is about.",
+  "ru": "Мы обожаем своих покемонов,\\nдаже если мы им не нравимся.\\pВ этом и суть настоящего фаната."
+ },
+ {
+  "addr": "0x03E189B",
+  "orig_len": 14,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "M-my POKéMON!",
+  "ru": "М-мои покемоны!"
+ },
+ {
   "addr": "0x03E18A9",
   "orig_len": 71,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I lost the battle, but my POKéMON win\\nthe prize for being most lovely.",
   "ru": "Я проиграл битву, но мои покемоны\\nзаслуживают приза за самую\\lмиловидность."
+ },
+ {
+  "addr": "0x03E18F0",
+  "orig_len": 48,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hello? Why are you staring at me?\\pOh, a battle?",
+  "ru": "Эй? Чего ты на меня смотришь?\\pА, хочешь сразиться?"
+ },
+ {
+  "addr": "0x03E1920",
+  "orig_len": 7,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "…Hmmm…",
+  "ru": "…Хм-м…"
  },
  {
   "addr": "0x03E1927",
@@ -8061,12 +9161,44 @@
   "ru": "Раньше покемоны освещали\\nморе вокруг Оливина по ночам.\\lМаяк был построен в честь\\lэтих благородных покемонов."
  },
  {
+  "addr": "0x03E61A6",
+  "orig_len": 53,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Men of the sea are always\\nspoiling for a good fight!",
+  "ru": "Морские волки всегда рвутся\\nв славный бой!"
+ },
+ {
+  "addr": "0x03E61DB",
+  "orig_len": 13,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Urf!\\nI lose!",
+  "ru": "Урф!\\nПоражение!"
+ },
+ {
   "addr": "0x03E61E8",
   "orig_len": 57,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "What power! How would you like\\nto sail the seas with me?",
   "ru": "Какая мощь! Не хочешь\\nпоплавать по морям со мной?"
+ },
+ {
+  "addr": "0x03E6221",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hm? This is no place\\nfor playing.",
+  "ru": "Хм? Здесь не место\\nдля игр."
+ },
+ {
+  "addr": "0x03E6243",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Ah! I can see that you’re\\nserious.",
+  "ru": "А! Вижу, у тебя серьёзный\\nнастрой."
  },
  {
   "addr": "0x03E6266",
@@ -8077,6 +9209,22 @@
   "ru": "Наверху сидит покемон, который\\nподдерживает свет на маяке.\\pНо я слышал, что он заболел\\nи его не могут вылечить обычным путем."
  },
  {
+  "addr": "0x03E631A",
+  "orig_len": 67,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Why are you here? Are you just\\ngoing to gawk? I suggest you leave!",
+  "ru": "Зачем ты здесь? Поглазеть?\\nСоветую уйти подобру-поздорову!"
+ },
+ {
+  "addr": "0x03E635D",
+  "orig_len": 49,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You really are concerned about\\nthe sick POKéMON…",
+  "ru": "Ты правда переживаешь за\\nбольного покемона…"
+ },
+ {
   "addr": "0x03E638E",
   "orig_len": 87,
   "max_line_px": 208,
@@ -8085,12 +9233,44 @@
   "ru": "Как вообще туда подняться?\\nЯ хочу навестить больного покемона,\\lно не могу туда забраться…"
  },
  {
+  "addr": "0x03E63E5",
+  "orig_len": 49,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Sailors are both kind and strong.\\nHow about you?",
+  "ru": "Моряки и добры, и сильны.\\nА как насчёт тебя?"
+ },
+ {
+  "addr": "0x03E6416",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You are both kind and strong…",
+  "ru": "В тебе есть и доброта, и сила…"
+ },
+ {
   "addr": "0x03E6434",
   "orig_len": 108,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Every time I return to OLIVINE,\\nI visit the GYM.\\pThe GYM LEADER’s POKéMON type\\nchanged without me noticing.",
   "ru": "Каждый раз, когда я возвращаюсь в\\nОливин, я захожу в зал.\\pТип покемонов лидера зала\\nизменился без моего ведома."
+ },
+ {
+  "addr": "0x03E64A0",
+  "orig_len": 62,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I travel the world to train my\\nPOKéMON. I wish to battle you.",
+  "ru": "Я странствую по свету, тренируя\\nпокемонов. Хочу сразиться с тобой."
+ },
+ {
+  "addr": "0x03E64DE",
+  "orig_len": 31,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "…sigh… I must train some more…",
+  "ru": "…вздох… Надо тренироваться\\nещё больше…"
  },
  {
   "addr": "0x03E64FD",
@@ -8125,6 +9305,22 @@
   "ru": "К слову о болезнях, я слышал,\\nв сьянвуде есть хорошая аптека."
  },
  {
+  "addr": "0x03E6613",
+  "orig_len": 102,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "JASMINE is this city’s GYM LEADER.\\pI mean to bring her back with me.\\pNobody had better get in my way!",
+  "ru": "Джасмин - лидер зала этого\\nгорода.\\pЯ собираюсь вернуть её обратно.\\pПусть никто не встаёт на пути!"
+ },
+ {
+  "addr": "0x03E6679",
+  "orig_len": 19,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Aaack! My POKéMON!",
+  "ru": "А-а-акх! Мои покемоны!"
+ },
+ {
   "addr": "0x03E668C",
   "orig_len": 138,
   "max_line_px": 208,
@@ -8155,6 +9351,22 @@
   "ctrl_sig": [],
   "en": "A GYM LEADER isn’t just about being\\nstrong.\\pA LEADER also needs to be\\ncompassionate.",
   "ru": "Лидер зала - это не просто сила.\\nЛидер также должен быть\\lмилосердным."
+ },
+ {
+  "addr": "0x03E6805",
+  "orig_len": 62,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "We’re pretty high up here. My bird\\nPOKéMON are in prime form.",
+  "ru": "Мы здесь высоко забрались.\\nМои покемоны-птицы в ударе!"
+ },
+ {
+  "addr": "0x03E6843",
+  "orig_len": 20,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oops… They crashed…",
+  "ru": "Ой… Крушение…"
  },
  {
   "addr": "0x03E6857",
@@ -8450,6 +9662,14 @@
   "ru": "Я Бруно из элитной четверки.\\pЯ всегда тренируюсь до предела,\\nпотому что верю в наш потенциал.\\pИменно так мы стали сильными.\\pСможешь ли ты противостоять нашей\\nсиле? Хм? Я не вижу в тебе страха. Ты\\lвыглядишь решительно. Идеально для боя!\\lГотов, {FD:01}? Ты склонишься перед нашей\\lсокрушительной мощью! У-у ха!"
  },
  {
+  "addr": "0x03E79E7",
+  "orig_len": 24,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Why? How could we lose?",
+  "ru": "Почему? Как мы могли проиграть?"
+ },
+ {
   "addr": "0x03E79FF",
   "orig_len": 75,
   "max_line_px": 208,
@@ -8634,6 +9854,14 @@
   "ru": "Я Карен из элитной четвёрки.\\pТы {FD:01}? Как забавно.\\pЯ люблю покемонов тёмного типа.\\pНахожу их дикий, суровый образ\\nтаким привлекательным. К тому же,\\lони сильны.\\pДумаешь, справишься с ними?\\nПросто попробуй меня развлечь.\\pПогнали."
  },
  {
+  "addr": "0x03E8B26",
+  "orig_len": 49,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Well, aren’t you good. I like that\\nin a trainer.",
+  "ru": "Надо же, как ловко. Мне такое\\nнравится в тренерах."
+ },
+ {
   "addr": "0x03E8B57",
   "orig_len": 224,
   "max_line_px": 208,
@@ -8656,6 +9884,14 @@
   "ctrl_sig": [],
   "en": "Fwahahahaha!\\pI am KOGA of the ELITE FOUR.\\pI live in shadows, a ninja!\\pMy intricate style will confound\\nand destroy you!\\pConfusion, sleep, poison…\\pPrepare to be the victim of my\\nsinister technique!\\pFwahahahaha!\\pPOKéMON is not merely about brute\\nforce--you shall see soon enough!",
   "ru": "Фвахахаха!\\pЯ Кога из элитной четвёрки.\\nЯ живу в тени, я ниндзя!\\lМой сложный стиль запутает\\lи уничтожит тебя!\\pЗамешательство, сон, яд…\\nПриготовься стать жертвой моей\\lзловещей техники!\\lФвахахаха!\\lПокемоны - это не просто грубая\\lсила; ты скоро это увидишь!"
+ },
+ {
+  "addr": "0x03E8F10",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Ah!\\nYou have proven your worth!",
+  "ru": "Ах!\\nТвоя доблесть доказана!"
  },
  {
   "addr": "0x03E8F30",
@@ -8788,12 +10024,52 @@
   "ru": "Моя очередь! Побега не будет!"
  },
  {
+  "addr": "0x03E9B58",
+  "orig_len": 99,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Surveillance cams are in the\\nPOKéMON statues.\\pWe’ll keep appearing until you\\ntrip a secret switch.",
+  "ru": "Камеры слежения спрятаны в\\nстатуях покемонов.\\pМы будем появляться, пока ты не\\nнажмёшь тайный переключатель."
+ },
+ {
+  "addr": "0x03E9BD2",
+  "orig_len": 79,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "This was once a ninja hideout.\\pThere are traps to confound\\nintruders like you.",
+  "ru": "Когда-то тут было логово ниндзя.\\pЗдесь полно ловушек, чтобы\\nсбить с толку непрошеных гостей."
+ },
+ {
+  "addr": "0x03E9C21",
+  "orig_len": 10,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I get it…",
+  "ru": "Теперь ясно…"
+ },
+ {
   "addr": "0x03E9C2B",
   "orig_len": 160,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "All right. I’ll divulge a secret\\nabout our hideout.\\pThat thing on the floor up ahead\\nis a warp panel.\\pIf you step on it, you’ll be\\nwarped back to the entrance.",
   "ru": "Ладно. Я раскрою секрет\\nнашего убежища.\\pЭта штука на полу впереди -\\nтелепорт.\\pЕсли наступишь на неё,\\nтебя перенесет обратно ко входу."
+ },
+ {
+  "addr": "0x03E9CCB",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Heheh. Feeling lucky, punk?",
+  "ru": "Хе-хе. Испытываешь удачу, малец?"
+ },
+ {
+  "addr": "0x03E9CE7",
+  "orig_len": 8,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Kaboom!",
+  "ru": "Бабах!"
  },
  {
   "addr": "0x03E9CEF",
@@ -8889,6 +10165,22 @@
   "ru": "Ланс: Быстрее, {FD:01}, выбирай\\nсвоих покемонов!"
  },
  {
+  "addr": "0x03EA8EF",
+  "orig_len": 21,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "....................",
+  "ru": "…………………"
+ },
+ {
+  "addr": "0x03EA904",
+  "orig_len": 106,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Tch, you really are strong.\\nIt’s too bad.\\pIf you were to join Team Rocket,\\nyou could become an Executive.",
+  "ru": "Тц, у тебя и впрямь большая сила.\\nА жаль.\\pВступи ты в Команду R -\\n G4:стал стала бы администратором."
+ },
+ {
   "addr": "0x03EA96E",
   "orig_len": 261,
   "max_line_px": 208,
@@ -8981,12 +10273,44 @@
   "ru": "Ланс: {FD:01}, давай постараемся\\nради покемонов."
  },
  {
+  "addr": "0x03EB084",
+  "orig_len": 87,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "The door won’t open?\\pWell, duh. It has to have a\\npassword that only TEAM ROCKET\\lknows.",
+  "ru": "Дверь не открывается?\\pЕщё бы. Для неё нужен пароль,\\nкоторый знает лишь Команда R."
+ },
+ {
+  "addr": "0x03EB0DB",
+  "orig_len": 14,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "What? I lost?",
+  "ru": "Что? Поражение?"
+ },
+ {
   "addr": "0x03EB0E9",
   "orig_len": 67,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Heh, I’m just a GRUNT.\\pI don’t know the password.\\nToo bad for you.",
   "ru": "Хех, я всего лишь рядовой.\\nЯ не знаю пароля.\\lЖаль тебя."
+ },
+ {
+  "addr": "0x03EB143",
+  "orig_len": 63,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, a kid? I don’t really like\\nthis, but eliminate you I must.",
+  "ru": "О, ребёнок? Мне это не по душе,\\nно я обязан тебя устранить."
+ },
+ {
+  "addr": "0x03EB182",
+  "orig_len": 17,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I knew I’d lose…",
+  "ru": "Я сразу чую… так и вышло…"
  },
  {
   "addr": "0x03EB193",
@@ -9140,12 +10464,44 @@
   "ru": "Маркроу: Пароль…\\nСлава Джованни."
  },
  {
+  "addr": "0x03EBF08",
+  "orig_len": 66,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Do I know the password?\\pMaybe.\\pBut no weakling’s going to get\\nit!",
+  "ru": "Знаю ли я пароль?\\pМожет быть.\\pНо слабаку его ни за что\\nне получить!"
+ },
+ {
+  "addr": "0x03EBF4A",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "All right. Stop. I’ll tell you.",
+  "ru": "Ладно, хватит. Я всё скажу."
+ },
+ {
   "addr": "0x03EBF6A",
   "orig_len": 96,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The password to the boss’ room\\nis SLOWPOKETAIL.\\pBut it’s useless unless you have\\ntwo passwords.",
   "ru": "Пароль от комнаты босса - Хвост\\nслоупока. Но он бесполезен, если у тебя\\lнет двух паролей."
+ },
+ {
+  "addr": "0x03EBFCA",
+  "orig_len": 208,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hyuck-hyuck-hyuck!\\pI remember you from the well!\\pYou’re challenging me again?\\pHah! You’re nuts, but you have\\nguts!\\pI’ll warn you, I got better!\\pIf you can beat me, I’ll tell\\lyou a password to the boss’\\nroom!",
+  "ru": "Хы-хы-хы!\\pЯ помню тебя ещё по колодцу!\\pСнова бросаешь мне вызов?\\pХа! Безумие, но смелость есть!\\pПредупреждаю, теперь у меня\\nновый уровень!\\pСможешь победить - скажу\\nпароль от комнаты босса!"
+ },
+ {
+  "addr": "0x03EC09A",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hyuck-hyuck-hyuck! You’re good!",
+  "ru": "Хы-хы-хы! Хорошо сражаешься!"
  },
  {
   "addr": "0x03EC0BA",
@@ -9156,12 +10512,44 @@
   "ru": "Хюк-хюк-хюк!\\nПароль от комнаты босса…\\lЭ-э… кажется, это хвост раттиката."
  },
  {
+  "addr": "0x03EC10F",
+  "orig_len": 116,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I used to work for SILPH, but now\\nI run research for TEAM ROCKET.\\pA meddlesome child like you needs\\nto be punished.",
+  "ru": "Раньше была работа в Силф, но\\nтеперь я учёный Команды R.\\pТакого назойливого ребёнка\\nпора проучить."
+ },
+ {
+  "addr": "0x03EC183",
+  "orig_len": 31,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "A mere tactical error cost me…",
+  "ru": "Всего одна тактическая ошибка\\nмне всё испортила…"
+ },
+ {
   "addr": "0x03EC1A2",
   "orig_len": 138,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "A radio signal that drives\\nPOKéMON mad…\\pMy experiment is a complete\\nsuccess.\\pMy promotion is assured. This\\nloss means absolutely nothing.",
   "ru": "Радиосигнал, сводящий покемонов с\\nума… Мой эксперимент увенчался полным\\lуспехом. Моё повышение гарантировано.\\lЭта потеря не значит абсолютно ничего."
+ },
+ {
+  "addr": "0x03EC22C",
+  "orig_len": 54,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I don’t care that POKéMON are hurt\\nby our experiment.",
+  "ru": "Мне плевать, что наш эксперимент\\nкалечит покемонов."
+ },
+ {
+  "addr": "0x03EC262",
+  "orig_len": 42,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Thinking is my strong suit, not\\nbattling.",
+  "ru": "Мой конёк - наука, а не бои."
  },
  {
   "addr": "0x03EC28C",
@@ -9172,12 +10560,44 @@
   "ru": "Если мы увеличим мощность нашего\\nрадиосигнала для вещания на всю\\lстрану… Сама эта мысль приводит меня в\\lвосторг!"
  },
  {
+  "addr": "0x03EC36F",
+  "orig_len": 57,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m making my final preparations\\nfor the POKéMON LEAGUE.",
+  "ru": "Я заканчиваю подготовку\\nк Лиге Покемонов."
+ },
+ {
+  "addr": "0x03EC3A8",
+  "orig_len": 11,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I blew it!",
+  "ru": "Полный провал!"
+ },
+ {
   "addr": "0x03EC3B3",
   "orig_len": 144,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "It’s going to be tough to win at\\nthe LEAGUE.\\pI need to do some more training.\\pI hear that the LEAGUE’s ELITE\\nFOUR are tougher than GYM LEADERS.",
   "ru": "Выиграть в лиге будет непросто. Мне\\nнужно ещё потренироваться. Я слышал,\\lчто элитная четвёрка лиги круче, чем\\lлидеры залов."
+ },
+ {
+  "addr": "0x03EC443",
+  "orig_len": 47,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "By experiencing tough battles, you\\ngain power.",
+  "ru": "Проходя через тяжёлые бои,\\nты обретаешь силу."
+ },
+ {
+  "addr": "0x03EC472",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Gaah! Life is even tougher!",
+  "ru": "Га-ах! Жизнь ещё тяжелее!"
  },
  {
   "addr": "0x03EC48E",
@@ -9212,12 +10632,44 @@
   "ru": "Я победил восемь лидеров залов, так что\\nчувствовал себя уверенно. В следующий\\lраз придётся постараться сильнее."
  },
  {
+  "addr": "0x03EC5E3",
+  "orig_len": 142,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I lost to a trainer named SILVER.\\pHe was really strong, but…\\pIt was as if he absolutely had to\\nwin at any cost.\\pI felt sorry for his POKéMON.",
+  "ru": "Мне довелось проиграть тренеру\\nпо имени Сильвер.\\pОн был очень силён, но…\\pБудто он обязан победить\\nлюбой ценой.\\pМне стало жаль его покемонов."
+ },
+ {
+  "addr": "0x03EC671",
+  "orig_len": 29,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "POKéMON aren’t tools of war.",
+  "ru": "Покемоны - не орудие войны."
+ },
+ {
   "addr": "0x03EC68E",
   "orig_len": 44,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "POKéMON are in-valuable, lifelong\\npartners.",
   "ru": "Покемоны - это бесценные партнёры на\\nвсю жизнь."
+ },
+ {
+  "addr": "0x03EC6BA",
+  "orig_len": 103,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Wow, look at all those BADGES!\\nI’m impressed.\\pBut you’re not satisfied by just\\ncollecting them, right?",
+  "ru": "Ого, сколько значков!\\nЯ под впечатлением.\\pНо ведь одними значками\\nты не довольствуешься, верно?"
+ },
+ {
+  "addr": "0x03EC721",
+  "orig_len": 13,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Good battle!",
+  "ru": "Хороший бой!"
  },
  {
   "addr": "0x03EC72E",
@@ -9284,6 +10736,22 @@
   "ru": "Ты знаешь, что только что сделал?\\nТы пересёк границу из джонто в Канто."
  },
  {
+  "addr": "0x03ECBB4",
+  "orig_len": 43,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You look pretty strong.\\nLet me battle you!",
+  "ru": "Выглядишь довольно сильно.\\nДавай сразимся!"
+ },
+ {
+  "addr": "0x03ECBDF",
+  "orig_len": 5,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Yow!",
+  "ru": "Ой-ёй!"
+ },
+ {
   "addr": "0x03ECBE4",
   "orig_len": 112,
   "max_line_px": 208,
@@ -9292,12 +10760,44 @@
   "ru": "Если ты одолеешь этот суровый путь,\\nоткроется истина! Хех, извини, я просто\\lхотел сказать что-то крутое."
  },
  {
+  "addr": "0x03ECC54",
+  "orig_len": 29,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hm? You’re good, aren’t you?",
+  "ru": "Хм? А ты неплохо сражаешься!"
+ },
+ {
+  "addr": "0x03ECC71",
+  "orig_len": 19,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Just as I thought!",
+  "ru": "Я так и думал!"
+ },
+ {
   "addr": "0x03ECC84",
   "orig_len": 50,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "A good trainer can recognize other\\ngood trainers.",
   "ru": "Хороший тренер может узнать других\\nхороших тренеров."
+ },
+ {
+  "addr": "0x03ECCB6",
+  "orig_len": 61,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You shouldn’t underestimate the\\nwild POKéMON in these parts.",
+  "ru": "Не стоит недооценивать диких\\nпокемонов в этих краях."
+ },
+ {
+  "addr": "0x03ECCF3",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh! You’re much too strong!",
+  "ru": "О! Слишком сильный противник!"
  },
  {
   "addr": "0x03ECD0F",
@@ -9332,12 +10832,44 @@
   "ru": "Я изучаю покемонов до и после эволюции.\\nЭволюция действительно делает\\lпокемонов сильнее. Но\\lэволюционировавшие формы также\\lизучают приёмы позже."
  },
  {
+  "addr": "0x03ECE36",
+  "orig_len": 113,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Don’t say a thing!\\pLet me guess what you’re thinking.\\pMmmmmmm…\\pI got it! You’re on the POKéMON\\nLEAGUE challenge!",
+  "ru": "Ни слова!\\pДай угадаю, о чём ты думаешь.\\pМ-м-м-м-м…\\pТочно! Ты идёшь покорять\\nЛигу Покемонов!"
+ },
+ {
+  "addr": "0x03ECEA7",
+  "orig_len": 17,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You’re too much!",
+  "ru": "Ты слишком силен!"
+ },
+ {
   "addr": "0x03ECEB8",
   "orig_len": 81,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "With your skills, you’ll do well at\\nthe LEAGUE.\\pThat’s what my premonition says.",
   "ru": "С твоими навыками ты преуспеешь в лиге.\\nТак говорит моё предчувствие."
+ },
+ {
+  "addr": "0x03ECF09",
+  "orig_len": 23,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Tweet! Tweet! Tetweet!",
+  "ru": "Чирик! Чирик! Чик-чирик!"
+ },
+ {
+  "addr": "0x03ECF20",
+  "orig_len": 7,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Tweet!",
+  "ru": "Чирик!"
  },
  {
   "addr": "0x03ECF27",
@@ -9354,6 +10886,22 @@
   "ctrl_sig": [],
   "en": "TOHJO FALLS\\pTHE LINK BETWEEN KANTO AND JOHTO",
   "ru": "Водопад тоххо\\nсвязь между Канто И джонто"
+ },
+ {
+  "addr": "0x03ECF91",
+  "orig_len": 73,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m feeling great today!\\pI feel like I could boot even the\\nLEAGUE CHAMP!",
+  "ru": "Сегодня отличное настроение!\\pКажется, я могу одолеть самого\\nЧемпиона Лиги!"
+ },
+ {
+  "addr": "0x03ECFDA",
+  "orig_len": 24,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "No! Not in this battle!",
+  "ru": "Нет! Только не в этом бою!"
  },
  {
   "addr": "0x03ECFF2",
@@ -9580,12 +11128,44 @@
   "ru": "Должно ли у меня быть больше покемонов,\\nчтобы лучше сражаться? Нет! Я\\lостанусь с этим, чего бы это ни стоило!"
  },
  {
+  "addr": "0x03EDC19",
+  "orig_len": 58,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You’re a POKéMON trainer,\\nright?\\pThen you have to battle!",
+  "ru": "Ты ведь тренер покемонов,\\nверно?\\pТогда от боя не отвертеться!"
+ },
+ {
+  "addr": "0x03EDC53",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "That’s strange.\\nI won before.",
+  "ru": "Странно.\\nВ прошлый раз была победа."
+ },
+ {
   "addr": "0x03EDC71",
   "orig_len": 89,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Becoming a good trainer is\\nreally tough.\\pI’m going to battle other\\npeople to get better.",
   "ru": "Стать хорошим тренером очень сложно.\\nЯ собираюсь сражаться с другими\\lлюдьми, чтобы стать лучше."
+ },
+ {
+  "addr": "0x03EDCCA",
+  "orig_len": 45,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Instead of a bug POKéMON,\\nI found a trainer!",
+  "ru": "Вместо покемона-жука\\nмне попадается тренер!"
+ },
+ {
+  "addr": "0x03EDCF7",
+  "orig_len": 25,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Argh! You’re too strong!",
+  "ru": "Арх! Слишком много силы!"
  },
  {
   "addr": "0x03EDD10",
@@ -9843,6 +11423,22 @@
   "ru": "Темная пещера…\\nЕсли бы покемон мог осветить ее,\\lя бы исследовал ее."
  },
  {
+  "addr": "0x03EEC89",
+  "orig_len": 53,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I caught a bunch of POKéMON.\\nLet me battle with you!",
+  "ru": "У меня целая куча новых\\nпокемонов! Давай сразимся!"
+ },
+ {
+  "addr": "0x03EECBE",
+  "orig_len": 8,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Awwwww…",
+  "ru": "О-о-о-ох…"
+ },
+ {
   "addr": "0x03EECC6",
   "orig_len": 107,
   "max_line_px": 208,
@@ -10005,6 +11601,22 @@
   "ru": "Не хочешь?\\nТогда валяй. Брысь!"
  },
  {
+  "addr": "0x03EF82B",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Whoa!\\pYou made me lose that fish!",
+  "ru": "Ого!\\pИз-за тебя рыба сорвалась!"
+ },
+ {
+  "addr": "0x03EF84D",
+  "orig_len": 9,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Sploosh!",
+  "ru": "Бульк!"
+ },
+ {
   "addr": "0x03EF856",
   "orig_len": 65,
   "max_line_px": 208,
@@ -10013,12 +11625,44 @@
   "ru": "Спокойствие, собранность… Суть\\nрыбалки и покемонов одинакова."
  },
  {
+  "addr": "0x03EF897",
+  "orig_len": 79,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m really good at both\\nfishing and POKéMON.\\pI’m not about to lose to any kid!",
+  "ru": "Я мастер и в рыбалке,\\nи в боях покемонов.\\pРебёнку меня ни за что\\nне одолеть!"
+ },
+ {
+  "addr": "0x03EF8E6",
+  "orig_len": 29,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Tch! I tried to rush\\nthings…",
+  "ru": "Тц! Спешка до добра\\nне доводит…"
+ },
+ {
   "addr": "0x03EF903",
   "orig_len": 61,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Fishing is a lifelong\\npassion.\\pPOKéMON are lifelong friends!",
   "ru": "Рыбалка - это страсть на всю жизнь.\\nПокемоны - друзья на всю жизнь!"
+ },
+ {
+  "addr": "0x03EF940",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My POKéMON? Freshly caught!",
+  "ru": "Мои покемоны? Свежий улов!"
+ },
+ {
+  "addr": "0x03EF95C",
+  "orig_len": 8,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "SPLASH?",
+  "ru": "Всплеск?"
  },
  {
   "addr": "0x03EF964",
@@ -10053,6 +11697,22 @@
   "ru": "Я стараюсь быть лучшим с любимчиками.\\nЯ не использую тех же крутых\\lпокемонов, что все остальные."
  },
  {
+  "addr": "0x03EFA60",
+  "orig_len": 70,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I found some good POKéMON\\nin the grass!\\pI think they’ll do it for me!",
+  "ru": "В траве попались отличные\\nпокемоны!\\pДумаю, они меня не подведут!"
+ },
+ {
+  "addr": "0x03EFAA6",
+  "orig_len": 29,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Darn. I thought I could win.",
+  "ru": "Эх. А победа казалась близкой."
+ },
+ {
   "addr": "0x03EFAC3",
   "orig_len": 36,
   "max_line_px": 208,
@@ -10061,12 +11721,44 @@
   "ru": "Трава полна\\nвсякой липучей дряни."
  },
  {
+  "addr": "0x03EFAE7",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "That glance… It’s intriguing.",
+  "ru": "Этот взгляд… Любопытно."
+ },
+ {
+  "addr": "0x03EFB05",
+  "orig_len": 29,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hmmm. This is disappointing.",
+  "ru": "Хм-м. Какое разочарование."
+ },
+ {
   "addr": "0x03EFB22",
   "orig_len": 53,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "If you don’t want to battle,\\njust avoid eye contact.",
   "ru": "Если не хочешь сражаться,\\nпросто избегаи зрительного контакта."
+ },
+ {
+  "addr": "0x03EFB57",
+  "orig_len": 95,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Uh-huh. Yeah, and you know…\\pPardon? Battle? I’m on the phone.\\nOh, all right. But make it fast.",
+  "ru": "Ага. Да, и представляешь…\\pЧто? Бой? Я по телефону говорю.\\nАх, ладно. Только побыстрее."
+ },
+ {
+  "addr": "0x03EFBB6",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh! I’ve got to relieve\\nmy anger!",
+  "ru": "Ох! Мне срочно нужно\\nвыпустить пар!"
  },
  {
   "addr": "0x03EFBD8",
@@ -10229,6 +11921,22 @@
   "ru": "Что дать подержать моему покемону?\\nМожет, предмет, повышающий атаку…"
  },
  {
+  "addr": "0x03F0158",
+  "orig_len": 67,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I came through the tunnel,\\nbut I still have plenty\\lof energy left.",
+  "ru": "Хоть позади и весь тоннель,\\nсил у меня ещё предостаточно."
+ },
+ {
+  "addr": "0x03F019B",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Whoa! You’ve got more zip\\nthan me!",
+  "ru": "Ого! Да в тебе ещё больше\\nзапала, чем во мне!"
+ },
+ {
   "addr": "0x03F01BE",
   "orig_len": 44,
   "max_line_px": 208,
@@ -10245,6 +11953,22 @@
   "ru": "Пх, пх…\\nЭта пещера оказалась больше,\\lчем я ожидал.\\lЯ так устал искать марилла,\\lчто вышел наружу."
  },
  {
+  "addr": "0x03F03E7",
+  "orig_len": 29,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hey! I’m looking for MANKEY!",
+  "ru": "Эй! Я ищу Манки!"
+ },
+ {
+  "addr": "0x03F0404",
+  "orig_len": 30,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Beaten by a passing stranger!",
+  "ru": "Проигрыш первому встречному!"
+ },
+ {
   "addr": "0x03F0422",
   "orig_len": 78,
   "max_line_px": 208,
@@ -10253,12 +11977,44 @@
   "ru": "Я буду тренироваться еще упорнее.\\nВ конце концов, я хочу стать\\lлидером зала."
  },
  {
+  "addr": "0x03F0470",
+  "orig_len": 37,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m the best in my class at\\nPOKéMON.",
+  "ru": "В своём классе я лучше всех\\nразбираюсь в покемонах."
+ },
+ {
+  "addr": "0x03F0495",
+  "orig_len": 31,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "No! There are better trainers…",
+  "ru": "Нет! Есть тренеры и получше…"
+ },
+ {
   "addr": "0x03F04B4",
   "orig_len": 50,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I’m trying hard so I can be the\\nstar in my class.",
   "ru": "Я стараюсь изо всех сил, чтобы\\nстать звездой в классе."
+ },
+ {
+  "addr": "0x03F04E6",
+  "orig_len": 59,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m confident in my ability to\\nraise POKéMON.\\pWant to see?",
+  "ru": "Я горжусь своим умением\\nвоспитывать покемонов.\\pХочешь увидеть?"
+ },
+ {
+  "addr": "0x03F0521",
+  "orig_len": 28,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Did I screw up my training?",
+  "ru": "Неужели тренировки пошли не так?"
  },
  {
   "addr": "0x03F053D",
@@ -10293,12 +12049,44 @@
   "ru": "Ты слишком силен для\\nтренировочного спарринга."
  },
  {
+  "addr": "0x03F05F2",
+  "orig_len": 36,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Who goes there?\\nWhat are you up to?",
+  "ru": "Кто там идёт?\\nЧто ты замышляешь?"
+ },
+ {
+  "addr": "0x03F0616",
+  "orig_len": 27,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You’re a tough little kid.",
+  "ru": "А ты крепкий орешек."
+ },
+ {
   "addr": "0x03F0631",
   "orig_len": 59,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Yep, nothing wrong today.\\pBe good and stay out of trouble.",
   "ru": "Ага, сегодня все спокойно.\\nВеди себя хорошо и не попадай в беду."
+ },
+ {
+  "addr": "0x03F0696",
+  "orig_len": 78,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I just got my POKéMON back from\\nDAY-CARE.\\pLet’s see how much stronger it got!",
+  "ru": "Моего покемона только вернули\\nиз питомника.\\pПроверим, насколько он окреп!"
+ },
+ {
+  "addr": "0x03F06E4",
+  "orig_len": 26,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Why does it end this way?",
+  "ru": "Почему всё так заканчивается?"
  },
  {
   "addr": "0x03F06FE",
@@ -10323,6 +12111,22 @@
   "ctrl_sig": [],
   "en": "TRAINER TIPS\\pBERRY trees grow new BERRIES\\nseveral times a day.\\pNote which trees bear which\\nBERRIES.",
   "ru": "Советы тренерам\\nдеревья ягод дают новые ягоды\\lнесколько раз в день.\\lЗапоминай, на каких деревьях\\lкакие ягоды растут."
+ },
+ {
+  "addr": "0x03F0806",
+  "orig_len": 21,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "IRENE: Who are you?!",
+  "ru": "Айрин: Ты ещё кто?!"
+ },
+ {
+  "addr": "0x03F081B",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "IRENE: Ohhh! You’re too strong!",
+  "ru": "Айрин: О-о-о! Ты слишком G4:силён\\nсильна !"
  },
  {
   "addr": "0x03F0868",
@@ -10355,6 +12159,22 @@
   "ctrl_sig": [],
   "en": "JENN: Sunlight makes your body\\nstronger.",
   "ru": "Дженн: Солнечный свет делает\\nтело сильнее."
+ },
+ {
+  "addr": "0x03F0948",
+  "orig_len": 57,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "KATE: I must pay you back for\\ntaking care of my sisters!",
+  "ru": "Кейт: Я отплачу тебе за моих\\nсестёр!"
+ },
+ {
+  "addr": "0x03F0981",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "KATE: No! I can’t believe I lost.",
+  "ru": "Кейт: Нет! Не верю, что я\\nпроиграла."
  },
  {
   "addr": "0x03F09E8",
@@ -10806,6 +12626,22 @@
   "ru": "Музыка по радио меняет\\nнастроение диких покемонов."
  },
  {
+  "addr": "0x03F1BBD",
+  "orig_len": 44,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m gonna show my girlfriend I’m\\nhot stuff!",
+  "ru": "Покажу своей девушке,\\nна что я способен!"
+ },
+ {
+  "addr": "0x03F1BE9",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I wish you would have lost for me…",
+  "ru": "Неужели нельзя было\\nподдаться мне…"
+ },
+ {
   "addr": "0x03F1C0C",
   "orig_len": 44,
   "max_line_px": 208,
@@ -10814,12 +12650,44 @@
   "ru": "Меня унизили перед\\nмоей девушкой…"
  },
  {
+  "addr": "0x03F1C38",
+  "orig_len": 45,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My boyfriend’s weak, so I can’t rely\\non him.",
+  "ru": "Мой парень слабак, на него\\nсовсем нельзя положиться."
+ },
+ {
+  "addr": "0x03F1C65",
+  "orig_len": 26,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh, my! You’re so strong!",
+  "ru": "Ой, боже! Какая мощь!"
+ },
+ {
   "addr": "0x03F1C7F",
   "orig_len": 50,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I can count on my POKéMON more than\\nmy boyfriend.",
   "ru": "Я могу положиться на покемонов\\nбольше, чем на парня."
+ },
+ {
+  "addr": "0x03F1CB1",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Are you going to the GYM? Me too!",
+  "ru": "Тоже идёшь в зал? Я тоже!"
+ },
+ {
+  "addr": "0x03F1CD3",
+  "orig_len": 20,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Oh. I couldn’t win…",
+  "ru": "Ох. Победить не удалось…"
  },
  {
   "addr": "0x03F1CE7",
@@ -10854,6 +12722,22 @@
   "ru": "Некоторые покемоны сразу убегают.\\nПопробуй поймать их быстрым покеболом\\lкурта. Находя ягоду аспир, я всегда\\lношу ее курту. Он делает из нее особый\\lпокебол."
  },
  {
+  "addr": "0x03F1DE4",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Behold my graceful BALL dexterity!",
+  "ru": "Узри мою изящную\\nловкость с Покеболами!"
+ },
+ {
+  "addr": "0x03F1E07",
+  "orig_len": 23,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Whew! That was a jolt!",
+  "ru": "Фух! Вот это встряска!"
+ },
+ {
   "addr": "0x03F1E1E",
   "orig_len": 82,
   "max_line_px": 208,
@@ -10862,12 +12746,44 @@
   "ru": "Я хотел ослепить тебя своим\\nпризовым покемоном.\\lНо твое мастерство поразило меня!"
  },
  {
+  "addr": "0x03F1E70",
+  "orig_len": 46,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’ll go anywhere if bug POKéMON\\nappear there.",
+  "ru": "Пойду куда угодно, лишь бы\\nтам водились покемоны-жуки."
+ },
+ {
+  "addr": "0x03F1E9E",
+  "orig_len": 33,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Huh? I shouldn’t have lost that…",
+  "ru": "А? Этот бой нельзя было\\nпроигрывать…"
+ },
+ {
   "addr": "0x03F1EBF",
   "orig_len": 65,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "My VENONAT won me the Bug-Catching\\nContest at the NATIONAL PARK.",
   "ru": "Мой венонат принес мне победу в\\nКонкурсе ловли насекомых в\\lнациональном парке."
+ },
+ {
+  "addr": "0x03F1F3F",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m practicing my fire breathing.",
+  "ru": "Я тренирую огненное\\nдыхание."
+ },
+ {
+  "addr": "0x03F1F61",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Ow! I scorched the tip of my nose!",
+  "ru": "Ай! Я обжёг кончик носа!"
  },
  {
   "addr": "0x03F1F84",
@@ -10995,6 +12911,22 @@
   "ru": "То странное дерево исчезло без\\nследа.\\pОх! Это дерево и правда было\\nпокемоном?"
  },
  {
+  "addr": "0x03F2559",
+  "orig_len": 33,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m going to read your thoughts!",
+  "ru": "Я прочту твои мысли!"
+ },
+ {
+  "addr": "0x03F257A",
+  "orig_len": 15,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I misread you!",
+  "ru": "Не удалось тебя\\nпрочитать!"
+ },
+ {
   "addr": "0x03F2589",
   "orig_len": 66,
   "max_line_px": 208,
@@ -11083,6 +13015,22 @@
   "ru": "Советы тренерам Характеристики\\nпокемонов различаются - даже у одного\\lи того же вида.\\pПоначалу их характеристики могут быть\\nсхожи.\\pОднако различия станут более явными по\\nмере роста покемонов."
  },
  {
+  "addr": "0x03F2A19",
+  "orig_len": 38,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "ANN: ANNE and I are in this\\ntogether!",
+  "ru": "Энн: Мы с Анной заодно\\nв этом деле!"
+ },
+ {
+  "addr": "0x03F2A3F",
+  "orig_len": 38,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "ANN & ANNE: Nnn… A little too\\nstrong.",
+  "ru": "Энн и Анна: М-м…\\nНемного слишком сильно."
+ },
+ {
   "addr": "0x03F2A65",
   "orig_len": 60,
   "max_line_px": 208,
@@ -11091,12 +13039,44 @@
   "ru": "Энн: Я могу узнать, о чем думают\\nмоя сестра и мой покемон."
  },
  {
+  "addr": "0x03F2AA1",
+  "orig_len": 38,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "ANNE: ANN and I are in this\\ntogether!",
+  "ru": "Анна: Мы с Энн заодно\\nв этом деле!"
+ },
+ {
+  "addr": "0x03F2AC7",
+  "orig_len": 38,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "ANN & ANNE: Nnn… A little too\\nstrong.",
+  "ru": "Энн и Анна: М-м…\\nНемного слишком сильно."
+ },
+ {
   "addr": "0x03F2AED",
   "orig_len": 49,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "ANNE: We share the same feelings as\\nour POKéMON.",
   "ru": "Энн: Мы разделяем те же чувства, что\\nи наши покемоны."
+ },
+ {
+  "addr": "0x03F2B1E",
+  "orig_len": 78,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "POKéMON can’t do a thing if they are\\nasleep.\\pI’ll show you how scary that is!",
+  "ru": "Спящий покемон ничего\\nне сможет сделать.\\pЯ покажу, как это страшно!"
+ },
+ {
+  "addr": "0x03F2B6C",
+  "orig_len": 27,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I lost. That’s pretty sad…",
+  "ru": "Поражение. Как же это\\nгрустно…"
  },
  {
   "addr": "0x03F2B87",
@@ -11171,6 +13151,22 @@
   "ru": "Я планирую потренироваться в городе\\nсьянвуд, чтобы научить своего покемона\\lполету."
  },
  {
+  "addr": "0x03F2F30",
+  "orig_len": 38,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Let me try something\\nI learned today.",
+  "ru": "Дай-ка испробовать кое-что\\nиз выученного сегодня."
+ },
+ {
+  "addr": "0x03F2F56",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I didn’t study enough,\\nI guess.",
+  "ru": "Видимо, моей учёбы\\nбыло недостаточно."
+ },
+ {
   "addr": "0x03F2F76",
   "orig_len": 114,
   "max_line_px": 208,
@@ -11179,12 +13175,44 @@
   "ru": "Мне приходится сдавать столько\\nтестов, что у меня почти нет\\lвремени на покемонов.\\pТак что, когда удается поиграть,\\nя по-настоящему концентрируюсь."
  },
  {
+  "addr": "0x03F2FE8",
+  "orig_len": 77,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "You seem to be good at\\nPOKéMON.\\pIf you are, how about\\ngiving me some advice?",
+  "ru": "Похоже, ты отлично\\nразбираешься в покемонах.\\pМожет, дашь мне\\nнебольшой совет?"
+ },
+ {
+  "addr": "0x03F3035",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I see. So you can battle\\nthat way.",
+  "ru": "Ясно. Значит, можно\\nсражаться и так."
+ },
+ {
   "addr": "0x03F3058",
   "orig_len": 68,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I know something good!\\pMOOMOO FARM’s milk is\\nfamous for its flavor.",
   "ru": "Я кое-что знаю!\\pМолоко с фермы муму\\nславится своим вкусом."
+ },
+ {
+  "addr": "0x03F309C",
+  "orig_len": 55,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hi! Aren’t you a cute\\ntrainer!\\pMay I see your POKéMON?",
+  "ru": "Привет! Выглядишь так\\nмило!\\pПокажешь своих покемонов?"
+ },
+ {
+  "addr": "0x03F30D3",
+  "orig_len": 36,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’m glad I got to see\\nyour POKéMON!",
+  "ru": "Как здорово увидеть\\nтвоих покемонов!"
  },
  {
   "addr": "0x03F30F7",
@@ -11217,6 +13245,22 @@
   "ctrl_sig": [],
   "en": "All kinds of people around\\nthe world live happily with\\lPOKéMON.",
   "ru": "Самые разные люди по всему\\nмиру счастливо живут с\\lпокемонами."
+ },
+ {
+  "addr": "0x03F31BE",
+  "orig_len": 48,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Don’t you think my POKéMON\\nand I are beautiful?",
+  "ru": "Правда же, мы с моим\\nпокемоном прекрасны?"
+ },
+ {
+  "addr": "0x03F31EE",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "We drink MOOMOO MILK every\\nday.",
+  "ru": "Мы каждый день пьём\\nМолоко Муму."
  },
  {
   "addr": "0x03F320E",
@@ -11291,6 +13335,22 @@
   "ru": "Мои покемоны были пойманы и\\nвыращены за границей.\\lОни - мои спутники в\\lэтих долгих путешествиях."
  },
  {
+  "addr": "0x03F37E6",
+  "orig_len": 46,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "This is a good time to brag\\nabout my PIKACHU!",
+  "ru": "Самое время похвастаться\\nсвоим Пикачу!"
+ },
+ {
+  "addr": "0x03F3814",
+  "orig_len": 35,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I had no time to show off\\nPIKACHU…",
+  "ru": "Даже похвастаться Пикачу\\nне вышло…"
+ },
+ {
   "addr": "0x03F3837",
   "orig_len": 93,
   "max_line_px": 208,
@@ -11299,12 +13359,44 @@
   "ru": "Я не стану слушать твое\\nхвастовство!\\lУ нас, фанатов покемонов, есть правило\\lне слушать хвастовство!"
  },
  {
+  "addr": "0x03F38AB",
+  "orig_len": 72,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Such darling POKéMON.\\pLet’s show our POKéMON\\ntogether at the same time.",
+  "ru": "Какие прелестные покемоны.\\pДавай покажем наших\\nпокемонов одновременно."
+ },
+ {
+  "addr": "0x03F38F3",
+  "orig_len": 21,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I don’t mind losing.",
+  "ru": "Меня не расстраивает\\nпоражение."
+ },
+ {
   "addr": "0x03F3908",
   "orig_len": 61,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Do you know about baby\\nPOKéMON?\\pI bet they’re just adorable!",
   "ru": "Ты знаешь что-нибудь о малышах-\\nПокемонах?\\lДержу пари, они просто очаровательны!"
+ },
+ {
+  "addr": "0x03F395C",
+  "orig_len": 45,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Let me see what your\\nPOKéMON are capable of.",
+  "ru": "Покажи, на что способны\\nтвои покемоны."
+ },
+ {
+  "addr": "0x03F3989",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Ooh, your POKéMON have\\npotential.",
+  "ru": "Ого, у твоих покемонов\\nесть потенциал."
  },
  {
   "addr": "0x03F39AB",
@@ -11583,12 +13675,44 @@
   "ru": "Город сьянвуд находится на\\nнемаленьком расстоянии отсюда."
  },
  {
+  "addr": "0x03F4487",
+  "orig_len": 58,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Hey, you’re young and fit!\\pDon’t ride your POKéMON!\\nSwim!",
+  "ru": "Эй, сил же у тебя хоть\\nотбавляй!\\pХватит ездить на покемоне!\\nПлыви!"
+ },
+ {
+  "addr": "0x03F44C1",
+  "orig_len": 15,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Uh-oh. I lost…",
+  "ru": "Ой-ой. Проигрыш…"
+ },
+ {
   "addr": "0x03F44D0",
   "orig_len": 51,
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Swimming exercises your\\nentire body. It’s healthy.",
   "ru": "Плавание тренирует\\nвсе тело. Это полезно для здоровья."
+ },
+ {
+  "addr": "0x03F451A",
+  "orig_len": 59,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Are you going to CIANWOOD?\\pHow about a quick battle\\nfirst?",
+  "ru": "Держишь путь в Сианвуд?\\pМожет, сперва быстрый\\nбой?"
+ },
+ {
+  "addr": "0x03F4555",
+  "orig_len": 17,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I lost that one!",
+  "ru": "Этот бой за тобой!"
  },
  {
   "addr": "0x03F4566",
@@ -11599,2221 +13723,11 @@
   "ru": "Я бы сказал, что плаваю лучше\\nтебя. Ага!"
  },
  {
-  "addr": "0x03F45F9",
-  "orig_len": 51,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "While I float like this,\\nthe waves carry me along.",
-  "ru": "Пока я так плаваю,\\nволны несут меня вперед."
- },
- {
-  "addr": "0x03F4639",
-  "orig_len": 65,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Although you can’t see it from here,\\nCIANWOOD is across the sea.",
-  "ru": "Хотя отсюда этого не видно,\\nСьянвуд находится за морем."
- },
- {
-  "addr": "0x03F4687",
-  "orig_len": 125,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I came to OLIVINE by ship to see\\nthe sights and soak up the\\latmosphere.\\pBeing a port, it feels so\\ndifferent from a big city.",
-  "ru": "Я приплыл в Оливин на корабле, чтобы\\nпоглазеть на достопримечательности и\\lвпитать атмосферу. Будучи портом, он\\lтак отличается от большого города."
- },
- {
-  "addr": "0x03F4711",
-  "orig_len": 161,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Have you gone to the TRAINER\\nHILL?\\pI think a lot of tough trainers\\nhave gathered there already.\\pBut since you have so many BADGES\\nyou shouldn’t do badly at all.",
-  "ru": "Ты бывал на холме тренеров? Думаю,\\nтам уже собралось немало крутых\\lтренеров. Но раз у тебя так много\\lзначков, ты справишься вполне неплохо."
- },
- {
-  "addr": "0x03F47B2",
-  "orig_len": 111,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "MONICA: Glad to meet you.\\nI’m MONICA of the WEEKDAY FAMILY.\\pI bet you can’t guess my favorite\\nday of the week!",
-  "ru": "Моника: Рада знакомству.\\nЯ моника из семьи дней недели.\\lДержу пари, ты не угадаешь мой любимый\\lдень недели!"
- },
- {
-  "addr": "0x03F4821",
-  "orig_len": 67,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "That’s right!\\pAs a token of our friendship,\\nI have a gift for you!",
-  "ru": "Верно!\\nВ знак нашей дружбы\\lу меня есть для тебя подарок!"
- },
- {
-  "addr": "0x03F4864",
-  "orig_len": 113,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "MONICA: It’s an item that raises\\nthe power of FLYING-type moves.\\pYou should equip a bird\\nPOKéMON with that item.",
-  "ru": "Моника: Это предмет, который повышает\\nмощность приемов летательного типа.\\lТебе стоит снарядить этим предметом\\lптичьего покемона."
- },
- {
-  "addr": "0x03F48D5",
-  "orig_len": 88,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "MONICA: My brothers and\\nsisters are all over the place.\\pSee if you could find\\nthem all!",
-  "ru": "Моника: Мои братья и\\nсестры раскиданы повсюду.\\lПопробуй найти\\lих всех!"
- },
- {
-  "addr": "0x03F495D",
-  "orig_len": 14,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Not that one.",
-  "ru": "Только не этот."
- },
- {
-  "addr": "0x03F4AC5",
-  "orig_len": 43,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Isn’t it relaxing just floating\\nlike this?",
-  "ru": "Разве не расслабляет просто\\nпокачиваться вот так?"
- },
- {
-  "addr": "0x03F4B44",
-  "orig_len": 91,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It’s so far to CIANWOOD.\\pBut it’s no easy return trip\\nto OLIVINE either.\\pWhat should I do?",
-  "ru": "До сьянвуда так далеко.\\nНо и возвращаться в Оливин\\lнелегко.\\lЧто же мне делать?"
- },
- {
-  "addr": "0x03F4C2B",
-  "orig_len": 132,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It was a dark and stormy night…\\pI saw this giant POKéMON flying\\nfrom the islands.\\pIt was scattering feathers\\nfrom its silver wings.",
-  "ru": "Была темная и бурная ночь… Я видел, как\\nэтот гигантский покемон летел со\\lстороны островов. Он разбрасывал\\lперья со своих серебряных крыльев."
- },
- {
-  "addr": "0x03F4D0B",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The currents keep me from\\nreaching that island.",
-  "ru": "Течения мешают мне\\nдобраться до того острова."
- },
- {
-  "addr": "0x03F4DA1",
+  "addr": "0x03F45AA",
   "orig_len": 55,
   "max_line_px": 208,
   "ctrl_sig": [],
-  "en": "A secret about WHIRL ISLANDS…\\pIt’s pitch-black inside!",
-  "ru": "Секрет вихревых островов…\\nВнутри кромешная тьма!"
- },
- {
-  "addr": "0x03F4E48",
-  "orig_len": 92,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "There’s supposed to be a big\\nPOKéMON deep beneath WHIRL ISLANDS.\\pI wonder what it could be?",
-  "ru": "Говорят, глубоко под вихревыми\\nостровами живет большой покемон.\\lИнтересно, кто бы это мог быть?"
- },
- {
-  "addr": "0x03F4EF2",
-  "orig_len": 53,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Wasn’t there a hit song about\\na boy riding a LAPRAS?",
-  "ru": "Разве не было хитовой песни о\\nмальчике, верхом на лапрасе?"
- },
- {
-  "addr": "0x03F4F70",
-  "orig_len": 88,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A sunburn is the worst for skin.\\pBut I don’t use a sunblock.\\pI won’t pollute the water.",
-  "ru": "Солнечный ожог - худшее для кожи. Но я\\nне пользуюсь солнцезащитным кремом. Я\\lне буду загрязнять воду."
- },
- {
-  "addr": "0x03F5066",
-  "orig_len": 44,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I heard roars from deep inside\\nthe ISLANDS.",
-  "ru": "Я слышал рев из глубин\\nостровов."
- },
- {
-  "addr": "0x03F50A9",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "At night, STARYU gather near\\nthe water’s surface.",
-  "ru": "По ночам старью собираются у\\nповерхности воды."
- },
- {
-  "addr": "0x03F50DB",
-  "orig_len": 10,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, dear…",
-  "ru": "О боже…"
- },
- {
-  "addr": "0x03F50E5",
-  "orig_len": 81,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The clusters of STARYU light up\\nat the same time.\\pIt’s so beautiful, it’s scary.",
-  "ru": "Скопления старью загораются\\nодновременно.\\lЭто так красиво, что аж жутко."
- },
- {
-  "addr": "0x03F5149",
-  "orig_len": 22,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "TENTACRUEL: Cruooo...",
-  "ru": "Тенакруэль: Крууу…"
- },
- {
-  "addr": "0x03F5287",
-  "orig_len": 105,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "EUSINE: SUICUNE...\\nHow brave it is!\\pHow refreshing it is!\\nHow beautiful it is!\\pAnd how quickly it moves!",
-  "ru": "Эусин: суикун…\\nКак он храбр!\\lКак он свеж!\\lКак он прекрасен!\\lИ как быстро он движется!"
- },
- {
-  "addr": "0x03F52F0",
-  "orig_len": 213,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "{FD:01}!\\pYou seem to be around where\\nSUICUNE would appear.\\pWell, that’s OK.\\lMy desire to search for\\nSUICUNE is far beyond yours...\\pMy grandpa was... quite into\\nmyths.\\pI’ve heard so many stories\\nabout SUICUNE from him.",
-  "ru": "{FD:01}!\\pКажется, вы как раз там, где\\nдолжен появиться суйкун.\\pНу, ничего страшного.\\lМоё желание отыскать суйкуна\\lкуда сильнее вашего…\\pМой дедушка был… большим\\nлюбителем мифов.\\pЯ слышал от него столько историй\\nо суйкуне."
- },
- {
-  "addr": "0x03F53C5",
-  "orig_len": 93,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "SUICUNE...\\nI won’t stop following you\\luntil I’ve found out what\\lyou’re after...\\pYou hear me!",
-  "ru": "Суйкун…\\nЯ не перестану преследовать тебя,\\lпока не узнаю, чего ты\\lдобиваешься…\\pТы меня слышишь!"
- },
- {
-  "addr": "0x03F54A6",
-  "orig_len": 54,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Let me demonstrate the power\\nof the POKéMON I caught!",
-  "ru": "Позволь мне продемонстрировать силу\\nпокемона, которого я поймал!"
- },
- {
-  "addr": "0x03F54DC",
-  "orig_len": 46,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "What? That’s not right.\\nI can’t believe this!",
-  "ru": "Что? Этого не может быть.\\nЯ в это не верю!"
- },
- {
-  "addr": "0x03F550A",
-  "orig_len": 103,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I want to become the trainer\\nCHAMP using the POKéMON I\\lcaught myself.\\pThat’s the best part of fishing!",
-  "ru": "Я хочу стать чемпионом-тренером,\\nиспользуя покемонов, которых поймал\\lсам.\\pВ этом и заключается вся прелесть\\nрыбалки!"
- },
- {
-  "addr": "0x03F55BF",
-  "orig_len": 58,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Losing feels insignificant\\nif you look up at the big sky!",
-  "ru": "Поражение кажется такой мелочью,\\nесли взглянуть на огромное небо!"
- },
- {
-  "addr": "0x03F5651",
-  "orig_len": 103,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’re working on a POKéDEX?\\pWow, you must know some\\npretty rare POKéMON!\\pMay I please see it?\\nPlease?",
-  "ru": "Ты заполняешь покедекс?\\pОго, должно быть, ты знаешь\\nнесколько довольно редких покемонов!\\pМожно мне взглянуть на него?\\nПожалуйста?"
- },
- {
-  "addr": "0x03F56B8",
-  "orig_len": 39,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ROUTE 42\\pECRUTEAK CITY - MAHOGANY TOWN",
-  "ru": "Маршрут 42\\pЭкрютек - Махогани"
- },
- {
-  "addr": "0x03F56DF",
-  "orig_len": 32,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "MT.MORTAR\\pWATERFALL CAVE INSIDE",
-  "ru": "Мортар\\nпещера С водопадом внутри"
- },
- {
-  "addr": "0x03F5824",
-  "orig_len": 74,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "What else do I like besides\\nPOKéMON?\\pMARY on the radio. I bet she’s\\ncute!",
-  "ru": "Что ещё я люблю, кроме покемонов?\\nМэри по радио. Держу пари, она милашка!"
- },
- {
-  "addr": "0x03F586E",
-  "orig_len": 35,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Hey! Do you have any rare\\nPOKéMON?",
-  "ru": "Эй! У тебя есть редкие покемоны?"
- },
- {
-  "addr": "0x03F5891",
-  "orig_len": 31,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, my poor POKéMON! Darlings!",
-  "ru": "Ох, мои бедные покемоны! Дорогуши!"
- },
- {
-  "addr": "0x03F58B0",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’d be happy just to own a single\\nrare POKéMON.",
-  "ru": "Я был бы рад владеть хотя бы одним\\nредким покемоном."
- },
- {
-  "addr": "0x03F595A",
-  "orig_len": 112,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It’s okay for people to like\\ndifferent types of POKéMON.\\pPOKéMON isn’t just about having the\\nmost powerful one.",
-  "ru": "Это нормально, когда людям нравятся\\nразные типы покемонов.\\pПокемоны - это не только обладание\\nсамым сильным из них."
- },
- {
-  "addr": "0x03F5A3E",
-  "orig_len": 102,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "KURT’s LURE BALL is the best for\\ncatching hooked POKéMON.\\pIt’s much more effective than a\\nULTRA BALL.",
-  "ru": "Лури-болл курта лучше всего подходит\\nдля ловли покемонов на удочку.\\pОн намного эффективнее ультра-болла."
- },
- {
-  "addr": "0x03F5AEF",
-  "orig_len": 66,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "What is going on at LAKE OF RAGE?\\pWe were planning to camp there.",
-  "ru": "Что происходит на озере ярости?\\nМы планировали разбить там лагерь."
- },
- {
-  "addr": "0x03F5B31",
-  "orig_len": 66,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Are you going to LAKE OF RAGE too?\\pLet’s play for a little while!",
-  "ru": "Ты тоже отправляешься на озеро\\nярости? Давай немного поиграем!"
- },
- {
-  "addr": "0x03F5B73",
-  "orig_len": 19,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I played too much!",
-  "ru": "Я заигрался!"
- },
- {
-  "addr": "0x03F5B86",
-  "orig_len": 53,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m having a picnic with POKéMON.\\pWon’t you join us?",
-  "ru": "Я устраиваю пикник с покемонами.\\nНе хочешь присоединиться к нам?"
- },
- {
-  "addr": "0x03F5BE1",
-  "orig_len": 38,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ROUTE 43\\pLAKE OF RAGE - MAHOGANY TOWN",
-  "ru": "Маршрут 43\\pОзеро ярости - Махогани"
- },
- {
-  "addr": "0x03F5C07",
-  "orig_len": 204,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "TRAINER TIPS\\pAll POKéMON have pros and cons\\ndepending on their types.\\pIf their types differ, a higher-\\nlevel POKéMON may lose in battle.\\pLearn which types are strong and\\nweak against your POKéMON’s type.",
-  "ru": "Советы тренерам\\nУ всех покемонов есть плюсы и минусы\\lв зависимости от их типов.\\pЕсли типы различаются, более сильный\\nпокемон может проиграть в бою.\\pУзнайте, какие типы сильны или слабы\\nпротив типа вашего покемона."
- },
- {
-  "addr": "0x03F5E14",
-  "orig_len": 79,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "That POLIWAG that got away…\\nit was huge.\\pI swear it must’ve been\\n16 feet long!",
-  "ru": "Тот поливаг, который сорвался…\\nон был огромным.\\pКлянусь, он был не меньше\\n16 футов в длину!"
- },
- {
-  "addr": "0x03F5E63",
-  "orig_len": 98,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I fish until I can’t anymore.\\pI also battle until I drop.\\pThat’s my relationship with my\\nPOKéMON.",
-  "ru": "Я рыбачу, пока могу.\\nЯ также сражаюсь до упаду.\\pТаковы мои отношения с покемонами."
- },
- {
-  "addr": "0x03F5EC5",
-  "orig_len": 25,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Hmmmm… This isn’t right.",
-  "ru": "Хммм… Что-то здесь не так."
- },
- {
-  "addr": "0x03F5EDE",
-  "orig_len": 65,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "That’s 100 wins to 101 losses.\\pI won’t battle again for a while.",
-  "ru": "Счёт: 100 побед на 101 поражение.\\nЯ какое-то время не буду сражаться."
- },
- {
-  "addr": "0x03F5F65",
-  "orig_len": 116,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ARTICUNO, ZAPDOS and MOLTRES are\\nthe three legendary bird POKéMON.\\pI heard there are other legendary\\nbirds, though.",
-  "ru": "Артикуно, запдос И молтрес -\\nэто три легендарных птицы-покемона.\\pВпрочем, я слышал, что есть и другие\\nлегендарные птицы."
- },
- {
-  "addr": "0x03F6011",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It’s important to have conviction\\non your side.",
-  "ru": "Важно иметь твёрдые убеждения."
- },
- {
-  "addr": "0x03F6098",
-  "orig_len": 98,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "If a POKéMON has different colors\\nfrom usual, it’s more valuable.\\pWhat? You mean that’s not true?",
-  "ru": "Если у покемона необычная окраска,\\nон более ценный.\\pЧто? Ты хочешь сказать, это неправда?"
- },
- {
-  "addr": "0x03F60FA",
-  "orig_len": 105,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I can tell you’re a good trainer\\nby looking at you.\\pI’m good at POKéMON, and I can\\nsee that you are too.",
-  "ru": "Сразу видно, что ты хороший тренер.\\pЯ хорошо разбираюсь в покемонах\\nи вижу, что ты тоже."
- },
- {
-  "addr": "0x03F6163",
-  "orig_len": 35,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Tch! It’s a total loss on my part.",
-  "ru": "Тц! С моей стороны это полный\\nпроигрыш."
- },
- {
-  "addr": "0x03F6186",
-  "orig_len": 136,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Wow. You have a lot of BADGES.\\pNo wonder you’re so tough.\\pI wonder if ECRUTEAK GYM’s MORTY\\nis still in training?\\pHe really hammered me.",
-  "ru": "Ого. У тебя так много значков.\\nНеудивительно, что ты такой сильный.\\pИнтересно, Морти из экрютекского зала\\nвсё ещё тренируется?\\lОн меня знатно отделал."
- },
- {
-  "addr": "0x03F626D",
-  "orig_len": 101,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "We all get better by experiencing\\nmany battles.\\pI battled a lot to become what I\\nam today--an elite.",
-  "ru": "Мы все становимся лучше, проходя\\nчерез множество сражений.\\pЯ много сражался, чтобы стать тем,\\nкто я есть сегодня - элитой."
- },
- {
-  "addr": "0x03F62D2",
-  "orig_len": 24,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ROUTE 44\\nICE PATH AHEAD",
-  "ru": "Маршрут 44\\nвпереди ледяная пещера"
- },
- {
-  "addr": "0x03F62EA",
-  "orig_len": 41,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ROUTE 44\\pMAHOGANY TOWN - BLACKTHORN CITY",
-  "ru": "Маршрут 44\\pМахогани - блекторн"
- },
- {
-  "addr": "0x03F646F",
-  "orig_len": 61,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’ll head back to BLACKTHORN’s\\nICE PATH and train some more.",
-  "ru": "Вернусь в ледяную пещеру блекторна\\nи потренируюсь ещё."
- },
- {
-  "addr": "0x03F6524",
-  "orig_len": 80,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Boy, do I love HP UP! Mmmm, yum!\\pI keep drinking my POKéMON’s!\\pI can’t help it!",
-  "ru": "Ох, как же я люблю увеличение ОЗ! Ммм,\\nвкуснятина! Я продолжаю пить зелья\\lсвоих покемонов!\\pНичего не могу с собой поделать!"
- },
- {
-  "addr": "0x03F65AD",
-  "orig_len": 70,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m not much good at thinking,\\nsee?\\pSo, I just plow ahead with power!",
-  "ru": "Я не силен в раздумьях, понимаешь?\\nПоэтому я просто пру напролом!"
- },
- {
-  "addr": "0x03F65F3",
-  "orig_len": 96,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Why do I climb mountains?\\pBecause they’re there.\\pWhy do I train POKéMON?\\pBecause they’re there!",
-  "ru": "Зачем я взбираюсь на горы?\\nПотому что они там есть.\\pЗачем я тренирую покемонов?\\nПотому что они там есть!"
- },
- {
-  "addr": "0x03F6653",
-  "orig_len": 27,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Losses… They’re there too!",
-  "ru": "Поражения… Они тоже там есть!"
- },
- {
-  "addr": "0x03F666E",
-  "orig_len": 61,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The best thing to ever happen to\\nme was discovering POKéMON.",
-  "ru": "Лучшее, что со мной случалось -\\nэто открытие покемонов."
- },
- {
-  "addr": "0x03F6762",
-  "orig_len": 81,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "This calls for extreme measures.\\pI must take to the hills and train\\nin solitude.",
-  "ru": "Здесь требуются крайние меры.\\nПридется уйти в горы и тренироваться\\lв одиночестве."
- },
- {
-  "addr": "0x03F688D",
-  "orig_len": 99,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I see you’re raising your POKéMON\\nwith care.\\pThe bond you build will save you\\nin tough situations.",
-  "ru": "Я вижу, ты заботишься о покемонах.\\nСвязь, которую вы строите, выручит\\lвас в трудных ситуациях."
- },
- {
-  "addr": "0x03F6950",
-  "orig_len": 97,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m not in favor of overly\\npowerful moves.\\pI want to win, but I also don’t\\nwant to harm POKéMON.",
-  "ru": "Я не сторонник чрезмерно сильных\\nприёмов. Я хочу победить, но также не\\lхочу причинять вреда покемонам."
- },
- {
-  "addr": "0x03F69B1",
-  "orig_len": 26,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m really, really tough!",
-  "ru": "Я очень, очень силен!"
- },
- {
-  "addr": "0x03F69CB",
-  "orig_len": 33,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I was tough at the TRAINER HILL…",
-  "ru": "Я был силен на холме тренеров…"
- },
- {
-  "addr": "0x03F69EC",
-  "orig_len": 66,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Have you been to the TRAINER HILL?\\pI never, ever lose there, but…",
-  "ru": "Ты бывал на холме тренеров? Я там\\nникогда-никогда не проигрываю, но…"
- },
- {
-  "addr": "0x03F6A2E",
-  "orig_len": 28,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ROUTE 45\\nMOUNTAIN RD. AHEAD",
-  "ru": "Маршрут 45\\nвпереди горная дорога"
- },
- {
-  "addr": "0x03F6B06",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It’s over. I don’t mind.\\nWe HIKERS are like that.",
-  "ru": "Всё кончено. Ничего страшного.\\nМы, туристы, такие."
- },
- {
-  "addr": "0x03F6B70",
-  "orig_len": 61,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I did my best but came up\\nshort.\\pNo excuses--I admit I lost.",
-  "ru": "Я изо всех сил старался, но не смог.\\nБез оправданий - признаю, я проиграл."
- },
- {
-  "addr": "0x03F6BE5",
-  "orig_len": 98,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’ve been to many GYMS, but the\\nGYM in GOLDENROD is my favorite.\\pIt’s filled with pretty flowers!",
-  "ru": "Я побывал во многих залах, но зал\\nв золотом роде - мой любимый.\\pОн весь заполнен красивыми цветами!"
- },
- {
-  "addr": "0x03F6CDF",
-  "orig_len": 28,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ROUTE 46\\nMOUNTAIN RD. AHEAD",
-  "ru": "Маршрут 46\\nвпереди горная дорога"
- },
- {
-  "addr": "0x03F6D6C",
-  "orig_len": 61,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "After a battle you should always leave\\nwith a parting laugh!",
-  "ru": "После боя всегда нужно уходить\\nс прощальной улыбкой!"
- },
- {
-  "addr": "0x03F6E40",
-  "orig_len": 8,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "See ya!",
-  "ru": "Пока!"
- },
- {
-  "addr": "0x03F6E84",
-  "orig_len": 121,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "THOM: One plus one is two. But the\\ntwo of us together is much\\lstronger!\\pKAE: The two of us aren’t just some\\nboring pair!",
-  "ru": "Том: Один плюс один - два. Но мы\\nвдвоём намного сильнее!\\lКэй: Мы вдвоём - не просто какая-то\\lскучная парочка!"
- },
- {
-  "addr": "0x03F6EFD",
-  "orig_len": 60,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "THOM: That wasn’t what I expected.\\lKAE: You’re unusual too!",
-  "ru": "Том: Я этого не ожидал.\\nКэй: Ты тоже необычный!"
- },
- {
-  "addr": "0x03F6F39",
-  "orig_len": 52,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "THOM: It seems your power is\\nimpossible to predict!",
-  "ru": "Том: Кажется, твою силу\\nневозможно предсказать!"
- },
- {
-  "addr": "0x03F6F6D",
-  "orig_len": 67,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "KAE: I figured you were an ordinary\\nlone trainer. Boy was I wrong!",
-  "ru": "Кэй: Я думала, ты обычный одинокий\\nтренер. Как же я ошибалась!"
- },
- {
-  "addr": "0x03F6FE9",
-  "orig_len": 129,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "DUFF: Watching over my girlfriend\\nmakes my heart soar!\\pEDA: My heart’s feelings for my\\nboyfriend are as wide and deep\\lthe ocean!",
-  "ru": "Дафф: Забота о моей девушке\\nзаставляет моё сердце парить! Эда: Мои\\lчувства к парню так же широки и\\lглубоки, как океан!"
- },
- {
-  "addr": "0x03F706A",
-  "orig_len": 65,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "DUFF: I was no match for you...\\lEDA: You are really something...",
-  "ru": "Дафф: Я тебе не ровня…\\nЭда: Ты действительно великолепен…"
- },
- {
-  "addr": "0x03F70AB",
-  "orig_len": 52,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "DUFF: Thank you for the awe-\\ninspiring battle! Bye!",
-  "ru": "Дафф: Спасибо за потрясающий бой!\\nПока!"
- },
- {
-  "addr": "0x03F70DF",
-  "orig_len": 54,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "EDA: You should really find a\\nwonderful partner, too!",
-  "ru": "Эда: Тебе тоже стоит найти\\nзамечательную пару!"
- },
- {
-  "addr": "0x03F7122",
-  "orig_len": 552,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Well, hello!\\pIt’s said that past this hole used to\\nbe a huge tower reaching far into\\lthe sky.\\pThey say that it was a rather strange\\ntower with half of it embedded\\lin the cliff.\\pIt was not just a tall tower reaching\\nup to the sky, but also reaching deep\\ldown underground!\\pIt is rumored that it even reached\\nthe bottom of the ocean!\\pIn short, the ruins used to connect\\nthe sky, the land, and the sea to\\leach other...\\pMost of the tower is now crumbled,\\nand the only things that remain are\\lthe entrance and its interior, where\\lyou’ll see strange patterns.",
-  "ru": "О, привет! Говорят, за этой дырой\\nраньше была огромная башня, уходящая\\lв небо.\\pГоворят, это была довольно странная\\nбашня, наполовину вросшая в скалу.\\pЭто была не просто высокая башня,\\nуходящая в небо, но и уходящая\\lглубоко под землю!\\pХодят слухи, что она достигала даже\\nдна океана!\\pКороче говоря, руины некогда\\nсоединяли небо, сушу и море друг с\\lдругом…\\pБольшая часть башни сейчас разрушена,\\nи остались лишь вход и внутренние\\lпомещения со странными узорами."
- },
- {
-  "addr": "0x03F742F",
-  "orig_len": 34,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "There is a strange presence here.",
-  "ru": "Здесь ощущается странное\\nприсутствие."
- },
- {
-  "addr": "0x03F7451",
-  "orig_len": 46,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "This is a big room, but there’s\\nnothing here.",
-  "ru": "Это большая комната, но здесь\\nничего нет."
- },
- {
-  "addr": "0x03F747F",
-  "orig_len": 73,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "This place has a mystical\\nquality to it.\\pIt feels sort of ethereal\\neven.",
-  "ru": "У этого места мистический\\nхарактер.\\lОно даже кажется каким-то неземным."
- },
- {
-  "addr": "0x03F74C8",
-  "orig_len": 77,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Ancient buildings are often\\ntombs of kings.\\pLike the pyramids, for\\ninstance.",
-  "ru": "Древние здания часто являются\\nгробницами королей.\\lКак, например, пирамиды."
- },
- {
-  "addr": "0x03F754C",
-  "orig_len": 121,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "These RUINS are about 1500 years old.\\nTheir origins remain a mystery.\\pI also sell research supplies.\\nPlease take a look!",
-  "ru": "Этим руинам около 1500 лет.\\nИх происхождение остается загадкой.\\pЯ также продаю товары для\\nисследований. Пожалуйста, взгляните!"
- },
- {
-  "addr": "0x03F75C5",
-  "orig_len": 116,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "There are odd patterns drawn on\\non the walls of the RUINS.\\pThey must be the keys for\\nunraveling the RUINS’ mystery.",
-  "ru": "На стенах руин нарисованы странные\\nузоры.\\lДолжно быть, это ключи к разгадке\\lтайны руин."
- },
- {
-  "addr": "0x03F7639",
-  "orig_len": 66,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Fossils found within the RUINS.\\nMaybe there are more somewhere...",
-  "ru": "Окаменелости, найденные в руинах.\\nМожет, где-то есть ещё…"
- },
- {
-  "addr": "0x03F78B4",
-  "orig_len": 70,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Those fossils aren’t compatible.\\pPlease choose one of the other type.",
-  "ru": "Эти окаменелости несовместимы.\\nПожалуйста, выберите другой тип."
- },
- {
-  "addr": "0x03F7C47",
-  "orig_len": 94,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’ve been trying to develop a device\\nthat resurrects POKéMON from fossils…\\pAnd, it’s working!",
-  "ru": "Я пытаюсь разработать устройство,\\nвоскрешающее покемонов из\\lокаменелостей…\\pИ это работает!"
- },
- {
-  "addr": "0x03F7CA5",
-  "orig_len": 160,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Wait! That thing you have there…\\nIs that a POKéMON fossil?\\pWould you like to bring that POKéMON\\nback to life?\\pI can with my newly developed\\nFOSSIL REGENERATOR.",
-  "ru": "Подождите! Эта штука у вас… Неужели\\nэто окаменелость покемона?\\pХотите вернуть этого покемона к жизни?\\nЯ могу сделать это с помощью моего\\lнедавно разработанного регенератора\\lокаменелостей."
- },
- {
-  "addr": "0x03F7D45",
-  "orig_len": 71,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, is that so?\\pMy technological expertise\\nis outstanding, I tell you.",
-  "ru": "Ох, вот как?\\nМой технологический опыт\\lпросто выдающийся, уверяю тебя."
- },
- {
-  "addr": "0x03F7D8C",
-  "orig_len": 68,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, you don’t have this fossil.\\nCome back if you manage to find it.",
-  "ru": "О, у тебя нет этой окаменелости.\\nВозвращайся, если удастся её найти."
- },
- {
-  "addr": "0x03F7E7A",
-  "orig_len": 79,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ],
-   [
-    253,
-    2
-   ]
-  ],
-  "en": "Excellent!\\nLet’s do this right away.\\p{FD:01} handed the {FD:02} to\\nthe RUINS RESEARCHER.",
-  "ru": "Отлично!\\nДавай сделаем это немедленно.\\p{FD:01} передал {FD:02}\\nисследователю руин."
- },
- {
-  "addr": "0x03F7F78",
-  "orig_len": 122,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    3
-   ]
-  ],
-  "en": "Thanks for waiting!\\pYour fossilized POKéMON has been\\nbrought back to life!\\pThe fossil was an ancient POKéMON.\\n{FD:03}, it was!",
-  "ru": "Спасибо за ожидание! Ваш окаменелый\\nпокемон возвращен к жизни!\\pОкаменелость оказалась древним\\nпокемоном. Это же {FD:03}!"
- },
- {
-  "addr": "0x03F7FF2",
-  "orig_len": 36,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ],
-   [
-    253,
-    3
-   ]
-  ],
-  "en": "{FD:01} received {FD:03} from\\nthe RESEARCHER.",
-  "ru": "{FD:01} получил {FD:03}\\nот исследователя."
- },
- {
-  "addr": "0x03F831B",
-  "orig_len": 51,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "What do you want? I’m studying--\\ndon’t disturb me!",
-  "ru": "Чего тебе? Я занят изучением -\\nне мешай мне!"
- },
- {
-  "addr": "0x03F834E",
-  "orig_len": 57,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Sorry…\\nI’m frustrated by our lack of\\preal understanding…",
-  "ru": "Извини…\\nМеня расстраивает наше непонимание…"
- },
- {
-  "addr": "0x03F8387",
-  "orig_len": 157,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The RUINS are from about 1500\\nyears ago.\\pNobody knows who built them.\\pIt’s also not known if the POKéMON\\nstatues have any meaning.\\pIt’s all one big mystery…",
-  "ru": "Руины созданы около 1500 лет назад.\\nНикто не знает, кто их построил.\\pНеизвестно также, имеют ли какое-то\\nзначение статуи покемонов.\\lВсё это одна большая загадка…"
- },
- {
-  "addr": "0x03F8445",
-  "orig_len": 22,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I like thinking here.",
-  "ru": "Мне нравится размышлять здесь."
- },
- {
-  "addr": "0x03F845B",
-  "orig_len": 28,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "MYSTERY STONE PANEL CHAMBER",
-  "ru": "Зал каменных панелей тайн"
- },
- {
-  "addr": "0x03F8477",
-  "orig_len": 31,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "RUINS OF ALPH\\nVISITORS WELCOME",
-  "ru": "Руины альфа\\nпосетители добро пожаловать"
- },
- {
-  "addr": "0x03F8496",
-  "orig_len": 65,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "RUINS OF ALPH RESEARCH CENTER\\pTHE AUTHORITY ON THE\\nRUINS OF ALPH",
-  "ru": "Научный центр руин альф\\nавторитет ПО руинам альфа"
- },
- {
-  "addr": "0x03F84D7",
-  "orig_len": 123,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "While exploring the RUINS, we\\nsuddenly noticed an odd presence.\\pWe all got scared and ran away.\\nYou should be careful too.",
-  "ru": "Исследуя руины, мы внезапно\\nпочувствовали странное присутствие.\\pМы все испугались и убежали.\\nТебе тоже следует быть осторожнее."
- },
- {
-  "addr": "0x03F8552",
-  "orig_len": 40,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The RUINS hide a huge secret!\\p…I think…",
-  "ru": "Руины скрывают огромный секрет!\\n…Я так думаю…"
- },
- {
-  "addr": "0x03F857A",
-  "orig_len": 68,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "There are many kinds of UNOWN, so\\nwe use them for our secret codes.",
-  "ru": "Существует множество видов ауном,\\nпоэтому мы используем их для кодов."
- },
- {
-  "addr": "0x03F85BE",
-  "orig_len": 53,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A… H… E… A… D… Hmm…\\pWhat?\\pI’m decoding this message!",
-  "ru": "А… Х… Е… Д… Хм…\\nЧто?\\lЯ расшифровываю это сообщение!"
- },
- {
-  "addr": "0x03F8AA3",
-  "orig_len": 37,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The chamber reacts!\\nThe way is open.",
-  "ru": "Зал реагирует!\\nПуть открыт."
- },
- {
-  "addr": "0x03F8AC8",
-  "orig_len": 53,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Some kind of ancient sensor.\\nWhat is it looking for?",
-  "ru": "Какой-то древний датчик.\\nЧто он ищет?"
- },
- {
-  "addr": "0x03F8AFD",
-  "orig_len": 17,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The way is open.",
-  "ru": "Путь открыт."
- },
- {
-  "addr": "0x03F8B0E",
-  "orig_len": 251,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Welcome to this chamber.\\pThere are sliding panels that depict\\na POKéMON drawn by the ancients.\\pSlide the panels around to form\\nthe picture.\\pTo the left is a description of\\nthe POKéMON.\\pScientists in the lab are examin-\\n-ing some newly found patterns.",
-  "ru": "Добро пожаловать в этот зал.\\nЗдесь есть раздвижные панели,\\lизображающие покемона древности.\\pСдвигайте панели, чтобы сложить\\nкартинку.\\lСлева приведено описание покемона.\\pУченые в лаборатории изучают\\nновые найденные узоры."
- },
- {
-  "addr": "0x03F8C09",
-  "orig_len": 64,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A hole just opened up in the floor!\\nI’d better tell the others.",
-  "ru": "В полу только что открылась дыра!\\nЛучше я скажу остальным."
- },
- {
-  "addr": "0x03F8C49",
-  "orig_len": 53,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Now a hole in the wall too?!\\nThis is getting spooky.",
-  "ru": "Теперь ещё и дыра в стене?!\\nЭто становится жутковато."
- },
- {
-  "addr": "0x03F8C7E",
-  "orig_len": 72,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A POKéMON that hid on the sea floor.\\nEyes on its back scanned the area.",
-  "ru": "Покемон, прятавшийся на дне моря.\\nГлаза на спине сканировали местность."
- },
- {
-  "addr": "0x03F8CC6",
-  "orig_len": 17,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It’s UNOWN text!",
-  "ru": "Это текст ауном!"
- },
- {
-  "addr": "0x03F8CD7",
-  "orig_len": 38,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It’s a replica of an ancient\\nPOKéMON.",
-  "ru": "Это копия древнего покемона."
- },
- {
-  "addr": "0x03F8CFD",
-  "orig_len": 59,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "This flying POKéMON attacked its\\nprey with saw-like fangs.",
-  "ru": "Этот летающий покемон атаковал\\nдобычу пилообразными клыками."
- },
- {
-  "addr": "0x03F8D38",
-  "orig_len": 63,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "This POKéMON drifted in the sea\\nby twisting its ten tentacles.",
-  "ru": "Этот покемон дрейфовал в море,\\nизвивая десять щупалец."
- },
- {
-  "addr": "0x03F8D77",
-  "orig_len": 57,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A POKéMON that flew gracefully on\\nrainbow-colored wings.",
-  "ru": "Покемон, что изящно летал\\nна радужных крыльях."
- },
- {
-  "addr": "0x03F8EFB",
-  "orig_len": 96,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "SAFARI ZONE...\\nIt makes me feel like I am in a\\lforeign country.\\pIt brings up a strange feeling.",
-  "ru": "Сафари-зона…\\nОна заставляет меня чувствовать себя\\lтак, будто я в чужой стране.\\lЭто вызывает странное чувство."
- },
- {
-  "addr": "0x03F8F5B",
-  "orig_len": 40,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "..................\\p(I am not a talker.)",
-  "ru": "………………\\n(Я не разговорчив.)"
- },
- {
-  "addr": "0x03F8FA2",
-  "orig_len": 98,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "This SAFARI ZONE is great!\\nI just kept going after POKéMON!\\pThat made my JIGGLYPUFF upset though.",
-  "ru": "Эта сафари-зона просто супер! Я\\nтолько и делал, что гонялся за\\lпокемонами!\\pПравда, мой джиглипуфф из-за этого\\nрасстроился."
- },
- {
-  "addr": "0x03F9004",
-  "orig_len": 67,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I have always wanted to catch my first\\nPOKéMON at the SAFARI ZONE.",
-  "ru": "Я всегда мечтал поймать своего первого\\nпокемона в сафари-зоне.\\pЗдесь полно разных покемонов, но ничто\\nне сравнится с миловидностью слоупока.\\lЛюди часто говорят, что я похож на\\lнего!"
- },
- {
-  "addr": "0x03F9047",
-  "orig_len": 122,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "There are many POKéMON to choose from,\\nbut nothing beats the cuteness of\\lSLOWPOKE.\\pPeople often say that I look like one!",
-  "ru": "Покемонов на свете много, но\\nничто не сравнится с милотой\\lслоупока.\\pМне часто говорят, что я на него\\nпохож!"
- },
- {
-  "addr": "0x03F9218",
-  "orig_len": 64,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m the ENERGY GURU! I’ll go for it and\\nsell you what you need!",
-  "ru": "Я гуру энергии! Я постараюсь изо всех\\nсил и продам тебе то, что нужно!"
- },
- {
-  "addr": "0x03F92B4",
-  "orig_len": 52,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "We stock items that strengthen\\nmoves of every type.",
-  "ru": "Мы продаём товары, усиливающие\\nприёмы любого типа."
- },
- {
-  "addr": "0x03F92E8",
-  "orig_len": 68,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "We stock weather and terrain items\\nfor different battle strategies.",
-  "ru": "Мы продаём предметы погоды и мест\\nдля различных боевых стратегий."
- },
- {
-  "addr": "0x03F932C",
-  "orig_len": 54,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "We stock classic held items for\\nall kinds of battles.",
-  "ru": "Мы продаём классические удерживаемые\\nпредметы для любых сражений."
- },
- {
-  "addr": "0x03F9362",
-  "orig_len": 53,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "We stock modern held items for\\nall kinds of battles.",
-  "ru": "Мы продаём современные удерживаемые\\nпредметы для любых сражений."
- },
- {
-  "addr": "0x03F93C8",
-  "orig_len": 94,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Those who come to a POKéMON CENTER\\noften take good care of their POKéMON.\\pWouldn’t you agree?",
-  "ru": "Те, кто заходит в покецентр, обычно\\nхорошо заботятся о своих покемонах.\\pСогласны?"
- },
- {
-  "addr": "0x03F9426",
-  "orig_len": 140,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "After a long walk in the mountains to\\nfind a POKéMON CENTER, when you’re\\ljust about to fall flat...\\pThen it feels like you are in paradise!",
-  "ru": "После долгих поисков покецентра\\nв горах, когда вы уже едва\\lдержитесь на ногах…\\pКажется, будто вы в раю!"
- },
- {
-  "addr": "0x03F94B2",
-  "orig_len": 176,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Safari, safari, it is so much fun.\\nSafari, safari, so interesting, huh!\\pSo many POKéMON are waiting for us!\\p...That’s a song I made up.\\nI sing it when I am in the SAFARI ZONE.",
-  "ru": "Сафари, сафари, как же это весело.\\nСафари, сафари, как интересно!\\pТак много покемонов ждут нас!\\p…Это песенка, которую я сочинил.\\nЯ пою её в зоне сафари."
- },
- {
-  "addr": "0x03F98AC",
-  "orig_len": 122,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Thank you, {FD:01}!\\nHere, take this money to upgrade\\lyour SAFARI LEVEL and show me an\\lexotic POKéMON from the BRUSH area\\lnext!",
-  "ru": "Спасибо, {FD:01}!\\nДержи деньги на улучшение\\lуровня сафари и покажи мне\\lэкзотического покемона из зоны\\lтравы в следующий раз!"
- },
- {
-  "addr": "0x03F9926",
-  "orig_len": 125,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Thank you, {FD:01}!\\nHere, take this money to upgrade\\lyour SAFARI LEVEL and show me an\\lexotic POKéMON from the MOUNTAIN\\larea next!",
-  "ru": "Спасибо, {FD:01}!\\nДержи деньги на улучшение\\lуровня сафари и покажи мне\\lэкзотического покемона из зоны\\lгор в следующий раз!"
- },
- {
-  "addr": "0x03F99A3",
-  "orig_len": 121,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Thank you, {FD:01}!\\nHere, take this money to upgrade\\lyour SAFARI LEVEL and show me an\\lexotic POKéMON from the CAVE area\\lnext!",
-  "ru": "Спасибо, {FD:01}!\\nДержи деньги на улучшение\\lуровня сафари и покажи мне\\lэкзотического покемона из зоны\\lпещер в следующий раз!"
- },
- {
-  "addr": "0x03F9A1C",
-  "orig_len": 169,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Thank you, {FD:01}!\\nThat’s all I need to see.\\pNow that I know what DEVON is up\\nto, I’ll be able to keep my SAFARI\\lcompetitive. Here, take this as a\\lreward for your troubles.",
-  "ru": "Спасибо, {FD:01}! Это всё, что мне нужно было\\nувидеть.\\pТеперь, когда я знаю планы Девон, я\\nсмогу поддерживать конкуренто-\\lспособность сафари. Держи это в\\lнаграду за трупы… то есть за хлопоты."
- },
- {
-  "addr": "0x03F9AC5",
-  "orig_len": 21,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "That can’t be right!",
-  "ru": "Этого не может быть!"
- },
- {
-  "addr": "0x03F9ADA",
-  "orig_len": 99,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Ah, {FD:01}!\\pDid you bring an exotic POKéMON\\nfrom the BEACH area of the FUCHSIA\\lSAFARI ZONE to show me?",
-  "ru": "Ах, {FD:01}!\\pТы принёс экзотического покемона\\nиз пляжной зоны зоны сафари\\lфуксии, чтобы показать мне?"
- },
- {
-  "addr": "0x03F9B3D",
-  "orig_len": 99,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Ah, {FD:01}!\\pDid you bring an exotic POKéMON\\nfrom the BRUSH area of the FUCHSIA\\lSAFARI ZONE to show me?",
-  "ru": "Ах, {FD:01}!\\pТы принёс экзотического покемона\\nиз травянистой зоны зоны сафари\\lфуксии, чтобы показать мне?"
- },
- {
-  "addr": "0x03F9BA0",
-  "orig_len": 102,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Ah, {FD:01}!\\pDid you bring an exotic POKéMON\\nfrom the MOUNTAIN area of the\\lFUCHSIA SAFARI ZONE to show me?",
-  "ru": "Ах, {FD:01}!\\pТы принёс экзотического покемона\\nиз горной зоны зоны сафари\\lфуксии, чтобы показать мне?"
- },
- {
-  "addr": "0x03F9C06",
-  "orig_len": 98,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Ah, {FD:01}!\\pDid you bring an exotic POKéMON\\nfrom the CAVE area of the FUCHSIA\\lSAFARI ZONE to show me?",
-  "ru": "Ah, {FD:01}!\\pТы принёс экзотического покемона\\nиз пещерной зоны зоны сафари\\lфуксии, чтобы показать мне?"
- },
- {
-  "addr": "0x03F9C68",
-  "orig_len": 52,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "What will I do now?\\nWe’ll never keep up with DEVON!",
-  "ru": "Что же мне теперь делать?\\nМы никогда не догоним Девон!"
- },
- {
-  "addr": "0x03F9CBC",
-  "orig_len": 145,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Ah, {FD:01}!\\pThanks to you, the SAFARI ZONE is\\nthriving!\\pMaybe I should name you OWNER of\\nthe safari zone...\\pNo, that would be ridiculous.\\nAhahahaha.",
-  "ru": "Ах, {FD:01}!\\pБлагодаря тебе зона сафари\\nпроцветает! Может, назначить тебя\\lвладельцем зоны сафари…\\pНет, это было бы глупо. Ахахахаха."
- },
- {
-  "addr": "0x03F9E81",
-  "orig_len": 237,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Hi {FD:01}!\\nI’ve been waiting for you.\\nWhat do you think?\\pThis is a brand new SAFARI ZONE,\\nwith all six areas ready to explore!\\pEvery area has different wild\\nPOKéMON waiting to be discovered.\\pEnjoy your visit and explore\\nas much as you like!",
-  "ru": "Привет, {FD:01}!\\nЯ ждал тебя.\\lЧто думаешь?\\pЭто совершенно новая зона сафари,\\nгде можно исследовать все шесть зон!\\pВ каждой зоне тебя ждут разные дикие\\nпокемоны.\\pНаслаждайся визитом и исследуй\\nвсё, что душе угодно!"
- },
- {
-  "addr": "0x03F9F6E",
-  "orig_len": 124,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Some Poké Balls to start your visit!\\pUse them at the start of a battle.\\nThey’ll help you meet the\\lresidents of our reserve!",
-  "ru": "Немного покеболов для начала!\\nИспользуй их в начале боя.\\lОни помогут тебе познакомиться с\\lобитателями нашего заповедника!"
- },
- {
-  "addr": "0x03F9FEA",
-  "orig_len": 75,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Make room in your BAG\\nand come talk to me again.\\pI’ll keep your gift safe!",
-  "ru": "Освободи место в сумке\\nи поговори со мной снова.\\pЯ сохраню твой подарок!"
- },
- {
-  "addr": "0x03FA035",
-  "orig_len": 45,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "Hi {FD:01}!\\pHow are you enjoying the SAFARI\\nZONE?",
-  "ru": "Привет, {FD:01}!\\pКак тебе нравится зона сафари?"
- },
- {
-  "addr": "0x03FA062",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I heard one of the areas has\\nrare dragon POKéMON!",
-  "ru": "Я слышал, в одной из зон водятся\\nредкие драконьи покемоны!"
- },
- {
-  "addr": "0x03FA094",
-  "orig_len": 72,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Sorry Trainer, this area is still\\nunder construction. Check back\\llater!",
-  "ru": "Прости, Тренер, эта зона ещё\\nстроится. Загляни позже!"
- },
- {
-  "addr": "0x03FA0DC",
-  "orig_len": 105,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Welcome to JOHTO’S SAFARI ZONE!\\pEntry is free. You can explore all six\\nareas with no time or step limit.",
-  "ru": "Добро пожаловать в зону сафари\\nджонто!\\pВход свободный. Вы можете исследовать\\nвсе шесть зон без ограничений по\\lвремени и шагам."
- },
- {
-  "addr": "0x03FA145",
-  "orig_len": 142,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Wild POKéMON here are battled and\\ncaught normally, just like on any\\lother route.\\pEach area has different wildlife.\\nBring your own POKé BALLS!",
-  "ru": "Дикие покемоны здесь сражаются и\\nловятся как обычно, как на любом\\lдругом маршруте.\\pВ каждой зоне своя фауна.\\nПриносите свои покеболы!"
- },
- {
-  "addr": "0x03FA2FF",
-  "orig_len": 284,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ],
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "KURT: Hey there, {FD:01}!\\pThe guard up top took off when\\nI shouted at him.\\pBut then I took a tumble down\\nthe WELL.\\pI slammed down hard on my back,\\nso I can’t move.\\pRats! If I were fit, my POKéMON\\nwould’ve punished them…\\pAh, it can’t be helped.\\p{FD:01}, show them how gutsy\\nyou are in my place!",
-  "ru": "Курт: Эй, {FD:01}!\\pОхрана наверху смылась, когда\\nя накричал на них.\\pНо потом я кубарем полетел\\nвниз по колодцу.\\pЯ больно ударился спиной\\nи не могу пошевелиться.\\lЧерт! Будь я здоров, мои покемоны\\lзадали бы им перцу…\\pЭх, ничего не поделаешь.\\p{FD:01}, покажи им свою храбрость\\nза меня!"
- },
- {
-  "addr": "0x03FA41B",
-  "orig_len": 93,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "KURT: Way to go, {FD:01}!\\pTEAM ROCKET has taken off.\\pMy back’s better too.\\nLet’s get out of here.",
-  "ru": "Курт: Так держать, {FD:01}!\\nКоманда Ракета убралась восвояси.\\pСпина тоже прошла.\\nДавай убираться отсюда."
- },
- {
-  "addr": "0x03FA538",
-  "orig_len": 164,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Sure, we’ve been hacking the\\ntails off SLOWPOKE and selling\\lthem.\\pEverything we do is for profit.\\pThat’s right! We’re TEAM ROCKET,\\nand we’ll do anything for money!",
-  "ru": "Конечно, мы рубили хвосты сьялов И\\nсекунд… кхм, сьялов у сьялов… Тьфу,\\lсловпоуков и продавали их.\\pВсё ради прибыли. Именно так! Мы -\\nКоманда Ракета, и мы сделаем всё ради\\lденег!"
- },
- {
-  "addr": "0x03FA5DC",
-  "orig_len": 69,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "What do you want?\\pIf you interrupt our work,\\ndon’t expect any mercy!",
-  "ru": "Чего тебе?\\nЕсли будешь мешать нашей работе,\\lне жди пощады!"
- },
- {
-  "addr": "0x03FA64C",
-  "orig_len": 242,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Yeah, TEAM ROCKET was broken up\\nthree years ago.\\pThe boss went into hiding.\\pBut we continued our activities\\nunderground!\\pA small obstacle like you won’t be\\nmuch of a problem for our mission.\\pI advise you to be very afraid of\\nwhat is to come!",
-  "ru": "Да, команда Ракета распалась\\nтри года назад.\\lБосс ушёл в подполье.\\pНо мы продолжили нашу деятельность\\nв тени!\\lТакое мелкое препятствие, как ты,\\lнам нипочём.\\lСоветую сильно бояться\\lтого, что грядет!"
- },
- {
-  "addr": "0x03FA7C1",
-  "orig_len": 79,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "We need the money,\\nbut selling SLOWPOKETAILS?\\pIt’s tough being a ROCKET GRUNT!",
-  "ru": "Нам нужны деньги, но продавать\\nхвосты словпоуков?\\lТяжело быть рядовым Ракеты!"
- },
- {
-  "addr": "0x03FA810",
-  "orig_len": 55,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Stop taking TAILS?\\pYeah, just try to defeat all\\nof us!",
-  "ru": "Хватит отбирать хвосты?\\nНу давай, попробуй победить\\lвсех нас!"
- },
- {
-  "addr": "0x03FA847",
-  "orig_len": 17,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You rotten brat!",
-  "ru": "Паршивый сопляк!"
- },
- {
-  "addr": "0x03FA858",
-  "orig_len": 62,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "SLOWPOKETAILS grow back fast!\\pWhat’s wrong with selling them?",
-  "ru": "Хвосты словпоуков быстро отрастают!\\nЧто плохого в их продаже?"
- },
- {
-  "addr": "0x03FAA07",
-  "orig_len": 35,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "SLOWKING: ........................",
-  "ru": "Словкинг: ……………………"
- },
- {
-  "addr": "0x03FAA8E",
-  "orig_len": 83,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "We stand guard in this tower.\\pHere, we express our gratitude\\nto honor all POKéMON.",
-  "ru": "Мы стоим на страже в этой башне.\\nЗдесь мы выражаем благодарность\\lи чтим всех покемонов."
- },
- {
-  "addr": "0x03FAAE1",
-  "orig_len": 14,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Th-Thank you!",
-  "ru": "С-Спасибо!"
- },
- {
-  "addr": "0x03FAAEF",
-  "orig_len": 84,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "All living beings coexist\\nthrough cooperation.\\pWe must always be thankful\\nfor this.",
-  "ru": "Все живые существа сосуществуют\\nблагодаря сотрудничеству.\\pМы всегда должны быть благодарны\\nза это."
- },
- {
-  "addr": "0x03FAB43",
-  "orig_len": 49,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Only if you reach the top will\\nyou obtain an HM.",
-  "ru": "Только дойдя до вершины,\\nты получишь СМ."
- },
- {
-  "addr": "0x03FAB74",
-  "orig_len": 65,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "SPROUT TOWER was built long ago\\nas a place for POKéMON training.",
-  "ru": "Башня спраут была построена давно\\nкак место для тренировок покемонов."
- },
- {
-  "addr": "0x03FABB5",
-  "orig_len": 83,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A BELLSPROUT over 100 feet\\ntall…\\pPeople say that it became the\\ncenter pillar here.",
-  "ru": "Беллспроут высотой более 30 метров…\\nГоворят, он стал здесь центральной\\lколонной."
- },
- {
-  "addr": "0x03FAC08",
-  "orig_len": 54,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "See the pillar shaking?\\pPeople are training upstairs.",
-  "ru": "Видишь, как трясётся колонна?\\nЛюди тренируются наверху."
- },
- {
-  "addr": "0x03FAD14",
-  "orig_len": 63,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The flexible pillar protects the\\nTOWER, even from earthquakes.",
-  "ru": "Гибкая колонна защищает\\nбашню даже от землетрясений."
- },
- {
-  "addr": "0x03FAD80",
-  "orig_len": 90,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I tried to copy BELLSPROUT’s\\ngentle movements for battle…\\pBut I didn’t train well enough.",
-  "ru": "Я пытался скопировать плавные\\nдвижения беллспроута для боя…\\lНо тренировался недостаточно."
- },
- {
-  "addr": "0x03FADDA",
-  "orig_len": 47,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A POKéMON statue…\\pIt looks very distinguished.",
-  "ru": "Статуя покемона…\\nВыглядит очень солидно."
- },
- {
-  "addr": "0x03FAFAD",
-  "orig_len": 200,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ELDER: You are indeed skilled\\nas a trainer.\\pAs promised, here is your HM.\\pBut let me say this: You should\\ntreat your POKéMON better.\\pThe way you battle is far too\\nharsh.\\pPOKéMON are not tools of war…",
-  "ru": "Старейшина: Ты и правда искусен\\nкак тренер.\\lКак и обещал, вот твой СМ.\\pНо позволь сказать: тебе стоит\\nлучше относиться к своим покемонам.\\lТвой стиль боя слишком жесток.\\pПокемоны - не орудия войны…"
- },
- {
-  "addr": "0x03FB075",
-  "orig_len": 231,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "…\\n…Humph!\\pHe claims to be the ELDER but\\nhe’s weak.\\pIt stands to reason.\\pI’d never lose to fools who babble\\nabout being nice to POKéMON.\\pI only care about strong\\nPOKéMON that can win.\\pI really couldn’t care less\\nabout weak POKéMON.",
-  "ru": "…\\n…Хм!\\lОн заявляет, что он старейшина,\\lно он слаб.\\lИ это вполне логично.\\lЯ никогда не проиграю глупцам,\\lболтающим о доброте к покемонам.\\lМеня волнуют лишь сильные покемоны,\\lспособные побеждать.\\lМне абсолютно плевать на слабых\\lпокемонов."
- },
- {
-  "addr": "0x03FB15C",
-  "orig_len": 28,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "SILVER used an ESCAPE ROPE!",
-  "ru": "Сильвер использовал канат побега!"
- },
- {
-  "addr": "0x03FB178",
-  "orig_len": 215,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "So good of you to come here!\\pSPROUT TOWER is a place of\\ntraining.\\pPeople and POKéMON test their\\nbonds to build a bright future\\ltogether.\\pI am the final test.\\pAllow me to check the ties\\nbetween your POKéMON and you!",
-  "ru": "Как здорово, что ты пришёл!\\nБашня спраут - это место тренировок.\\pЛюди и покемоны проверяют свои узы,\\nчтобы построить светлое будущее.\\lЯ - последнее испытание.\\pПозволь мне проверить узы\\nмежду тобой и твоими покемонами!"
- },
- {
-  "addr": "0x03FB25E",
-  "orig_len": 51,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You and your POKéMON have passed\\nthe tower’s test.",
-  "ru": "Ты и твои покемоны прошли\\nиспытание башни."
- },
- {
-  "addr": "0x03FB291",
-  "orig_len": 70,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Trust in that bond to face\\nthe challenges ahead.\\pHave a safe journey!",
-  "ru": "Верь в эти узы перед лицом\\nбудущих испытаний.\\lСчастливого пути!"
- },
- {
-  "addr": "0x03FB2D7",
-  "orig_len": 45,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I hope you learn and grow from\\nyour journey.",
-  "ru": "Надеюсь, твое путешествие научит\\nтебя многому и поможет вырасти."
- },
- {
-  "addr": "0x03FB349",
-  "orig_len": 107,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "As POKéMON grow stronger,\\nso does the trainer.\\pNo, wait. As the trainer\\ngrows stronger, so do the\\lPOKéMON.",
-  "ru": "По мере того как покемоны становятся\\nсильнее, растет и тренер.\\lХотя, погоди. По мере того как тренер\\lстановится сильнее, растут и покемоны."
- },
- {
-  "addr": "0x03FB3F9",
-  "orig_len": 28,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It is not far to the ELDER.",
-  "ru": "До старейшины уже недалеко."
- },
- {
-  "addr": "0x03FB464",
-  "orig_len": 36,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Let there be light on your\\njourney.",
-  "ru": "Да пребудет свет в твоем путешествии."
- },
- {
-  "addr": "0x03FB488",
-  "orig_len": 42,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "It’s a powerful painting of a\\nBELLSPROUT.",
-  "ru": "Это мощная картина с изображением\\nбеллспроута."
- },
- {
-  "addr": "0x03FB52A",
-  "orig_len": 181,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "According to legend…\\nWhen the souls of POKéMON and humans\\pcommune, from the heavens descends a\\nPOKéMON of rainbow colors…\\pCould it mean the legendary POKéMON\\nare testing us humans?",
-  "ru": "Согласно легенде…\\nКогда души покемонов и людей\\lсоединяются, с небес спускается\\lпокемон цветов радуги…\\lНе значит ли это, что легендарные\\lпокемоны испытывают нас, людей?"
- },
- {
-  "addr": "0x03FB5DF",
-  "orig_len": 281,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "When the BRASS TOWER burned down,\\nthree nameless POKéMON were said\\lto have perished. It was tragic.\\pHowever…\\pA rainbow-colored POKéMON…\\nIn other words…\\pHO-OH descended from the sky and\\ngave new life to the three POKéMON.\\pThey are…\\nSUICUNE, ENTEI and RAIKOU.\\pThat is what they say.",
-  "ru": "Когда сгорала медная башня,\\nпогибли три безымянных покемона.\\lЭто было трагично.\\lОднако…\\lРадужный покемон…\\lИными словами…\\lХО-ОХ сошел с небес и дал новую\\lжизнь тем трём покемонам.\\lИх зовут…\\lСуйкун, энтей и райкоу.\\lТак гласит легенда."
- },
- {
-  "addr": "0x03FB6F8",
-  "orig_len": 170,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The two TOWERS are said to have been\\nbuilt to foster friendship and\\phope between POKéMON and people.\\nThat was 700 years ago, but the ideal\\pstill remains important today.",
-  "ru": "Говорят, эти две башни были\\nпостроены для укрепления дружбы\\lи надежды между покемонами и людьми.\\lПрошло 700 лет, но эти идеалы\\lостаются важными и по сей день."
- },
- {
-  "addr": "0x03FB7A2",
-  "orig_len": 58,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "HO-OH appears to have descended\\nupon this, the TIN TOWER!",
-  "ru": "Кажется, ХО-ОХ спустился именно\\nсюда, на тихую башню!"
- },
- {
-  "addr": "0x03FB7DC",
-  "orig_len": 160,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The legendary POKéMON are said\\nto embody three powers…\\pThe lightning that struck the TOWER.\\nThe fire that burned the TOWER.\\pAnd the rain that put out the fire…",
-  "ru": "Говорят, легендарные покемоны\\nвоплощают три силы…\\lМолнию, поразившую башню.\\lОгонь, спаливший башню.\\lИ дождь, потушивший огонь…"
- },
- {
-  "addr": "0x03FB87C",
-  "orig_len": 196,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Of the legendary POKéMON, SUICUNE\\nis said to be the closest to HO-OH.\\pI hear there may also be a link to\\nPOKéMON known as UNOWN.\\pThe POKéMON UNOWN must be sharing a\\ncooperative bond with SUICUNE.",
-  "ru": "Считается, что из всех легендарных\\nпокемонов суйкун ближе всего к ХО-ОХ.\\lЯ слышал, тут может быть связь\\lи с покемонами по имени аноун.\\lПохоже, покемоны аноун связаны\\lс суйкуном узами сотрудничества."
- },
- {
-  "addr": "0x03FC0E6",
-  "orig_len": 148,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You have not only made HO-OH\\nappear, but you have also defeated\\lit...\\pThere is nothing more for us to\\nsay. Take care of yourself in your\\ljourney...",
-  "ru": "Ты не только заставил ХО-ОХ\\nявиться, но и победил его…\\lНам больше нечего сказать.\\lБереги себя в путешествии…"
- },
- {
-  "addr": "0x03FC17A",
-  "orig_len": 146,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You have not only made HO-OH\\nappear, but you have also caught\\lit...\\pThere is nothing more for us to\\nsay. Take care of yourself in your\\ljourney...",
-  "ru": "Ты не только заставил ХО-ОХ\\nявиться, но и поймал его…\\lНам больше нечего сказать.\\lБереги себя в путешествии…"
- },
- {
-  "addr": "0x03FC2DC",
-  "orig_len": 23,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "ZUKI: Go, face HO-OH. ",
-  "ru": "Зуки: Вперед, к ХО-ОХ. "
- },
- {
-  "addr": "0x03FC2F3",
-  "orig_len": 24,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "NAOKO: Go, face HO-OH. ",
-  "ru": "Наоко: Вперед, к ХО-ОХ. "
- },
- {
-  "addr": "0x03FC30B",
-  "orig_len": 23,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "MIKI: Go, face HO-OH. ",
-  "ru": "Мики: Вперед, к ХО-ОХ. "
- },
- {
-  "addr": "0x03FC322",
-  "orig_len": 23,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "SAYO: Go, face HO-OH. ",
-  "ru": "Сайо: Вперед, к ХО-ОХ. "
- },
- {
-  "addr": "0x03FC339",
-  "orig_len": 23,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "KUNI: Go, face HO-OH. ",
-  "ru": "Куни: Вперед, к ХО-ОХ. "
- },
- {
-  "addr": "0x03FC350",
-  "orig_len": 234,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "KIMONO GIRL: That’s right.\\nThis is where we welcome HO-OH.\\pWhen the dance we practiced many\\ndays becomes one with the sound of the\\pCLEAR BELL we entrusted to you, then\\nHO-OH shall come down from the great\\larch of the sky once again. ",
-  "ru": "Девушка В кимоно: Верно. Именно здесь\\nмы приветствуем ХО-ОХ. Когда танец,\\lкоторый мы репетировали множество\\lдней, сольется со звуком чистого\\lколокольчика, доверенного тебе, ХО-ОХ\\lвновь спустится с великой небесной\\lарки. "
- },
- {
-  "addr": "0x03FC43A",
-  "orig_len": 325,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    1
-   ],
-   [
-    253,
-    1
-   ]
-  ],
-  "en": "That is indeed HO-OH...\\nThe guardian of the sky from\\pancient times... \\pSo many have tried again and again,\\nonly to fail...\\p{FD:01}, your heart in complete\\nharmony with the CLEAR BELL has finally\\pallowed it to appear...\\n{FD:01}, don’t you see?\\pHO-OH... It must have been waiting for\\nsomeone like you all this time.\\pWouldn’t you agree? ",
-  "ru": "Это и правда ХО-ОХ…\\nНебесный стража древности…\\lСтолько людей пытались снова и снова,\\lно терпели неудачу…\\l{FD:01}, твое сердце в полной\\lгармонии с чистым колокольчиком\\lнаконец позволило ему явиться…\\l{FD:01}, разве ты не видишь?\\lХО-ОХ… Он, должно быть, ждал\\lкого-то вроде тебя всё это время.\\lСогласен? "
- },
- {
-  "addr": "0x03FC57F",
-  "orig_len": 176,
-  "max_line_px": 211,
-  "ctrl_sig": [],
-  "en": "KIMONO GIRL: HO-OH has acknowledged\\nyour strength, but one guardian remains.\\pTake the SILVER WING as well.\\pBring the TIDAL BELL to the WHIRL\\nISLANDS.\\pWe will be waiting there.",
-  "ru": "Девушка В кимоно: ХО-ОХ признал\\nтвою силу, но остался один страж.\\lВозьми и серебряное крыло.\\lОтнеси колокол приливов на\\lсвирепые острова.\\lМы будем ждать там."
- },
- {
-  "addr": "0x03FC62F",
-  "orig_len": 57,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You have done a great job.\\nSay hello to PROF.ELM for us.",
-  "ru": "Вы отлично поработали.\\nПередайте привет проф. Элму от нас."
- },
- {
-  "addr": "0x03FC6C1",
-  "orig_len": 128,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve made it to TOHJO FALLS.\\pTo fish in waters this challenging,\\nyou need a ROD for the challenge.\\pHere, take this SUPER ROD!",
-  "ru": "Вы добрались до водопадов тохджо.\\nЧтобы рыбачить в таких бурных\\lводах, вам понадобится удочка.\\lДержи суперудочку!"
- },
- {
-  "addr": "0x03FC741",
-  "orig_len": 66,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "With the SUPER ROD, you can hook\\nPOKéMON from the deepest waters.",
-  "ru": "С помощью суперудочки можно\\nвылавливать покемонов из самых\\lглубоких вод."
- },
- {
-  "addr": "0x03FC783",
-  "orig_len": 73,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Use the SUPER ROD in deep water.\\pYou never know what POKéMON\\nmight bite!",
-  "ru": "Используйте суперудочку на глубокой\\nводе.\\pНикогда не знаешь, какой покемон может\\nклюнуть!"
- },
- {
-  "addr": "0x03FC7ED",
-  "orig_len": 34,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "A radio...\\nThe battery is dead...",
-  "ru": "Радио…\\nБатарея села…"
- },
- {
-  "addr": "0x03FC87F",
-  "orig_len": 77,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Wow, the TRAINER HILL is huge!\\pThere must be many kinds of\\nPOKéMON in there!",
-  "ru": "Ух ты, холм тренеров просто огромный!\\pСколько же разных видов покемонов\\nможет там обитать!"
- },
- {
-  "addr": "0x03FC8CC",
-  "orig_len": 111,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "In the BATTLE TENTS, you can\\nuse only three POKéMON.\\pIt’s so hard to decide which\\nthree should go into battle…",
-  "ru": "В боевых шатрах можно использовать\\nтолько трех покемонов.\\pТак сложно решить, кого именно\\nвзять в бой…"
- },
- {
-  "addr": "0x03FC93B",
-  "orig_len": 99,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Hehehe, I snuck out from work.\\pI can’t bail out until I’ve won!\\pI have to win it all. That I must!",
-  "ru": "Хе-хе, я сбежал с работы.\\pНе уйду, пока не выиграю! Я должен\\nпобедить любой ценой. Обязательно!"
- },
- {
-  "addr": "0x03FC99E",
-  "orig_len": 87,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "↑ TRAINER HILL ENTRANCE\\p’Scale the heights, you hot-blooded\\nTRAINERS!’\\p→ BATTLE TENTS.",
-  "ru": "{RAW:79} Вход на Холм тренеров\\p“Покорите вершины, горячие тренеры!”\\p{RAW:7C} Боевые шатры."
- },
- {
-  "addr": "0x03FC9F5",
-  "orig_len": 54,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "BATTLE TENT: FACTORY\\n’Find it! The ultimate POKéMON!’",
-  "ru": "Боевой шатер: фабрика\\n“Найди его: идеального покемона!”"
- },
- {
-  "addr": "0x03FCA2B",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "BATTLE TENT: PALACE\\n’Feast Your Eyes on Battles!’",
-  "ru": "Боевой шатер: дворец\\n“Насладитесь зрелищными боями!”"
- },
- {
-  "addr": "0x03FCA5D",
-  "orig_len": 52,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "BATTLE TENT: ARENA\\n’May the Greatest Teams Gather!’",
-  "ru": "Боевой шатер: арена\\n“Да сойдутся величайшие команды!”"
- },
- {
-  "addr": "0x03FCA91",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "The TRAINER HILL is currently\\nclosed for repairs.",
-  "ru": "Холм тренеров в настоящее время\\nзакрыт на ремонт."
- },
- {
-  "addr": "0x03FCACF",
-  "orig_len": 54,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Moves can be managed from the\\nPOKEMON summary screen.",
-  "ru": "Приёмами можно управлять на\\nэкране сводки покемона."
- },
- {
-  "addr": "0x03FD2A6",
-  "orig_len": 28,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You already have this item.",
-  "ru": "У вас уже есть этот предмет."
- },
- {
-  "addr": "0x03FD2C2",
-  "orig_len": 99,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Hi! If you are looking for the\\nWONDERTRADE, they’re now located in\\levery POKéMON CENTER. Have fun!",
-  "ru": "Привет! Если вы ищете счастливый обмен\\n(WONDERTRADE), теперь они находятся в\\lкаждом покецентре. Приятной игры!"
- },
- {
-  "addr": "0x03FD325",
-  "orig_len": 150,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Hello, this is the EXCHANGE SERVICE\\nCORNER.\\pWe exchange the Battle Points you\\nhave collected for lovely prizes.\\pPlease choose a prize from this list.",
-  "ru": "Здравствуйте, это уголок службы\\nобмена. Мы обмениваем собранные вами\\lбоевые очки на прекрасные призы.\\lПожалуйста, выберите приз из этого\\lсписка."
- },
- {
-  "addr": "0x03FD3E1",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the KISS POSTER.\\nIs that correct?",
-  "ru": "Вы выбрали постер С поцелуем.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD411",
-  "orig_len": 49,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the KISS CUSHION.\\nIs that correct?",
-  "ru": "Вы выбрали подушку С поцелуем.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD442",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the SMOOCHUM DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу смучума.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD474",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the TOGEPI DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу тогепи.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD4A4",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the MEOWTH DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу Мяута.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD4D4",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the CLEFAIRY DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу клефейри.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD506",
-  "orig_len": 47,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the DITTO DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу дитто.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD535",
-  "orig_len": 51,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the CYNDAQUIL DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу синдаквила.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD568",
-  "orig_len": 51,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the CHIKORITA DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу чикориты.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD59B",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the TOTODILE DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу тотодайла.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD5CD",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the LAPRAS DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу лапраса.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD5FD",
-  "orig_len": 49,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the SNORLAX DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу снорлакса.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD62E",
-  "orig_len": 50,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the VENUSAUR DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу венусазвра.\\nЭто верно?"
- },
- {
-  "addr": "0x03FD660",
-  "orig_len": 51,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the CHARIZARD DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу чаризарда.\\nВерно?"
- },
- {
-  "addr": "0x03FD693",
-  "orig_len": 51,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the BLASTOISE DOLL.\\nIs that correct?",
-  "ru": "Вы выбрали куклу бластойза.\\nВерно?"
- },
- {
-  "addr": "0x03FD6C6",
-  "orig_len": 44,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the PROTEIN.\\nIs that correct?",
-  "ru": "Вы выбрали протеин.\\nВерно?"
- },
- {
-  "addr": "0x03FD6F2",
-  "orig_len": 44,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the CALCIUM.\\nIs that correct?",
-  "ru": "Вы выбрали кальций.\\nВерно?"
- },
- {
-  "addr": "0x03FD71E",
-  "orig_len": 41,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the IRON.\\nIs that correct?",
-  "ru": "Вы выбрали железо.\\nВерно?"
- },
- {
-  "addr": "0x03FD747",
-  "orig_len": 41,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the ZINC.\\nIs that correct?",
-  "ru": "Вы выбрали цинк.\\nВерно?"
- },
- {
-  "addr": "0x03FD770",
-  "orig_len": 43,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the CARBOS.\\nIs that correct?",
-  "ru": "Вы выбрали карбос.\\nВерно?"
- },
- {
-  "addr": "0x03FD79B",
-  "orig_len": 42,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the HP UP.\\nIs that correct?",
-  "ru": "Вы выбрали увеличитель ОЗ.\\nВерно?"
- },
- {
-  "addr": "0x03FD7C5",
-  "orig_len": 49,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the BRIGHTPOWDER.\\nIs that correct?",
-  "ru": "Вы выбрали светящуюся пудру.\\nВерно?"
- },
- {
-  "addr": "0x03FD7F6",
-  "orig_len": 47,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the WHITE HERB.\\nIs that correct?",
-  "ru": "Вы выбрали белую траву.\\nВерно?"
- },
- {
-  "addr": "0x03FD825",
-  "orig_len": 47,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the QUICK CLAW.\\nIs that correct?",
-  "ru": "Вы выбрали быстрый Коготь.\\nВерно?"
- },
- {
-  "addr": "0x03FD854",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the MENTAL HERB.\\nIs that correct?",
-  "ru": "Вы выбрали ментальную траву.\\nВерно?"
- },
- {
-  "addr": "0x03FD884",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the CHOICE BAND.\\nIs that correct?",
-  "ru": "Вы выбрали ленту выбора.\\nВерно?"
- },
- {
-  "addr": "0x03FD8B4",
-  "orig_len": 48,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the KING’S ROCK.\\nIs that correct?",
-  "ru": "Вы выбрали коронный камень.\\nВерно?"
- },
- {
-  "addr": "0x03FD8E4",
-  "orig_len": 47,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the FOCUS BAND.\\nIs that correct?",
-  "ru": "Вы выбрали фокусирующую ленту.\\nВерно?"
- },
- {
-  "addr": "0x03FD913",
-  "orig_len": 47,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the SCOPE LENS.\\nIs that correct?",
-  "ru": "Вы выбрали линзу прицела.\\nВерно?"
- },
- {
-  "addr": "0x03FD942",
-  "orig_len": 46,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’ve chosen the LEFTOVERS.\\nIs that correct?",
-  "ru": "Вы выбрали остатки.\\nВерно?"
- },
- {
-  "addr": "0x03FD970",
-  "orig_len": 45,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Thank you!\\nWe’ll send it to your PC at home.",
-  "ru": "Большое спасибо!\\nМы отправим это на ваш ПК дома."
- },
- {
-  "addr": "0x03FD99D",
-  "orig_len": 20,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Here is your prize!",
-  "ru": "Вот ваш приз!"
- },
- {
-  "addr": "0x03FD9B1",
-  "orig_len": 51,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m so sorry…\\nYou don’t have enough Battle Points…",
-  "ru": "Мне очень жаль…\\nУ вас недостаточно боевых очков…"
- },
- {
-  "addr": "0x03FD9E4",
-  "orig_len": 42,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m so sorry…\\nYour PC appears to be full…",
-  "ru": "Мне очень жаль…\\nПохоже, ваш ПК переполнен…"
- },
- {
-  "addr": "0x03FDA0E",
-  "orig_len": 47,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "I’m so sorry…\\nYou don’t have space to hold it…",
-  "ru": "Мне очень жаль…\\nУ вас нет места, чтобы взять это…"
- },
- {
-  "addr": "0x03FDA3D",
-  "orig_len": 75,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Thank you very much.\\pPlease visit us when you have\\nsaved up Battle Points.",
-  "ru": "Большое спасибо.\\pПожалуйста, загляните к нам, когда\\nнакопите боевые очки."
- },
- {
-  "addr": "0x03FDA88",
-  "orig_len": 115,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, they’re so nice!\\nI wish I had them!\\lCute cushions!\\lBig plush DOLLS!\\lLittle plush DOLLS!\\lI wish I had them all!",
-  "ru": "Ой, они такие милые!\\nХотел бы я их получить!\\lМилые подушки!\\lБольшие плюшевые куклы!\\lМаленькие плюшевые куклы!\\lХотел бы я собрать их все!"
- },
- {
-  "addr": "0x03FDAFB",
-  "orig_len": 94,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Leave it to your mommy!\\pIf it’s anything you want, I’ll go\\nthrough anything to get it, honey!",
-  "ru": "Предоставьте это мамочке!\\pЕсли это что-то, чего ты хочешь, я\\nпойду на всё, чтобы достать это,\\lсолнышко!"
- },
- {
-  "addr": "0x03FDB59",
-  "orig_len": 107,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "If I can get hold of the items here,\\nmy POKéMON will get tougher.\\pYou bet they will!\\nNo question about it!",
-  "ru": "Если я смогу раздобыть здесь предметы,\\nмои покемоны станут сильнее.\\pМожешь не сомневаться!\\nБез сомнений!"
- },
- {
-  "addr": "0x03FDBC4",
-  "orig_len": 148,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Hah?\\nWhat are you gawking at?\\pI don’t like you staring at my plush\\ndoll like that.\\pIf you want it, go get one yourself!\\nIsn’t that right, SMOOCHUM?",
-  "ru": "А?\\nНа что это ты пялишься?\\pМне не нравится, как ты смотришь на мою\\nплюшевую куклу.\\pЕсли хочешь такую, иди добудь сам!\\nПравда ведь, смучум?"
- },
- {
-  "addr": "0x03FDC58",
-  "orig_len": 125,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Did you know?\\pIf you stretch your record at any of\\nthe BATTLE facilities, they start\\lgiving you more and more Battle Points.",
-  "ru": "А ты знал?\\pЕсли улучшать свой рекорд в любых\\nбоевых объектах, они начинают выдавать\\lвсё больше и больше боевых очков."
- },
- {
-  "addr": "0x03FE2C9",
-  "orig_len": 87,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You’re headed to AZALEA, are you?\\pLet my POKéMON see if you are good\\nenough to battle.",
-  "ru": "Вы направляетесь в азалию (AZALEA),\\nда?\\pПусть мои покемоны оценят, достаточно\\nли вы сильны для боя."
- },
- {
-  "addr": "0x03FE320",
-  "orig_len": 12,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, oh, oh!",
-  "ru": "Ой-ой-ой!"
- },
- {
-  "addr": "0x03FE32C",
-  "orig_len": 77,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "All right, then! I’ve decided.\\pI’m not leaving until my POKéMON\\nget tougher!",
-  "ru": "Ну ладно! Я решил.\\pНе уйду, пока мои покемоны\\nне станут сильнее!"
- },
- {
-  "addr": "0x03FE3FB",
-  "orig_len": 68,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Every Friday, you can hear POKéMON\\nroars from deep inside the cave.",
-  "ru": "Каждую пятницу из глубин пещеры\\nдоносятся грозные рыки покемонов."
+  "en": "No inner tube for me.\\pI’m hanging on to a sea\\nPOKéMON!",
+  "ru": "Надувной круг мне не\\nнужен.\\pЯ держусь за морского\\nпокемона!"
  }
 ]

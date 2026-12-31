@@ -383,6 +383,7 @@ class TestUiGraphicsPatching(unittest.TestCase):
             build_pokedex_list_sprites,
             build_pokedex_main_tileset_and_menus,
             build_pokedex_stat_labels_raw,
+            build_pokedex_top_tab_tilesets,
             build_summary_ribbon_tilemap,
             lz77_decompress,
             lz77_validate_vram_safe,
@@ -446,6 +447,18 @@ class TestUiGraphicsPatching(unittest.TestCase):
             self.assertTrue(lz77_validate_vram_safe(comp_s, 0))
             ds, _ = lz77_decompress(comp_s, 0)
             self.assertEqual(len(ds), 8192)
+
+        # 5. Chunky bold Russian Pokédex top tabs (ИНФО/АРЕА/СТАТЫ/ЭВО/РЫК/РАЗМ) fit 100% in-place
+        tab_blobs = build_pokedex_top_tab_tilesets(self.orig)
+        self.assertEqual(set(tab_blobs.keys()), {0x1FD1A60, 0x1FD2184, 0x1FD2504})
+        for addr, comp_t in tab_blobs.items():
+            self.assertTrue(lz77_validate_vram_safe(comp_t, 0))
+            orig_t, orig_cl = lz77_decompress(self.orig, addr)
+            self.assertLessEqual(len(comp_t), orig_cl, f"Tab tileset 0x{addr:07X} exceeded in-place slot")
+            new_t, _ = lz77_decompress(comp_t, 0)
+            self.assertEqual(len(new_t), len(orig_t))
+            self.assertNotEqual(new_t, orig_t)
+            self.assertTrue(_nibble_set(new_t).issubset(_nibble_set(orig_t)))
 
 
 if __name__ == "__main__":

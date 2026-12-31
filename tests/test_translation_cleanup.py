@@ -94,9 +94,9 @@ class TestTranslationCleanup(unittest.TestCase):
             gba = [n for n in z.namelist() if n.lower().endswith(".gba")][0]
             cls.orig_rom = z.read(gba)
 
-    def test_total_shard_count_is_26300(self) -> None:
+    def test_total_shard_count_is_27487(self) -> None:
         total = sum(len(entries) for _, entries in self.shards)
-        self.assertEqual(total, 26_300)
+        self.assertEqual(total, 27_487)
 
     def test_zero_pokedex_mixed_english_russian_leaks(self) -> None:
         bad = []
@@ -711,6 +711,21 @@ class TestTranslationCleanup(unittest.TestCase):
                         bad_pagination.append((fname, e["addr"], f"n_after_l:{pg[:60]}"))
                         break
         self.assertEqual(bad_pagination, [], f"{len(bad_pagination)} off-screen dialogue breaks: {bad_pagination[:10]}")
+
+    def test_shiny_and_radiant_terminology_unified(self) -> None:
+        """Shiny = indeclinable Шайни; Radiant = declinable Лучистый/Лучистая/Лучистые."""
+        ui_map = {e["addr"]: e["ru"] for e in self.by_name["ui_battle"]}
+        self.assertEqual(ui_map["0x197F2D7"], "ШАНС ШАЙНИ")
+        self.assertEqual(ui_map["0x197F2E2"], "ШАНС ЛУЧИСТЫХ")
+        self.assertEqual(ui_map["0x197F155"], "ПРАВ. ЛУЧИСТЫХ")
+        self.assertEqual(ui_map["0x197F20E"], "ТОЛЬКО ЛУЧИСТ.")
+        self.assertEqual(ui_map["0x1980D32"], "Шанс встретить шайни покемона.")
+        self.assertEqual(ui_map["0x1980D46"], "Шанс встретить лучистого покемона.")
+        self.assertEqual(ui_map["0x19A8C00"], "ШАЙНИ ")
+        self.assertEqual(ui_map["0x19A8C07"], "ЛУЧИСТЫЙ ")
+        self.assertEqual(ui_map["0x19A8C10"], "ШАЙНИ ЛУЧИСТЫЙ ")
+        self.assertNotIn("блестящ", ui_map["0x1980D32"].lower())
+        self.assertNotIn("сияющ", ui_map["0x197F2E2"].lower())
 
 
 if __name__ == "__main__":

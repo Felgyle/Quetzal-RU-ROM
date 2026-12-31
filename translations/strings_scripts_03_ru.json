@@ -1,5 +1,13 @@
 [
  {
+  "addr": "0x033D540",
+  "orig_len": 112,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "My, my, if only you could maintain\\na certain level of decorum…\\pGaaah, here!\\nHurry with that FRONTIER PASS, you!",
+  "ru": "Ох, если бы ты только мог поддерживать\\nопределенный уровень приличия…\\lГааах, сюда!\\lПоторопись с этим проходом ПО региону!"
+ },
+ {
   "addr": "0x033D5B0",
   "orig_len": 43,
   "max_line_px": 208,
@@ -10159,6 +10167,14 @@
   "ru": "Пожалуйста, войдите."
  },
  {
+  "addr": "0x0366F34",
+  "orig_len": 34,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "I’ll direct you to your room now.",
+  "ru": "Сейчас я провожу тебя в комнату."
+ },
+ {
   "addr": "0x0366F56",
   "orig_len": 85,
   "max_line_px": 208,
@@ -10247,6 +10263,14 @@
   "ctrl_sig": [],
   "en": "The link will be terminated if you\\nleave the room. Is that okay?",
   "ru": "Связь будет прервана, если вы\\nпокинете комнату. Всё в порядке?"
+ },
+ {
+  "addr": "0x0367178",
+  "orig_len": 69,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Terminating link…\\nYou will be escorted out of\\lthe room. Please wait.",
+  "ru": "Связь прерывается…\\nТебя выведут из комнаты.\\lПожалуйста, подожди."
  },
  {
   "addr": "0x03671BD",
@@ -10533,6 +10557,14 @@
   "ctrl_sig": [],
   "en": "Which POKéMON would you like to\\nenter?",
   "ru": "Какого покемона вы хотите выставить?"
+ },
+ {
+  "addr": "0x0367B8F",
+  "orig_len": 60,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Okay, you’re all good to go.\\nDon’t let the others beat you!",
+  "ru": "Всё готово, можешь идти.\\nНе дай остальным тебя обойти!"
  },
  {
   "addr": "0x0367BEF",
@@ -10967,6 +10999,19 @@
   "ru": "МХ: Привет! Мы только начинаем\\nконкурс для покемонов ранга {FD:04}\\l{FD:03}!\\lУчаствующие тренеры и их\\lпокемоны:"
  },
  {
+  "addr": "0x036A6D8",
+  "orig_len": 134,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    3
+   ]
+  ],
+  "en": "MC: Hello! We’re just getting started\\nwith a 4-player linked POKéMON\\l{FD:03}!\\pThe participating TRAINERS and their\\nPOKéMON are as follows:",
+  "ru": "Ведущий: Привет! Мы начинаем\\nсетевой {FD:03}\\lпокемонов на 4 игроков!\\pВот тренеры-участники\\nи их покемоны:"
+ },
+ {
   "addr": "0x036A75E",
   "orig_len": 27,
   "max_line_px": 208,
@@ -11175,6 +11220,27 @@
   "ru": "Пожалуйста, подождите.\\n… … Кнопка B: Отмена"
  },
  {
+  "addr": "0x036AF41",
+  "orig_len": 75,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    3
+   ]
+  ],
+  "en": "Your POKéMON will be entered in\\nthe CONTEST.\\pYour POKéMON is Entry No. {FD:03}.",
+  "ru": "Твой покемон зарегистрирован\\nна конкурс.\\pЕго номер участника - {FD:03}."
+ },
+ {
+  "addr": "0x036AF8C",
+  "orig_len": 32,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "The CONTEST will begin shortly.",
+  "ru": "Конкурс скоро начнётся."
+ },
+ {
   "addr": "0x036AFAC",
   "orig_len": 119,
   "max_line_px": 208,
@@ -11285,6 +11351,75 @@
   "ctrl_sig": [],
   "en": "Which CONTEST MODE would you like\\nto enter?",
   "ru": "В какой режим конкурса вы хотите\\nвойти?"
+ },
+ {
+  "addr": "0x036B872",
+  "orig_len": 73,
+  "max_line_px": 208,
+  "ctrl_sig": [
+   [
+    253,
+    3
+   ]
+  ],
+  "en": "MC: Hello! We’re just getting started\\nwith a 4-player linked POKéMON\\l{FD:03}!",
+  "ru": "Ведущий: Привет! Мы начинаем\\nсетевой {FD:03}\\lпокемонов на 4 игроков!"
+ },
+ {
+  "addr": "0x036B8BB",
+  "orig_len": 61,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "The participating TRAINERS and their\\nPOKéMON are as follows:",
+  "ru": "Вот тренеры-участники\\nи их покемоны:"
+ },
+ {
+  "addr": "0x036B8F8",
+  "orig_len": 85,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "MC: We’ve just seen the four POKéMON\\ncontestants.\\pNow it’s time for primary judging!",
+  "ru": "Ведущий: Мы только что увидели\\nвсех четырёх участников.\\pА теперь время первого отбора!"
+ },
+ {
+  "addr": "0x036B94D",
+  "orig_len": 62,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "The audience will vote on their\\nfavorite POKéMON contestants.",
+  "ru": "Зрители проголосуют за своих\\nлюбимых покемонов-участников."
+ },
+ {
+  "addr": "0x036B98B",
+  "orig_len": 47,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Without any further ado,\\nlet the voting begin!",
+  "ru": "Без лишних предисловий -\\nголосование объявляю открытым!"
+ },
+ {
+  "addr": "0x036B9BA",
+  "orig_len": 95,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Voting is now complete!\\pWhile the votes are being tallied,\\nlet’s move on to secondary judging!",
+  "ru": "Голосование завершено!\\pПока идёт подсчёт голосов,\\nпереходим ко второму этапу!"
+ },
+ {
+  "addr": "0x036BA19",
+  "orig_len": 133,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "The second stage of judging is\\nthe much-anticipated appeal time!\\pMay the contestants amaze us with\\nsuperb appeals of dazzling moves!",
+  "ru": "Второй этап судейства -\\nдолгожданный показ талантов!\\pПусть участники поразят нас\\nослепительными приёмами!"
+ },
+ {
+  "addr": "0x036BA9E",
+  "orig_len": 45,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "Let’s see a little enthusiasm!\\nLet’s appeal!",
+  "ru": "Больше энтузиазма!\\nПора показать себя!"
  },
  {
   "addr": "0x036BACB",
@@ -15434,224 +15569,5 @@
   ],
   "en": "Introducing {FD:03} the\\n{FD:02}!\\pThe nickname {FD:03}…\\pEven the nickname exudes an air that\\nproclaims “{FD:04}”!",
   "ru": "Представляем {FD:03} -\\n{FD:02}!\\pОдно прозвище {FD:03}…\\nДаже прозвище излучает атмосферу,\\lкричащую “{FD:04}”!"
- },
- {
-  "addr": "0x036E2A8",
-  "orig_len": 131,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    2
-   ]
-  ],
-  "en": "Anyway, when the TRAINER {FD:02}\\nentered the POKéMON in a CONTEST,\\lwe managed to get a few impassioned\\lquotes about the trusty partner.",
-  "ru": "В общем, когда тренер {FD:02} выставил\\nпокемона на конкурс, нам удалось\\lзаписать несколько страстных цитат об\\lэтом верном партнере."
- },
- {
-  "addr": "0x036E32B",
-  "orig_len": 187,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    2
-   ],
-   [
-    253,
-    3
-   ],
-   [
-    253,
-    2
-   ],
-   [
-    253,
-    4
-   ],
-   [
-    253,
-    2
-   ]
-  ],
-  "en": "Asked about the CONTEST afterwards,\\n{FD:02} happily replied with a huge\\lgrin, “{FD:03}!”\\pWell, sure, {FD:02}’s POKéMON came in\\nnumber {FD:04} in the CONTEST.\\pThat line perfectly suits {FD:02}\\nright now, I’d say!",
-  "ru": "На вопрос о конкурсе после выступления\\n{FD:02} с широкой улыбкой\\lрадостно ответил: “{FD:03}!”\\pНу конечно, покемон тренера {CASE:gen}{FD:02}\\nзанял {FD:04}-е место в конкурсе.\\pЯ бы сказал, что эта фраза\\nсейчас идеально подходит {FD:02}!"
- },
- {
-  "addr": "0x036E3E6",
-  "orig_len": 198,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    2
-   ],
-   [
-    253,
-    3
-   ],
-   [
-    253,
-    2
-   ],
-   [
-    253,
-    4
-   ],
-   [
-    253,
-    2
-   ]
-  ],
-  "en": "Asked about the CONTEST afterwards,\\n{FD:02} replied with a tinge of\\lbitterness, “{FD:03}.”\\pWell, sure, {FD:02}’s POKéMON came in\\nnumber {FD:04} in the CONTEST.\\p{FD:02}’s disappointment comes across\\nloud and clear, I’d say!",
-  "ru": "Спросив о конкурсе после, {FD:02} ответил с\\nоттенком горечи: “{FD:03}”.pНу конечно,\\lпокемон {CASE:gen}{FD:02} занял {FD:04}-е место в\\lконкурсе.pРазочарование {CASE:gen}{FD:02} ощущается\\lгромко и четко, я бы сказал!"
- },
- {
-  "addr": "0x036E4AC",
-  "orig_len": 191,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    2
-   ],
-   [
-    253,
-    3
-   ],
-   [
-    253,
-    4
-   ],
-   [
-    253,
-    3
-   ],
-   [
-    253,
-    2
-   ]
-  ],
-  "en": "Wouldn’t you also like to know what\\n{FD:02} imagines {FD:03} to be?\\pYou bet we did!\\nSo we asked, of course!\\pThe answer is all perfectly condensed:\\n“{FD:04}!”\\pThat’s what the concept of {FD:03}\\nrepresents to {FD:02}!",
-  "ru": "Разве тебе тоже не хотелось бы узнать,\\nчто {FD:02} воображает о {FD:03}?\\pЕще как хотелось!\\nТак что мы, конечно, спросили!\\pОтвет полностью сгущен:\\n“{FD:04}!”\\pВот что концепция {FD:03}\\nпредставляет для {FD:02}!"
- },
- {
-  "addr": "0x036E56B",
-  "orig_len": 56,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    3
-   ],
-   [
-    253,
-    2
-   ],
-   [
-    253,
-    4
-   ]
-  ],
-  "en": "The last move {FD:03} used by\\nthe {FD:02} is entirely about\\l“{FD:04}”!",
-  "ru": "Последний прием {FD:03}, использованный\\n{FD:02}, полностью посвящен\\l“{FD:04}”!"
- },
- {
-  "addr": "0x036E5A3",
-  "orig_len": 138,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    2
-   ],
-   [
-    253,
-    3
-   ],
-   [
-    253,
-    2
-   ]
-  ],
-  "en": "Bravo, {FD:02}!\\nBravo, {FD:03}!\\pI hope we can count on seeing\\n{FD:02} scale even greater heights!\\pThat’s all the time we have!\\nUntil next time, see you!",
-  "ru": "Браво, {FD:02}! Браво, {FD:03}!\\pНадеюсь, мы сможем рассчитывать на\\nто, что {FD:02} покорит еще большие высоты!\\pНа этом у нас все! До новых встреч,\\nувидимся!"
- },
- {
-  "addr": "0x036E62D",
-  "orig_len": 30,
-  "max_line_px": 208,
-  "ctrl_sig": [
-   [
-    253,
-    2
-   ]
-  ],
-  "en": "Introducing the TRAINER’s {FD:02}!",
-  "ru": "Представляем покемона тренера {FD:02}!"
- },
- {
-  "addr": "0x036E64B",
-  "orig_len": 182,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Hello! You’re the TRAINER who just had\\na battle, right?\\pI’m gathering interviews with TRAINERS\\nall over the place.\\pMay I get a few words from you about\\nyour impressions on battling?",
-  "ru": "Привет! Ты тот тренер, у которого\\nтолько что был бой, верно?\\pЯ собираю интервью с тренерами\\nповсюду.\\pМогу я услышать несколько слов о твоих\\nвпечатлениях от сражений?"
- },
- {
-  "addr": "0x036E701",
-  "orig_len": 146,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "You will? Really?\\nThank you!\\lThen, uh…\\pHow did things turn out in\\nthe BATTLE TOWER today?\\pWere you satisfied with the battle?\\nOr are you unhappy?",
-  "ru": "Правда?\\nСпасибо!\\lТогда, эм…\\pКак обстоят дела в\\nбоевой башне сегодня?\\pТы доволен боем?\\nИли недоволен?"
- },
- {
-  "addr": "0x036E793",
-  "orig_len": 98,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh…\\nSorry we disturbed you.\\pPlease give us an interview the next\\ntime you visit the BATTLE TOWER.",
-  "ru": "Ох… Извините, что побеспокоили.\\pПожалуйста, дайте нам интервью в\\nследующий раз, когда посетите боевую\\lбашню."
- },
- {
-  "addr": "0x036E7F5",
-  "orig_len": 115,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Well, of course!\\pThat unmistakable look of satisfaction\\non your face…\\pIt’s obvious that you’ve had a great\\nbattle.",
-  "ru": "Ну конечно!\\pЭто безошибочное выражение\\nудовлетворения на твоем лице…\\pОчевидно, что у тебя был отличный бой."
- },
- {
-  "addr": "0x036E868",
-  "orig_len": 89,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, I see…\\pWell, it certainly is difficult to make a\\nbattle turn out exactly as planned.",
-  "ru": "О, понятно…\\pНу, конечно, сложно сделать так, чтобы\\nбой прошел точно по плану."
- },
- {
-  "addr": "0x036E8C1",
-  "orig_len": 131,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, oh, may I ask one more question?\\pIf you were to describe your\\nimpressions about this battle with\\lone saying, what would it be?",
-  "ru": "О, о, могу ли я задать еще один вопрос?\\pЕсли бы ты описал свои впечатления\\nоб этом бое одним изречением, каким\\lбы оно было?"
- },
- {
-  "addr": "0x036E944",
-  "orig_len": 114,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, that is stunningly cool!\\pThat’s a great line!\\nI hope you’ll do great next time, too.\\pI hope to see you again!",
-  "ru": "О, это потрясающе круто! Отличная\\nреплика! Надеюсь, в следующий раз тебе\\lтоже повезет.\\pНадеюсь увидеться снова!"
- },
- {
-  "addr": "0x036E9B6",
-  "orig_len": 132,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "Oh, I see…\\pStill, being the silent type is also\\ncool, isn’t it?\\pI hope you’ll give me the opportunity\\nto share your thoughts again!",
-  "ru": "О, понятно…\\pИ все же быть молчаливым тоже\\nкруто, не правда ли?\\pНадеюсь, ты еще предоставишь мне\\nвозможность узнать твои мысли!"
  }
 ]

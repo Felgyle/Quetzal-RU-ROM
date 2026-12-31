@@ -268,7 +268,7 @@ class TestE2ERomAudit(unittest.TestCase):
                 )
                 total_checked += 1
 
-        self.assertEqual(total_checked, 26_300)
+        self.assertEqual(total_checked, 27_487)
 
     def test_all_26300_strings_roundtrip_straight_from_rom(self) -> None:
         """Follow actual ROM pointers (or in-place addr) and decompress straight from Pokemon_Quetzal_RU.gba."""
@@ -522,11 +522,19 @@ class TestE2ERomAudit(unittest.TestCase):
             self.assertTrue(lz77_validate_vram_safe(self.rom, off), f"VRAM-unsafe LZ77 @ ref 0x{ptr_ref:06X}")
             self.assertEqual(len(lz77_decompress(self.rom, off)[0]), exp_sz)
 
-        # Original English Pokédex top tabs (INFO/AREA/STATS/EVO/CRY/SIZE) stay 100% untouched in ROM!
-        for ptr_ref, orig_addr in ((0x282720, 0x1FD1A60), (0x282760, 0x1FD2184), (0x2827A8, 0x1FD2504)):
-            self.assertEqual(struct.unpack_from("<I", self.rom, ptr_ref)[0] - 0x08000000, orig_addr)
-            orig_t, orig_cl = lz77_decompress(self.orig, orig_addr)
-            self.assertEqual(self.rom[orig_addr : orig_addr + orig_cl], self.orig[orig_addr : orig_addr + orig_cl])
+        # Chunky bold Russian Pokédex top tabs (ИНФО/АРЕА/СТАТЫ/ЭВО/РЫК/РАЗМ) patched 100% in-place!
+        for ptr_ref, orig_addr, exp_sz in (
+            (0x282720, 0x1FD1A60, 6656),
+            (0x282760, 0x1FD2184, 3072),
+            (0x2827A8, 0x1FD2504, 4096),
+        ):
+            off = struct.unpack_from("<I", self.rom, ptr_ref)[0] - 0x08000000
+            self.assertEqual(off, orig_addr, f"Tab tileset 0x{orig_addr:07X} should fit in-place")
+            self.assertTrue(lz77_validate_vram_safe(self.rom, off))
+            dec_t, _ = lz77_decompress(self.rom, off)
+            orig_t, _ = lz77_decompress(self.orig, orig_addr)
+            self.assertEqual(len(dec_t), exp_sz)
+            self.assertNotEqual(dec_t, orig_t)
 
         # Original English POKéDEX header tiles in 0x1FCFDA8 stay untouched!
         dex_off = struct.unpack_from("<I", self.rom, 0x27DDA0)[0] - 0x08000000
@@ -538,11 +546,21 @@ class TestE2ERomAudit(unittest.TestCase):
                 tid = struct.unpack_from("<H", orig_main_tm, (ty * 32 + tx) * 2)[0] & 0x3FF
                 self.assertEqual(dec_dex[tid * 32 : (tid + 1) * 32], orig_dex[tid * 32 : (tid + 1) * 32])
 
-        # Reported Viridian NPC dialogues (0x042E9D1, 0x042EA86) must use scroll-line \l (0xFA) for line 3
-        for ext_fn, npc_addr in (("strings_scripts_07.json", 0x042E9D1), ("strings_scripts_07.json", 0x042EA86)):
-            ext_entries = {int(e["addr"], 16): e for e in _load_json(os.path.join(ROOT, "translations", "extracted", ext_fn))}
-            npc_raw = self._read_rom_pcs3(npc_addr, ext_entries[npc_addr]["refs"])
+        # Reported Viridian NPC dialogues (0x042E9D1, 0x042EA86) & Blue battle defeat/win (0x043E7AA, 0x043E7DA)
+        all_script_ext = {}
+        for sp in sorted(glob.glob(os.path.join(ROOT, "translations", "extracted", "strings_scripts_*.json"))):
+            for e in _load_json(sp):
+                all_script_ext[int(e["addr"], 16)] = e
+        for npc_addr in (0x042E9D1, 0x042EA86):
+            npc_raw = self._read_rom_pcs3(npc_addr, all_script_ext[npc_addr]["refs"])
             self.assertIn(b"\xFA", npc_raw, f"NPC dialogue @ 0x{npc_addr:07X} missing scroll \\l (0xFA)")
+        for blue_addr in (0x043E7AA, 0x043E7DA):
+            blue_raw = self._read_rom_pcs3(blue_addr, all_script_ext[blue_addr]["refs"])
+            self.assertNotEqual(
+                blue_raw,
+                bytes.fromhex(all_script_ext[blue_addr]["raw_hex"]),
+                f"Blue battle line @ 0x{blue_addr:07X} still English in ROM!",
+            )
 
         # All 25 badges in built ROM have col 30 == bg (right inner margin >= 1px) on text rows y=5..11
         sheet, _ = lz77_decompress(self.rom, GFX_ANCHORS["starter_type_badges_0"]["off"])

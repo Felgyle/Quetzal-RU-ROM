@@ -6447,7 +6447,7 @@
   "max_line_px": 112,
   "ctrl_sig": [],
   "en": "Shiny pokémon caught",
-  "ru": "Сияющих покемонов поймано"
+  "ru": "Шайни покемонов поймано"
  },
  {
   "addr": "0x05DD600",
@@ -6809,7 +6809,7 @@
   "max_line_px": 55,
   "ctrl_sig": [],
   "en": "Shiny odds",
-  "ru": "Шанс сияющего"
+  "ru": "Шанс шайни"
  },
  {
   "addr": "0x11CCDA1",
@@ -6817,7 +6817,7 @@
   "max_line_px": 76,
   "ctrl_sig": [],
   "en": "Max shiny odds",
-  "ru": "Макс. шанс сияющего"
+  "ru": "Макс. шанс шайни"
  },
  {
   "addr": "0x11CCDB0",
@@ -6825,7 +6825,7 @@
   "max_line_px": 67,
   "ctrl_sig": [],
   "en": "Radiant odds",
-  "ru": "Шанс лучистого"
+  "ru": "Шанс лучистых"
  },
  {
   "addr": "0x11CCDBD",
@@ -6833,7 +6833,7 @@
   "max_line_px": 87,
   "ctrl_sig": [],
   "en": "Max radiant odds",
-  "ru": "Макс. шанс лучистого"
+  "ru": "Макс. шанс лучистых"
  },
  {
   "addr": "0x11CCDCE",
@@ -10484,7 +10484,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "That adventure only allows\\nradiant POKéMON in the party.",
-  "ru": "В этом приключении разрешены\\nтолько сияющие покемоны в команде."
+  "ru": "В этом приключении разрешены\\nтолько лучистые покемоны в команде."
  },
  {
   "addr": "0x120C864",
@@ -37499,7 +37499,7 @@
   "max_line_px": 137,
   "ctrl_sig": [],
   "en": "That POKéMON is not Shiny.",
-  "ru": "Этот покемон не блестящий (Shiny)."
+  "ru": "Этот покемон не шайни."
  },
  {
   "addr": "0x1284190",
@@ -37507,7 +37507,7 @@
   "max_line_px": 149,
   "ctrl_sig": [],
   "en": "That POKéMON is not Radiant.",
-  "ru": "Этот ПОKEMOН не сияющий (Radiant)."
+  "ru": "Этот покемон не лучистый."
  },
  {
   "addr": "0x12841B0",
@@ -40895,7 +40895,7 @@
   "max_line_px": 97,
   "ctrl_sig": [],
   "en": "PKMN is not Radiant!",
-  "ru": "Покемон не Сияющий!"
+  "ru": "Покемон не Лучистый!"
  },
  {
   "addr": "0x1285D8B",
@@ -46937,7 +46937,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "shiny",
-  "ru": "блестящий"
+  "ru": "шайни"
  },
  {
   "addr": "0x1289070",
@@ -48520,7 +48520,7 @@
    ]
   ],
   "en": "Radiant clause active, capture blocked!{FC:09}",
-  "ru": "Сияющее правило: поимка закрыта!{FC:09}"
+  "ru": "Правило лучистых: поимка закрыта!{FC:09}"
  },
  {
   "addr": "0x128A30D",
@@ -51146,7 +51146,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "RADIANTS",
-  "ru": "СВЕТЯЩИЕСЯ"
+  "ru": "ЛУЧИСТЫЕ"
  },
  {
   "addr": "0x128B202",
@@ -51170,7 +51170,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "RADIANT",
-  "ru": "СИЯНИЕ"
+  "ru": "ЛУЧИСТЫЙ"
  },
  {
   "addr": "0x128B227",
@@ -55442,7 +55442,7 @@
   "max_line_px": 132,
   "ctrl_sig": [],
   "en": "Choose shiny probability.",
-  "ru": "Выберите вероятность блестящего."
+  "ru": "Выберите шанс шайни."
  },
  {
   "addr": "0x128C178",
@@ -55450,7 +55450,7 @@
   "max_line_px": 143,
   "ctrl_sig": [],
   "en": "Choose radiant probability.",
-  "ru": "Выберите вероятность сияющего."
+  "ru": "Выберите шанс лучистых."
  },
  {
   "addr": "0x128C194",
@@ -55658,7 +55658,7 @@
   "max_line_px": 73,
   "ctrl_sig": [],
   "en": "Radiant odds: ",
-  "ru": "Шанс сияния: "
+  "ru": "Шанс лучистых: "
  },
  {
   "addr": "0x128C3E8",
@@ -60722,7 +60722,7 @@
   "max_line_px": 193,
   "ctrl_sig": [],
   "en": "Cannot separate: the stored POKéMON\\nis not shiny.",
-  "ru": "Невозможно разделить: сохраненный\\nпокемон не блестящий."
+  "ru": "Невозможно разделить: сохранённый\\nпокемон не шайни."
  },
  {
   "addr": "0x12CCED1",
@@ -60730,7 +60730,7 @@
   "max_line_px": 193,
   "ctrl_sig": [],
   "en": "Cannot separate: the stored POKéMON\\nis not radiant.",
-  "ru": "Невозможно разделить: сохраненный\\nпокемон не сияющий."
+  "ru": "Невозможно разделить: сохранённый\\nпокемон не лучистый."
  },
  {
   "addr": "0x12CECD8",
@@ -66453,7 +66453,7 @@
    ]
   ],
   "en": "Shiny:                   \\n   {FD:03}             \\n              \\n                ",
-  "ru": "Сияющий:                 \\n   {FD:03}             \\n              \\n"
+  "ru": "Шайни:                   \\n   {FD:03}             \\n              \\n"
  },
  {
   "addr": "0x19792F1",
@@ -73094,7 +73094,7 @@
    ]
   ],
   "en": "{FD:04} radiant",
-  "ru": "{FD:04} сияющий"
+  "ru": "{FD:04} лучистый"
  },
  {
   "addr": "0x197D92B",
@@ -73107,7 +73107,7 @@
    ]
   ],
   "en": "{FD:04} radiant, 3 perfect IVs",
-  "ru": "{FD:04} сияющий, 3 идеальных IV"
+  "ru": "{FD:04} лучистый, 3 идеальных IV"
  },
  {
   "addr": "0x197D945",
@@ -73120,7 +73120,7 @@
    ]
   ],
   "en": "{FD:04} radiant, 6 perfect IVs",
-  "ru": "{FD:04} сияющий, 6 идеальных IV"
+  "ru": "{FD:04} лучистый, 6 идеальных IV"
  },
  {
   "addr": "0x197D95F",
@@ -73133,7 +73133,7 @@
    ]
   ],
   "en": "{FD:04} shiny radiant",
-  "ru": "{FD:04} шайни сияющий"
+  "ru": "{FD:04} шайни лучистый"
  },
  {
   "addr": "0x197D970",
@@ -73146,7 +73146,7 @@
    ]
   ],
   "en": "{FD:04} shiny radiant, 3 perfect IVs",
-  "ru": "{FD:04} шайни сияющий, 3 идеальных IV"
+  "ru": "{FD:04} шайни лучистый, 3 идеальных IV"
  },
  {
   "addr": "0x197D990",
@@ -73159,7 +73159,7 @@
    ]
   ],
   "en": "{FD:04} shiny radiant, 6 perfect IVs",
-  "ru": "{FD:04} шайни сияющий, 6 идеальных IV"
+  "ru": "{FD:04} шайни лучистый, 6 идеальных IV"
  },
  {
   "addr": "0x197DADC",
@@ -73399,7 +73399,7 @@
   "max_line_px": 81,
   "ctrl_sig": [],
   "en": "RADIANT CLAUSE",
-  "ru": "ПРАВ. СИЯЮЩИХ"
+  "ru": "ПРАВ. ЛУЧИСТЫХ"
  },
  {
   "addr": "0x197F164",
@@ -73503,7 +73503,7 @@
   "max_line_px": 69,
   "ctrl_sig": [],
   "en": "RADIANT ONLY",
-  "ru": "ТОЛЬКО СИЯЮЩ."
+  "ru": "ТОЛЬКО ЛУЧИСТ."
  },
  {
   "addr": "0x197F21B",
@@ -73607,7 +73607,7 @@
   "max_line_px": 69,
   "ctrl_sig": [],
   "en": "RADIANT ODDS",
-  "ru": "ШАНС СИЯЮЩИХ"
+  "ru": "ШАНС ЛУЧИСТЫХ"
  },
  {
   "addr": "0x197F2EF",
@@ -74232,7 +74232,7 @@
   "max_line_px": 180,
   "ctrl_sig": [],
   "en": "The player can always catch shiny\\nPOKéMON.",
-  "ru": "Игрок всегда может поймать\\nблестящего покемона."
+  "ru": "Игрок всегда может поймать\\nшайни покемона."
  },
  {
   "addr": "0x197FDB3",
@@ -74240,7 +74240,7 @@
   "max_line_px": 187,
   "ctrl_sig": [],
   "en": "The player can only catch a radiant\\nPOKéMON if it’s the first encounter.",
-  "ru": "Сияющего можно поймать, только\\nесли это первая встреча."
+  "ru": "Лучистого можно поймать, только\\nесли это первая встреча."
  },
  {
   "addr": "0x197FDFC",
@@ -74773,7 +74773,7 @@
    ]
   ],
   "en": "Shiny only clause {FC:01:07}{FC:01:08}OFF.",
-  "ru": "Только Сияющие: {FC:01:07}{FC:01:08}Выкл."
+  "ru": "Только Шайни: {FC:01:07}{FC:01:08}Выкл."
  },
  {
   "addr": "0x1980772",
@@ -74808,7 +74808,7 @@
   "max_line_px": 187,
   "ctrl_sig": [],
   "en": "Only radiant Pokémon can be caught.",
-  "ru": "Ловить можно только сияющих."
+  "ru": "Ловить можно только лучистых."
  },
  {
   "addr": "0x19808AE",
@@ -75018,7 +75018,7 @@
   "max_line_px": 103,
   "ctrl_sig": [],
   "en": "Pokémon shiny odds.",
-  "ru": "Шанс встретить блестящего покемона."
+  "ru": "Шанс встретить шайни покемона."
  },
  {
   "addr": "0x1980D46",
@@ -75848,7 +75848,7 @@
   "max_line_px": 191,
   "ctrl_sig": [],
   "en": "You chose RADIANT ONLY, but your\\nparty includes non-radiant POKéMON.\\nDisable the challenge, or cancel to\\nprepare your party before traveling.",
-  "ru": "Вы выбрали “ТОЛЬКО СИЯЮЩИЕ”, но в\\nкоманде есть несияющие покемоны.\\nОтключите режим или отмените вход."
+  "ru": "Вы выбрали “ТОЛЬКО ЛУЧИСТЫЕ”, но в\\nкоманде есть нелучистые покемоны.\\nОтключите режим или отмените вход."
  },
  {
   "addr": "0x19820A2",
@@ -77633,22 +77633,6 @@
   "ru": "КАНТО"
  },
  {
-  "addr": "0x1997043",
-  "orig_len": 5,
-  "max_line_px": 48,
-  "ctrl_sig": [],
-  "en": "BILL",
-  "ru": "Билл"
- },
- {
-  "addr": "0x1997843",
-  "orig_len": 7,
-  "max_line_px": 48,
-  "ctrl_sig": [],
-  "en": "CALVIN",
-  "ru": "Кэлвин"
- },
- {
   "addr": "0x19A3858",
   "orig_len": 9,
   "max_line_px": 48,
@@ -78080,7 +78064,7 @@
   "max_line_px": 48,
   "ctrl_sig": [],
   "en": "RADIANT ",
-  "ru": "СИЯЮЩИЙ "
+  "ru": "ЛУЧИСТЫЙ "
  },
  {
   "addr": "0x19A8C10",
@@ -78088,7 +78072,7 @@
   "max_line_px": 78,
   "ctrl_sig": [],
   "en": "SHINY RADIANT ",
-  "ru": "ШАЙНИ СИЯЮЩИЙ "
+  "ru": "ШАЙНИ ЛУЧИСТЫЙ "
  },
  {
   "addr": "0x19A8C1F",
@@ -79409,7 +79393,7 @@
   "max_line_px": 81,
   "ctrl_sig": [],
   "en": "RADIANT CAUGHT",
-  "ru": "СИЯЮЩИХ ПОЙМАНО"
+  "ru": "ЛУЧИСТЫХ ПОЙМАНО"
  },
  {
   "addr": "0x19ACDC0",

@@ -104,7 +104,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "When I explore alone, I search for the\\nsame species with DexNav.\\pIf I defeat or catch it, the chain\\ncontinues.\\pReaching certain milestones improves\\nthe odds of shiny or radiant Pokémon!",
-  "ru": "Исследуя местность в одиночку, я ищу\\nтех же особей с помощью ДексНава.\\lЕсли победить или поймать их,\\lцепочка продолжится.\\lДостижение определенных вех повышает\\lшансы встретить сияющего покемона!"
+  "ru": "Исследуя местность в одиночку, я ищу\\nтех же особей с помощью ДексНава.\\pЕсли победить или поймать их,\\nцепочка продолжится.\\pДостижение определённых вех повышает\\nшанс встретить шайни или лучистого\\lпокемона!"
  },
  {
   "addr": "0x030460E",
@@ -1904,6 +1904,14 @@
   "ctrl_sig": [],
   "en": "STEVEN: Then, hurry!\\nGet ready quickly!",
   "ru": "Стивен: Тогда скорее!\\nЖиво готовься!"
+ },
+ {
+  "addr": "0x030B759",
+  "orig_len": 49,
+  "max_line_px": 208,
+  "ctrl_sig": [],
+  "en": "All I want…\\nI just want to expand the land mass…",
+  "ru": "Всё, чего я хочу…\\nЯ лишь хочу расширить сушу…"
  },
  {
   "addr": "0x030B78A",
@@ -15284,13 +15292,5 @@
   "ctrl_sig": [],
   "en": "SPENSER: Well, that was some display!\\nEven fully unleashed, my brethren\\lcould not overpower you.\\pYour team spirit is truly admirable!\\pHere!\\nBring me that thing, will you?",
   "ru": "Спенсер: Что ж, это было зрелище! Даже\\nполностью высвободившись, мои братья\\lне смогли одолеть вас.\\pВаш командный дух поистине\\nвосхитителен!\\pЭй! Принеси мне эту вещь, ладно?"
- },
- {
-  "addr": "0x033D540",
-  "orig_len": 112,
-  "max_line_px": 208,
-  "ctrl_sig": [],
-  "en": "My, my, if only you could maintain\\na certain level of decorum…\\pGaaah, here!\\nHurry with that FRONTIER PASS, you!",
-  "ru": "Ох, если бы ты только мог поддерживать\\nопределенный уровень приличия…\\lГааах, сюда!\\lПоторопись с этим проходом ПО региону!"
  }
 ]
