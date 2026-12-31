@@ -2,7 +2,7 @@
 #include "quetzal_declension.h"
 
 /* Fixed ROM address of our generated extended font & keyboard header */
-#define EXT_DATA_BASE  0x09FF9800u
+#define EXT_DATA_BASE  0x09FF9E00u
 
 typedef struct {
     u16 idx;
@@ -1992,5 +1992,278 @@ void ext_birch_pronoun_init(u8 taskId) {
     CopyWindowToVram(2u, 3u);
 
     *(u32 *)(gTasks_base + (u32)taskId * 0x28u) = ((u32)&ext_birch_pronoun_input) | 1u;
+}
+
+/* ========================= START MENU "ПРОЧЕЕ" -> "СМЕНИТЬ" ========================= */
+
+extern u8 call_orig_other_menu_task(void);
+
+#define Other_CheckUnkA       ((u8 (*)(void))0x082B504Du)
+#define Other_CheckUnkB       ((u8 (*)(void))0x082A1249u)
+#define Other_SyncUnk         ((void (*)(void))0x082B6EA5u)
+#define Other_HasTeleport     ((u8 (*)(void))0x08262DF1u)
+#define Other_HasTravelOrNew  ((u16 (*)(u8))0x082B6351u)
+#define Other_GetCheatsMode   ((u8 (*)(void))0x082644FDu)
+#define Other_HasAbandon      ((u8 (*)(void))0x082B5551u)
+#define Other_HasDelete       ((u8 (*)(void))0x082B5351u)
+#define Other_MultichoiceDraw ((void (*)(u8, u8, u16, u8, u8, const void *, u32))0x08155409u)
+#define Other_ClearWin        ((void (*)(u8, u8))0x08217A09u)
+#define Other_AddWindow       ((u8 (*)(const void *))0x08003441u)
+#define Other_RemoveWindow    ((void (*)(u8))0x08003635u)
+#define Other_DrawStdFrame    ((void (*)(u8, u8))0x08217E29u)
+#define Other_UnfreezeObjs    ((void (*)(void))0x080DB729u)
+#define Other_UnlockControls  ((void (*)(void))0x080DE2A9u)
+#define Other_SetMainCB2      ((void (*)(void *))0x0800055Du)
+#define Other_RenamePlayer    ((void (*)(void))0x0815A6D9u)
+
+#define sOtherMenuIds         ((u8 *)0x03001270u)
+#define sOtherMenuCount       (*(u8 *)0x03001278u)
+#define sOtherSubmenuState    (*(u8 *)0x0300127Fu)
+#define sOtherMenuFlag85      (*(u8 *)0x03001285u)
+#define gSpecialVar_Result    (*(volatile u16 *)0x020390CCu)
+#define gPlttUnfaded_Pal15_10 ((const u16 *)0x020393F0u)
+/* Read original BuildOtherMenu literal pool so 2-pass repointed Russian strings are always used! */
+#define OTHER_STR_PTR(pool_addr) (*(const u8 *const *)(pool_addr))
+#define OTHER_STR_TELEPORT    OTHER_STR_PTR(0x0815707Cu)
+#define OTHER_STR_TRAVEL      OTHER_STR_PTR(0x08157084u)
+#define OTHER_STR_PC          OTHER_STR_PTR(0x08157088u)
+#define OTHER_STR_EGGS        OTHER_STR_PTR(0x0815708Cu)
+#define OTHER_STR_STATS       OTHER_STR_PTR(0x08157090u)
+#define OTHER_STR_CHEATS      OTHER_STR_PTR(0x08157094u)
+#define OTHER_STR_NEWREG      OTHER_STR_PTR(0x08157098u)
+#define OTHER_STR_ABANDON     OTHER_STR_PTR(0x0815709Cu)
+#define OTHER_STR_DELETE      OTHER_STR_PTR(0x081570A0u)
+#define OTHER_STR_CANCEL      OTHER_STR_PTR(0x081570A4u)
+
+#define OTHER_ID_CANCEL       9u
+#define OTHER_ID_CHANGE       10u
+
+typedef struct {
+    u8 bg;
+    u8 left;
+    u8 top;
+    u8 width;
+    u8 height;
+    u8 pal;
+    u16 baseBlock;
+} SimpleWinTmpl;
+
+typedef struct {
+    u8 ids[12];
+    u8 mode;       /* 0=ПРОЧЕЕ, 1=СМЕНИТЬ, 2=МЕСТОИМЕНИЯ, 3=ПОЛ ПЕРСОНАЖА */
+    u8 win_menu;
+    u8 win_prompt;
+    u8 pad;
+    u16 saved_pal[6];
+} ExtOtherState;
+
+#define EXT_OTHER_STATE ((ExtOtherState *)0x0203FC80u)
+
+static const u8 kStr_SMENIT[]      = { 0xBDu, 0xC7u, 0xBFu, 0xC2u, 0x64u, 0xCEu, 0x72u, 0xFFu }; /* "СМЕНИТЬ" */
+static const u8 kStr_MESTOIM[]     = { 0xC7u, 0xBFu, 0xBDu, 0xCEu, 0xC9u, 0x64u, 0xC7u, 0xBFu, 0xC2u, 0x64u, 0x75u, 0xFFu }; /* "МЕСТОИМЕНИЯ" */
+static const u8 kStr_POL[]         = { 0x67u, 0xC9u, 0x66u, 0x00u, 0x67u, 0xBFu, 0xCAu, 0xBDu, 0xC9u, 0xC2u, 0xBBu, 0x62u, 0xBBu, 0xFFu }; /* "ПОЛ ПЕРСОНАЖА" */
+static const u8 kStr_NIK[]         = { 0xC2u, 0x64u, 0xC5u, 0xC2u, 0xBFu, 0x65u, 0xC7u, 0xFFu }; /* "НИКНЕЙМ" */
+static const u8 kStr_BOY[]         = { 0x00u, 0xC7u, 0xBBu, 0x66u, 0x72u, 0x6Cu, 0x64u, 0xC5u, 0xFFu }; /* " МАЛЬЧИК" */
+static const u8 kStr_GIRL[]        = { 0x00u, 0x60u, 0xBFu, 0xBCu, 0xC9u, 0x6Cu, 0xC5u, 0xBBu, 0xFFu }; /* " ДЕВОЧКА" */
+static const u8 kStr_BOY_OR_GIRL[] = { 0xC7u, 0xD5u, 0x90u, 0x9Cu, 0x97u, 0x8Du, 0x8Fu, 0x00u, 0x8Du, 0x90u, 0x8Du, 0x00u, 0x89u, 0xD9u, 0x78u, 0xE3u, 0x97u, 0x8Fu, 0xD5u, 0xACu, 0xFFu }; /* "Мальчик или девочка?" */
+
+static void open_change_submenu(void) {
+    const u8 *actions[8];
+    actions[0] = kStr_MESTOIM; actions[1] = (const u8 *)0;
+    actions[2] = kStr_POL;     actions[3] = (const u8 *)0;
+    actions[4] = kStr_NIK;     actions[5] = (const u8 *)0;
+    actions[6] = OTHER_STR_CANCEL;
+    actions[7] = (const u8 *)0;
+    Other_MultichoiceDraw(0u, 0u, 0u, 0u, 0u, actions, 4u);
+    gSpecialVar_Result = 4u;
+    sOtherMenuCount = 4u;
+    EXT_OTHER_STATE->mode = 1u;
+}
+
+static void open_other_picker(u8 count, u8 win_h, u8 init_pos, const u8 *prompt) {
+    ExtOtherState *st = EXT_OTHER_STATE;
+    BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
+    for (u32 i = 0u; i < 6u; i++) st->saved_pal[i] = gPlttUnfaded_Pal15_10[i];
+    Birch_LoadPalette((const void *)0x084E3AB0u, 0xFAu, 12u);
+
+    SimpleWinTmpl wt_m = { 0u, 2u, 2u, 11u, win_h, 15u, 0x0080u };
+    SimpleWinTmpl wt_p = { 0u, 2u, 15u, 26u, 4u, 15u, 0x0194u };
+    u8 wm = Other_AddWindow(&wt_m);
+    u8 wp = Other_AddWindow(&wt_p);
+    st->win_menu = wm;
+    st->win_prompt = wp;
+
+    Other_DrawStdFrame(wp, 0u);
+    FillWindowPixelBuffer(wp, 0x11u);
+    AddTextPrinterParameterized(wp, 1u, prompt, 0u, 1u, 0u, (void *)0);
+    PutWindowTilemap(wp);
+    CopyWindowToVram(wp, 3u);
+
+    Other_DrawStdFrame(wm, 0u);
+    FillWindowPixelBuffer(wm, 0x11u);
+    Birch_PrintMenuTable(wm, count, ram->actions);
+    Birch_InitMenuCursor(wm, count, init_pos);
+    PutWindowTilemap(wm);
+    CopyWindowToVram(wm, 3u);
+}
+
+static void close_other_picker(void) {
+    ExtOtherState *st = EXT_OTHER_STATE;
+    Birch_LoadPalette(st->saved_pal, 0xFAu, 12u);
+    Other_ClearWin(st->win_menu, 1u);
+    Other_RemoveWindow(st->win_menu);
+    Other_ClearWin(st->win_prompt, 1u);
+    Other_RemoveWindow(st->win_prompt);
+}
+
+static void open_pronoun_picker(void) {
+    BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
+    const ExtHeader *hdr = EXT_HDR;
+    build_pronoun_label(ram->labels[0], 8u,  9u,  0x00B5u,                  kStr_ON_EGO);
+    build_pronoun_label(ram->labels[1], 10u, 11u, 0x00B6u,                  kStr_ONA_EE);
+    build_pronoun_label(ram->labels[2], 12u, 13u, hdr->glyph_u16_intersex,  kStr_ONI_IH);
+    build_pronoun_label(ram->labels[3], 14u, 15u, hdr->glyph_u16_nonbinary, kStr_IMENNOE);
+    for (u32 i = 0u; i < 4u; i++) {
+        ram->actions[i * 2u]      = ram->labels[i];
+        ram->actions[i * 2u + 1u] = (const u8 *)0;
+    }
+    open_other_picker(4u, 8u, ext_get_player_pronoun(), kStr_PROMPT);
+    EXT_OTHER_STATE->mode = 2u;
+}
+
+static void open_gender_picker(void) {
+    BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
+    build_pronoun_label(ram->labels[0], 8u,  9u,  0x00B5u, kStr_BOY);
+    build_pronoun_label(ram->labels[1], 10u, 11u, 0x00B6u, kStr_GIRL);
+    for (u32 i = 0u; i < 2u; i++) {
+        ram->actions[i * 2u]      = ram->labels[i];
+        ram->actions[i * 2u + 1u] = (const u8 *)0;
+    }
+    const u8 *sb2 = gSaveBlock2Ptr_val;
+    u8 cur = (sb2 && sb2[SAVEBLOCK2_GENDER_OFF] == 1u) ? 1u : 0u;
+    open_other_picker(2u, 4u, cur, kStr_BOY_OR_GIRL);
+    EXT_OTHER_STATE->mode = 3u;
+}
+
+static void push_other_item(const u8 **actions, u8 *cnt, const u8 *txt, u8 id) {
+    u8 c = *cnt;
+    actions[(u32)c * 2u]      = txt;
+    actions[(u32)c * 2u + 1u] = (const u8 *)0;
+    EXT_OTHER_STATE->ids[c]   = id;
+    if (c < 8u) sOtherMenuIds[c] = id;
+    *cnt = (u8)(c + 1u);
+}
+
+void ext_other_menu_build(void) {
+    const u8 *actions[24];
+    u8 cnt = 0u;
+    sOtherMenuFlag85 = 0u;
+    sOtherSubmenuState = 0u;
+    sOtherMenuCount = 0u;
+    EXT_OTHER_STATE->mode = 0u;
+
+    if (Other_CheckUnkA() != Other_CheckUnkB()) {
+        Other_SyncUnk();
+    }
+    if (Other_HasTeleport() != 0u) {
+        push_other_item(actions, &cnt, OTHER_STR_TELEPORT, 0u);
+    }
+    if (Other_HasTravelOrNew(0u) != 0u) {
+        push_other_item(actions, &cnt, OTHER_STR_TRAVEL, 8u);
+    }
+    push_other_item(actions, &cnt, OTHER_STR_PC, 1u);
+    push_other_item(actions, &cnt, OTHER_STR_EGGS, 2u);
+    push_other_item(actions, &cnt, OTHER_STR_STATS, 3u);
+    if (Other_GetCheatsMode() == 1u) {
+        push_other_item(actions, &cnt, OTHER_STR_CHEATS, 4u);
+    }
+    if (Other_HasTravelOrNew(1u) != 0u) {
+        push_other_item(actions, &cnt, OTHER_STR_NEWREG, 5u);
+    }
+    if (Other_HasAbandon() != 0u) {
+        push_other_item(actions, &cnt, OTHER_STR_ABANDON, 6u);
+    }
+    if (Other_HasDelete() != 0u) {
+        push_other_item(actions, &cnt, OTHER_STR_DELETE, 7u);
+    }
+    push_other_item(actions, &cnt, kStr_SMENIT, OTHER_ID_CHANGE);
+    push_other_item(actions, &cnt, OTHER_STR_CANCEL, OTHER_ID_CANCEL);
+
+    Other_MultichoiceDraw(0u, 0u, 0u, 0u, 0u, actions, (u32)cnt);
+    gSpecialVar_Result = cnt;
+    sOtherMenuCount = cnt;
+}
+
+u8 ext_other_menu_task(void) {
+    ExtOtherState *st = EXT_OTHER_STATE;
+    u8 mode = st->mode;
+
+    if (mode == 0u) {
+        if (sOtherSubmenuState == 0u && sOtherMenuFlag85 == 0u) {
+            u16 res = gSpecialVar_Result;
+            u8 cnt = sOtherMenuCount;
+            if (res == cnt) return 0u;
+            if (res < cnt) {
+                u8 id = st->ids[res];
+                if (id == OTHER_ID_CHANGE) {
+                    Other_ClearWin(0u, 0u);
+                    open_change_submenu();
+                    return 0u;
+                }
+                if (id == OTHER_ID_CANCEL) {
+                    Other_ClearWin(0u, 0u);
+                    Other_UnfreezeObjs();
+                    Other_UnlockControls();
+                    return 1u;
+                }
+            }
+        }
+        return call_orig_other_menu_task();
+    }
+
+    if (mode == 1u) {
+        u16 res = gSpecialVar_Result;
+        if (res == 4u) return 0u;
+        Other_ClearWin(0u, 0u);
+        if (res == 0u) {
+            open_pronoun_picker();
+            return 0u;
+        }
+        if (res == 1u) {
+            open_gender_picker();
+            return 0u;
+        }
+        if (res == 2u) {
+            Other_UnfreezeObjs();
+            Other_UnlockControls();
+            st->mode = 0u;
+            Other_RenamePlayer();
+            return 1u;
+        }
+        ext_other_menu_build();
+        return 0u;
+    }
+
+    s8 pick = Birch_MenuProcessIn();
+    if (pick == -2) return 0u;
+    PlaySE(5u);
+    close_other_picker();
+    if (mode == 2u) {
+        if (pick >= 0 && pick <= 3) {
+            u8 *sb2 = *(u8 **)0x030055C0u;
+            if (sb2) sb2[SAVEBLOCK2_PRONOUN_OFF] = (u8)(pick + 1);
+        }
+        open_change_submenu();
+        return 0u;
+    }
+    if (pick == 0 || pick == 1) {
+        u8 *sb2 = *(u8 **)0x030055C0u;
+        if (sb2) sb2[SAVEBLOCK2_GENDER_OFF] = (u8)pick;
+        st->mode = 0u;
+        Other_SetMainCB2((void *)0x080C30ADu);
+        return 1u;
+    }
+    open_change_submenu();
+    return 0u;
 }
 #endif

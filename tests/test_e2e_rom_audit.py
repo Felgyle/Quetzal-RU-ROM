@@ -40,7 +40,7 @@ from tools.validate_translations import (
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
-EXT_DATA_BASE = 0x1FF9800
+EXT_DATA_BASE = 0x1FF9E00
 
 _SECOND_TRAINER_RANGES = tuple((int(s["start"]), int(s["end"])) for s in SECOND_TRAINER_TABLES)
 _TAG_STRIP_RE = re.compile(
@@ -472,7 +472,7 @@ class TestE2ERomAudit(unittest.TestCase):
         cat_off = HOOK_ADDRS["pokedex_copy_category"] + 0x1A
         self.assertEqual(self.rom[cat_off : cat_off + 4], b"\x01\xbc\x00\x47")
 
-        # All 9 Pokédex & Poké Mart jump trampolines point into code range [0x09FF5300, 0x09FF9800)
+        # All 9 Pokédex & Poké Mart jump trampolines point into code range [0x09FF5300, 0x09FF9E00)
         for key in (
             "pokedex_print_height",
             "pokedex_print_weight",
@@ -593,12 +593,17 @@ class TestE2ERomAudit(unittest.TestCase):
         for birch_ptr_off in (0x02E234, 0x02E288):
             ptr = struct.unpack_from("<I", self.rom, birch_ptr_off)[0]
             self.assertEqual(ptr & 1, 1)
-            self.assertTrue(0x09FF5300 <= (ptr & ~1) < 0x09FF9800, f"Bad Birch pronoun ptr @ 0x{birch_ptr_off:06X}")
+            self.assertTrue(0x09FF5300 <= (ptr & ~1) < 0x09FF9E00, f"Bad Birch pronoun ptr @ 0x{birch_ptr_off:06X}")
 
         for dex_hook_off in (0x287A7C, 0x11C290):
             op0, op1, target = struct.unpack_from("<HHI", self.rom, dex_hook_off)
             self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Pokédex SIZE hook @ 0x{dex_hook_off:06X}")
-            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9800)
+            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9E00)
+
+        for other_hook_off in (0x156EF8, 0x1578E4):
+            op0, op1, target = struct.unpack_from("<HHI", self.rom, other_hook_off)
+            self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Other menu hook @ 0x{other_hook_off:06X}")
+            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9E00)
 
         g_intersex, g_nonbin = struct.unpack_from("<HH", self.rom, EXT_DATA_BASE + 40)
         self.assertGreaterEqual(g_intersex, 0x201)

@@ -4061,7 +4061,7 @@
     "max_line_px": 170,
     "ctrl_sig": [],
     "en": "Transforms into School Form at\\nLv. 20+ while HP is over 25%.\\nReverts to Solo Form if HP drops.",
-    "ru": "Форма Стаи с Ур. 20+ при ОЗ \\n25%. Форма Соло, если ОЗ упало."
+    "ru": "Форма Стаи с Ур. 20+ при ОЗ\\n25%. Форма Соло, если ОЗ упало."
   },
   {
     "addr": "0x0538F25",

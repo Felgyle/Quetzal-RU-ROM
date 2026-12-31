@@ -349,4 +349,23 @@ hook_dex_size_v:
     ldr  r3, =0x0811C29B
     bx   r3
 
+@ ---------------------------------------------------------------------------
+@ 13. Trampoline back to original Task_OtherMenu after 12-byte prologue
+@     Replays 0x081578E4..0x081578EF and branches to 0x081578F1 or 0x081579A1
+@ ---------------------------------------------------------------------------
+.global call_orig_other_menu_task
+.thumb_func
+call_orig_other_menu_task:
+    push {r4, r5, lr}
+    ldr  r2, =0x0300127F
+    ldrb r3, [r2]
+    cmp  r3, #0
+    beq  .Lomt_zero
+    adds r4, r3, #0
+    ldr  r3, =0x081578F1
+    bx   r3
+.Lomt_zero:
+    ldr  r3, =0x081579A1
+    bx   r3
+
 .pool

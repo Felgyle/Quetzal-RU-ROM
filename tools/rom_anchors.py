@@ -58,6 +58,8 @@ HOOK_ADDRS: dict[str, int] = {
     "birch_gender_girl_next": 0x02E288, # Literal task ptr after GIRL selection (0x0802E4ED)
     "pokedex_size_q": 0x287A7C,         # Quetzal Pokédex SIZE StringAppend(sp+0x10, playerName)
     "pokedex_size_v": 0x11C290,         # Vanilla Pokédex SIZE StringAppend(sp+0x04, playerName)
+    "other_menu_build": 0x156EF8,       # Start Menu ПРОЧЕЕ (OTHER) builder calling Multichoice_Draw
+    "other_menu_task": 0x1578E4,        # Start Menu ПРОЧЕЕ (OTHER) per-frame task
 }
 
 # Exact original bytes at each HOOK_ADDRS entry so hooks never drift silently.
@@ -94,6 +96,8 @@ HOOK_OPCODES: dict[str, bytes] = {
     "birch_gender_girl_next": bytes.fromhex("ede40208"),
     "pokedex_size_q": bytes.fromhex("04a8111c82f5f4f8"),
     "pokedex_size_v": bytes.fromhex("0b48016801a8edf6"),
+    "other_menu_build": bytes.fromhex("30b595b003a80021"),
+    "other_menu_task": bytes.fromhex("30b50e4a1378002b"),
 }
 
 # Inline stack-constructed WindowTemplate immediates inside AddStartMenuWindow @ 0x218120.
