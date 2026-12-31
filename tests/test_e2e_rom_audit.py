@@ -600,9 +600,9 @@ class TestE2ERomAudit(unittest.TestCase):
             self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Pokédex SIZE hook @ 0x{dex_hook_off:06X}")
             self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9E00)
 
-        for other_hook_off in (0x156EF8, 0x1578E4, 0x031354):
+        for other_hook_off in (0x156EF8, 0x1578E4, 0x031354, 0x29C87C):
             op0, op1, target = struct.unpack_from("<HHI", self.rom, other_hook_off)
-            self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Other/Skin hook @ 0x{other_hook_off:06X}")
+            self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Other/Skin/Summary hook @ 0x{other_hook_off:06X}")
             self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9E00)
 
         g_intersex, g_nonbin = struct.unpack_from("<HH", self.rom, EXT_DATA_BASE + 40)

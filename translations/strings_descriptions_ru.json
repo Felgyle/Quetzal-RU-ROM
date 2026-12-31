@@ -12333,7 +12333,7 @@
     "max_line_px": 168,
     "ctrl_sig": [],
     "en": "Emits a screech to sharply\\nreduce the foe’s Defense.",
-    "ru": "Издает визг, резко\\nснижающий Защиту\\nврага."
+    "ru": "Издаёт визг, резко\\nснижающий Защиту\\nврага."
   },
   {
     "addr": "0x12D0344",
@@ -12373,7 +12373,7 @@
     "max_line_px": 168,
     "ctrl_sig": [],
     "en": "Lowers the foe’s accuracy\\nusing smoke, ink, etc.",
-    "ru": "Снижает точность\\nврага дымом,\\nчёрнилами и т.д."
+    "ru": "Снижает точность\\nврага дымом,\\nчернилами и т.д."
   },
   {
     "addr": "0x12D042D",
@@ -12389,7 +12389,7 @@
     "max_line_px": 168,
     "ctrl_sig": [],
     "en": "Withdraws the body into its\\nhard shell to raise Defense.",
-    "ru": "Втягивает тело в прочный\\nнцирь для роста Защиты."
+    "ru": "Втягивает тело в прочный\\nпанцирь для роста Защиты."
   },
   {
     "addr": "0x12D048C",
@@ -23597,7 +23597,7 @@
     "max_line_px": 472,
     "ctrl_sig": [],
     "en": "Deducts 33% max HP to raise all base stats by 1 stage. Fails if user’s current HP is too low.",
-    "ru": "Снимает 33% макс. ОЗ ради повышения всех базовых параметров на 1 ур. Сбой, если текущее ОЗ владельца слишком низкое."
+    "ru": "Тратит 33% макс. ОЗ, повышая все параметры на 1 ступень. Сбой при малых ОЗ."
   },
   {
     "addr": "0x12E8CD7",

@@ -296,6 +296,7 @@ for req in [
     "ext_ns_trigger_swap", "ext_ns_select_page_swap", "ext_ns_state2_input", "ext_ns_print_top_bar",
     "ext_birch_pronoun_init", "hook_dex_size_q", "hook_dex_size_v",
     "ext_other_menu_build", "ext_other_menu_task", "ext_birch_after_skins",
+    "ext_summary_wrap",
 ]:
     assert req in syms, f"Missing symbol: {req}"
     print(f"  sym {req:22s} = 0x{syms[req]:08X}")
@@ -562,6 +563,7 @@ write_jump_hook(HOOK_ADDRS["pokedex_size_v"],          syms["hook_dex_size_v"], 
 write_jump_hook(HOOK_ADDRS["other_menu_build"],        syms["ext_other_menu_build"],              12, "OtherMenu_Build")
 write_jump_hook(HOOK_ADDRS["other_menu_task"],         syms["ext_other_menu_task"],               12, "OtherMenu_Task")
 write_jump_hook(HOOK_ADDRS["birch_after_skins"],       syms["ext_birch_after_skins"],             12, "Birch_AfterSkins")
+write_jump_hook(HOOK_ADDRS["summary_wrap"],            syms["ext_summary_wrap"],                  12, "Summary_Wrap")
 
 # Birch intro: route BOY/GIRL confirmation to 4-pronoun selector (♂/♀/⚥/🜬) before character skin list
 _birch_init_ptr = struct.pack("<I", syms["ext_birch_pronoun_init"] | 1)

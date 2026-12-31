@@ -2337,4 +2337,19 @@ u8 ext_other_menu_task(void) {
     open_change_submenu();
     return 0u;
 }
+
+u8 ext_summary_wrap(u8 *dst, const u8 *src, u8 fontId, u16 maxPx) {
+    if (!dst) return 1u;
+    if (!src || src[0] == 0xFFu) {
+        dst[0] = 0xFFu;
+        return 1u;
+    }
+    u8 plain[384];
+    ext_expand_dte_to_plain(src, plain, sizeof(plain));
+    const u8 *widths = (fontId == 11u) ? (const u8 *)0x09335FD0u
+                     : (fontId == 1u)  ? F4_WIDTH_TABLE
+                                       : F0_WIDTH_TABLE;
+    u32 lines = wrap_lines_pass(plain, widths, (u32)maxPx, 0u, 99u, 0u, 99u, dst, 512u);
+    return (lines > 0u) ? (u8)lines : 1u;
+}
 #endif
