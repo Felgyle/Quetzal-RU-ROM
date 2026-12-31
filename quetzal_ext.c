@@ -1912,6 +1912,7 @@ void ext_pokedex_size_format_v(u8 *buf) {
 #define Birch_InitMenuCursor  ((void (*)(u8, u8, u8))0x08219CC9u)
 #define Birch_MenuProcessIn   ((s8 (*)(void))0x080324F1u)
 #define Birch_ClearStdWin     ((void (*)(u8, u8))0x08032A11u)
+#define Birch_LoadPalette     ((void (*)(const void *, u16, u16))0x080F198Du)
 
 typedef struct {
     u8 labels[4][32];
@@ -1950,8 +1951,7 @@ void ext_birch_pronoun_input(u8 taskId) {
         u8 *sb2 = *(u8 **)0x030055C0u;
         sb2[SAVEBLOCK2_PRONOUN_OFF] = (u8)(res + 1);
         Birch_ClearStdWin(2u, 1u);
-        FillWindowPixelBuffer(0u, 0x11u);
-        CopyWindowToVram(0u, 3u);
+        Birch_ClearStdWin(0u, 1u);
         u32 next_fn = (sb2[SAVEBLOCK2_GENDER_OFF] == 0u) ? 0x0802E291u : 0x0802E4EDu;
         *(u32 *)(gTasks_base + (u32)taskId * 0x28u) = next_fn;
     }
@@ -1959,6 +1959,9 @@ void ext_birch_pronoun_input(u8 taskId) {
 
 void ext_birch_pronoun_init(u8 taskId) {
     if (Birch_IsTextActive() != 0u) return;
+
+    /* Load patched pink (♀), purple (⚥), gray (🜬) slots 10..15 from 0x084E3A9C+20 into BG PAL 15 */
+    Birch_LoadPalette((const void *)0x084E3AB0u, 0xFAu, 12u);
 
     BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
     const ExtHeader *hdr = EXT_HDR;
@@ -1971,7 +1974,8 @@ void ext_birch_pronoun_init(u8 taskId) {
         ram->actions[i * 2u + 1u] = (const u8 *)0;
     }
 
-    /* Prompt in Birch's bottom dialog window (win0) */
+    /* Framed prompt in Birch's bottom dialog window (win0 @ 0x084E3A54) */
+    Birch_DrawWinFrame((const void *)0x084E3A54u, 0xF3u);
     FillWindowPixelBuffer(0u, 0x11u);
     AddTextPrinterParameterized(0u, 1u, kStr_PROMPT, 0u, 1u, 0u, (void *)0);
     PutWindowTilemap(0u);
