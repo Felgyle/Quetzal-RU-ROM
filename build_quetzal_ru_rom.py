@@ -167,7 +167,7 @@ def add_page(label, chars):
 # Primary intuitive Russian + English pages first!
 add_page("АБВ", list("АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"))
 add_page("абв", list("абвгдежзийклмнопрстуфхцчшщъыьэюя"))
-add_page("123+Ё", list("Ёё0123456789!?.,♂♀-/:&()…“”‘’+=×"))
+add_page("123+Ё", list("Ёё0123456789!?.,♂♀⚥🜬-/:&()…“”+=×"))
 add_page("ABC", list("ABCDEFGHIJKLMNOPQRSTUVWXYZ.,!?'-"))
 add_page("abc", list("abcdefghijklmnopqrstuvwxyz.,!?'-"))
 
@@ -388,7 +388,7 @@ for _label, _rp, _ep in RU_SHARD_FILES:
                 _skipped_bin += 1
                 continue
             try:
-                _bs = encode_pcs3_with_ctrl(_e["ru"], add_end=True)
+                _bs = encode_pcs3_with_ctrl(_e["ru"], add_end=True, char_to_u16=CHAR_TO_U16)
             except ValueError as _exc:
                 raise RuntimeError(f"Encode error in {_label} @ {_e['addr']}: {_exc} ({_e['ru']!r})")
             _ext = _ext_map[_e["addr"]]
@@ -404,7 +404,7 @@ dte_raw = serialize_dte_table(dte_table)
 
 def align4(x): return (x + 3) & ~3
 
-cur = DATA_BASE + 40  # sizeof(ExtHeader) = 40 bytes (2+2 + 8*4 + 2+2)
+cur = DATA_BASE + 44  # sizeof(ExtHeader) = 44 bytes (2+2 + 8*4 + 4*2)
 
 f9_offsets_off = align4(cur)
 f9_offsets_bytes = struct.pack(f"<{len(f9_offsets)}H", *f9_offsets)
@@ -447,7 +447,7 @@ assert cur <= FREE_END, f"Overflowed 0x2000000! end=0x{cur:07X}"
 
 # Write header + sections
 hdr = struct.pack(
-    "<HHIIIIIIIIHH",
+    "<HHIIIIIIIIHHHH",
     len(ext_cps), NUM_PAGES,
     0x08000000 + f9_offsets_off,
     0x08000000 + f9_blob_off,
@@ -459,8 +459,10 @@ hdr = struct.pack(
     (0x08000000 + dte_blob_off) if dte_table.entries else 0,
     len(dte_table.entries),
     0,
+    CHAR_TO_U16["⚥"],
+    CHAR_TO_U16["🜬"],
 )
-rom[DATA_BASE:DATA_BASE+40] = hdr
+rom[DATA_BASE:DATA_BASE+44] = hdr
 rom[f9_offsets_off:f9_offsets_off+len(f9_offsets_bytes)] = f9_offsets_bytes
 rom[f9_blob_off:f9_blob_off+len(f9_blob)] = f9_blob
 rom[f1_map_off:f1_map_off+len(f1_map)] = f1_map

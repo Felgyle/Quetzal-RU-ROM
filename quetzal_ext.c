@@ -26,6 +26,8 @@ typedef struct {
     u32 dte_blob_addr;     /* compact 0xFF-terminated PCS3 entries */
     u16 dte_num_entries;
     u16 dte_reserved;
+    u16 glyph_u16_intersex;  /* ⚥ U+26A5 (0x2xx -> 0xF5 lo, 0x3xx -> 0xF6 lo) */
+    u16 glyph_u16_nonbinary; /* 🜬 U+1F72C */
 } ExtHeader;
 
 #define EXT_HDR ((const ExtHeader *)EXT_DATA_BASE)

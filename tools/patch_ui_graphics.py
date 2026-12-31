@@ -1529,6 +1529,32 @@ def _write_or_repoint_lz77(
     return (new_off, len(comp))
 
 
+PRONOUN_PALETTE_SLOTS: dict[int, int] = {
+    # Slots 8/9 are already native blue (♂); slots 10..15 are pure zero (0x0000) in Birch & std dialog palettes.
+    10: 31 | (10 << 5) | (20 << 10),  # Pink fg (♀)
+    11: 31 | (22 << 5) | (26 << 10),  # Pink shadow (♀)
+    12: 19 | (7 << 5) | (27 << 10),   # Purple fg (⚥)
+    13: 26 | (20 << 5) | (30 << 10),  # Purple shadow (⚥)
+    14: 15 | (15 << 5) | (16 << 10),  # Gray fg (🜬)
+    15: 25 | (25 << 5) | (26 << 10),  # Gray shadow (🜬)
+}
+
+
+def patch_pronoun_text_palettes(
+    rom: bytearray,
+    orig_rom: bytes | bytearray,
+) -> dict[str, tuple[int, int]]:
+    """Populate unused slots 10..15 in Birch intro (0x04E3A9C) and standard dialog/menu (0x12C21BC) palettes."""
+    report: dict[str, tuple[int, int]] = {}
+    for name, off in (("birch_text_pal", 0x04E3A9C), ("std_dialog_pal", 0x12C21BC)):
+        # Verify slots 10..15 are untouched 0x0000 in the original ROM before patching
+        assert orig_rom[off + 20 : off + 32] == b"\x00" * 12, f"Unexpected non-zero slots 10..15 at 0x{off:07X}"
+        for idx, rgb555 in PRONOUN_PALETTE_SLOTS.items():
+            struct.pack_into("<H", rom, off + idx * 2, rgb555)
+        report[name] = (off, 12)
+    return report
+
+
 def patch_extended_ui_graphics(
     rom: bytearray,
     orig_rom: bytes | bytearray,
@@ -1597,6 +1623,9 @@ def patch_extended_ui_graphics(
     report["pc_storage_ui"] = _write_or_repoint_lz77(
         rom, orig_rom, 0x1FE40A8, comp_pc, [0x129544], alloc_fn
     )
+
+    # 7. Pronoun text palette colors (pink ♀, purple ⚥, gray 🜬 in unused slots 10..15 of Birch & std dialog palettes)
+    report.update(patch_pronoun_text_palettes(rom, orig_rom))
 
     return report
 

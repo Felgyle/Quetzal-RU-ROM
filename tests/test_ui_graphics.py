@@ -470,6 +470,34 @@ class TestUiGraphicsPatching(unittest.TestCase):
         self.assertNotEqual(dec_pc, orig_pc)
         self.assertTrue(_nibble_set(dec_pc).issubset(_nibble_set(orig_pc)))
 
+    def test_pronoun_glyphs_and_text_palettes(self) -> None:
+        from extra_glyphs import EXTRA_F1_GLYPHS, EXTRA_F9_GLYPHS
+        from tools.patch_ui_graphics import PRONOUN_PALETTE_SLOTS, patch_pronoun_text_palettes
+
+        for cp, label in ((0x26A5, "⚥"), (0x1F72C, "🜬")):
+            for tbl_name, tbl in (("F9", EXTRA_F9_GLYPHS), ("F1", EXTRA_F1_GLYPHS)):
+                self.assertIn(cp, tbl, f"Missing {label} (U+{cp:04X}) in {tbl_name}")
+                g = tbl[cp]
+                self.assertTrue(2 <= g["adv"] <= 9, f"Bad advance for {label} in {tbl_name}: {g['adv']}")
+                self.assertGreater(len(g["fg"]), 8, f"Too few fg pixels for {label} in {tbl_name}")
+                expected_sh = {
+                    pt
+                    for (x, y) in g["fg"]
+                    for pt in ((x + 1, y), (x, y + 1), (x + 1, y + 1))
+                } - g["fg"]
+                self.assertEqual(g["sh"], expected_sh, f"Shadow mismatch for {label} in {tbl_name}")
+
+        patched = bytearray(self.orig)
+        report = patch_pronoun_text_palettes(patched, self.orig)
+        self.assertEqual(set(report.keys()), {"birch_text_pal", "std_dialog_pal"})
+        for pal_off in (0x04E3A9C, 0x12C21BC):
+            # Slots 0..9 untouched
+            self.assertEqual(patched[pal_off : pal_off + 20], self.orig[pal_off : pal_off + 20])
+            # Slots 10..15 populated with pink, purple, gray + shadows
+            for idx, expected_rgb555 in PRONOUN_PALETTE_SLOTS.items():
+                got = struct.unpack_from("<H", patched, pal_off + idx * 2)[0]
+                self.assertEqual(got, expected_rgb555, f"Slot {idx} mismatch at 0x{pal_off:07X}")
+
 
 if __name__ == "__main__":
     unittest.main()
