@@ -2031,12 +2031,23 @@ extern u8 call_orig_other_menu_task(void);
 #define Other_AddWindow       ((u8 (*)(const void *))0x08003441u)
 #define Other_RemoveWindow    ((void (*)(u8))0x08003635u)
 #define Other_DrawStdFrame    ((void (*)(u8, u8))0x08217E29u)
+#define Other_FreezeObjs      ((void (*)(void))0x080DB619u)
 #define Other_UnfreezeObjs    ((void (*)(void))0x080DB729u)
+#define Other_LockControls    ((void (*)(void))0x080DE29Du)
 #define Other_UnlockControls  ((void (*)(void))0x080DE2A9u)
 #define Other_SetMainCB2      ((void (*)(void *))0x0800055Du)
 #define Other_DoNamingScreen  ((void (*)(u8, u8 *, u16, u16, u32, void *))0x081583B9u)
 #define Birch_SetupScreen     ((void (*)(void))0x0803187Du)
 #define Birch_PrepWin0        ((void (*)(u8))0x08032A49u)
+#define CB2_RetField_Pre      ((void (*)(void))0x080C3AC9u)
+#define CB2_RetField_Post     ((void (*)(void))0x080C2EB5u)
+#define FieldCB_ReturnToField ((void (*)(void))0x081029C5u)
+#define GetPlayerGfxId        ((u16 (*)(u8, u8))0x080CC8C5u)
+#define RemapPlayerGfx        ((u16 (*)(u16))0x082A0AADu)
+#define ObjEvent_SetGfxId     ((void (*)(u8 *, u16))0x08261691u)
+#define gFieldCallback_ptr    (*(volatile u32 *)0x030055E8u)
+#define gPlayerAvatar_ptr     ((u8 *)0x02039070u)
+#define gObjectEvents_ptr     ((u8 *)0x02038D10u)
 #define gPalFadeActive        (*(const volatile u8 *)(0x02039ABCu + 7u))
 
 #define sOtherMenuIds         ((u8 *)0x03001270u)
@@ -2079,6 +2090,8 @@ static const u8 kStr_BOY_OR_GIRL[] = { 0xC7u, 0xD5u, 0x90u, 0x9Cu, 0x97u, 0x8Du,
 
 static void open_change_submenu(void) {
     const u8 *actions[8];
+    Other_FreezeObjs();
+    Other_LockControls();
     actions[0] = kStr_MESTOIM; actions[1] = (const u8 *)0;
     actions[2] = kStr_POL;     actions[3] = (const u8 *)0;
     actions[4] = kStr_NIK;     actions[5] = (const u8 *)0;
@@ -2127,6 +2140,8 @@ static void close_other_picker(void) {
 }
 
 static void open_pronoun_picker(void) {
+    Other_FreezeObjs();
+    Other_LockControls();
     BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
     const ExtHeader *hdr = EXT_HDR;
     build_pronoun_label(ram->labels[0], 8u,  9u,  0x00B5u,                  kStr_ON_EGO);
@@ -2139,6 +2154,34 @@ static void open_pronoun_picker(void) {
     }
     open_other_picker(4u, 8u, ext_get_player_pronoun(), kStr_PROMPT);
     EXT_OTHER_STATE->mode = 2u;
+}
+
+static void ext_field_cb_refresh_player(void) {
+    const u8 *sb2 = gSaveBlock2Ptr_val;
+    if (sb2) {
+        u8 new_g = sb2[SAVEBLOCK2_GENDER_OFF];
+        u8 *pav = gPlayerAvatar_ptr;
+        pav[7] = new_g;
+        u8 flags = pav[0];
+        u8 state = 0u;
+        if (flags & 0x02u)      state = 1u;
+        else if (flags & 0x04u) state = 2u;
+        else if (flags & 0x08u) state = 3u;
+        else if (flags & 0x10u) state = 4u;
+        u16 gfx = GetPlayerGfxId(state, new_g);
+        if ((sb2[0x2C7u] & 0x40u) == 0u) {
+            gfx = RemapPlayerGfx(gfx);
+        }
+        u8 obj_id = (u8)(pav[5] & 0x7Fu);
+        ObjEvent_SetGfxId(gObjectEvents_ptr + (u32)obj_id * 0x24u, gfx);
+    }
+    FieldCB_ReturnToField();
+}
+
+static void ext_cb2_return_to_field_refresh(void) {
+    CB2_RetField_Pre();
+    gFieldCallback_ptr = ((u32)&ext_field_cb_refresh_player) | 1u;
+    CB2_RetField_Post();
 }
 
 static void ext_skin_picker_gender_init(u8 taskId) {
@@ -2170,7 +2213,7 @@ void ext_birch_after_skins(u8 taskId) {
         EXT_OTHER_STATE->in_skin_picker = 0u;
         Birch_ClearStdWin(0u, 1u);
         Birch_ClearStdWin(1u, 1u);
-        Other_SetMainCB2((void *)0x080C30E5u);
+        Other_SetMainCB2((void *)(((u32)&ext_cb2_return_to_field_refresh) | 1u));
         return;
     }
     Birch_PrepWin0(0u);
@@ -2189,6 +2232,8 @@ static void push_other_item(const u8 **actions, u8 *cnt, const u8 *txt, u8 id) {
 void ext_other_menu_build(void) {
     const u8 *actions[24];
     u8 cnt = 0u;
+    Other_FreezeObjs();
+    Other_LockControls();
     sOtherMenuFlag85 = 0u;
     sOtherSubmenuState = 0u;
     sOtherMenuCount = 0u;
@@ -2255,8 +2300,11 @@ u8 ext_other_menu_task(void) {
     }
 
     if (mode == 1u) {
+        Other_LockControls();
         u16 res = gSpecialVar_Result;
         if (res == 4u) return 0u;
+        Other_FreezeObjs();
+        Other_LockControls();
         Other_ClearWin(0u, 0u);
         if (res == 0u) {
             open_pronoun_picker();
@@ -2277,6 +2325,7 @@ u8 ext_other_menu_task(void) {
         return 0u;
     }
 
+    Other_LockControls();
     s8 pick = Birch_MenuProcessIn();
     if (pick == -2) return 0u;
     PlaySE(5u);
