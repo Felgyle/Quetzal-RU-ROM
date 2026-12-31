@@ -328,4 +328,25 @@ call_orig_buy_menu_task:
     ldr  r3, =0x08153D89
     bx   r3
 
+@ ---------------------------------------------------------------------------
+@ 12. Pokédex SIZE screen banner hooks (Quetzal @ 0x0287A7C, Vanilla @ 0x011C290)
+@     Formats "Рост <species_gen> по сравнению с <player_ins_by_pronoun>"
+@ ---------------------------------------------------------------------------
+.global hook_dex_size_q
+.thumb_func
+hook_dex_size_q:
+    add  r0, sp, #0x10
+    adds r1, r2, #0
+    bl   ext_pokedex_size_format_q
+    ldr  r3, =0x08287A85
+    bx   r3
+
+.global hook_dex_size_v
+.thumb_func
+hook_dex_size_v:
+    add  r0, sp, #0x4
+    bl   ext_pokedex_size_format_v
+    ldr  r3, =0x0811C29B
+    bx   r3
+
 .pool

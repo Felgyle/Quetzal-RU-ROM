@@ -44,7 +44,7 @@ LUA_F9   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_extended.l
 LUA_F1   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_hp_f1.lua")
 
 CODE_BASE   = 0x1FF5300
-DATA_BASE   = 0x1FF9000
+DATA_BASE   = 0x1FF9800
 CODE_BUDGET = DATA_BASE - CODE_BASE
 FREE_END    = 0x2000000
 
@@ -294,6 +294,7 @@ for req in [
     "hook_ns_col_x", "ext_ns_get_page", "ext_ns_get_col_count", "ext_ns_get_char_at",
     "ext_ns_get_caret_pos", "ext_ns_add_char", "ext_ns_del_char", "ext_ns_print_buf", "ext_ns_draw_kb_page",
     "ext_ns_trigger_swap", "ext_ns_select_page_swap", "ext_ns_state2_input", "ext_ns_print_top_bar",
+    "ext_birch_pronoun_init", "hook_dex_size_q", "hook_dex_size_v",
 ]:
     assert req in syms, f"Missing symbol: {req}"
     print(f"  sym {req:22s} = 0x{syms[req]:08X}")
@@ -555,6 +556,16 @@ write_jump_hook(HOOK_ADDRS["pokedex_stats_move_desc"], syms["ext_pokedex_stats_p
 write_jump_hook(HOOK_ADDRS["pokedex_stats_abilities"], syms["ext_pokedex_stats_print_abilities"], 12, "DexStats_Abilities")
 write_jump_hook(HOOK_ADDRS["buy_menu_print_desc"],     syms["hook_buy_menu_print_desc"],          24, "BuyMenu_PrintDesc")
 write_jump_hook(HOOK_ADDRS["task_buy_menu"],           syms["ext_task_buy_menu"],                 12, "BuyMenu_Task")
+write_jump_hook(HOOK_ADDRS["pokedex_size_q"],          syms["hook_dex_size_q"],                    8, "Dex_SizeBanner_Q")
+write_jump_hook(HOOK_ADDRS["pokedex_size_v"],          syms["hook_dex_size_v"],                   10, "Dex_SizeBanner_V")
+
+# Birch intro: route BOY/GIRL confirmation to 4-pronoun selector (♂/♀/⚥/🜬) before character skin list
+_birch_init_ptr = struct.pack("<I", syms["ext_birch_pronoun_init"] | 1)
+assert rom[0x02E234:0x02E238] == struct.pack("<I", 0x0802E291)
+assert rom[0x02E288:0x02E28C] == struct.pack("<I", 0x0802E4ED)
+rom[0x02E234:0x02E238] = _birch_init_ptr
+rom[0x02E288:0x02E28C] = _birch_init_ptr
+print(f"  [PATCH] Birch_PronounMenu   @ 0x02E234 & 0x02E288 -> 0x{syms['ext_birch_pronoun_init']|1:08X}")
 
 _cat_off = HOOK_ADDRS["pokedex_copy_category"] + 0x1A  # 0x25F8E2
 assert rom[_cat_off:_cat_off + 4] == b"\x00\x21\x01\x70", f"Unexpected bytes at CopyMonCategoryText+0x1A: {rom[_cat_off:_cat_off + 4].hex()}"

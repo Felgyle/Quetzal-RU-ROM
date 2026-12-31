@@ -42,7 +42,7 @@ TRANS_DIR = os.path.join(ROOT, "translations")
 EXT_DIR = os.path.join(TRANS_DIR, "extracted")
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
-EXT_DATA_BASE = 0x1FF9000
+EXT_DATA_BASE = 0x1FF9800
 
 TAG_STRIP_RE = re.compile(
     r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:(?:gen|dat|acc|ins|pre)\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
@@ -505,10 +505,10 @@ class TestTranslationCleanup(unittest.TestCase):
                 f"Binary false positive @ 0x{addr:07X} ({length} B) was overwritten!",
             )
 
-        # 587 glyphs / 21 Naming Screen keyboard pages intact & positive trailing 0xFF headroom
+        # 589 glyphs / 22 Naming Screen keyboard pages intact & positive trailing 0xFF headroom
         num_f9, num_pages = struct.unpack_from("<HH", self.rom, EXT_DATA_BASE)
-        self.assertGreaterEqual(num_f9, 433)
-        self.assertEqual(num_pages, 21)
+        self.assertGreaterEqual(num_f9, 435)
+        self.assertEqual(num_pages, 22)
         self.assertEqual(self.rom[TRAILING_FREE_END - 16 : TRAILING_FREE_END], b"\xFF" * 16)
 
         # Second trainer tables (Johto + Kanto) patched in-place

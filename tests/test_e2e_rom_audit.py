@@ -40,7 +40,7 @@ from tools.validate_translations import (
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
-EXT_DATA_BASE = 0x1FF9000
+EXT_DATA_BASE = 0x1FF9800
 
 _SECOND_TRAINER_RANGES = tuple((int(s["start"]), int(s["end"])) for s in SECOND_TRAINER_TABLES)
 _TAG_STRIP_RE = re.compile(
@@ -131,9 +131,9 @@ class TestE2ERomAudit(unittest.TestCase):
 
     def test_all_587_glyphs_and_21_pages_preserved(self) -> None:
         num_f9, num_pages = struct.unpack_from("<HH", self.rom, EXT_DATA_BASE)
-        self.assertEqual(num_f9, 433, f"Expected 433 extended glyphs (587 total), got {num_f9}")
-        self.assertEqual(154 + num_f9, 587)
-        self.assertEqual(num_pages, 21, f"Expected 21 Naming Screen keyboard pages, got {num_pages}")
+        self.assertEqual(num_f9, 435, f"Expected 435 extended glyphs (589 total incl. ⚥/🜬), got {num_f9}")
+        self.assertEqual(154 + num_f9, 589)
+        self.assertEqual(num_pages, 22, f"Expected 22 Naming Screen keyboard pages, got {num_pages}")
 
     def test_positive_rom_headroom_and_valid_checksum(self) -> None:
         idx = TRAILING_FREE_END - 1
@@ -472,7 +472,7 @@ class TestE2ERomAudit(unittest.TestCase):
         cat_off = HOOK_ADDRS["pokedex_copy_category"] + 0x1A
         self.assertEqual(self.rom[cat_off : cat_off + 4], b"\x01\xbc\x00\x47")
 
-        # All 9 Pokédex & Poké Mart jump trampolines point into code range [0x09FF5300, 0x09FF9000)
+        # All 9 Pokédex & Poké Mart jump trampolines point into code range [0x09FF5300, 0x09FF9800)
         for key in (
             "pokedex_print_height",
             "pokedex_print_weight",
@@ -580,6 +580,30 @@ class TestE2ERomAudit(unittest.TestCase):
             bg = grid[3][15]
             for y in range(5, 12):
                 self.assertEqual(grid[y][30], bg, f"Built ROM badge #{badge_idx} touches right edge at row {y}")
+
+        # Pronoun system: pink/purple/gray palette slots 10..15 in Birch & std dialog palettes,
+        # Birch BOY/GIRL -> pronoun selector pointers, Pokédex SIZE hooks, and ⚥/🜬 in ExtHeader + keyboard
+        from tools.patch_ui_graphics import PRONOUN_PALETTE_SLOTS
+
+        for pal_off in (0x04E3A9C, 0x12C21BC):
+            for idx, expected_rgb555 in PRONOUN_PALETTE_SLOTS.items():
+                got = struct.unpack_from("<H", self.rom, pal_off + idx * 2)[0]
+                self.assertEqual(got, expected_rgb555, f"Built ROM palette slot {idx} mismatch @ 0x{pal_off:07X}")
+
+        for birch_ptr_off in (0x02E234, 0x02E288):
+            ptr = struct.unpack_from("<I", self.rom, birch_ptr_off)[0]
+            self.assertEqual(ptr & 1, 1)
+            self.assertTrue(0x09FF5300 <= (ptr & ~1) < 0x09FF9800, f"Bad Birch pronoun ptr @ 0x{birch_ptr_off:06X}")
+
+        for dex_hook_off in (0x287A7C, 0x11C290):
+            op0, op1, target = struct.unpack_from("<HHI", self.rom, dex_hook_off)
+            self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Pokédex SIZE hook @ 0x{dex_hook_off:06X}")
+            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9800)
+
+        g_intersex, g_nonbin = struct.unpack_from("<HH", self.rom, EXT_DATA_BASE + 40)
+        self.assertGreaterEqual(g_intersex, 0x201)
+        self.assertGreaterEqual(g_nonbin, 0x201)
+        self.assertNotEqual(g_intersex, g_nonbin)
 
 
 if __name__ == "__main__":

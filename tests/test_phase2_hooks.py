@@ -573,6 +573,52 @@ class TestPhase2Hooks(unittest.TestCase):
                 lib.ext_str_expand(out, src_ins)
                 self.assertEqual(_decode_pcs3_plain(out.raw), exp, f"name={name} pronoun_raw={raw}")
 
+    def test_pokedex_size_format_all_pronouns(self) -> None:
+        """Pokédex РАЗМ formatter declines species (GEN) & player (INS per pronoun) and enforces width."""
+        lib = self.lib
+        fn = lib.ext_pokedex_size_format_buf
+        fn.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint8, ctypes.c_char_p, ctypes.c_uint32]
+        fn.restype = ctypes.c_uint32
+        lib.host_reset()
+
+        # Populate host_f4_widths with realistic ~6px widths so overflow fallback triggers on ultra-long names
+        f4w = (ctypes.c_uint8 * 256).in_dll(lib, "host_f4_widths")
+        for i in range(256):
+            f4w[i] = 6
+        f4w[0] = 3  # space
+
+        cases = [
+            # (species, player, pronoun: 0=♂ 1=♀ 2=⚥ 3=🜬, expected)
+            ("Пупс", "Бурмалд", 0, "Рост Пупса по сравнению с Бурмалдом"),
+            ("Пупс", "Бурмалд", 1, "Рост Пупса по сравнению с Бурмалд"),
+            ("Пупс", "Бурмалд", 2, "Рост Пупса по сравнению с Бурмалдом"),
+            ("Пупс", "Бурмалд", 3, "Рост Пупса по сравнению с Бурмалд"),
+            ("Пупс", "Анна", 0, "Рост Пупса по сравнению с Анной"),
+            ("Пупс", "Анна", 1, "Рост Пупса по сравнению с Анной"),
+            ("Пупс", "Анна", 2, "Рост Пупса по сравнению с Анной"),
+            ("Пупс", "Анна", 3, "Рост Пупса по сравнению с Анна"),
+            ("Риолу", "Адель", 1, "Рост Риолу по сравнению с Аделью"),
+            ("Риолу", "Адель", 3, "Рост Риолу по сравнению с Адель"),
+        ]
+        for sp, pl, pr, exp in cases:
+            with self.subTest(sp=sp, pl=pl, pr=pr):
+                out = ctypes.create_string_buffer(80)
+                fn(encode_pcs3_1byte(sp, True), encode_pcs3_1byte(pl, True), pr, out, 80)
+                self.assertEqual(_decode_pcs3_plain(out.raw), exp)
+
+        # Ultra-long species + 7-char player name must gracefully shorten to stay <= 232px
+        out_long = ctypes.create_string_buffer(80)
+        fn(encode_pcs3_1byte("Крабинейбл", True), encode_pcs3_1byte("Бурмалд", True), 0, out_long, 80)
+        dec_long = _decode_pcs3_plain(out_long.raw)
+        self.assertIn("Бурмалдом", dec_long)
+        px = sum(3 if ch == " " else 6 for ch in dec_long)
+        self.assertLessEqual(px, 232, f"Banner too wide ({px}px): {dec_long!r}")
+
+        # NULL/empty species fallback ("Сравнение роста с <player>")
+        out_null = ctypes.create_string_buffer(80)
+        fn(None, encode_pcs3_1byte("Бурмалд", True), 0, out_null, 80)
+        self.assertEqual(_decode_pcs3_plain(out_null.raw), "Сравнение роста с Бурмалдом")
+
     def test_dte_plus_tag_safety(self) -> None:
         """Review Focus #1, #2, #3: DTE expanded before ru_decline_gen, gender branch & cap safety."""
         lib = self.lib

@@ -2,7 +2,7 @@
 #include "quetzal_declension.h"
 
 /* Fixed ROM address of our generated extended font & keyboard header */
-#define EXT_DATA_BASE  0x09FF9000u
+#define EXT_DATA_BASE  0x09FF9800u
 
 typedef struct {
     u16 idx;
@@ -60,7 +60,7 @@ static DteWindowState host_dte_state[32];
 static u8 host_glyph_pixels[128];
 static u8 host_glyph_width;
 static u8 host_glyph_height;
-static u8 host_f4_widths[256];
+u8 host_f4_widths[256];
 static u16 host_new_keys;
 static u8 host_kb_col[3];
 
@@ -1798,5 +1798,195 @@ void ext_task_buy_menu(u8 taskId) {
     }
 
     call_orig_buy_menu_task(taskId);
+}
+#endif
+
+/* ========================= POKÉDEX SIZE BANNER & BIRCH PRONOUN PICKER ========================= */
+
+/* Verified 1-byte Russian PCS3 static fragments */
+static const u8 kStr_ROST_SP[]    = { 0xCAu, 0xE3u, 0xD7u, 0x94u, 0x00u, 0xFFu }; /* "Рост " */
+static const u8 kStr_PO_SRAVN[]   = { 0x00u, 0x93u, 0xE3u, 0x00u, 0xD7u, 0xE4u, 0xD5u, 0x78u, 0x92u, 0xD9u, 0x92u, 0x8Du, 0x9Eu, 0x00u, 0xD7u, 0x00u, 0xFFu }; /* " по сравнению с " */
+static const u8 kStr_V_SRAVN[]    = { 0x00u, 0x78u, 0x00u, 0xD7u, 0xE4u, 0xD5u, 0x78u, 0x92u, 0xADu, 0x00u, 0xD7u, 0x00u, 0xFFu }; /* " в сравн. с " */
+static const u8 kStr_SRAVN_ROST[] = { 0xBDu, 0xE4u, 0xD5u, 0x78u, 0x92u, 0xD9u, 0x92u, 0x8Du, 0xD9u, 0x00u, 0xE4u, 0xE3u, 0xD7u, 0x94u, 0xD5u, 0x00u, 0xD7u, 0x00u, 0xFFu }; /* "Сравнение роста с " */
+static const u8 kStr_SRAVN_S[]    = { 0xBDu, 0xE4u, 0xD5u, 0x78u, 0x92u, 0xD9u, 0x92u, 0x8Du, 0xD9u, 0x00u, 0xD7u, 0x00u, 0xFFu }; /* "Сравнение с " */
+
+static u32 append_pcs3(u8 *dst, u32 pos, u32 max_out, const u8 *src) {
+    while (*src != 0xFFu && pos < max_out) {
+        dst[pos++] = *src++;
+    }
+    return pos;
+}
+
+static u32 measure_plain_f4_px(const u8 *s) {
+    u32 px = 0u;
+    while (*s != 0xFFu) {
+        u8 b = *s++;
+        if (b == 0xF5u || b == 0xF6u) {
+            if (*s == 0xFFu) break;
+            s++;
+            px += 7u;
+        } else {
+            u8 w = F4_WIDTH_TABLE[b];
+            px += (w != 0u) ? (u32)w : 5u;
+        }
+    }
+    return px;
+}
+
+static u32 build_size_banner(
+    const u8 *p0, const u8 *p1, const u8 *p2, const u8 *p3, u8 *dst, u32 cap
+) {
+    u32 max_out = cap - 1u;
+    u32 pos = 0u;
+    if (p0) pos = append_pcs3(dst, pos, max_out, p0);
+    if (p1) pos = append_pcs3(dst, pos, max_out, p1);
+    if (p2) pos = append_pcs3(dst, pos, max_out, p2);
+    if (p3) pos = append_pcs3(dst, pos, max_out, p3);
+    dst[pos] = 0xFFu;
+    return pos;
+}
+
+/* Format Pokédex РАЗМ banner with genitive species & pronoun-aware instrumental player name,
+ * gracefully falling back to compact wording if the full line would exceed 232 px. */
+u32 ext_pokedex_size_format_buf(
+    const u8 *species_name,
+    const u8 *player_name,
+    u8 pronoun,
+    u8 *dst,
+    u32 dst_cap
+) {
+    if (!dst || dst_cap == 0u) return 0u;
+    u8 pl_plain[32];
+    u8 pl_ins[40];
+    if (player_name && player_name[0] != 0xFFu) {
+        u32 plen = ext_expand_dte_to_plain(player_name, pl_plain, sizeof(pl_plain));
+        u8 dmode = (pronoun == RU_PRONOUN_FEM) ? RU_DECL_MODE_FEM
+                 : (pronoun == RU_PRONOUN_INDECL) ? RU_DECL_MODE_INDECL
+                 : RU_DECL_MODE_DEFAULT;
+        ru_decline_case_with_mode(pl_plain, plen, RU_CASE_INS, dmode, pl_ins, sizeof(pl_ins));
+    } else {
+        pl_ins[0] = 0xFFu;
+    }
+
+    if (!species_name || species_name[0] == 0xFFu) {
+        u32 n = build_size_banner(kStr_SRAVN_ROST, pl_ins, (const u8 *)0, (const u8 *)0, dst, dst_cap);
+        if (measure_plain_f4_px(dst) > 232u) {
+            n = build_size_banner(kStr_SRAVN_S, pl_ins, (const u8 *)0, (const u8 *)0, dst, dst_cap);
+        }
+        return n;
+    }
+
+    u8 sp_plain[32];
+    u8 sp_gen[40];
+    u32 slen = ext_expand_dte_to_plain(species_name, sp_plain, sizeof(sp_plain));
+    ru_decline_case_with_mode(sp_plain, slen, RU_CASE_GEN, RU_DECL_MODE_DEFAULT, sp_gen, sizeof(sp_gen));
+
+    u32 n = build_size_banner(kStr_ROST_SP, sp_gen, kStr_PO_SRAVN, pl_ins, dst, dst_cap);
+    if (measure_plain_f4_px(dst) > 232u) {
+        n = build_size_banner(kStr_ROST_SP, sp_gen, kStr_V_SRAVN, pl_ins, dst, dst_cap);
+        if (measure_plain_f4_px(dst) > 232u) {
+            n = build_size_banner(kStr_SRAVN_S, pl_ins, (const u8 *)0, (const u8 *)0, dst, dst_cap);
+        }
+    }
+    return n;
+}
+
+#ifndef QUETZAL_HOST_TEST
+void ext_pokedex_size_format_q(u8 *buf, const u8 *player_name) {
+    u16 species = *(const u16 *)(*(const u8 *const *)0x0203EAF4u);
+    const u8 *sp_name = (species > 0u && species < QUETZAL_MAX_SPECIES) ? GetSpeciesName(species) : (const u8 *)0;
+    ext_pokedex_size_format_buf(sp_name, player_name, ext_get_player_pronoun(), buf, 64u);
+}
+
+void ext_pokedex_size_format_v(u8 *buf) {
+    const u8 *sb2 = gSaveBlock2Ptr_val;
+    ext_pokedex_size_format_buf((const u8 *)0, sb2, ext_get_player_pronoun(), buf, 64u);
+}
+
+/* Birch intro pronoun picker (inserted right after BOY/GIRL @ 0x0802E234 / 0x0802E288).
+ * Uses Birch's existing win2 (0x084E3A64: 9x10 tiles, pal=15 @ 0x04E3A9C with pink/blue/purple/gray slots)
+ * and unused EWRAM @ 0x0203FD40..0x0203FDDF for the 4 dynamically encoded menu labels + MenuAction table. */
+#define Birch_IsTextActive    ((u16 (*)(void))0x082177F9u)
+#define Birch_DrawWinFrame    ((void (*)(const void *, u8))0x0803281Du)
+#define Birch_PrintMenuTable  ((void (*)(u8, u8, const void *))0x08219D11u)
+#define Birch_InitMenuCursor  ((void (*)(u8, u8, u8))0x08219CC9u)
+#define Birch_MenuProcessIn   ((s8 (*)(void))0x080324F1u)
+#define Birch_ClearStdWin     ((void (*)(u8, u8))0x08032A11u)
+
+typedef struct {
+    u8 labels[4][32];
+    const u8 *actions[4 * 2]; /* MenuAction[4]: { text, func } */
+} BirchPronounRam;
+
+#define BIRCH_PRONOUN_RAM ((BirchPronounRam *)0x0203FD40u)
+
+static const u8 kStr_PROMPT[]  = { 0xBCu, 0x9Bu, 0x76u, 0xD9u, 0xE4u, 0x8Du, 0x00u, 0x91u, 0xD9u, 0xD7u, 0x94u, 0xE3u, 0x8Du, 0x91u, 0xD9u, 0x92u, 0x8Du, 0x9Fu, 0xF0u, 0xFFu }; /* "Выбери местоимения:" */
+static const u8 kStr_ON_EGO[]  = { 0x00u, 0xC9u, 0x92u, 0xBAu, 0xD9u, 0x88u, 0xE3u, 0xFFu }; /* " Он/его" */
+static const u8 kStr_ONA_EE[]  = { 0x00u, 0xC9u, 0x92u, 0xD5u, 0xBAu, 0xD9u, 0x8Au, 0xFFu }; /* " Она/её" */
+static const u8 kStr_ONI_IH[]  = { 0x00u, 0xC9u, 0x92u, 0x8Du, 0xBAu, 0x8Du, 0xECu, 0xFFu }; /* " Они/их" */
+static const u8 kStr_IMENNOE[] = { 0x00u, 0x64u, 0x91u, 0xD9u, 0x92u, 0x92u, 0xE3u, 0xD9u, 0xFFu }; /* " Именное" */
+
+static void build_pronoun_label(u8 *dst, u8 fg_col, u8 sh_col, u16 sym_u16, const u8 *text) {
+    u32 p = 0u;
+    dst[p++] = 0xFCu; dst[p++] = 0x01u; dst[p++] = fg_col;
+    dst[p++] = 0xFCu; dst[p++] = 0x03u; dst[p++] = sh_col;
+    if (sym_u16 >= 0x300u) {
+        dst[p++] = 0xF6u; dst[p++] = (u8)(sym_u16 & 0xFFu);
+    } else if (sym_u16 >= 0x200u) {
+        dst[p++] = 0xF5u; dst[p++] = (u8)(sym_u16 & 0xFFu);
+    } else {
+        dst[p++] = (u8)(sym_u16 & 0xFFu);
+    }
+    dst[p++] = 0xFCu; dst[p++] = 0x01u; dst[p++] = 0x02u; /* restore dark text */
+    dst[p++] = 0xFCu; dst[p++] = 0x03u; dst[p++] = 0x03u; /* restore light shadow */
+    p = append_pcs3(dst, p, 31u, text);
+    dst[p] = 0xFFu;
+}
+
+void ext_birch_pronoun_input(u8 taskId) {
+    s8 res = Birch_MenuProcessIn();
+    if (res >= 0 && res <= 3) {
+        PlaySE(5u);
+        u8 *sb2 = *(u8 **)0x030055C0u;
+        sb2[SAVEBLOCK2_PRONOUN_OFF] = (u8)(res + 1);
+        Birch_ClearStdWin(2u, 1u);
+        FillWindowPixelBuffer(0u, 0x11u);
+        CopyWindowToVram(0u, 3u);
+        u32 next_fn = (sb2[SAVEBLOCK2_GENDER_OFF] == 0u) ? 0x0802E291u : 0x0802E4EDu;
+        *(u32 *)(gTasks_base + (u32)taskId * 0x28u) = next_fn;
+    }
+}
+
+void ext_birch_pronoun_init(u8 taskId) {
+    if (Birch_IsTextActive() != 0u) return;
+
+    BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
+    const ExtHeader *hdr = EXT_HDR;
+    build_pronoun_label(ram->labels[0], 8u,  9u,  0x00B5u,                 kStr_ON_EGO);  /* ♂ blue */
+    build_pronoun_label(ram->labels[1], 10u, 11u, 0x00B6u,                 kStr_ONA_EE);  /* ♀ pink */
+    build_pronoun_label(ram->labels[2], 12u, 13u, hdr->glyph_u16_intersex, kStr_ONI_IH);  /* ⚥ purple */
+    build_pronoun_label(ram->labels[3], 14u, 15u, hdr->glyph_u16_nonbinary,kStr_IMENNOE); /* 🜬 gray */
+    for (u32 i = 0u; i < 4u; i++) {
+        ram->actions[i * 2u]      = ram->labels[i];
+        ram->actions[i * 2u + 1u] = (const u8 *)0;
+    }
+
+    /* Prompt in Birch's bottom dialog window (win0) */
+    FillWindowPixelBuffer(0u, 0x11u);
+    AddTextPrinterParameterized(0u, 1u, kStr_PROMPT, 0u, 1u, 0u, (void *)0);
+    PutWindowTilemap(0u);
+    CopyWindowToVram(0u, 3u);
+
+    /* 4-option pronoun menu in Birch's win2 (left=3, top=2, w=9, h=10, pal=15) */
+    const u8 *sb2 = gSaveBlock2Ptr_val;
+    u8 init_pos = (sb2 && sb2[SAVEBLOCK2_GENDER_OFF] == 1u) ? 1u : 0u;
+    Birch_DrawWinFrame((const void *)0x084E3A64u, 0xF3u);
+    FillWindowPixelBuffer(2u, 0x11u);
+    Birch_PrintMenuTable(2u, 4u, ram->actions);
+    Birch_InitMenuCursor(2u, 4u, init_pos);
+    PutWindowTilemap(2u);
+    CopyWindowToVram(2u, 3u);
+
+    *(u32 *)(gTasks_base + (u32)taskId * 0x28u) = ((u32)&ext_birch_pronoun_input) | 1u;
 }
 #endif

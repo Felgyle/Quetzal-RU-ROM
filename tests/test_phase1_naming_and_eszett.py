@@ -18,8 +18,8 @@ ROM_PATH = os.path.join(REPO_ROOT, "Pokemon_Quetzal_RU.gba")
 LUA_F9_PATH = os.path.join(REPO_ROOT, "Quetzal-RU-Overlay", "fonts_quetzal_extended.lua")
 
 CODE_BASE = 0x09FF5300
-CODE_END = 0x09FF9000
-DATA_BASE = 0x01FF9000
+CODE_END = 0x09FF9800
+DATA_BASE = 0x01FF9800
 GBA_ROM_BASE = 0x08000000
 
 ESZETT_LO = 0x00DF  # ß
@@ -282,8 +282,8 @@ class TestEszettGlyphs(unittest.TestCase):
         num_f9, num_pages, f9_off_a, f9_blob_a, f1_map_a, f1_blob_a, kb_pages_a, kb_names_a = (
             struct.unpack_from("<HHIIIIII", rom, DATA_BASE)
         )
-        self.assertEqual(num_f9, 433, f"Expected ExtHeader.num_f9 == 433, got {num_f9}")
-        self.assertEqual(num_pages, 21, f"Expected ExtHeader.num_pages == 21, got {num_pages}")
+        self.assertEqual(num_f9, 435, f"Expected ExtHeader.num_f9 == 435, got {num_f9}")
+        self.assertEqual(num_pages, 22, f"Expected ExtHeader.num_pages == 22, got {num_pages}")
 
         # Dynamically discover LAT2, LAT3, and СИМ page indices from kb_names
         kb_names_off = kb_names_a - GBA_ROM_BASE
@@ -309,7 +309,7 @@ class TestEszettGlyphs(unittest.TestCase):
         self.assertIsNotNone(sym_page, "Keyboard page labeled СИМ not found in kb_names")
 
         ext_cps, cp_to_idx_gid = _compute_ext_cps_and_gids(extra_glyphs.EXTRA_F9_GLYPHS.keys())
-        self.assertEqual(len(ext_cps), 433)
+        self.assertEqual(len(ext_cps), 435)
         _, gid_lo = cp_to_idx_gid[ESZETT_LO]
         _, gid_up = cp_to_idx_gid[ESZETT_UP]
 
@@ -332,7 +332,7 @@ class TestEszettGlyphs(unittest.TestCase):
         num_f9, _, f9_off_a, f9_blob_a, f1_map_a, f1_blob_a, _, _ = (
             struct.unpack_from("<HHIIIIII", rom, DATA_BASE)
         )
-        self.assertEqual(num_f9, 433)
+        self.assertEqual(num_f9, 435)
 
         _, cp_to_idx_gid = _compute_ext_cps_and_gids(extra_glyphs.EXTRA_F9_GLYPHS.keys())
         f9_offsets_off = f9_off_a - GBA_ROM_BASE

@@ -54,6 +54,10 @@ HOOK_ADDRS: dict[str, int] = {
     "buy_menu_print_desc": 0x153138,    # BuyMenuPrintItemDescriptionAndShowItemIcon tail (winId=2, r4=desc)
     "task_buy_menu": 0x153D7C,          # Task_BuyMenu(u8 taskId) main input loop (L/R/SELECT free)
     "summary_evo_x": 0x29741E,          # Summary screen SELECT EVO print X immediate (movs r2, #54 -> #70)
+    "birch_gender_boy_next": 0x02E234,  # Literal task ptr after BOY selection (0x0802E291)
+    "birch_gender_girl_next": 0x02E288, # Literal task ptr after GIRL selection (0x0802E4ED)
+    "pokedex_size_q": 0x287A7C,         # Quetzal Pokédex SIZE StringAppend(sp+0x10, playerName)
+    "pokedex_size_v": 0x11C290,         # Vanilla Pokédex SIZE StringAppend(sp+0x04, playerName)
 }
 
 # Exact original bytes at each HOOK_ADDRS entry so hooks never drift silently.
@@ -86,6 +90,10 @@ HOOK_OPCODES: dict[str, bytes] = {
     "buy_menu_print_desc": bytes.fromhex("0021b0f6e5fd0020"),
     "task_buy_menu": bytes.fromhex("f0b557464e464546"),
     "summary_evo_x": bytes.fromhex("36220623"),
+    "birch_gender_boy_next": bytes.fromhex("91e20208"),
+    "birch_gender_girl_next": bytes.fromhex("ede40208"),
+    "pokedex_size_q": bytes.fromhex("04a8111c82f5f4f8"),
+    "pokedex_size_v": bytes.fromhex("0b48016801a8edf6"),
 }
 
 # Inline stack-constructed WindowTemplate immediates inside AddStartMenuWindow @ 0x218120.
