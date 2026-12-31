@@ -1777,7 +1777,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "CINNABAR POKéMON GYM\\nLEADER: BLAINE\\pWINNING TRAINERS:\\nBLUE",
-  "ru": "Покемон-зал острова киннабар\\nлидер: Блейн\\pПобедившие тренеры:\\nБлю"
+  "ru": "Покемон-зал острова Синнабар\\nлидер: Блейн\\pПобедившие тренеры:\\nБлю"
  },
  {
   "addr": "0x044A240",
@@ -1790,7 +1790,7 @@
    ]
   ],
   "en": "CINNABAR POKéMON GYM\\nLEADER: BLAINE\\pWINNING TRAINERS:\\nBLUE, {FD:01}",
-  "ru": "Покемон-зал острова киннабар\\nлидер: Блейн\\pПобедившие тренеры:\\nБлю, {FD:01}"
+  "ru": "Покемон-зал острова Синнабар\\nлидер: Блейн\\pПобедившие тренеры:\\nБлю, {FD:01}"
  },
  {
   "addr": "0x044A27F",
@@ -2051,7 +2051,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I came to visit the CINNABAR GYM,\\nbut the door is locked tight.\\pThere should be a key for it\\nsomewhere.\\pCould it be in that burned-out\\nmansion?\\pThe GYM LEADER’s friend used to\\nlive there, they say.",
-  "ru": "Я пришел навестить зал киннабара,\\nно дверь заперта наглухо.\\lГде-то должен быть ключ от него.\\lНе в том ли сгоревшем\\lособняке?\\lГоворят, там жил друг лидера зала."
+  "ru": "Я пришел навестить зал Синнабара,\\nно дверь заперта наглухо.\\lГде-то должен быть ключ от него.\\lНе в том ли сгоревшем\\lособняке?\\lГоворят, там жил друг лидера зала."
  },
  {
   "addr": "0x044ABB1",
@@ -2147,7 +2147,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Maybe becoming an ELITE FOUR\\nmember is in the blood.\\pFrom what I’ve heard, LANCE has\\na cousin who’s a GYM LEADER\\lsomewhere far away.",
-  "ru": "Может, членство в элитной четвёрке\\nпередается по наследству.\\lНасколько я слышал, у Ланса есть\\lкузен, который является лидером зала\\lгде-то далеко."
+  "ru": "Может, членство в элитной четвёрке\\nпередается по наследству.\\lНасколько я слышал, у Лэнса есть\\lкузен, который является лидером зала\\lгде-то далеко."
  },
  {
   "addr": "0x044B18E",
@@ -7137,7 +7137,7 @@
    ]
   ],
   "en": "{FC:01:08}{FC:03:09}What does this person do?\\p{FC:06:04}{FC:01:02}{FC:03:03}I lead the ELITE FOUR.\\pYou can call me LANCE the dragon\\nTRAINER.",
-  "ru": "{FC:01:08}{FC:03:09}Кем работает этот человек?\\p{FC:06:04}{FC:01:02}{FC:03:03}Я возглавляю элитную четвёрку. Можете\\nзвать меня Ланс, тренер драконов."
+  "ru": "{FC:01:08}{FC:03:09}Кем работает этот человек?\\p{FC:06:04}{FC:01:02}{FC:03:03}Я возглавляю элитную четвёрку. Можете\\nзвать меня Лэнс, тренер драконов."
  },
  {
   "addr": "0x0460087",
@@ -7169,7 +7169,7 @@
    ]
   ],
   "en": "ily and friends?\\p{FC:06:04}{FC:01:02}{FC:03:03}From what I’ve heard, LANCE has\\na cousin who’s a GYM LEADER\\lsomewhere far away.",
-  "ru": "емья и друзья?\\p{FC:06:04}{FC:01:02}{FC:03:03}Слышал, у Ланса есть кузен,\\nкоторый работает лидером зала\\lгде-то далеко отсюда."
+  "ru": "емья и друзья?\\p{FC:06:04}{FC:01:02}{FC:03:03}Слышал, у Лэнса есть кузен,\\nкоторый работает лидером зала\\lгде-то далеко отсюда."
  },
  {
   "addr": "0x0461ED9",
@@ -7193,7 +7193,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "POKéMON JOURNAL\\pSpecial Feature: VERMILION GYM\\nLEADER LT. SURGE!\\pLT. SURGE is rumored to have been\\na pilot while home in America.\\pHe used the electricity generated\\nby POKéMON to power his plane.",
-  "ru": "Журнал покемонов\\pОсобый выпуск: лидер зала Вермилиона\\nЛТ. Сурдж!\\pХодят слухи, что ЛТ. Сурдж дома в\\nАмерике был пилотом. Он использовал\\lэлектричество, вырабатываемое\\lпокемонами, для питания своего\\lсамолёта."
+  "ru": "Журнал покемонов\\pОсобый выпуск: лидер зала Вермилиона\\nЛейтенант Сёрдж!"
  },
  {
   "addr": "0x046208A",
@@ -7225,7 +7225,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "POKéMON JOURNAL\\pSpecial Feature: CINNABAR GYM\\nLEADER BLAINE!\\pBLAINE is said to remove his dark\\nshades only when he is thinking up\\lnew quiz questions.",
-  "ru": "Журнал покемонов\\pОсобый выпуск: лидер зала киннабар\\nБлейн!\\pГоворят, Блейн снимает тёмные очки\\nтолько тогда, когда придумывает новые\\lвопросы для викторины."
+  "ru": "Журнал покемонов\\pОсобый выпуск: лидер зала Синнабар\\nБлейн!\\pГоворят, Блейн снимает тёмные очки\\nтолько тогда, когда придумывает новые\\lвопросы для викторины."
  },
  {
   "addr": "0x04622EE",
@@ -7257,7 +7257,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "POKéMON JOURNAL\\pSpecial Feature:\\nELITE FOUR’s LANCE!\\pLANCE’s grandfather is thought to\\nbe the elder of a famous clan of\\ldragon masters.",
-  "ru": "Журнал покемонов\\pОсобый выпуск: Ланс из элитной\\nчетвёрки!\\pСчитается, что дедушка Ланса -\\nстарейшина знаменитого клана\\lмастеров драконов."
+  "ru": "Журнал покемонов\\pОсобый выпуск: Лэнс из элитной\\nчетвёрки!\\pСчитается, что дедушка Лэнса -\\nстарейшина знаменитого клана\\lмастеров драконов."
  },
  {
   "addr": "0x0462528",

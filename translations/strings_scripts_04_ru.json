@@ -2557,7 +2557,7 @@
    ]
   ],
   "en": "DEWFORD TREND-WATCHER NETWORK!\\pMC: Wassup?\\nWe’ll keep it real with the latest on\\lwhat’s hip and happening in DEWFORD.\\pOur guest today is this old cat whose\\nclaim to fame is being the authority\\lon all things in DEWFORD.\\pOld man: Glad to be here.\\pMC: Let’s cut to the chase, right on.\\pWhat’s your word on what’s groovin’\\nthe good folks of DEWFORD?\\pOld man: {FD:02} {FD:03}.\\pMC: {FD:02} {FD:03},\\nyou say?\\pOld man: No.\\p{FD:02} {FD:03} never\\ndid get popular at all.\\pWould you like to hear about it?\\pMC: Uh, no. What we want to know is\\nwhat’s the in thing of the moment…",
-  "ru": "Сеть наблюдателей ЗА трендами\\nдевфорда! Ведущий: Кагдила? Мы держим\\lвас в курсе самого модного и\\lактуального в Девфорде. Наш гость\\lсегодня - этот старый хрыч, чья главная\\lзаслуга в том, что он авторитет во\\lвсем, что касается Девфорда. Старик:\\lРад быть здесь. Ведущий: Давайте ближе\\lк делу. Что вы скажете о том, что\\lзажигает добрых жителей Девфорда?\\lСтарик: {FD:02} {FD:03}. Ведущий: {FD:02} {FD:03}, говорите? Старик:\\lНет. {FD:02} {FD:03} так и не стал популярен вообще.\\lХотите услышать об этом? Ведущий: Э-э,\\lнет. Мы хотим узнать, что сейчас в\\lтренде…"
+  "ru": "Сеть наблюдателей ЗА трендами\\nДьюфорда! Ведущий: Кагдила? Мы держим\\lвас в курсе самого модного и\\lактуального в Дьюфорде. Наш гость\\lсегодня - этот старый хрыч, чья главная\\lзаслуга в том, что он авторитет во\\lвсем, что касается Дьюфорда. Старик:\\lРад быть здесь. Ведущий: Давайте ближе\\lк делу. Что вы скажете о том, что\\lзажигает добрых жителей Дьюфорда?\\lСтарик: {FD:02} {FD:03}. Ведущий: {FD:02} {FD:03}, говорите? Старик:\\lНет. {FD:02} {FD:03} так и не стал популярен вообще.\\lХотите услышать об этом? Ведущий: Э-э,\\lнет. Мы хотим узнать, что сейчас в\\lтренде…"
  },
  {
   "addr": "0x0373B9C",
@@ -2695,7 +2695,7 @@
    ]
   ],
   "en": "MC: …Uh… So, there you have it,\\nall you trendy, hep cats out there!\\p{FD:02} {FD:03}…uh…\\nDidn’t get hip or happening in DEWFORD!\\pMy time is up. Catch you on the fly!\\pOld man: {FD:02} {FD:03}!",
-  "ru": "Ведущий: …Э-э… Ну вот и всё, все вы,\\nмодные стиляги! {FD:02} {FD:03}… эм… Не стал\\lпопулярным или крутым в Девфорде! Мое\\lвремя вышло. Ловите момент! Старик: {FD:02} {FD:03}!"
+  "ru": "Ведущий: …Э-э… Ну вот и всё, все вы,\\nмодные стиляги! {FD:02} {FD:03}… эм… Не стал\\lпопулярным или крутым в Дьюфорде! Мое\\lвремя вышло. Ловите момент! Старик: {FD:02} {FD:03}!"
  },
  {
   "addr": "0x0373E26",
@@ -5029,7 +5029,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "SAFARI FAN CLUB!\\pREPORTER: All right, mates!\\nTossing them SAFARI BALLS, are you?\\pYou can bet I am here in the SAFARI\\nZONE chock-full of amazing POKéMON!\\pLet’s get with it and have a chat with\\nthis good fellow of a SAFARI GUIDE!\\pAll right, mate, how are the visiting\\nTRAINERS looking?",
-  "ru": "Фан-клуб сафари!\\nРепортер: Ну что, дружище!\\lБросаете сафари-боллы?\\pЕще бы, я же здесь, в зоне сафари,\\nкишащей удивительными покемонами!\\lДавайте пообщаемся\\lс этим славным парнем - сафари-гидом!\\pНу что, приятель, как тут поживают\\nприбывающие тренеры?"
+  "ru": "Фан-клуб сафари!\\nРепортер: Ну что, дружище!\\lБросаете сафари-болы?\\pЕще бы, я же здесь, в зоне сафари,\\nкишащей удивительными покемонами!\\lДавайте пообщаемся\\lс этим славным парнем - сафари-гидом!\\pНу что, приятель, как тут поживают\\nприбывающие тренеры?"
  },
  {
   "addr": "0x0378876",
@@ -13155,7 +13155,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I’ll have to redo some courses at\\nthe TRAINER’S SCHOOL.\\lIf I don’t, ROXANNE will be steamed.",
-  "ru": "Придется пересдать кое-какие курсы в\\nшколе тренеров.\\lЕсли не сделаю, Роксана взбесится."
+  "ru": "Придется пересдать кое-какие курсы в\\nшколе тренеров.\\lЕсли не сделаю, Роксанна взбесится."
  },
  {
   "addr": "0x038AE10",
@@ -13179,7 +13179,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I’ll have to redo some courses at\\nthe TRAINER’S SCHOOL.\\lIf I don’t, ROXANNE will be steamed.",
-  "ru": "Придется пересдать кое-какие курсы в\\nшколе тренеров.\\lЕсли не сделаю, Роксана взбесится."
+  "ru": "Придется пересдать кое-какие курсы в\\nшколе тренеров.\\lЕсли не сделаю, Роксанна взбесится."
  },
  {
   "addr": "0x038AEE2",
@@ -13203,7 +13203,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Awww, I’ll never become an elegant\\nTRAINER like ROXANNE this way!",
-  "ru": "Эх, так я никогда не стану элегантным\\nтренером, как Роксана!"
+  "ru": "Эх, так я никогда не стану элегантным\\nтренером, как Роксанна!"
  },
  {
   "addr": "0x038AFF7",
@@ -13227,7 +13227,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "You’ve beaten ROXANNE?\\nI can’t beat you, then. Not yet.",
-  "ru": "Ты победил Роксану?\\nТогда мне тебя не одолеть. Пока что."
+  "ru": "Ты победил Роксанну?\\nТогда мне тебя не одолеть. Пока что."
  },
  {
   "addr": "0x038B090",
@@ -16203,7 +16203,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "This towering white mountain of rock\\nis SOOTOPOLIS CITY.",
-  "ru": "Эта возвышающаяся белая скалистая\\nгора - соотополис."
+  "ru": "Эта возвышающаяся белая скалистая\\nгора - Сутополис."
  },
  {
   "addr": "0x0390C80",
@@ -16219,7 +16219,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I can’t find the entrance to\\nSOOTOPOLIS. Where could it be?",
-  "ru": "Я не могу найти вход в соотополис.\\nГде же он может быть?"
+  "ru": "Я не могу найти вход в Сутополис.\\nГде же он может быть?"
  },
  {
   "addr": "0x0390CCB",

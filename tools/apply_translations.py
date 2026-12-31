@@ -650,6 +650,82 @@ MANUAL_ADDR_OVERRIDES: dict[str, str] = {
     "0x0304554": "Исследуя местность в одиночку, я ищу\\nтех же особей с помощью ДексНава.\\pЕсли победить или поймать их,\\nцепочка продолжится.\\pДостижение определённых вех повышает\\nшанс встретить шайни или лучистого\\lпокемона!",
     "0x03D1DA5": "У тебя есть восемь минут и тридцать\\nсафари-болов.\\pТы можешь поймать до пяти покемонов.\\nТвой лучший улов будет засчитан\\lавтоматически.\\pВсе пойманные остаются у тебя, даже\\nесли ты выбыл.\\pУровень, IV, редкость, шанс поимки,\\nшайни и лучистые влияют на счёт.",
     "0x03D6812": "Слышал ли ты о лучистых\\nпокемонах?\\pИх цвета можно менять с помощью\\nразличных фильтров палитры.\\pЭти фильтры могут влиять как на\\nобычную, так и на шайни палитру.",
+
+    # --- Poképedia Character Skin Selection (EN 0x128C4A1..0x128CA53 & ES 0x128CA54..0x128CFC0) ---
+    "0x121F739": "ГОЛД",
+    "0x128C4A1": "Крутость",
+    "0x128C4A6": "Красота",
+    "0x128C4AD": "Милота",
+    "0x128C4B2": "Ум",
+    "0x128C4B8": "Сила",
+    "0x128C4E5": "{FC:01:06}{FC:03:07}РЭД",
+    "0x128C4F9": "{FC:01:06}{FC:03:07}ГРИН",
+    "0x128C557": "{FC:01:06}{FC:03:07}ДЖАНИН",
+    "0x128C5D3": "{FC:01:06}{FC:03:07}ЛЭНС",
+    "0x128C5EA": "{FC:01:06}{FC:03:07}СИЛЬВЕР",
+    "0x128C64E": "{FC:01:06}{FC:03:07}БЁРЧ",
+    "0x128C666": "{FC:01:06}{FC:03:07}МАКСИ",
+    "0x128C672": "{FC:01:06}{FC:03:07}УОЛЛЕС",
+    "0x128C6CE": "{FC:01:06}{FC:03:07}ДОН",
+    "0x128C753": "{FC:01:06}{FC:03:07}N",
+    "0x128C9C2": "{FC:01:06}{FC:03:07}ГИТА",
+    # Spanish duplicate skin block mirrored to identical canonical Russian Poképedia names
+    "0x128CA54": "{FC:01:06}{FC:03:07}РЭД",
+    "0x128CA69": "{FC:01:06}{FC:03:07}ГРИН",
+    "0x128CAA6": "{FC:01:06}{FC:03:07}БЛЮ",
+    "0x128CAC7": "{FC:01:06}{FC:03:07}ДЖАНИН",
+    "0x128CB44": "{FC:01:06}{FC:03:07}ЛЭНС",
+    "0x128CB5B": "{FC:01:06}{FC:03:07}СИЛЬВЕР",
+    "0x128CB80": "{FC:01:06}{FC:03:07}УИТНИ",
+    "0x128CB8D": "{FC:01:06}{FC:03:07}БРЕНДАН",
+    "0x128CB99": "{FC:01:06}{FC:03:07}МЭЙ",
+    "0x128CBBD": "{FC:01:06}{FC:03:07}БЁРЧ",
+    "0x128CBD7": "{FC:01:06}{FC:03:07}МАКСИ",
+    "0x128CBE3": "{FC:01:06}{FC:03:07}УОЛЛЕС",
+    "0x128CBFC": "{FC:01:06}{FC:03:07}АРЧИ",
+    "0x128CC0A": "{FC:01:06}{FC:03:07}КОРТНИ",
+    "0x128CC17": "{FC:01:06}{FC:03:07}ЛЮСИ",
+    "0x128CC34": "{FC:01:06}{FC:03:07}ЦИННИЯ",
+    "0x128CC43": "{FC:01:06}{FC:03:07}ДОН",
+    "0x128CC59": "{FC:01:06}{FC:03:07}ЛУКАС",
+    "0x128CC7E": "{FC:01:06}{FC:03:07}САЙРУС",
+    "0x128CCB9": "{FC:01:06}{FC:03:07}ХИЛБЕРТ",
+    "0x128CCC5": "{FC:01:06}{FC:03:07}N",
+    "0x128CCCD": "{FC:01:06}{FC:03:07}РОЗА",
+    "0x128CCD9": "{FC:01:06}{FC:03:07}НЕЙТ",
+    "0x128CCE5": "{FC:01:06}{FC:03:07}КОЛРЕСС",
+    "0x128CCF2": "{FC:01:06}{FC:03:07}АЛДЕР",
+    "0x128CCFE": "{FC:01:06}{FC:03:07}ГЕТИС",
+    "0x128CD23": "{FC:01:06}{FC:03:07}ХИЛДА",
+    "0x128CD2E": "{FC:01:06}{FC:03:07}БЬЯНКА",
+    "0x128CD38": "{FC:01:06}{FC:03:07}ДРЕЙДЕН",
+    "0x128CD44": "{FC:01:06}{FC:03:07}ЭЛЕЗА",
+    "0x128CD51": "{FC:01:06}{FC:03:07}РОКСИ",
+    "0x128CD6C": "{FC:01:06}{FC:03:07}КАЛЕМ",
+    "0x128CD91": "{FC:01:06}{FC:03:07}ТИЕРНО",
+    "0x128CD9F": "{FC:01:06}{FC:03:07}ЛИЗАНДР",
+    "0x128CDC1": "{FC:01:06}{FC:03:07}БОННИ",
+    "0x128CDCC": "{FC:01:06}{FC:03:07}КОРРИНА",
+    "0x128CDF2": "{FC:01:06}{FC:03:07}ХАУ",
+    "0x128CDFD": "{FC:01:06}{FC:03:07}ЛИЛЛИ",
+    "0x128CE16": "{FC:01:06}{FC:03:07}ЛУЗАМИНА",
+    "0x128CE2F": "{FC:01:06}{FC:03:07}АСЕРОЛА",
+    "0x128CEA3": "{FC:01:06}{FC:03:07}МАРНИ",
+    "0x128CEBB": "{FC:01:06}{FC:03:07}БИД",
+    "0x128CED4": "{FC:01:06}{FC:03:07}ЛЕОН",
+    "0x128CF56": "{FC:01:06}{FC:03:07}ПЕННИ",
+    "0x128CF60": "{FC:01:06}{FC:03:07}ИОНО",
+    "0x128CF95": "{FC:01:06}{FC:03:07}ЖАК",
+    "0x128CFAC": "{FC:01:06}{FC:03:07}САДА",
+
+    # --- Specific Gym / Battle Tent / Sign typo & mistranslation fixes ---
+    "0x02C65FA": "Покемон-зал Растборо\\nЛидер: Роксанна\\p“Отличница, обожающая камни!”",
+    "0x02C9B12": "Покемон-зал Моссдипа\\nЛидеры: Лиза и Тейт\\p“Мистический дуэт!”",
+    "0x02CADC8": "Покемон-зал Сутополиса\\nЛидер: Хуан\\p“Лидер зала с красотой\\nчистой воды!”",
+    "0x02CFEB5": "Боевая палатка Фалларбора\\n“Да соберутся величайшие\\lкоманды!”",
+    "0x04233F2": "Выход из Виридианского леса\\nВпереди - Пьютер-сити",
+    "0x0430142": "Покемон-зал Вермилион-сити\\nЛидер: Лейтенант Сёрдж\\lМолниеносный американец!",
+    "0x0461FC7": "Журнал покемонов\\pОсобый выпуск: лидер зала Вермилиона\\nЛейтенант Сёрдж!",
     "0x1980B02": "Встречи установлены по\\nумолчанию с самого начала.",
     "0x1980B3D": "По 3 стандартных покемона на\\nмаршрут до Зала Славы.",
     "0x1980B81": "По 3 случайных покемона из\\nнабора на каждом маршруте.",
@@ -1198,6 +1274,168 @@ def fix_2line_dialog_pagination(en: str, ru: str, is_script: bool, addr: int) ->
     return "\\p".join(out_pages)
 
 
+def _sub_case_prefix(word: str, new_upper: str, new_title: str, new_lower: str, suffix: str) -> str:
+    if word.isupper():
+        return new_upper + suffix.upper()
+    if word[0].isupper():
+        return new_title + suffix.lower()
+    return new_lower + suffix.lower()
+
+
+def apply_pokepedia_fixes(en: str, ru: str, addr_hex: str) -> str:
+    """Apply canonical Russian Poképedia proper-name & mistranslation fixes cleanly."""
+    if addr_hex in MANUAL_ADDR_OVERRIDES and addr_hex in _POKEPEDIA_EXACT_ADDRS:
+        return MANUAL_ADDR_OVERRIDES[addr_hex]
+
+    tok_re = re.compile(
+        r"(\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:(?:gen|dat|acc|ins|pre)\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}|\\[nlp])"
+    )
+    parts = tok_re.split(ru)
+    out: list[str] = []
+    has_may = bool(re.search(r"\bMAY\b", en))
+    has_maxie = bool(re.search(r"\bMAXIE\b", en))
+    has_surge = bool(re.search(r"SURGE", en))
+    has_archie = bool(re.search(r"\bARCHIE\b", en))
+    has_birch = bool(re.search(r"\bBIRCH\b", en))
+    has_lance = bool(re.search(r"\bLANCE\b", en))
+    has_stern = bool(re.search(r"\bSTERN\b", en))
+    has_wallace = bool(re.search(r"\bWALLACE\b", en))
+    has_wattson = bool(re.search(r"\bWATTSON\b", en))
+    has_giovanni = bool(re.search(r"\bGIOVANNI\b", en))
+    has_jasmine = bool(re.search(r"\bJASMINE\b", en))
+    has_briney = bool(re.search(r"\bBRINEY\b", en))
+    has_brawly = bool(re.search(r"\bBRAWLY\b", en))
+    has_winona = bool(re.search(r"\bWINONA\b", en))
+    has_glacia = bool(re.search(r"\bGLACIA\b", en))
+    has_roxanne = bool(re.search(r"\bROXANNE\b", en))
+    has_steven = bool(re.search(r"\bSTEVEN\b", en))
+    has_wally = bool(re.search(r"\bWALLY\b", en))
+    has_tate = bool(re.search(r"\bTATE\b", en))
+    has_elm = bool(re.search(r"\bELM\b", en))
+
+    for p in parts:
+        if not p or tok_re.fullmatch(p):
+            out.append(p)
+            continue
+        if has_may:
+            p = re.sub(r"(?<![А-Яа-яЁё])Май(?![А-Яа-яЁё])", "Мэй", p)
+        if has_maxie:
+            p = re.sub(r"(?<![А-Яа-яЁё])Максим([ауе]?)(?![А-Яа-яЁё])", "Макси", p)
+            p = re.sub(r"(?<![А-Яа-яЁё])МАКСИМ(?![А-Яа-яЁё])", "МАКСИ", p)
+        if has_surge:
+            p = re.sub(r"(?i)подручного серджа", "Лейтенанта Сёрджа", p)
+            p = re.sub(r"(?i)подручный сердж", "Лейтенант Сёрдж", p)
+            p = re.sub(r"(?i)лайтнинг сурдж", "Лейтенант Сёрдж", p)
+            p = re.sub(r"(?i)лт\.\s*сурдж", "Лейтенант Сёрдж", p)
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])сердж([ауе]?)(?![А-Яа-яЁё])", lambda m: "Сёрдж" + m.group(1).lower(), p)
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])сурдж([ауе]?)(?![А-Яа-яЁё])", lambda m: "Сёрдж" + m.group(1).lower(), p)
+        if has_archie:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])архи(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "АРЧИ", "Арчи", "Арчи", ""), p)
+        if has_birch:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])бирч([ауе]?|ем|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "БЁРЧ", "Бёрч", "Бёрч", m.group(1)), p)
+        if has_lance:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])ланс([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ЛЭНС", "Лэнс", "Лэнс", m.group(1)), p)
+        if has_stern:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])штерн([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "СТЕРН", "Стерн", "Стерн", m.group(1)), p)
+        if has_wallace:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])уоллас([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "УОЛЛЕС", "Уоллес", "Уоллес", m.group(1)), p)
+        if has_wattson:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])ватсон([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "УОТСОН", "Уотсон", "Уотсон", m.group(1)), p)
+        if has_giovanni:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])джиованни(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ДЖОВАННИ", "Джованни", "Джованни", ""), p)
+        if has_jasmine:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])джасмин(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ЖАСМИН", "Жасмин", "Жасмин", ""), p)
+        if has_briney:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])брини(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "БРАЙНИ", "Брайни", "Брайни", ""), p)
+        if has_brawly:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])(?:браули|броули)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "БРОЛИ", "Броли", "Броли", ""), p)
+        if has_winona:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])винон([аыуе]|ой)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ВАЙНОН", "Вайнон", "Вайнон", m.group(1)), p)
+        if has_glacia:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])гласи([яиюей])(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ГЛЕЙШ", "Глейш", "Глейш", {"я": "а", "и": "и", "ю": "у", "е": "е", "й": "ей"}.get(m.group(1).lower(), m.group(1))), p)
+        if has_roxanne:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])роксан([аыуе]|ой)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "РОКСАНН", "Роксанн", "Роксанн", m.group(1)), p)
+        if has_steven:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])стевен([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "СТИВЕН", "Стивен", "Стивен", m.group(1)), p)
+        if has_wally:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])уэлли(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "УОЛЛИ", "Уолли", "Уолли", ""), p)
+        if has_tate:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])тэйт([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ТЕЙТ", "Тейт", "Тейт", m.group(1)), p)
+        if has_elm:
+            p = re.sub(r"(?i)(?<![А-Яа-яЁё])эльм([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ЭЛМ", "Элм", "Элм", m.group(1)), p)
+        # Canonical Hoenn/Kanto city spellings matching gRegionMapEntries & Poképedia
+        p = re.sub(r"(?i)(?<![А-Яа-яЁё])лиликовуа(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ЛИЛИКОВ", "Лиликов", "Лиликов", ""), p)
+        p = re.sub(r"(?i)(?<![А-Яа-яЁё])слейпорт([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "СЛЕЙТПОРТ", "Слейтпорт", "Слейтпорт", m.group(1)), p)
+        p = re.sub(r"(?i)(?<![А-Яа-яЁё])соотополис([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "СУТОПОЛИС", "Сутополис", "Сутополис", m.group(1)), p)
+        p = re.sub(r"(?i)(?<![А-Яа-яЁё])рустборо(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "РАСТБОРО", "Растборо", "Растборо", ""), p)
+        p = re.sub(r"(?i)(?<![А-Яа-яЁё])маувилл([ьяюе]|ем)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "МОВИЛЛ", "Мовилл", "Мовилл", m.group(1)), p)
+        p = re.sub(r"(?i)(?<![А-Яа-яЁё])киннабар([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "СИННАБАР", "Синнабар", "Синнабар", m.group(1)), p)
+        p = re.sub(r"(?i)(?<![А-Яа-яЁё])девфорд([ауе]?|ом)(?![А-Яа-яЁё])", lambda m: _sub_case_prefix(m.group(0), "ДЬЮФОРД", "Дьюфорд", "Дьюфорд", m.group(1)), p)
+        p = re.sub(r"(?i)сафари-болл", "сафари-бол", p)
+        out.append(p)
+    return "".join(out)
+
+
+_POKEPEDIA_EXACT_ADDRS: frozenset[str] = frozenset({
+    "0x121F739", "0x128C4A1", "0x128C4A6", "0x128C4AD", "0x128C4B2", "0x128C4B8",
+    "0x128C4E5", "0x128C4F9", "0x128C557", "0x128C5D3", "0x128C5EA", "0x128C64E",
+    "0x128C666", "0x128C672", "0x128C6CE", "0x128C753", "0x128C9C2",
+    "0x128CA54", "0x128CA69", "0x128CAA6", "0x128CAC7", "0x128CB44", "0x128CB5B",
+    "0x128CB80", "0x128CB8D", "0x128CB99", "0x128CBBD", "0x128CBD7", "0x128CBE3",
+    "0x128CBFC", "0x128CC0A", "0x128CC17", "0x128CC34", "0x128CC43", "0x128CC59",
+    "0x128CC7E", "0x128CCB9", "0x128CCC5", "0x128CCCD", "0x128CCD9", "0x128CCE5",
+    "0x128CCF2", "0x128CCFE", "0x128CD23", "0x128CD2E", "0x128CD38", "0x128CD44",
+    "0x128CD51", "0x128CD6C", "0x128CD91", "0x128CD9F", "0x128CDC1", "0x128CDCC",
+    "0x128CDF2", "0x128CDFD", "0x128CE16", "0x128CE2F", "0x128CEA3", "0x128CEBB",
+    "0x128CED4", "0x128CF56", "0x128CF60", "0x128CF95", "0x128CFAC",
+    "0x02C65FA", "0x02C9B12", "0x02CADC8", "0x02CFEB5", "0x04233F2", "0x0430142", "0x0461FC7",
+})
+
+
+def fix_pokepedia_all_shards() -> dict[str, int]:
+    """Surgically apply canonical Poképedia character/city fixes across all shards, keeping widths & pagination clean."""
+    f4 = load_f4_widths()
+    safe_px = DIALOG_MAX_PX["dialog_box_safe"]
+    shard_specs: list[tuple[str, str, bool]] = [
+        ("ui_battle", "strings_ui_battle_ru.json", False),
+        ("descriptions", "strings_descriptions_ru.json", False),
+        ("pokedex", "strings_pokedex_ru.json", False),
+    ]
+    for p in sorted(glob.glob(os.path.join(TRANS_DIR, "strings_scripts_*_ru.json"))):
+        bn = os.path.basename(p)
+        shard_specs.append((bn.replace("_ru.json", ""), bn, True))
+
+    stats = {"checked": 0, "modified": 0, "rewrapped": 0}
+    for sname, ru_fn, is_script in shard_specs:
+        ru_path = os.path.join(TRANS_DIR, ru_fn)
+        with open(ru_path, encoding="utf-8") as f:
+            entries = json.load(f)
+        changed = False
+        for e in entries:
+            stats["checked"] += 1
+            addr_hex = e["addr"]
+            addr = int(addr_hex, 16)
+            if sname == "ui_battle" and is_skip_ui_entry(addr, e["en"]):
+                continue
+            new_ru = apply_pokepedia_fixes(e["en"], e["ru"], addr_hex)
+            if new_ru != e["ru"]:
+                # Ensure line widths stay <= 200px and 2-line pagination stays valid
+                if is_script and "{FC:11" not in new_ru and "{FC:12" not in new_ru and "{FC:13" not in new_ru:
+                    bs = encode_pcs3_with_ctrl(new_ru, add_end=True)
+                    if measure_line_px(bs, f4) > safe_px:
+                        new_ru = wrap_ru_text(new_ru, safe_px, f4, dialog_paginate=True)
+                        new_ru = _restore_spaces(e["en"], new_ru)
+                        stats["rewrapped"] += 1
+                    new_ru = fix_2line_dialog_pagination(e["en"], new_ru, True, addr)
+                e["ru"] = new_ru
+                stats["modified"] += 1
+                changed = True
+        if changed:
+            with open(ru_path, "w", encoding="utf-8") as f:
+                json.dump(entries, f, ensure_ascii=False, indent=1)
+    return stats
+
+
 def fix_pagination_all_shards() -> dict[str, int]:
     """Surgically fix off-screen \\n -> \\l and \\n\\n -> \\p across script and dialogue shards."""
     shard_specs: list[tuple[str, str, bool]] = [("ui_battle", "strings_ui_battle_ru.json", False)]
@@ -1353,6 +1591,9 @@ def cleanup_all_shards() -> dict[str, int]:
 
 
 def main() -> None:
+    if "--fix-pokepedia" in sys.argv[1:]:
+        print(json.dumps(fix_pokepedia_all_shards(), ensure_ascii=False))
+        return
     if "--fix-pagination" in sys.argv[1:]:
         print(json.dumps(fix_pagination_all_shards(), ensure_ascii=False))
         return

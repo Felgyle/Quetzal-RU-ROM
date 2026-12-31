@@ -563,7 +563,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "A message from PROF. ELM arrived:\\pI have something for you.\\nPlease come to my LAB when you can.",
-  "ru": "Пришло сообщение от проф. Эльма: У меня\\nкое-что есть для тебя. Пожалуйста,\\lзагляни в мою лабораторию, когда\\lсможешь."
+  "ru": "Пришло сообщение от проф. Элма: У меня\\nкое-что есть для тебя. Пожалуйста,\\lзагляни в мою лабораторию, когда\\lсможешь."
  },
  {
   "addr": "0x03C7182",
@@ -587,7 +587,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "You defeated CLAIR?\\pThat’s amazing!\\pI’ve never heard of her losing to\\nanyone other than LANCE.",
-  "ru": "Ты победил клэйр? Это потрясающе! Я\\nникогда не слышал, чтобы она\\lпроигрывала кому-либо, кроме Ланса."
+  "ru": "Ты победил клэйр? Это потрясающе! Я\\nникогда не слышал, чтобы она\\lпроигрывала кому-либо, кроме Лэнса."
  },
  {
   "addr": "0x03C72C9",
@@ -827,7 +827,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "LANCE told you that he’d like to\\nsee you again?\\pNot a chance!",
-  "ru": "Ланс сказал тебе, что хотел бы\\nувидеть тебя снова?\\lНи за что!"
+  "ru": "Лэнс сказал тебе, что хотел бы\\nувидеть тебя снова?\\lНи за что!"
  },
  {
   "addr": "0x03C824E",
@@ -883,7 +883,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Yo! CHAMP in making!\\pIt’s been a long journey, but we\\nare almost done! Count on me!\\pWhile CLAIR looks up to the Dragon\\nMaster, LANCE, she’s managed to\\lcreate her own identity with a\\lteam consisting of dragons from\\lthe sea.\\pDragons are supposed to be\\nweak against ICE-type moves,\\lbut you’ll need some DRAGON-type\\lor FAIRY-type moves of your own if\\lyou want to win.",
-  "ru": "Эй, будущий чемпион! Путь был долгим, но\\nмы почти у цели! Полагайся на меня!\\lХотя клэйр равняется на мастера\\lдраконов Ланса, ей удалось создать\\lсобственный стиль с командой,\\lсостоящей из драконов морей.\\lСчитается, что драконы слабы против\\lприёмов ледяного типа, но тебе\\lпонадобятся свои приёмы драконьего или\\lволшебного типа, если хочешь победить."
+  "ru": "Эй, будущий чемпион! Путь был долгим, но\\nмы почти у цели! Полагайся на меня!\\lХотя клэйр равняется на мастера\\lдраконов Лэнса, ей удалось создать\\lсобственный стиль с командой,\\lсостоящей из драконов морей.\\lСчитается, что драконы слабы против\\lприёмов ледяного типа, но тебе\\lпонадобятся свои приёмы драконьего или\\lволшебного типа, если хочешь победить."
  },
  {
   "addr": "0x03C84FC",
@@ -2177,7 +2177,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "CLAIR!\\pThis child is impeccable,\\nin skill and spirit!\\pAdmit defeat and confer the\\nRISINGBADGE!\\p…Or must I inform LANCE of this?",
-  "ru": "Клэр!\\nЭтот ребенок безупречен\\lв мастерстве и духе!\\lПризнай поражение и вручи\\lзначок восхождения!\\l…Или мне доложить об этом Лансу?"
+  "ru": "Клэр!\\nЭтот ребенок безупречен\\lв мастерстве и духе!\\lПризнай поражение и вручи\\lзначок восхождения!\\l…Или мне доложить об этом Лэнсу?"
  },
  {
   "addr": "0x03CD386",
@@ -2246,7 +2246,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "It’s been quite some time since a\\ntrainer has gained our MASTER’s\\lrare approval.\\pIn fact, not since Master LANCE.",
-  "ru": "Прошло немало времени с тех пор, как\\nтренер получал редкое одобрение\\lмастера. По правде говоря, со времен\\lМастера Ланса."
+  "ru": "Прошло немало времени с тех пор, как\\nтренер получал редкое одобрение\\lмастера. По правде говоря, со времен\\lМастера Лэнса."
  },
  {
   "addr": "0x03CD608",
@@ -2254,7 +2254,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "You know young Master LANCE?\\pHe looks so much like our MASTER\\ndid in his youth.\\pIt’s in their blood.",
-  "ru": "Ты знаешь юного Мастера Ланса?\\nОн так похож на нашего мастера\\lв молодости.\\lЭто у них в крови."
+  "ru": "Ты знаешь юного Мастера Лэнса?\\nОн так похож на нашего мастера\\lв молодости.\\lЭто у них в крови."
  },
  {
   "addr": "0x03CD6FB",
@@ -5771,7 +5771,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Oh? You managed to get this far?\\pYou must be quite the trainer.\\pWe intend to take over this RADIO\\nSTATION and announce our comeback.\\pThat should bring our boss GIOVANNI\\nback from his solitary training.\\pWe are going to regain our former\\nglory...\\pI won’t allow you to interfere with\\nour meticulous plans!",
-  "ru": "Ого? Тебе удалось зайти так далеко?\\pДолжно быть, ты отличный тренер. Мы\\nнамерены захватить эту радиостанцию и\\lобъявить о нашем возвращении.\\pЭто должно вернуть нашего босса\\nджиованни из его уединенной\\lтренировки. Мы собираемся вернуть\\lнашу былой славу… Я не позволю вам\\lмешать нашим тщательным планам!"
+  "ru": "Ого? Тебе удалось зайти так далеко?\\pДолжно быть, ты отличный тренер. Мы\\nнамерены захватить эту радиостанцию и\\lобъявить о нашем возвращении.\\pЭто должно вернуть нашего босса\\nДжованни из его уединенной\\lтренировки. Мы собираемся вернуть\\lнашу былой славу… Я не позволю вам\\lмешать нашим тщательным планам!"
  },
  {
   "addr": "0x03D9BBA",
@@ -5787,7 +5787,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "How could this be?\\pOur dreams have come to naught.\\pI wasn’t up to the task after all.\\pLike GIOVANNI did before me, I will\\ndisband TEAM ROCKET here today.\\pFarewell.",
-  "ru": "Как такое могло случиться?\\pНаши мечты рухнули.\\pЯ все-таки не справился с задачей. Как\\nи джиованни до меня, я распущу команду\\lРакета здесь сегодня. Прощайте."
+  "ru": "Как такое могло случиться?\\pНаши мечты рухнули.\\pЯ все-таки не справился с задачей. Как\\nи Джованни до меня, я распущу команду\\lРакета здесь сегодня. Прощайте."
  },
  {
   "addr": "0x03D9C78",
@@ -5917,7 +5917,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "TEAM ROCKET will keep going, waiting\\nfor the return of GIOVANNI.\\pWe’ll do whatever it takes.",
-  "ru": "Команда Ракета будет продолжать\\nдвижение, ожидая возвращения\\lджиованни.\\pМы сделаем все возможное."
+  "ru": "Команда Ракета будет продолжать\\nдвижение, ожидая возвращения\\lДжованни.\\pМы сделаем все возможное."
  },
  {
   "addr": "0x03DA48E",
@@ -5941,7 +5941,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "I lost…\\pPlease forgive me, GIOVANNI!",
-  "ru": "Я проиграл…\\nПожалуйста, прости меня, джиованни!"
+  "ru": "Я проиграл…\\nПожалуйста, прости меня, Джованни!"
  },
  {
   "addr": "0x03DA50D",
@@ -6013,7 +6013,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "…I don’t understand…\\pIs what that LANCE guy said true?\\pThat I don’t treat POKéMON properly?\\pLove…\\pTrust…\\pAre they really what I lack?\\pAre they keeping me from winning?\\pI… I just don’t understand.\\pBut it’s not going to end here.\\pNot now. Not because of this.\\pI won’t give up my dream of becoming\\nthe world’s best POKéMON trainer!",
-  "ru": "…Я не понимаю… Правда ли то, что сказал\\nэтот Ланс? Что я неправильно\\lобращаюсь с покемонами? Любовь…\\lДоверие… Неужели именно их мне не\\lхватает? Неужели они мешают мне\\lпобеждать? Я… Я просто не понимаю. Но\\lна этом все не закончится. Не сейчас.\\lНе из-за этого. Я не откажусь от своей\\lмечты стать лучшим тренером покемонов\\lв мире!"
+  "ru": "…Я не понимаю… Правда ли то, что сказал\\nэтот Лэнс? Что я неправильно\\lобращаюсь с покемонами? Любовь…\\lДоверие… Неужели именно их мне не\\lхватает? Неужели они мешают мне\\lпобеждать? Я… Я просто не понимаю. Но\\lна этом все не закончится. Не сейчас.\\lНе из-за этого. Я не откажусь от своей\\lмечты стать лучшим тренером покемонов\\lв мире!"
  },
  {
   "addr": "0x03DB18B",
@@ -6877,7 +6877,7 @@
    ]
   ],
   "en": "LANCE: Excellent!\\pIt seems that the LAKE’s MAGIKARP\\nare being forced to evolve.\\pA mysterious radio broadcast\\ncoming from MAHOGANY is the cause.\\pWe’ll be waiting for you,\\n{FD:01}.",
-  "ru": "Ланс: Отлично! Похоже, мегикарпов\\nозера заставляют эволюционировать.\\pПричиной тому загадочная\\nрадиопередача, исходящая из Махогани.\\pМы будем ждать тебя, {FD:01}."
+  "ru": "Лэнс: Отлично! Похоже, мегикарпов\\nозера заставляют эволюционировать.\\pПричиной тому загадочная\\nрадиопередача, исходящая из Махогани.\\pМы будем ждать тебя, {FD:01}."
  },
  {
   "addr": "0x03DDE82",
@@ -6893,7 +6893,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "LANCE: Hm? Are you going to help\\nus?",
-  "ru": "Ланс: Хм? Ты поможешь нам?"
+  "ru": "Лэнс: Хм? Ты поможешь нам?"
  },
  {
   "addr": "0x03DDEDA",
@@ -7479,7 +7479,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "LANCE: DRAGONITE, HYPER BEAM.",
-  "ru": "Ланс: драгонайт, гиперлуч."
+  "ru": "Лэнс: драгонайт, гиперлуч."
  },
  {
   "addr": "0x03DFC29",
@@ -7513,7 +7513,7 @@
    ]
   ],
   "en": "LANCE: {FD:01}, we should split up\\nto check this place.\\pI’ll go first.",
-  "ru": "Ланс: {FD:01}, нам нужно разделиться,\\nчтобы проверить это место.\\lЯ пойду первым."
+  "ru": "Лэнс: {FD:01}, нам нужно разделиться,\\nчтобы проверить это место.\\lЯ пойду первым."
  },
  {
   "addr": "0x03DFF67",
@@ -8025,7 +8025,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "PROF.ELM’S LAB",
-  "ru": "Лаборатория проф. Эльма"
+  "ru": "Лаборатория проф. Элма"
  },
  {
   "addr": "0x03E1D1B",
@@ -8083,7 +8083,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": ". . .\\pSo this is the famous ELM\\nPOKéMON LAB…",
-  "ru": ". . .\\nЗначит, это та самая знаменитая\\lлаборатория покемонов эльма…"
+  "ru": ". . .\\nЗначит, это та самая знаменитая\\lлаборатория покемонов Элма…"
  },
  {
   "addr": "0x03E1E8A",
@@ -8120,7 +8120,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "PROF.ELM’S HOUSE",
-  "ru": "Дом проф. Эльма"
+  "ru": "Дом проф. Элма"
  },
  {
   "addr": "0x03E1F11",
@@ -8128,7 +8128,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "A message from PROF. ELM arrived:\\pI have something for you.\\nPlease come to my LAB when you can.",
-  "ru": "Пришло сообщение от проф. Эльма: У меня\\nкое-что есть для тебя. Пожалуйста,\\lзагляни в мою лабораторию, когда\\lсможешь."
+  "ru": "Пришло сообщение от проф. Элма: У меня\\nкое-что есть для тебя. Пожалуйста,\\lзагляни в мою лабораторию, когда\\lсможешь."
  },
  {
   "addr": "0x03E1F71",
@@ -8152,7 +8152,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "PIKACHU is an evolved POKéMON.\\pI was amazed by PROF.ELM’s\\nfindings.\\pHe’s so famous for his research\\non POKéMON evolution.\\p…sigh…\\pI wish I could be a researcher\\nlike him…",
-  "ru": "Пикачу - это эволюционировавший\\nпокемон. Я был поражен открытиями проф.\\lЭльма. Он так знаменит своими\\lисследованиями эволюции покемонов.\\l…вздох… Хотелось бы мне быть таким же\\lисследователем, как он…"
+  "ru": "Пикачу - это эволюционировавший\\nпокемон. Я был поражен открытиями проф.\\lЭлма. Он так знаменит своими\\lисследованиями эволюции покемонов.\\l…вздох… Хотелось бы мне быть таким же\\lисследователем, как он…"
  },
  {
   "addr": "0x03E2108",
@@ -8160,7 +8160,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "My daughter is adamant about\\nbecoming PROF.ELM’s assistant.\\pShe really loves POKéMON!\\pBut then, so do I!",
-  "ru": "Моя дочь упорно стремится стать\\nассистентом проф. Эльма.\\lОна очень любит покемонов!\\lВпрочем, как и я!"
+  "ru": "Моя дочь упорно стремится стать\\nассистентом проф. Элма.\\lОна очень любит покемонов!\\lВпрочем, как и я!"
  },
  {
   "addr": "0x03E218C",
@@ -8816,7 +8816,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "The league has JASMINE\\npegged as the sixth\\lstrongest GYM LEADER!\\pHah! That’s a load of crud.\\pThere’s no way PRYCE could\\nhurt JASMINE’s STEEL-type\\lPOKéMON!\\pBureaucracy if you ask me.\\pShe’s something to be feared,\\nthat’s for sure!",
-  "ru": "Лига считает джасмин\\nшестым по силе лидером зала!\\lХа! Бред собачий.\\lПрайс никак не сможет навредить\\lпокемонам стального типа джасмин!\\pБюрократия, если спросить меня.\\nОна внушает страх - это точно!"
+  "ru": "Лига считает Жасмин\\nшестым по силе лидером зала!\\lХа! Бред собачий.\\lПрайс никак не сможет навредить\\lпокемонам стального типа Жасмин!\\pБюрократия, если спросить меня.\\nОна внушает страх - это точно!"
  },
  {
   "addr": "0x03E4CAF",
@@ -8840,7 +8840,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "OLIVINE CITY POKéMON GYM\\nLEADER: JASMINE\\pThe Steel-Clad Defense Girl",
-  "ru": "Оливинский зал покемонов\\nлидер: джасмин\\lДевушка со стальной защитой"
+  "ru": "Оливинский зал покемонов\\nлидер: Жасмин\\lДевушка со стальной защитой"
  },
  {
   "addr": "0x03E4D3F",
@@ -9310,7 +9310,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "JASMINE is this city’s GYM LEADER.\\pI mean to bring her back with me.\\pNobody had better get in my way!",
-  "ru": "Джасмин - лидер зала этого\\nгорода.\\pЯ собираюсь вернуть её обратно.\\pПусть никто не встаёт на пути!"
+  "ru": "Жасмин - лидер зала этого\\nгорода.\\pЯ собираюсь вернуть её обратно.\\pПусть никто не встаёт на пути!"
  },
  {
   "addr": "0x03E6679",
@@ -9683,7 +9683,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "LANCE: Welcome back!\\pYou conquered the JOHTO LEAGUE once,\\nbut a CHAMPION never stops testing\\ltheir strength.\\pMy team is stronger than before.\\pShow me how much you’ve grown since\\nour last battle!",
-  "ru": "Ланс: С возвращением!\\nТы уже покорял лигу джонто,\\lно чемпион никогда не перестает\\lпроверять свою силу.\\lМоя команда стала сильнее, чем раньше.\\lПокажи мне, как сильно ты вырос с\\lнашего прошлого боя!"
+  "ru": "Лэнс: С возвращением!\\nТы уже покорял лигу джонто,\\lно чемпион никогда не перестает\\lпроверять свою силу.\\lМоя команда стала сильнее, чем раньше.\\lПокажи мне, как сильно ты вырос с\\lнашего прошлого боя!"
  },
  {
   "addr": "0x03E7E91",
@@ -9696,7 +9696,7 @@
    ]
   ],
   "en": "LANCE: I’ve been waiting for you.\\p{FD:01}!\\pI knew that you, with your skills,\\nwould eventually reach me here.\\pThere’s no need for words now.\\pWe will battle to determine who is\\nthe stronger of the two of us.\\pAs the most powerful trainer and as\\nthe POKéMON LEAGUE CHAMPION…\\pI, LANCE the dragon master, accept\\nyour challenge!",
-  "ru": "Ланс: Я ждал тебя.\\n{FD:01}!\\lЯ знал, что с твоими навыками\\lты в конце концов доберешься до меня.\\lТеперь слова излишни.\\lМы сразимся, чтобы выяснить, кто\\lиз нас сильнее.\\lКак сильнейший тренер и как\\lчемпион лиги покемонов…\\lЯ, Ланс, повелитель драконов, принимаю\\lтвой вызов!"
+  "ru": "Лэнс: Я ждал тебя.\\n{FD:01}!\\lЯ знал, что с твоими навыками\\lты в конце концов доберешься до меня.\\lТеперь слова излишни.\\lМы сразимся, чтобы выяснить, кто\\lиз нас сильнее.\\lКак сильнейший тренер и как\\lчемпион лиги покемонов…\\lЯ, Лэнс, повелитель драконов, принимаю\\lтвой вызов!"
  },
  {
   "addr": "0x03E7FCF",
@@ -9788,7 +9788,7 @@
    ]
   ],
   "en": "LANCE: This is getting to be a bit\\ntoo noisy…\\p{FD:01}, could you come with me?",
-  "ru": "Ланс: Здесь становится слишком\\nшумно…\\p{FD:01}, не мог бы ты пойти со мной?"
+  "ru": "Лэнс: Здесь становится слишком\\nшумно…\\p{FD:01}, не мог бы ты пойти со мной?"
  },
  {
   "addr": "0x03E842F",
@@ -9817,7 +9817,7 @@
    ]
   ],
   "en": "LANCE: It’s been a long time since I\\nlast came here.\\pThis is where we honor the LEAGUE\\nCHAMPIONS for all eternity.\\pTheir courageous POKéMON are also\\ninducted.\\pHere today, we witnessed the rise\\nof a new LEAGUE CHAMPION--a\\ptrainer who feels compassion for,\\nand trust toward, all POKéMON.\\pA trainer who succeeded through\\nperseverance and determination.\\pThe new LEAGUE CHAMPION who has\\nall the makings of greatness!\\p{FD:01}, allow me to register you\\nand your partners as CHAMPIONS!",
-  "ru": "Ланс: Прошло много времени с тех пор,\\nкак я был здесь в последний раз.\\pЭто место, где мы чтим чемпионов лиги\\nна вечные времена. Их отважные\\lпокемоны также удостоены этой чести.\\pСегодня мы стали свидетелями\\nвосхождения нового чемпиона лиги -\\lтренера, который сострадает всем\\lпокемонам и доверяет им. Тренера,\\lкоторый преуспел благодаря упорству и\\lрешимости. Нового чемпиона лиги, в\\lкотором есть всё для великих\\lсвершений!\\p{FD:01}, позволь мне зарегистрировать тебя и\\nтвоих напарников как чемпионов!"
+  "ru": "Лэнс: Прошло много времени с тех пор,\\nкак я был здесь в последний раз.\\pЭто место, где мы чтим чемпионов лиги\\nна вечные времена. Их отважные\\lпокемоны также удостоены этой чести.\\pСегодня мы стали свидетелями\\nвосхождения нового чемпиона лиги -\\lтренера, который сострадает всем\\lпокемонам и доверяет им. Тренера,\\lкоторый преуспел благодаря упорству и\\lрешимости. Нового чемпиона лиги, в\\lкотором есть всё для великих\\lсвершений!\\p{FD:01}, позволь мне зарегистрировать тебя и\\nтвоих напарников как чемпионов!"
  },
  {
   "addr": "0x03E8760",
@@ -9830,7 +9830,7 @@
    ]
   ],
   "en": "LANCE: Once again, you have bested\\nJOHTO’s finest trainers.\\pThe bond with your POKéMON remains\\nthe foundation of every victory.\\p{FD:01}, it is my honor to register\\nyou as CHAMPIONS once again.",
-  "ru": "Ланс: Ещё раз ты превзошел лучших\\nтренеров джонто.\\pУзы с твоими покемонами остаются\\nосновой каждой победы.\\p{FD:01}, для меня большая честь\\nзарегистрировать тебя в качестве\\lчемпионов снова."
+  "ru": "Лэнс: Ещё раз ты превзошел лучших\\nтренеров джонто.\\pУзы с твоими покемонами остаются\\nосновой каждой победы.\\p{FD:01}, для меня большая честь\\nзарегистрировать тебя в качестве\\lчемпионов снова."
  },
  {
   "addr": "0x03E8924",
@@ -10141,7 +10141,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "LANCE: Hold it!\\nA two-on-one battle?\\pThat is so unfair!\\nTypical of Team Rocket to be so\\lsneaky.\\pAllow me to join the battle!",
-  "ru": "Ланс: Стоять!\\nБитва два на один?\\lЭто так нечестно!\\lТипично для Команды Ракета - быть\\lтакими подлыми.\\lПозволь мне присоединиться к бою!"
+  "ru": "Лэнс: Стоять!\\nБитва два на один?\\lЭто так нечестно!\\lТипично для Команды Ракета - быть\\lтакими подлыми.\\lПозволь мне присоединиться к бою!"
  },
  {
   "addr": "0x03EA513",
@@ -10162,7 +10162,7 @@
    ]
   ],
   "en": "LANCE: Quickly {FD:01}, choose\\nyour POKéMON!",
-  "ru": "Ланс: Быстрее, {FD:01}, выбирай\\nсвоих покемонов!"
+  "ru": "Лэнс: Быстрее, {FD:01}, выбирай\\nсвоих покемонов!"
  },
  {
   "addr": "0x03EA8EF",
@@ -10220,7 +10220,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "LANCE: Leave this side to me.",
-  "ru": "Ланс: Эту сторону оставь мне."
+  "ru": "Лэнс: Эту сторону оставь мне."
  },
  {
   "addr": "0x03EAC35",
@@ -10228,7 +10228,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "LANCE: That odd signal has\\nfinally stopped.\\pThe LAKE should be back to\\nnormal.\\pYou’re the hero! Let me thank\\nyou on behalf of all the\\lPOKéMON.\\pOh, yes. You should take this.\\nI found it here, but I don’t\\lhave any need for it.",
-  "ru": "Ланс: Этот странный сигнал\\nнаконец прекратился.\\lОзеро должно вернуться в норму.\\lТы герой! Позволь поблагодарить тебя\\lот имени всех покемонов.\\lО да. Ты должен взять это.\\lЯ нашёл это здесь, но мне\\lоно больше не нужно."
+  "ru": "Лэнс: Этот странный сигнал\\nнаконец прекратился.\\lОзеро должно вернуться в норму.\\lТы герой! Позволь поблагодарить тебя\\lот имени всех покемонов.\\lО да. Ты должен взять это.\\lЯ нашёл это здесь, но мне\\lоно больше не нужно."
  },
  {
   "addr": "0x03EAD16",
@@ -10257,7 +10257,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "LANCE: Are you all right?\\pYour POKéMON are hurt and tired.\\pHere, give them some of my\\nmedicine.",
-  "ru": "Ланс: Ты в порядке?\\nТвои покемоны ранены и устали.\\lНа, дай им немного моего\\lлекарства."
+  "ru": "Лэнс: Ты в порядке?\\nТвои покемоны ранены и устали.\\lНа, дай им немного моего\\lлекарства."
  },
  {
   "addr": "0x03EB055",
@@ -10270,7 +10270,7 @@
    ]
   ],
   "en": "LANCE: {FD:01}, let’s give it\\nour best for POKéMON.",
-  "ru": "Ланс: {FD:01}, давай постараемся\\nради покемонов."
+  "ru": "Лэнс: {FD:01}, давай постараемся\\nради покемонов."
  },
  {
   "addr": "0x03EB084",
@@ -10355,7 +10355,7 @@
    ]
   ],
   "en": "LANCE: It takes two passwords\\nto get into the boss’ quarters.\\pThose passwords are known only\\nto a few ROCKETS.\\pThat ROCKET there very graciously\\ntold me so.\\p{FD:01}, let’s go get the\\npasswords.",
-  "ru": "Ланс: Нужно два пароля,\\nчтобы попасть в покои босса.\\lЭти пароли известны лишь\\lнекоторым Ракетчикам.\\lТот Ракетчик очень любезно\\lсказал мне об этом.\\l{FD:01}, пойдём добудем\\lпароли."
+  "ru": "Лэнс: Нужно два пароля,\\nчтобы попасть в покои босса.\\lЭти пароли известны лишь\\lнекоторым Ракетчикам.\\lТот Ракетчик очень любезно\\lсказал мне об этом.\\l{FD:01}, пойдём добудем\\lпароли."
  },
  {
   "addr": "0x03EB477",

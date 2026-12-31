@@ -727,6 +727,41 @@ class TestTranslationCleanup(unittest.TestCase):
         self.assertNotIn("блестящ", ui_map["0x1980D32"].lower())
         self.assertNotIn("сияющ", ui_map["0x197F2E2"].lower())
 
+    def test_pokepedia_character_skins_and_canonical_names(self) -> None:
+        """Character skins & dialogues must use canonical Poképedia names (never ЗЕЛЕНЫЙ/КРАСНЫЙ/МАКСИМ/Подручный сердж)."""
+        ui_map = {e["addr"]: e["ru"] for e in self.by_name["ui_battle"]}
+        expected_skins = {
+            "0x128C4E5": "{FC:01:06}{FC:03:07}РЭД",
+            "0x128C4F9": "{FC:01:06}{FC:03:07}ГРИН",
+            "0x128C557": "{FC:01:06}{FC:03:07}ДЖАНИН",
+            "0x128C5D3": "{FC:01:06}{FC:03:07}ЛЭНС",
+            "0x128C5EA": "{FC:01:06}{FC:03:07}СИЛЬВЕР",
+            "0x128C64E": "{FC:01:06}{FC:03:07}БЁРЧ",
+            "0x128C666": "{FC:01:06}{FC:03:07}МАКСИ",
+            "0x128C672": "{FC:01:06}{FC:03:07}УОЛЛЕС",
+            "0x128C6CE": "{FC:01:06}{FC:03:07}ДОН",
+            "0x128C753": "{FC:01:06}{FC:03:07}N",
+            "0x128C9C2": "{FC:01:06}{FC:03:07}ГИТА",
+            "0x128C4A1": "Крутость",
+            "0x128C4A6": "Красота",
+        }
+        for addr, exp in expected_skins.items():
+            self.assertEqual(ui_map[addr], exp, f"Skin/stat mismatch at {addr}")
+
+        bad_names = []
+        bad_rx = re.compile(
+            r"(?i)подручн\w+\s+сердж|лайтнинг\s+сурдж|боевая\s+платка|покемон\s+зол|дхуан|лиликовуа|соотополис|слейпорт|сафари-болл|\(или\s+боевой"
+        )
+        for fname, entries in self.by_name.items():
+            for e in entries:
+                if bad_rx.search(e["ru"]):
+                    bad_names.append((fname, e["addr"], e["ru"][:70]))
+                if re.search(r"\bMAY\b", e["en"]) and re.search(r"\bМай\b", e["ru"]):
+                    bad_names.append((fname, e["addr"], "MAY->Май"))
+                if re.search(r"\bMAXIE\b", e["en"]) and re.search(r"(?i)\bМаксим", e["ru"]):
+                    bad_names.append((fname, e["addr"], "MAXIE->Максим"))
+        self.assertEqual(bad_names, [], f"Poképedia mistranslations remaining: {bad_names[:10]}")
+
 
 if __name__ == "__main__":
     unittest.main()
