@@ -2352,4 +2352,103 @@ u8 ext_summary_wrap(u8 *dst, const u8 *src, u8 fontId, u16 maxPx) {
     u32 lines = wrap_lines_pass(plain, widths, (u32)maxPx, 0u, 99u, 0u, 99u, dst, 512u);
     return (lines > 0u) ? (u8)lines : 1u;
 }
+
+/* ========================= POKÉDEX INFO & FIRST-CAPTURE WRAP + PAGING ========================= */
+
+#define FillWindowPixelRect ((void (*)(u8, u8, u16, u16, u16, u16))0x08003C25u)
+
+extern void call_orig_dex_info_browse_q(u8 taskId);
+extern void call_orig_dex_info_firstcap_q(u8 taskId);
+extern void call_orig_dex_info_browse_v(u8 taskId);
+extern void call_orig_dex_info_firstcap_v(u8 taskId);
+
+typedef struct {
+    const u8 *raw_desc;
+    u8 cur_page;
+    u8 total_pages;
+    u8 is_vanilla;
+    u8 pad;
+} DexInfoScrollState;
+
+#define DEX_INFO_SCROLL ((DexInfoScrollState *)0x0203FCC0u)
+
+static void dex_info_render_desc(void) {
+    DexInfoScrollState *st = DEX_INFO_SCROLL;
+    const u8 *raw = st->raw_desc;
+    if (!raw || raw[0] == 0xFFu) {
+        st->total_pages = 1u;
+        return;
+    }
+    u8 plain[320];
+    ext_expand_dte_to_plain(raw, plain, sizeof(plain));
+    u8 total = ext_wrap_and_slice_page(plain, F4_WIDTH_TABLE, 212u, 4u, st->cur_page, gStringVar4, 256u);
+    if (st->cur_page >= total) st->cur_page = 0u;
+    st->total_pages = total;
+
+    u8 y0 = st->is_vanilla ? 95u : 93u;
+    if (st->is_vanilla) {
+        DexScreen_PrintInfoText_V(gStringVar4, 14u, y0);
+    } else {
+        DexScreen_PrintInfoText_Q(gStringVar4, 14u, y0);
+    }
+    if (total > 1u) {
+        u8 ind[6];
+        format_r_page_ind(ind, st->cur_page, total);
+        u8 iy = (u8)(y0 + 48u);
+        if (st->is_vanilla) {
+            DexScreen_PrintInfoText_V(ind, 192u, iy);
+        } else {
+            DexScreen_PrintInfoText_Q(ind, 192u, iy);
+        }
+    }
+}
+
+void ext_dex_info_print_desc(const u8 *raw_desc, u8 is_vanilla) {
+    DexInfoScrollState *st = DEX_INFO_SCROLL;
+    st->raw_desc = raw_desc;
+    st->cur_page = 0u;
+    st->total_pages = 1u;
+    st->is_vanilla = is_vanilla;
+    dex_info_render_desc();
+}
+
+static int dex_info_try_scroll(void) {
+    DexInfoScrollState *st = DEX_INFO_SCROLL;
+    if ((gPalFadeActive & 0x80u) != 0u) return 0;
+    u16 nk = gMain_newKeys;
+    if (st->total_pages > 1u && (nk & 0x0304u)) {
+        u8 tot = st->total_pages;
+        if (nk & 0x0200u) {
+            st->cur_page = (st->cur_page == 0u) ? (u8)(tot - 1u) : (u8)(st->cur_page - 1u);
+        } else {
+            st->cur_page = (st->cur_page + 1u < tot) ? (u8)(st->cur_page + 1u) : 0u;
+        }
+        FillWindowPixelRect(0u, 0u, 8u, 93u, 224u, 64u);
+        dex_info_render_desc();
+        CopyWindowToVram(0u, 2u);
+        PlaySE(5u);
+        return 1;
+    }
+    return 0;
+}
+
+void ext_dex_info_browse_q(u8 taskId) {
+    if (dex_info_try_scroll()) return;
+    call_orig_dex_info_browse_q(taskId);
+}
+
+void ext_dex_info_firstcap_q(u8 taskId) {
+    if (dex_info_try_scroll()) return;
+    call_orig_dex_info_firstcap_q(taskId);
+}
+
+void ext_dex_info_browse_v(u8 taskId) {
+    if (dex_info_try_scroll()) return;
+    call_orig_dex_info_browse_v(taskId);
+}
+
+void ext_dex_info_firstcap_v(u8 taskId) {
+    if (dex_info_try_scroll()) return;
+    call_orig_dex_info_firstcap_v(taskId);
+}
 #endif

@@ -1414,6 +1414,22 @@ def build_pokedex_top_tab_tilesets(rom: bytes | bytearray) -> dict[int, bytes]:
                 t_bot = [[area_g[8 + py][tx * 8 + px] for px in range(8)] for py in range(8)]
                 tiles[(117 + tx) * 32 : (118 + tx) * 32] = _encode_single_tile(t_top)
                 tiles[(125 + tx) * 32 : (126 + tx) * 32] = _encode_single_tile(t_bot)
+            # Extend Name/Category white box (tiles 0x4B..0x4E) down by 2 px (y=45->47) so
+            # Cyrillic descenders (р, у, ф, д, ц, щ at y=44..45) sit cleanly inside white!
+            card_bot_tiles: dict[int, list[list[int]]] = {
+                0x4B: (
+                    [[1, 1, 1, 1, 1, 1, 15, 1]] * 6
+                    + [[1, 1, 1, 1, 1, 1, 5, 15], [1, 1, 1, 1, 1, 1, 1, 5]]
+                ),
+                0x4C: [[1] * 8] * 7 + [[15] * 8],
+                0x4D: [[1] * 8] * 7 + [[15] * 8],
+                0x4E: (
+                    [[1, 1, 1, 1, 1, 15, 3, 3]] * 6
+                    + [[1, 1, 1, 1, 15, 5, 3, 3], [15, 15, 15, 15, 5, 3, 3, 3]]
+                ),
+            }
+            for tid, g_tile in card_bot_tiles.items():
+                tiles[tid * 32 : (tid + 1) * 32] = _encode_single_tile(g_tile)
         result[t_addr] = lz77_compress_vram(tiles)
     return result
 

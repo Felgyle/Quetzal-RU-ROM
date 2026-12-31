@@ -62,6 +62,12 @@ HOOK_ADDRS: dict[str, int] = {
     "other_menu_task": 0x1578E4,        # Start Menu ПРОЧЕЕ (OTHER) per-frame task
     "birch_after_skins": 0x031354,      # Common exit of all 18 Birch boy/girl character skin pages
     "summary_wrap": 0x29C87C,           # Summary screen move description word-wrapper
+    "dex_info_desc_q": 0x281EB2,        # Quetzal Pokédex INFO & First-Capture description printer
+    "dex_info_desc_v": 0x11CCE2,        # Vanilla Pokédex INFO & First-Capture description printer
+    "dex_info_browse_q": 0x280F84,      # Quetzal Pokédex INFO browse input task
+    "dex_info_firstcap_q": 0x281754,    # Quetzal Pokédex First-Capture input task
+    "dex_info_browse_v": 0x11B7E0,      # Vanilla Pokédex INFO browse input task
+    "dex_info_firstcap_v": 0x11C9B8,    # Vanilla Pokédex First-Capture input task
 }
 
 # Exact original bytes at each HOOK_ADDRS entry so hooks never drift silently.
@@ -102,6 +108,12 @@ HOOK_OPCODES: dict[str, bytes] = {
     "other_menu_task": bytes.fromhex("30b50e4a1378002b"),
     "birch_after_skins": bytes.fromhex("10b5041c2406240e"),
     "summary_wrap": bytes.fromhex("f0b557464e464546"),
+    "dex_info_desc_q": bytes.fromhex("0120211cf022ddf7"),
+    "dex_info_desc_v": bytes.fromhex("0120211cf02242f1"),
+    "dex_info_browse_q": bytes.fromhex("30b581b00006000e"),
+    "dex_info_firstcap_q": bytes.fromhex("10b581b00006040e"),
+    "dex_info_browse_v": bytes.fromhex("70b581b00006000e"),
+    "dex_info_firstcap_v": bytes.fromhex("10b581b00006040e"),
 }
 
 # Inline stack-constructed WindowTemplate immediates inside AddStartMenuWindow @ 0x218120.

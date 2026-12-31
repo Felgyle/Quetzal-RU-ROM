@@ -368,4 +368,65 @@ call_orig_other_menu_task:
     ldr  r3, =0x081579A1
     bx   r3
 
+@ ---------------------------------------------------------------------------
+@ 14. Pokédex INFO & First-Capture description wrap + L/R/SELECT paging hooks
+@ ---------------------------------------------------------------------------
+.global hook_dex_info_desc_q
+.thumb_func
+hook_dex_info_desc_q:
+    adds r0, r4, #0
+    movs r1, #0
+    bl   ext_dex_info_print_desc
+    ldr  r3, =0x08281ECB
+    bx   r3
+
+.global hook_dex_info_desc_v
+.thumb_func
+hook_dex_info_desc_v:
+    adds r0, r4, #0
+    movs r1, #1
+    bl   ext_dex_info_print_desc
+    ldr  r3, =0x0811CCFB
+    bx   r3
+
+.global call_orig_dex_info_browse_q
+.thumb_func
+call_orig_dex_info_browse_q:
+    push {r4, r5, lr}
+    sub  sp, #4
+    lsls r0, r0, #24
+    lsrs r0, r0, #24
+    ldr  r3, =0x08280F8D
+    bx   r3
+
+.global call_orig_dex_info_firstcap_q
+.thumb_func
+call_orig_dex_info_firstcap_q:
+    push {r4, lr}
+    sub  sp, #4
+    lsls r0, r0, #24
+    lsrs r4, r0, #24
+    ldr  r3, =0x0828175D
+    bx   r3
+
+.global call_orig_dex_info_browse_v
+.thumb_func
+call_orig_dex_info_browse_v:
+    push {r4, r5, r6, lr}
+    sub  sp, #4
+    lsls r0, r0, #24
+    lsrs r0, r0, #24
+    ldr  r3, =0x0811B7E9
+    bx   r3
+
+.global call_orig_dex_info_firstcap_v
+.thumb_func
+call_orig_dex_info_firstcap_v:
+    push {r4, lr}
+    sub  sp, #4
+    lsls r0, r0, #24
+    lsrs r4, r0, #24
+    ldr  r3, =0x0811C9C1
+    bx   r3
+
 .pool
