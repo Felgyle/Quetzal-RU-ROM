@@ -272,7 +272,7 @@ static const u8 *lookup_dte_entry(int idx) {
 
 u32 ext_render_fetch_next(u8 *printer) {
     const u8 **pCur = PRINTER_CUR_PTR(printer);
-    u8 winId = PRINTER_WIN_ID(printer);
+    u8 winId = PRINTER_WIN_ID(printer) & 31u;
     DteWindowState *st = &DTE_STATE_BASE[winId];
     const u8 *cur = *pCur;
 
@@ -1114,6 +1114,15 @@ u8 *ext_str_expand_cap(u8 *dest, const u8 *src, u32 cap, u8 depth) {
     return out;
 }
 
+#ifdef QUETZAL_HOST_TEST
+static u8 host_battle_raw_tmp[1024];
+#define BATTLE_RAW_TMP host_battle_raw_tmp
+#else
+/* 1024 B dedicated EWRAM scratch buffer (0x0203F800..0x0203FBFF, verified unused above 0x0203F3D0
+ * and below EXT_OTHER_STATE @ 0x0203FC80) so long trainer defeat speeches never overflow GBA stack. */
+#define BATTLE_RAW_TMP ((u8 *)0x0203F800u)
+#endif
+
 static u32 infer_dest_cap(const u8 *dest) {
 #ifdef QUETZAL_HOST_TEST
     (void)dest;
@@ -1125,6 +1134,8 @@ static u32 infer_dest_cap(const u8 *dest) {
     if (a >= 0x02021EC4u && a < 0x02021FC4u) return 0x02021FC4u - a; /* gStringVar3 */
     if (a >= 0x02021FC4u && a < 0x020223ACu) return 0x020223ACu - a; /* gStringVar4 */
     if (a >= 0x02022D84u && a < 0x02022F14u) return 0x02022F14u - a; /* gDisplayedStringBattle */
+    if (a >= 0x02022F26u && a < 0x02022FBCu) return 0x02022FBCu - a; /* gBattleTextBuff dest */
+    if (a >= 0x0203F800u && a < 0x0203FC00u) return 0x0203FC00u - a; /* BATTLE_RAW_TMP */
     return 512u;
 #endif
 }
@@ -1162,7 +1173,7 @@ static int src_needs_battle_hook(const u8 *src) {
 static __attribute__((noinline)) u32 battle_expand_case(
     const u8 **psrc, u8 case_id, u8 *out, u32 rem, u8 *p_last_ctx
 ) {
-    u8 raw_tmp[128];
+    u8 *raw_tmp = BATTLE_RAW_TMP;
     u8 plain_tmp[128];
     const u8 *src = *psrc;
     u8 pctx = *p_last_ctx;
@@ -1180,7 +1191,7 @@ static __attribute__((noinline)) u32 battle_expand_case(
         call_orig_battle_str_expand(mini, raw_tmp);
         *psrc = src;
     } else {
-        collect_case_gen_phrase(psrc, raw_tmp, sizeof(raw_tmp));
+        collect_case_gen_phrase(psrc, raw_tmp, 128u);
     }
     u32 plen = resolve_nested_tags_and_dte(raw_tmp, plain_tmp, sizeof(plain_tmp), pctx, 1);
     u8 dmode = is_player_fd ? ext_player_decl_mode() : RU_DECL_MODE_DEFAULT;
@@ -1191,7 +1202,7 @@ static __attribute__((noinline)) u32 battle_expand_plain_fd(
     u8 pid, u8 *out, u32 rem, u8 *p_last_ctx
 ) {
     u8 mini[3];
-    u8 raw_tmp[192];
+    u8 *raw_tmp = BATTLE_RAW_TMP;
     u8 pctx = battle_pid_to_gender_ctx(pid, *p_last_ctx);
     *p_last_ctx = pctx;
     mini[0] = 0xFDu;
@@ -1212,7 +1223,7 @@ u32 ext_battle_str_expand(const u8 *src, u8 *dst) {
         return call_orig_battle_str_expand(src, dst);
     }
 
-    u32 cap = 384u; /* fits cleanly inside 400-byte gDisplayedStringBattle (0x02022D84..0x02022F13) */
+    u32 cap = infer_dest_cap(dst);
     u8 *out = dst;
     u8 *limit = dst + (cap - 1u);
     u8 last_ctx = RU_GENDER_CTX_ATTACKER;

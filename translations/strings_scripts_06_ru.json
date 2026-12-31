@@ -212,7 +212,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "You saved all the SLOWPOKE?\\nWhew, you’re mighty!\\pBut my grown-up POKéMON are\\npretty tough too!",
-    "ru": "Ты G4:спас спасла всех Слоупоков?\\nУх ты, вот это мощь!\\pНо мои взрослые покемоны\\nтоже не промах!"
+    "ru": "Ты {G4:спас|спасла} всех Слоупоков?\\nУх ты, вот это мощь!\\pНо мои взрослые покемоны\\nтоже не промах!"
   },
   {
     "addr": "0x03C59BF",
@@ -1213,7 +1213,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Humph. Are you happy you won?",
-    "ru": "Хмф. G4:Доволен Довольна победой?"
+    "ru": "Хмф. {G4:Доволен|Довольна} победой?"
   },
   {
     "addr": "0x03C9AA9",
@@ -2589,7 +2589,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Stumped by our dark corridors?\\nDefeat me if you want a hint!",
-    "ru": "G4:Заплутал Заплутала в тёмных\\nкоридорах? Победи меня - дам\\lподсказку!"
+    "ru": "{G4:Заплутал|Заплутала} в тёмных\\nкоридорах? Победи меня - дам\\lподсказку!"
   },
   {
     "addr": "0x03CEAFF",
@@ -5550,7 +5550,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "PROTON: Now wait just one second!\\pAren’t you the one who got in our\\nway at SLOWPOKE WELL?\\pI see... You’re doing all this\\nbecause you want to make me angry.\\lBe careful!\\pBut since you seem to wish it, I’ll\\nshow you the full extent of a TEAM\\lROCKET EXECUTIVE’s wrath!",
-    "ru": "Протон: Постой-ка секунду!\\pНе ты ли G4:помешал помешала нам\\nв Колодце Слоупоков?\\pЯсно… Ты делаешь всё это,\\nчтобы вывести меня из себя.\\lОсторожнее!\\pРаз ты так этого хочешь, я\\nпокажу тебе всю мощь гнева\\lадминистратора Команды R!"
+    "ru": "Протон: Постой-ка секунду!\\pНе ты ли {G4:помешал|помешала} нам\\nв Колодце Слоупоков?\\pЯсно… Ты делаешь всё это,\\nчтобы вывести меня из себя.\\lОсторожнее!\\pРаз ты так этого хочешь, я\\nпокажу тебе всю мощь гнева\\lадминистратора Команды R!"
   },
   {
     "addr": "0x03D8F83",
@@ -6117,7 +6117,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "I don’t care if you’re lost.\\pYou show up here, you’re nothing but\\na victim!",
-    "ru": "Мне плевать, если ты\\n G4:заблудился заблудилась .\\pПоявиться здесь - значит стать\\nжертвой!"
+    "ru": "Мне плевать, если ты\\n{G4:заблудился|заблудилась}.\\pПоявиться здесь - значит стать\\nжертвой!"
   },
   {
     "addr": "0x03DB457",
@@ -6141,7 +6141,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Are you lost? No, you can’t be.\\pYou don’t have that scared look.\\pI’ll give you something to be\\nscared about!",
-    "ru": "G4:Заблудился Заблудилась ? Нет, вряд\\nли.\\pУ тебя совсем не испуганный вид.\\pСейчас я дам тебе повод испугаться!"
+    "ru": "{G4:Заблудился|Заблудилась}? Нет, вряд\\nли.\\pУ тебя совсем не испуганный вид.\\pСейчас я дам тебе повод испугаться!"
   },
   {
     "addr": "0x03DB51B",
@@ -6766,7 +6766,7 @@
       ]
     ],
     "en": "You won the JOHTO LEAGUE, but this\\nisn’t over.\\pMy POKéMON and I are still training.\\p{FD:01}! I challenge you!",
-    "ru": "Ты G4:покорил покорила Лигу Джото,\\nно на этом всё не заканчивается.\\pМы с покемонами всё ещё\\nтренируемся.\\p{FD:01}! Я бросаю тебе вызов!"
+    "ru": "Ты {G4:покорил|покорила} Лигу Джото,\\nно на этом всё не заканчивается.\\pМы с покемонами всё ещё\\nтренируемся.\\p{FD:01}! Я бросаю тебе вызов!"
   },
   {
     "addr": "0x03DD798",
@@ -10178,7 +10178,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Tch, you really are strong.\\nIt’s too bad.\\pIf you were to join Team Rocket,\\nyou could become an Executive.",
-    "ru": "Тц, у тебя и впрямь большая сила.\\nА жаль.\\pВступи ты в Команду R -\\n G4:стал стала бы администратором."
+    "ru": "Тц, у тебя и впрямь большая сила.\\nА жаль.\\pВступи ты в Команду R -\\n{G4:стал|стала} бы администратором."
   },
   {
     "addr": "0x03EA96E",
@@ -12126,7 +12126,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "IRENE: Ohhh! You’re too strong!",
-    "ru": "Айрин: О-о-о! Ты слишком G4:силён\\nсильна !"
+    "ru": "Айрин: О-о-о! Ты слишком\\n{G4:силён|сильна}!"
   },
   {
     "addr": "0x03F0868",

@@ -618,7 +618,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "…Weren’t you peeking in here\\nearlier?",
-    "ru": "…А не ты ли сюда раньше\\n G4:заглядывал заглядывала ?"
+    "ru": "…А не ты ли сюда раньше\\n{G4:заглядывал|заглядывала}?"
   },
   {
     "addr": "0x0447D8D",
@@ -987,7 +987,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Humph!\\nYou have proven your worth!\\pHere!\\nTake the SOULBADGE!",
-    "ru": "Хмф!\\nТы G4:доказал доказала свою силу!\\pДержи!\\nВозьми Значок Души!"
+    "ru": "Хмф!\\nТы {G4:доказал|доказала} свою силу!\\pДержи!\\nВозьми Значок Души!"
   },
   {
     "addr": "0x0448AA9",
@@ -1531,7 +1531,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "I have burned down to nothing!\\nNot even ashes remain!\\pYou have earned the VOLCANOBADGE.",
-    "ru": "Я сгорел дотла!\\nНе осталось даже пепла!\\pТы G4:заслужил заслужила Вулканический\\nзначок."
+    "ru": "Я сгорел дотла!\\nНе осталось даже пепла!\\pТы {G4:заслужил|заслужила} Вулканический\\nзначок."
   },
   {
     "addr": "0x0449C32",
@@ -2309,7 +2309,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "I hear you’re good!\\nShow me!",
-    "ru": "Говорят, ты G4:хорош хороша !\\nПокажи на деле!"
+    "ru": "Говорят, ты {G4:хорош|хороша}!\\nПокажи на деле!"
   },
   {
     "addr": "0x044B8F0",
@@ -2357,7 +2357,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Hwaah!\\pYou’re trespassing in our\\nFIGHTING DOJO!",
-    "ru": "Хва-ах!\\pТы G4:вторгся вторглась в наше\\nБоевое додзё!"
+    "ru": "Хва-ах!\\pТы {G4:вторгся|вторглась} в наше\\nБоевое додзё!"
   },
   {
     "addr": "0x044BA02",
@@ -4474,7 +4474,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "That cruise ship S.S. ANNE is in\\nVERMILION CITY.\\pI hear there are lots of TRAINERS\\non board, too.\\pThey invited me to their party, but\\nI can’t stand fancy do’s.\\pWhy don’t you go instead of me?\\nGo on and have a good time.",
-    "ru": "Круизный лайнер С. С. “Ень” стоит в\\nпивермилионе.\\l Or VERMILION CITY - Вермилионе "
+    "ru": "Круизный лайнер “С.С. Анна” стоит в\\nВермилион-Сити.\\pСлышал, на борту полно тренеров.\\pОни звали меня на вечеринку, но я\\nтерпеть не могу пышные приёмы.\\pСходи вместо меня?\\nПовеселись там как следует."
   },
   {
     "addr": "0x0450EF3",
@@ -4723,7 +4723,7 @@
       ]
     ],
     "en": "{FD:01}, can I get you to wait for\\nme just a bit?\\p…Actually, can I get you to do\\nme a favor?\\pThe island next to this one’s\\ncalled TWO ISLAND.\\pThere’s a guy there that runs\\na GAME CORNER.\\pHe has this thing for rare rocks\\nand gems.\\pWe keep in touch, being fellow\\nmaniacs.\\pCould you deliver this rock sample\\nto him?",
-    "ru": "{FD:01}, не мог бы ты подождать\\nменя чуть-чуть?\\p…А точнее, могу ли я попросить\\nтебя об услуге?\\pОстров по соседству называется\\nвторой остров.\\pТам есть парень, который держит\\nигровой автомат.\\l Or Игровой зал "
+    "ru": "{FD:01}, подождёшь меня\\nчуть-чуть?\\p…А точнее, могу ли я попросить\\nтебя об услуге?\\pСоседний остров называется\\nВторой Остров.\\pТам есть парень, который держит\\nИгровой зал.\\pОн без ума от редких камней\\nи самоцветов.\\pМы общаемся как братья по хобби.\\pНе передашь ему этот образец\\nкамня?"
   },
   {
     "addr": "0x0451D1E",
@@ -4807,7 +4807,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "I’m sorry for taking up so much of\\nBILL’s time.\\pI’m also sorry for being such a \\npoor host on your visit here.",
-    "ru": "Прости, что отнял столько времени у\\nБилла.\\pТакже прошу прощения за то, что я столь\\nгостеприимный хозяин. Or столь плохой\\lхозяин - такой себе хозяин"
+    "ru": "Прости, что отнял столько времени у\\nБилла.\\pТакже прошу прощения за то, что я\\nоказался таким плохим хозяином."
   },
   {
     "addr": "0x0451FC4",
@@ -8406,7 +8406,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Eek!\\nDid you push me?",
-    "ru": "Ой!\\nТы меня G4:толкнул толкнула ?"
+    "ru": "Ой!\\nТы меня {G4:толкнул|толкнула}?"
   },
   {
     "addr": "0x046F14D",
@@ -8422,7 +8422,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Oh! You’re that nosy kid who\\neavesdropped on us!",
-    "ru": "А, так это ты G4:подслушивал\\nподслушивала наш разговор!"
+    "ru": "А, так это ты\\n{G4:подслушивал|подслушивала} наш разговор!"
   },
   {
     "addr": "0x046F1AB",
@@ -8550,7 +8550,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Okay, kid!\\nDon’t expect mercy this time!",
-    "ru": "Ладно, G4:малец малышка !\\nВ этот раз пощады не жди!"
+    "ru": "Ладно, {G4:малец|малышка}!\\nВ этот раз пощады не жди!"
   },
   {
     "addr": "0x046F523",
@@ -8662,7 +8662,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Hi, kid!\\nDid I show you my POKéMON?",
-    "ru": "Привет, G4:малец малышка !\\nПокемонов моих не G4:видел видела ?"
+    "ru": "Привет, {G4:малец|малышка}!\\nПокемонов моих не {G4:видел|видела}?"
   },
   {
     "addr": "0x046F7D8",
@@ -8894,7 +8894,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Oh, you’re back?\\pSure, I’ll play again with you,\\nsweetie.",
-    "ru": "О, ты снова здесь?\\pКонечно, сыграю с тобой ещё раз,\\n G4:милый милая ."
+    "ru": "О, ты снова здесь?\\pКонечно, сыграю с тобой ещё раз,\\n{G4:милый|милая}."
   },
   {
     "addr": "0x046FE7E",
@@ -8910,7 +8910,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "What’re you starin’ at?",
-    "ru": "Чего G4:уставился уставилась ?"
+    "ru": "Чего {G4:уставился|уставилась}?"
   },
   {
     "addr": "0x046FEC1",
@@ -9030,7 +9030,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "You look gentle, so I think I can\\nbeat you.\\pI’ll give it one more go!",
-    "ru": "На вид ты G4:добряк добрая , так что я\\nнаверняка справлюсь.\\pПопробую-ка ещё разок!"
+    "ru": "На вид ты {G4:добряк|добрая}, так что я\\nнаверняка справлюсь.\\pПопробую-ка ещё разок!"
   },
   {
     "addr": "0x0470211",
@@ -9046,7 +9046,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Hmm? My birds are shivering!\\nWait, aren’t you that TRAINER…",
-    "ru": "Хм? Мои птицы дрожат!\\nПогоди, ты же G4:тот та тренер…"
+    "ru": "Хм? Мои птицы дрожат!\\nПогоди, ты же {G4:тот|та} тренер…"
   },
   {
     "addr": "0x0470291",
@@ -9070,7 +9070,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "Hey, kid! C’mon!\\nI got these off some loser!",
-    "ru": "Эй, G4:мелкий мелкая ! Давай сюда!\\nЭти мне достались от лузера!"
+    "ru": "Эй, {G4:мелкий|мелкая}! Давай сюда!\\nЭти мне достались от лузера!"
   },
   {
     "addr": "0x0470352",
@@ -9166,7 +9166,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "JED: Are you here to see our\\nlove, which knows no bounds?",
-    "ru": "Джед: G4:Пришёл Пришла посмотреть на\\nнашу безграничную любовь?"
+    "ru": "Джед: {G4:Пришёл|Пришла} посмотреть на\\nнашу безграничную любовь?"
   },
   {
     "addr": "0x0470591",
@@ -9198,7 +9198,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "You out for a stroll?",
-    "ru": "На прогулку G4:вышел вышла ?"
+    "ru": "На прогулку {G4:вышел|вышла}?"
   },
   {
     "addr": "0x0470644",
@@ -9598,7 +9598,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "A POKéMANIAC lives on the cape.\\nHave you seen his collection?",
-    "ru": "На мысе живёт Покеманьяк.\\n G4:Видел Видела его коллекцию?"
+    "ru": "На мысе живёт Покеманьяк.\\n{G4:Видел|Видела} его коллекцию?"
   },
   {
     "addr": "0x04710FA",
@@ -10158,7 +10158,7 @@
     "max_line_px": 208,
     "ctrl_sig": [],
     "en": "You must have gotten tougher.\\nLet me battle you, please!",
-    "ru": "Ты наверняка G4:стал стала сильнее.\\nПрошу, сразись со мной!"
+    "ru": "Ты наверняка {G4:стал|стала} сильнее.\\nПрошу, сразись со мной!"
   },
   {
     "addr": "0x0472139",
