@@ -1979,6 +1979,19 @@ void ext_birch_pronoun_input(u8 taskId) {
     }
 }
 
+static __attribute__((noinline)) void init_pronoun_ram(void) {
+    BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
+    const ExtHeader *hdr = EXT_HDR;
+    build_pronoun_label(ram->labels[0], 8u,  9u,  0x00B5u,                  kStr_ON_EGO);  /* ♂ blue */
+    build_pronoun_label(ram->labels[1], 10u, 11u, 0x00B6u,                  kStr_ONA_EE);  /* ♀ pink */
+    build_pronoun_label(ram->labels[2], 12u, 13u, hdr->glyph_u16_intersex,  kStr_ONI_IH);  /* ⚥ purple */
+    build_pronoun_label(ram->labels[3], 14u, 15u, hdr->glyph_u16_nonbinary, kStr_IMENNOE); /* 🜬 gray */
+    for (u32 i = 0u; i < 4u; i++) {
+        ram->actions[i * 2u]      = ram->labels[i];
+        ram->actions[i * 2u + 1u] = (const u8 *)0;
+    }
+}
+
 void ext_birch_pronoun_init(u8 taskId) {
     if (Birch_IsTextActive() != 0u) return;
 
@@ -1994,16 +2007,8 @@ void ext_birch_pronoun_init(u8 taskId) {
     /* Load patched pink (♀), purple (⚥), gray (🜬) slots 10..15 from 0x084E3A9C+20 into BG PAL 15 */
     Birch_LoadPalette((const void *)0x084E3AB0u, 0xFAu, 12u);
 
+    init_pronoun_ram();
     BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
-    const ExtHeader *hdr = EXT_HDR;
-    build_pronoun_label(ram->labels[0], 8u,  9u,  0x00B5u,                 kStr_ON_EGO);  /* ♂ blue */
-    build_pronoun_label(ram->labels[1], 10u, 11u, 0x00B6u,                 kStr_ONA_EE);  /* ♀ pink */
-    build_pronoun_label(ram->labels[2], 12u, 13u, hdr->glyph_u16_intersex, kStr_ONI_IH);  /* ⚥ purple */
-    build_pronoun_label(ram->labels[3], 14u, 15u, hdr->glyph_u16_nonbinary,kStr_IMENNOE); /* 🜬 gray */
-    for (u32 i = 0u; i < 4u; i++) {
-        ram->actions[i * 2u]      = ram->labels[i];
-        ram->actions[i * 2u + 1u] = (const u8 *)0;
-    }
 
     /* Framed prompt in Birch's bottom dialog window (win0 @ 0x084E3A54) */
     Birch_DrawWinFrame((const void *)0x084E3A54u, 0xF3u);
@@ -2050,6 +2055,9 @@ extern u8 call_orig_other_menu_task(void);
 #define Other_DoNamingScreen  ((void (*)(u8, u8 *, u16, u16, u32, void *))0x081583B9u)
 #define Birch_SetupScreen     ((void (*)(void))0x0803187Du)
 #define Birch_PrepWin0        ((void (*)(u8))0x08032A49u)
+#define FreeAllWindowBuffers  ((void (*)(void))0x080036C5u)
+#define Birch_ResetPicSprites ((void (*)(void))0x0820C6ADu)
+#define DestroyTask           ((void (*)(u8))0x080FAEBDu)
 #define CB2_RetField_Pre      ((void (*)(void))0x080C3AC9u)
 #define CB2_RetField_Post     ((void (*)(void))0x080C2EB5u)
 #define FieldCB_ReturnToField ((void (*)(void))0x081029C5u)
@@ -2153,16 +2161,7 @@ static void close_other_picker(void) {
 static void open_pronoun_picker(void) {
     Other_FreezeObjs();
     Other_LockControls();
-    BirchPronounRam *ram = BIRCH_PRONOUN_RAM;
-    const ExtHeader *hdr = EXT_HDR;
-    build_pronoun_label(ram->labels[0], 8u,  9u,  0x00B5u,                  kStr_ON_EGO);
-    build_pronoun_label(ram->labels[1], 10u, 11u, 0x00B6u,                  kStr_ONA_EE);
-    build_pronoun_label(ram->labels[2], 12u, 13u, hdr->glyph_u16_intersex,  kStr_ONI_IH);
-    build_pronoun_label(ram->labels[3], 14u, 15u, hdr->glyph_u16_nonbinary, kStr_IMENNOE);
-    for (u32 i = 0u; i < 4u; i++) {
-        ram->actions[i * 2u]      = ram->labels[i];
-        ram->actions[i * 2u + 1u] = (const u8 *)0;
-    }
+    init_pronoun_ram();
     open_other_picker(4u, 8u, ext_get_player_pronoun(), kStr_PROMPT);
     EXT_OTHER_STATE->mode = 2u;
 }
@@ -2209,6 +2208,7 @@ static void ext_skin_picker_gender_init(u8 taskId) {
 static void ext_skin_picker_start(void) {
     EXT_OTHER_STATE->in_skin_picker = 1u;
     EXT_OTHER_STATE->mode = 0u;
+    FreeAllWindowBuffers();
     Birch_SetupScreen();
     for (u32 t = 0u; t < 16u; t++) {
         u32 *fn = (u32 *)(gTasks_base + t * 0x28u);
@@ -2224,6 +2224,9 @@ void ext_birch_after_skins(u8 taskId) {
         EXT_OTHER_STATE->in_skin_picker = 0u;
         Birch_ClearStdWin(0u, 1u);
         Birch_ClearStdWin(1u, 1u);
+        FreeAllWindowBuffers();
+        Birch_ResetPicSprites();
+        DestroyTask(taskId);
         Other_SetMainCB2((void *)(((u32)&ext_cb2_return_to_field_refresh) | 1u));
         return;
     }

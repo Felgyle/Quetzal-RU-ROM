@@ -3576,7 +3576,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Have you already challenged FLANNERY,\\nthe LEADER of LAVARIDGE GYM?\\pThe girl’s grandfather was famous.\\nHe was one of the ELITE FOUR in the\\lPOKéMON LEAGUE at one point.\\pIt wouldn’t surprise me to see FLANNERY\\nbecome a great TRAINER in her own\\lright.",
-  "ru": "Ты уже {G6:бросил|бросила} вызов Фланнери, лидеру\\nзала Лавариджа?\\pДедушка этой девочки был знаменит. В\\nсвое время он был одним из элитной\\lчетвёрки в лиге покемонов.\\pМеня не удивит, если Фланнери сама по\\nсебе станет великим тренером."
+  "ru": "Ты уже {G4:бросил|бросила} вызов Фланнери, лидеру\\nзала Лавариджа?\\pДедушка этой девочки был знаменит. В\\nсвое время он был одним из элитной\\lчетвёрки в лиге покемонов.\\pМеня не удивит, если Фланнери сама по\\nсебе станет великим тренером."
  },
  {
   "addr": "0x02CFEB5",
@@ -3640,7 +3640,7 @@
   "max_line_px": 208,
   "ctrl_sig": [],
   "en": "Did you see the cave next to the\\nPOKéMON MART?\\pThere’s a guy in there who’s trying to\\nbust up boulders so he can bust out\\lthrough to the other side.\\pIt’d be great if we could go through…\\nIt’ll make it easy to visit RUSTBORO.",
-  "ru": "Ты {G6:видел|видела} пещеру рядом с\\nпокемаркетом?\\pТам парень пытается расколоть валуны,\\nчтобы пробить проход на другую\\lсторону.\\pБыло бы здорово, если бы мы могли\\nпроходить сквозь неё… Это облегчило бы\\lпоездки в Растборо."
+  "ru": "Ты {G4:видел|видела} пещеру рядом с\\nпокемаркетом?\\pТам парень пытается расколоть валуны,\\nчтобы пробить проход на другую\\lсторону.\\pБыло бы здорово, если бы мы могли\\nпроходить сквозь неё… Это облегчило бы\\lпоездки в Растборо."
  },
  {
   "addr": "0x02D042C",

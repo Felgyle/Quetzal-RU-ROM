@@ -1589,13 +1589,15 @@ def patch_extended_ui_graphics(
         rom, orig_rom, 0x1F8CC3C, comp_money, [0x120D06C], alloc_fn
     )
 
-    # 2. Summary Screen START ДЕКС / SELECT ЭВО ribbon (0x1989028) + X offset (0x29741E: 54 -> 70)
+    # 2. Summary Screen START ДЕКС / SELECT ЭВО ribbon (0x1989028) + centered X offsets (x=6, x=74)
     comp_rib = build_summary_ribbon_tilemap(orig_rom)
     report["summary_ribbon_map"] = _write_or_repoint_lz77(
         rom, orig_rom, 0x1989028, comp_rib, [0x296E98], alloc_fn
     )
+    assert orig_rom[0x297408 : 0x29740A] == b"\x03\x22", "Unexpected Summary DEX X opcode"
+    rom[0x297408] = 0x06  # movs r2, #6 (centers "[START] ДЕКС" inside 0..64 red ribbon)
     assert orig_rom[0x29741E : 0x297420] == b"\x36\x22", "Unexpected Summary EVO X opcode"
-    rom[0x29741E] = 0x46  # movs r2, #70 (+16 px right)
+    rom[0x29741E] = 0x4A  # movs r2, #74 (centers "[SELECT] ЭВО" inside 67..125 blue ribbon)
 
     # 3. Pokédex HP/AT/DE/SA/SD/SP raw 4bpp labels @ 0x197DB9C
     raw_stats = build_pokedex_stat_labels_raw(orig_rom)

@@ -507,7 +507,8 @@ class TestE2ERomAudit(unittest.TestCase):
         money_nibbles = {n for b in money_raw for n in (b & 0xF, b >> 4)}
         self.assertNotIn(15, money_nibbles, "Built ROM Кошелёк sprite must not use black index 15")
 
-        self.assertEqual(self.rom[HOOK_ADDRS["summary_evo_x"]], 0x46)
+        self.assertEqual(self.rom[0x297408], 0x06)
+        self.assertEqual(self.rom[HOOK_ADDRS["summary_evo_x"]], 0x4A)
         rib_ptr = struct.unpack_from("<I", self.rom, 0x296E98)[0] - 0x08000000
         self.assertTrue(lz77_validate_vram_safe(self.rom, rib_ptr))
         self.assertNotEqual(self.rom[0x197DB9C : 0x197DB9C + 2048], self.orig[0x197DB9C : 0x197DB9C + 2048])
