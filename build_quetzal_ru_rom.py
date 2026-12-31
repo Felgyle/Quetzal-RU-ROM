@@ -295,7 +295,7 @@ for req in [
     "ext_ns_get_caret_pos", "ext_ns_add_char", "ext_ns_del_char", "ext_ns_print_buf", "ext_ns_draw_kb_page",
     "ext_ns_trigger_swap", "ext_ns_select_page_swap", "ext_ns_state2_input", "ext_ns_print_top_bar",
     "ext_birch_pronoun_init", "hook_dex_size_q", "hook_dex_size_v",
-    "ext_other_menu_build", "ext_other_menu_task",
+    "ext_other_menu_build", "ext_other_menu_task", "ext_birch_after_skins",
 ]:
     assert req in syms, f"Missing symbol: {req}"
     print(f"  sym {req:22s} = 0x{syms[req]:08X}")
@@ -561,6 +561,7 @@ write_jump_hook(HOOK_ADDRS["pokedex_size_q"],          syms["hook_dex_size_q"], 
 write_jump_hook(HOOK_ADDRS["pokedex_size_v"],          syms["hook_dex_size_v"],                   10, "Dex_SizeBanner_V")
 write_jump_hook(HOOK_ADDRS["other_menu_build"],        syms["ext_other_menu_build"],              12, "OtherMenu_Build")
 write_jump_hook(HOOK_ADDRS["other_menu_task"],         syms["ext_other_menu_task"],               12, "OtherMenu_Task")
+write_jump_hook(HOOK_ADDRS["birch_after_skins"],       syms["ext_birch_after_skins"],             12, "Birch_AfterSkins")
 
 # Birch intro: route BOY/GIRL confirmation to 4-pronoun selector (♂/♀/⚥/🜬) before character skin list
 _birch_init_ptr = struct.pack("<I", syms["ext_birch_pronoun_init"] | 1)

@@ -60,6 +60,7 @@ HOOK_ADDRS: dict[str, int] = {
     "pokedex_size_v": 0x11C290,         # Vanilla Pokédex SIZE StringAppend(sp+0x04, playerName)
     "other_menu_build": 0x156EF8,       # Start Menu ПРОЧЕЕ (OTHER) builder calling Multichoice_Draw
     "other_menu_task": 0x1578E4,        # Start Menu ПРОЧЕЕ (OTHER) per-frame task
+    "birch_after_skins": 0x031354,      # Common exit of all 18 Birch boy/girl character skin pages
 }
 
 # Exact original bytes at each HOOK_ADDRS entry so hooks never drift silently.
@@ -98,6 +99,7 @@ HOOK_OPCODES: dict[str, bytes] = {
     "pokedex_size_v": bytes.fromhex("0b48016801a8edf6"),
     "other_menu_build": bytes.fromhex("30b595b003a80021"),
     "other_menu_task": bytes.fromhex("30b50e4a1378002b"),
+    "birch_after_skins": bytes.fromhex("10b5041c2406240e"),
 }
 
 # Inline stack-constructed WindowTemplate immediates inside AddStartMenuWindow @ 0x218120.
