@@ -60,7 +60,7 @@ _RAW_EN_ALPHA_RUN_RE = re.compile(r"\b[A-Z]{3,}\b")
 
 HARDCODED_OVERRIDE_ADDRS = {
     0x1281E6B, 0x1281E74, 0x1281E7D, 0x19AA4C8, 0x19AA4D6,
-    0x1288F8A, 0x1288F95, 0x12875C4, 0x12875CA, 0x12875D0,
+    0x1288F8A, 0x1288F95, 0x1286024, 0x12875C4, 0x12875CA, 0x12875D0,
     0x043DCA0, 0x043DD10,
 }
 
@@ -545,6 +545,17 @@ class TestE2ERomAudit(unittest.TestCase):
             for tx in range(14, 22):
                 tid = struct.unpack_from("<H", orig_main_tm, (ty * 32 + tx) * 2)[0] & 0x3FF
                 self.assertEqual(dec_dex[tid * 32 : (tid + 1) * 32], orig_dex[tid * 32 : (tid + 1) * 32])
+
+        # PC Storage UI tileset (0x1FE40A8: О ПОКЕМОНЕ / МОЙ ОТРЯД / ПИТОМНИК) & uncompressed BOX prefix ("БОКС")
+        pc_off = struct.unpack_from("<I", self.rom, 0x129544)[0] - 0x08000000
+        self.assertTrue(lz77_validate_vram_safe(self.rom, pc_off))
+        dec_pc, _ = lz77_decompress(self.rom, pc_off)
+        orig_pc, _ = lz77_decompress(self.orig, 0x1FE40A8)
+        self.assertEqual(len(dec_pc), 4608)
+        self.assertNotEqual(dec_pc, orig_pc)
+        box_ptr = struct.unpack_from("<I", self.rom, 0x126318)[0] - 0x08000000
+        box_end = self.rom.find(b"\xFF", box_ptr)
+        self.assertEqual(self.rom[box_ptr : box_end + 1], encode_pcs3_with_ctrl("БОКС", add_end=True))
 
         # Reported Viridian NPC dialogues (0x042E9D1, 0x042EA86) & Blue battle defeat/win (0x043E7AA, 0x043E7DA)
         all_script_ext = {}

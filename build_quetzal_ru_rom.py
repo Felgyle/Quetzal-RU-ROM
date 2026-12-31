@@ -695,7 +695,7 @@ for tbl_name in PTR_TABLE_NAMES:
 
 HARDCODED_OVERRIDE_ADDRS = {
     0x1281E6B, 0x1281E74, 0x1281E7D, 0x19AA4C8, 0x19AA4D6,
-    0x1288F8A, 0x1288F95, 0x12875C4, 0x12875CA, 0x12875D0,
+    0x1288F8A, 0x1288F95, 0x1286024, 0x12875C4, 0x12875CA, 0x12875D0,
     0x043DCA0, 0x043DD10,
 }
 
@@ -810,6 +810,8 @@ print(f"  [RAW-INPLACE] REGION CONFIRM/BACK @ 0x19AA4D6 ({len(bar_bs)}/{end_bar-
 
 patch_str(0x1288F8A, "ТВОЁ ИМЯ?", "YOUR NAME?")
 patch_str(0x1288F95, "ИМЯ БОКСА?", "BOX NAME?")
+# PC Storage default box prefix ("BOX" -> "БОКС") MUST be uncompressed 1-byte PCS3 (copied raw into SaveBlock3!)
+patch_str(0x1286024, "БОКС", "PC BOX DEFAULT")
 patch_str(0x12875C4, "АБВГ", "UPPER")
 patch_str(0x12875CA, "абвг", "lower")
 patch_str(0x12875D0, "123+Ё", "OTHERS")

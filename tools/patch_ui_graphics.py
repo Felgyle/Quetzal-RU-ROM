@@ -1418,6 +1418,91 @@ def build_pokedex_top_tab_tilesets(rom: bytes | bytearray) -> dict[int, bytes]:
     return result
 
 
+def build_pc_storage_ui(rom: bytes | bytearray) -> bytes:
+    """Localize PC Storage UI tileset 0x1FE40A8 (PKMN DATA -> О ПОКЕМОНЕ, PARTY POKéMON -> МОЙ ОТРЯД, DAYCARE -> ПИТОМНИК)."""
+    orig_t, _ = lz77_decompress(rom, 0x1FE40A8)
+    tiles = bytearray(orig_t)
+
+    def _unpack_strip(top_ids: list[int], bot_ids: list[int]) -> list[list[int]]:
+        w = len(top_ids) * 8
+        g = [[0] * w for _ in range(16)]
+        for cx, (tt, tb) in enumerate(zip(top_ids, bot_ids)):
+            t_g = _decode_single_tile(tiles, tt)
+            b_g = _decode_single_tile(tiles, tb)
+            for py in range(8):
+                for px in range(8):
+                    g[py][cx * 8 + px] = t_g[py][px]
+                    g[8 + py][cx * 8 + px] = b_g[py][px]
+        return g
+
+    def _pack_strip(g: list[list[int]], top_ids: list[int], bot_ids: list[int]) -> None:
+        for cx, (tt, tb) in enumerate(zip(top_ids, bot_ids)):
+            t_g = [[g[py][cx * 8 + px] for px in range(8)] for py in range(8)]
+            b_g = [[g[8 + py][cx * 8 + px] for px in range(8)] for py in range(8)]
+            tiles[tt * 32 : (tt + 1) * 32] = _encode_single_tile(t_g)
+            tiles[tb * 32 : (tb + 1) * 32] = _encode_single_tile(b_g)
+
+    # 1. PKMN DATA (tids 1..8 / 17..24, 64x16) -> О ПОКЕМОНЕ (gold gradient E/A/5, outline 3, bg 2)
+    pk_top, pk_bot = list(range(1, 9)), list(range(17, 25))
+    g_pk = _unpack_strip(pk_top, pk_bot)
+    _clear_button_face(g_pk, 4, 4, 60, 13, 2)
+    label_pk = "О ПОКЕМОНЕ"
+    tw_pk = _text_width(label_pk, FONT_7_NARROW, gap=1)
+    x_pk = 4 + (57 - tw_pk) // 2
+    coords_pk: dict[tuple[int, int], int] = {}
+    cx_cur = x_pk
+    for ch in label_pk:
+        bmp = FONT_7_NARROW[ch]
+        w = len(bmp[0])
+        for dy, row in enumerate(bmp):
+            col = 14 if dy <= 2 else (10 if dy <= 4 else 5)
+            for dx, bit in enumerate(row):
+                if bit == "1":
+                    coords_pk[(cx_cur + dx, 5 + dy)] = col
+        cx_cur += w + 1
+    for px, py in coords_pk:
+        for ox in (-1, 0, 1):
+            for oy in (-1, 0, 1):
+                if ox == 0 and oy == 0:
+                    continue
+                nx, ny = px + ox, py + oy
+                if 0 <= nx < 64 and 4 <= ny <= 12 and (nx, ny) not in coords_pk:
+                    g_pk[ny][nx] = 3
+    for (px, py), col in coords_pk.items():
+        g_pk[py][px] = col
+    _pack_strip(g_pk, pk_top, pk_bot)
+
+    # 2. PARTY POKéMON (tids 40..47, 102 / 56..63, 103, 72x16) -> МОЙ ОТРЯД (fg=8, shadow=7, bg=14/E)
+    pt_top = [40, 41, 42, 43, 44, 45, 46, 47, 102]
+    pt_bot = [56, 57, 58, 59, 60, 61, 62, 63, 103]
+    g_pt = _unpack_strip(pt_top, pt_bot)
+    _clear_button_face(g_pt, 5, 4, 66, 11, 14)
+    label_pt = "МОЙ ОТРЯД"
+    tw_pt = _text_width(label_pt, FONT_7_NARROW, gap=1) + 1
+    _draw_shadowed_text(g_pt, label_pt, FONT_7_NARROW, 5 + (62 - tw_pt) // 2, 4, fg=8, shadow=7, gap=1)
+    _pack_strip(g_pt, pt_top, pt_bot)
+
+    # 3. DAYCARE active (tids 76..79, 112..116 / 92..95, 128..132, 72x16) -> ПИТОМНИК (fg=14/E, shadow=9, bg=8)
+    dc_on_top = [76, 77, 78, 79, 112, 113, 114, 115, 116]
+    dc_on_bot = [92, 93, 94, 95, 128, 129, 130, 131, 132]
+    g_dc_on = _unpack_strip(dc_on_top, dc_on_bot)
+    _clear_button_face(g_dc_on, 5, 5, 66, 12, 8)
+    label_dc = "ПИТОМНИК"
+    tw_dc = _text_width(label_dc, FONT_7_NARROW, gap=1) + 1
+    _draw_shadowed_text(g_dc_on, label_dc, FONT_7_NARROW, 5 + (62 - tw_dc) // 2, 5, fg=14, shadow=9, gap=1)
+    _pack_strip(g_dc_on, dc_on_top, dc_on_bot)
+
+    # 4. DAYCARE inactive (tids 117..125 / 133..141, 72x16) -> ПИТОМНИК (fg=9, shadow=None, bg=8)
+    dc_off_top = list(range(117, 126))
+    dc_off_bot = list(range(133, 142))
+    g_dc_off = _unpack_strip(dc_off_top, dc_off_bot)
+    _clear_button_face(g_dc_off, 5, 5, 66, 12, 8)
+    _draw_shadowed_text(g_dc_off, label_dc, FONT_7_NARROW, 5 + (62 - tw_dc) // 2, 5, fg=9, shadow=None, gap=1)
+    _pack_strip(g_dc_off, dc_off_top, dc_off_bot)
+
+    return lz77_compress_vram(tiles)
+
+
 def _write_or_repoint_lz77(
     rom: bytearray,
     orig_rom: bytes | bytearray,
@@ -1506,6 +1591,12 @@ def patch_extended_ui_graphics(
         report[f"pokedex_tabs_{t_addr:07X}"] = _write_or_repoint_lz77(
             rom, orig_rom, t_addr, comp_t, tab_refs[t_addr], alloc_fn
         )
+
+    # 6. PC Storage System UI tileset (0x1FE40A8: PKMN DATA -> О ПОКЕМОНЕ, PARTY POKéMON -> МОЙ ОТРЯД, DAYCARE -> ПИТОМНИК)
+    comp_pc = build_pc_storage_ui(orig_rom)
+    report["pc_storage_ui"] = _write_or_repoint_lz77(
+        rom, orig_rom, 0x1FE40A8, comp_pc, [0x129544], alloc_fn
+    )
 
     return report
 

@@ -380,6 +380,7 @@ class TestUiGraphicsPatching(unittest.TestCase):
     def test_money_koshelek_summary_ribbon_and_pokedex_ui_graphics(self) -> None:
         from tools.patch_ui_graphics import (
             build_money_koshelek_sprite,
+            build_pc_storage_ui,
             build_pokedex_list_sprites,
             build_pokedex_main_tileset_and_menus,
             build_pokedex_stat_labels_raw,
@@ -459,6 +460,15 @@ class TestUiGraphicsPatching(unittest.TestCase):
             self.assertEqual(len(new_t), len(orig_t))
             self.assertNotEqual(new_t, orig_t)
             self.assertTrue(_nibble_set(new_t).issubset(_nibble_set(orig_t)))
+
+        # 6. PC Storage System UI tileset (0x1FE40A8)
+        comp_pc = build_pc_storage_ui(self.orig)
+        self.assertTrue(lz77_validate_vram_safe(comp_pc, 0))
+        dec_pc, _ = lz77_decompress(comp_pc, 0)
+        orig_pc, _ = lz77_decompress(self.orig, 0x1FE40A8)
+        self.assertEqual(len(dec_pc), 4608)
+        self.assertNotEqual(dec_pc, orig_pc)
+        self.assertTrue(_nibble_set(dec_pc).issubset(_nibble_set(orig_pc)))
 
 
 if __name__ == "__main__":
