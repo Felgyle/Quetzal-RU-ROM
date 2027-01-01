@@ -37,7 +37,7 @@ class TestSummaryMoveWrapTrampoline(unittest.TestCase):
         )
         target = struct.unpack_from("<I", self.rom, 0x29C888)[0]
         self.assertEqual(target & 1, 1, "Target address must have Thumb bit set")
-        self.assertTrue(0x09FF5401 <= target < 0x09FF9E00, f"Unexpected target 0x{target:08X}")
+        self.assertTrue(0x09FF5401 <= target < 0x09FFA200, f"Unexpected target 0x{target:08X}")
 
     def test_all_four_arg_c_hooks_enable_preserve_r3(self) -> None:
         # Parse all ext_* C definitions and count parameters

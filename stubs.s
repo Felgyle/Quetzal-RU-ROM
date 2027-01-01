@@ -429,4 +429,18 @@ call_orig_dex_info_firstcap_v:
     ldr  r3, =0x0811C9C1
     bx   r3
 
+@ ---------------------------------------------------------------------------
+@ 15. Trampoline back to original PrintStorageActionText @ 0x0812A3A0
+@     Replays 8-byte prologue (0x12A3A0..0x12A3A7) and resumes at 0x0812A3A9
+@ ---------------------------------------------------------------------------
+.global call_orig_storage_action_text
+.thumb_func
+call_orig_storage_action_text:
+    push {r4, r5, r6, lr}
+    sub  sp, #12
+    lsls r0, r0, #24
+    lsrs r6, r0, #24
+    ldr  r3, =0x0812A3A9
+    bx   r3
+
 .pool

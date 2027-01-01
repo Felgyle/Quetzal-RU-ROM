@@ -44,7 +44,7 @@ LUA_F9   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_extended.l
 LUA_F1   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_hp_f1.lua")
 
 CODE_BASE   = 0x1FF5300
-DATA_BASE   = 0x1FF9E00
+DATA_BASE   = 0x1FFA200
 CODE_BUDGET = DATA_BASE - CODE_BASE
 FREE_END    = 0x2000000
 
@@ -300,6 +300,7 @@ for req in [
     "hook_dex_info_desc_q", "hook_dex_info_desc_v",
     "ext_dex_info_browse_q", "ext_dex_info_firstcap_q",
     "ext_dex_info_browse_v", "ext_dex_info_firstcap_v",
+    "ext_storage_action_text",
 ]:
     assert req in syms, f"Missing symbol: {req}"
     print(f"  sym {req:22s} = 0x{syms[req]:08X}")
@@ -589,6 +590,7 @@ write_jump_hook(HOOK_ADDRS["dex_info_browse_q"],       syms["ext_dex_info_browse
 write_jump_hook(HOOK_ADDRS["dex_info_firstcap_q"],     syms["ext_dex_info_firstcap_q"],            8, "DexInfo_FirstCap_Q")
 write_jump_hook(HOOK_ADDRS["dex_info_browse_v"],       syms["ext_dex_info_browse_v"],              8, "DexInfo_Browse_V")
 write_jump_hook(HOOK_ADDRS["dex_info_firstcap_v"],     syms["ext_dex_info_firstcap_v"],            8, "DexInfo_FirstCap_V")
+write_jump_hook(HOOK_ADDRS["pc_storage_action_text"],  syms["ext_storage_action_text"],            8, "PC_StorageActionText")
 
 # Birch intro: route BOY/GIRL confirmation to 4-pronoun selector (♂/♀/⚥/🜬) before character skin list
 _birch_init_ptr = struct.pack("<I", syms["ext_birch_pronoun_init"] | 1)

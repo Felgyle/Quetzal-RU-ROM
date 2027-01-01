@@ -2,7 +2,7 @@
 #include "quetzal_declension.h"
 
 /* Fixed ROM address of our generated extended font & keyboard header */
-#define EXT_DATA_BASE  0x09FF9E00u
+#define EXT_DATA_BASE  0x09FFA200u
 
 typedef struct {
     u16 idx;
@@ -2464,5 +2464,167 @@ void ext_dex_info_browse_v(u8 taskId) {
 void ext_dex_info_firstcap_v(u8 taskId) {
     if (dex_info_try_scroll()) return;
     call_orig_dex_info_firstcap_v(taskId);
+}
+#endif
+
+/* ========================= PC STORAGE SELL / SELL ALL PAYOUT DISPLAY ========================= */
+
+static __attribute__((noinline)) u32 pc_sell_copy_str(u8 *dst, u32 pos, u32 max_out, const u8 *src) {
+    if (!src) return pos;
+    while (*src != 0xFFu && pos < max_out) {
+        dst[pos++] = *src++;
+    }
+    return pos;
+}
+
+static __attribute__((noinline)) u32 pc_sell_u32_to_pcs3(u8 *num, u32 val) {
+    static const u32 p10[9] = {
+        100000000u, 10000000u, 1000000u, 100000u, 10000u, 1000u, 100u, 10u, 1u
+    };
+    u32 n = 0u;
+    int started = 0;
+    for (u32 i = 0u; i < 9u; i++) {
+        u32 d = p10[i];
+        u32 q = 0u;
+        while (val >= d) {
+            val -= d;
+            q++;
+        }
+        if (q != 0u || started || i == 8u) {
+            started = 1;
+            num[n++] = (u8)(0xA1u + q);
+        }
+    }
+    num[n] = 0xFFu;
+    return n;
+}
+
+static __attribute__((noinline)) u32 pc_sell_append_payout(u8 *dst, u32 pos, u32 max_out, const u8 *num, int parens) {
+    static const u8 OPEN[2][5] = {
+        { 0xF0u, 0x00u, 0x2Eu, 0xB7u, 0xFFu }, /* ": +¥" */
+        { 0x00u, 0x5Cu, 0x2Eu, 0xB7u, 0xFFu }, /* " (+¥" */
+    };
+    pos = pc_sell_copy_str(dst, pos, max_out, OPEN[parens ? 1 : 0]);
+    pos = pc_sell_copy_str(dst, pos, max_out, num);
+    if (parens && pos < max_out) dst[pos++] = 0x5Du; /* ')' */
+    return pos;
+}
+
+/* Format dynamic PC Storage sell prompts (text_id 9/10) and actual payout results (11/12).
+ * Fits PC winId=1 (18 tiles = 144 px, single line in F4_NORM_DLG). Returns byte count (excl. 0xFF),
+ * or 0 if text_id is not a sell message. */
+u32 ext_format_pc_sell_msg(
+    u8 text_id,
+    u8 is_egg_box,
+    const u8 *mon_name,
+    u32 earned,
+    u8 *dst,
+    u32 dst_cap
+) {
+    /* Exact PCS3 literals verified against F4_WIDTH_TABLE (all <= 144 px) */
+    static const u8 PFX_SELL[] = { 0x67u, 0xE4u, 0xE3u, 0x89u, 0xD5u, 0x94u, 0x9Cu, 0x00u, 0xFFu }; /* "Продать " */
+    static const u8 T_MON[]    = { 0x8Cu, 0xD5u, 0x00u, 0xB7u, 0xA6u, 0xA1u, 0xA1u, 0xACu, 0xFFu }; /* "за ¥500?" */
+    static const u8 T_EGG[]    = { 0x9Fu, 0x8Eu, 0x96u, 0xE3u, 0x00u, 0x8Cu, 0xD5u, 0x00u, 0xB7u, 0xA6u, 0xA1u, 0xA1u, 0xA1u, 0xACu, 0xFFu }; /* "яйцо за ¥5000?" */
+    static const u8 T_ALL[]    = { 0x78u, 0xD7u, 0xD9u, 0xECu, 0x00u, 0x93u, 0xE3u, 0x00u, 0xB7u, 0xA6u, 0xA1u, 0xA1u, 0xACu, 0xFFu }; /* "всех по ¥500?" */
+    static const u8 T_ALLEGG[] = { 0x78u, 0xD7u, 0xD9u, 0x00u, 0x93u, 0xE3u, 0x00u, 0xB7u, 0xA6u, 0xA1u, 0xA1u, 0xA1u, 0xACu, 0xFFu }; /* "все по ¥5000?" */
+    static const u8 SFX_SOLD[] = { 0x00u, 0x93u, 0xE4u, 0xE3u, 0x89u, 0xD5u, 0x92u, 0xFFu }; /* " продан" */
+    static const u8 W_EGG[]    = { 0x75u, 0x8Eu, 0x96u, 0xE3u, 0xFFu }; /* "Яйцо" */
+    static const u8 W_ALL[]    = { 0xBCu, 0xD7u, 0xD9u, 0xFFu }; /* "Все" */
+    static const u8 W_EGGS[]   = { 0x75u, 0x8Eu, 0x96u, 0xD5u, 0xFFu }; /* "Яйца" */
+    static const u8 W_ALLMON[] = { 0xBCu, 0xD7u, 0xD9u, 0x00u, 0x93u, 0xE3u, 0x8Fu, 0xD9u, 0x91u, 0xE3u, 0x92u, 0x9Bu, 0xFFu }; /* "Все покемоны" */
+    static const u8 W_ALLEGG[] = { 0xBCu, 0xD7u, 0xD9u, 0x00u, 0x9Fu, 0x8Eu, 0x96u, 0xD5u, 0xFFu }; /* "Все яйца" */
+    static const u8 FALLBACK[] = { 0x67u, 0xE3u, 0x8Fu, 0xD9u, 0x91u, 0xE3u, 0x92u, 0xFFu }; /* "Покемон" */
+
+    if (!dst || dst_cap == 0u || text_id < 9u || text_id > 12u) return 0u;
+
+    u32 max_out = dst_cap - 1u;
+    u32 pos = 0u;
+    u8 num[12];
+    u32 nlen = (earned > 0u) ? pc_sell_u32_to_pcs3(num, earned) : 0u;
+
+    int append_mode = -1; /* -1 = none, 0 = compact ": +¥", 1 = " (+¥)", 2 = "." */
+    if (text_id <= 10u) {
+        pos = pc_sell_copy_str(dst, pos, max_out, PFX_SELL);
+        pos = pc_sell_copy_str(dst, pos, max_out, (text_id == 9u) ? (is_egg_box ? T_EGG : T_MON) : (is_egg_box ? T_ALLEGG : T_ALL));
+    } else if (text_id == 11u) {
+        const u8 *head = is_egg_box ? W_EGG : ((mon_name && mon_name[0] != 0xFFu) ? mon_name : FALLBACK);
+        pos = pc_sell_copy_str(dst, pos, max_out, head);
+        if (is_egg_box) {
+            pos = pc_sell_copy_str(dst, pos, max_out, SFX_SOLD);
+            if (pos < max_out) dst[pos++] = 0xE3u; /* 'о' */
+            append_mode = (nlen > 0u) ? 1 : 2;
+        } else if (nlen == 0u) {
+            pos = pc_sell_copy_str(dst, pos, max_out, SFX_SOLD);
+            append_mode = 2;
+        } else {
+            u32 name_px = 0u;
+            for (const u8 *p = head; *p != 0xFFu; ) {
+                if (*p == 0xF5u || *p == 0xF6u) { if (p[1] == 0xFFu) break; name_px += 6u; p += 2; }
+                else { name_px += glyph_px_w(F4_WIDTH_TABLE, *p++); }
+            }
+            append_mode = (name_px + 60u + nlen * 6u <= 144u) ? 1 : 0;
+            if (append_mode == 1) pos = pc_sell_copy_str(dst, pos, max_out, SFX_SOLD);
+        }
+    } else {
+        pos = pc_sell_copy_str(dst, pos, max_out, (nlen == 0u) ? (is_egg_box ? W_ALLEGG : W_ALLMON) : (is_egg_box ? W_EGGS : W_ALL));
+        pos = pc_sell_copy_str(dst, pos, max_out, SFX_SOLD);
+        if (pos < max_out) dst[pos++] = 0x9Bu; /* 'ы' */
+        append_mode = (nlen > 0u) ? 1 : 2;
+    }
+
+    if (append_mode == 2) {
+        if (pos < max_out) dst[pos++] = 0xADu;
+    } else if (append_mode >= 0) {
+        pos = pc_sell_append_payout(dst, pos, max_out, num, append_mode);
+    }
+
+    dst[pos] = 0xFFu;
+    return pos;
+}
+
+#ifndef QUETZAL_HOST_TEST
+extern void call_orig_storage_action_text(u8 textId);
+
+#define GetMoney_fn      ((u32 (*)(u32 *))0x0815A779u)
+#define gSaveBlock1Ptr_v (*(u8 *const *)0x030055BCu)
+#define gStoragePtr_v    (*(u8 *const *)0x0203B850u)
+
+typedef struct {
+    u32 saved_money;
+    u8 armed;
+    u8 pad[3];
+} PcSellPayoutState;
+
+#define PC_SELL_STATE ((PcSellPayoutState *)0x0203FCD0u)
+
+void ext_storage_action_text(u8 textId) {
+    if (textId < 9u || textId > 12u) {
+        call_orig_storage_action_text(textId);
+        return;
+    }
+
+    PcSellPayoutState *st = PC_SELL_STATE;
+    u8 *sb1 = gSaveBlock1Ptr_v;
+    u32 cur = sb1 ? GetMoney_fn((u32 *)(sb1 + 0x918u)) : 0u;
+    u32 earned = 0u;
+    if (textId <= 10u) {
+        st->saved_money = cur;
+        st->armed = 1u;
+    } else if (st->armed) {
+        if (cur >= st->saved_money) earned = cur - st->saved_money;
+        st->armed = 0u;
+    }
+
+    call_orig_storage_action_text(textId);
+
+    u8 *storage = gStoragePtr_v;
+    if (!storage) return;
+    u8 *action_text = storage + 0x2198u;
+    if (ext_format_pc_sell_msg(textId, (storage[1] == 6u) ? 1u : 0u, storage + 0x21E8u, earned, action_text, 80u) > 0u) {
+        FillWindowPixelBuffer(1u, 0x11u);
+        AddTextPrinterParameterized(1u, 1u, action_text, 0u, 1u, 0xFFu, (void *)0);
+        CopyWindowToVram(1u, 2u);
+        if (textId >= 11u && earned > 0u) PlaySE(95u);
+    }
 }
 #endif

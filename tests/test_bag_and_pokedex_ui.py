@@ -95,7 +95,7 @@ class TestBagAndPokedexUI(unittest.TestCase):
             else:
                 op0, op1, target = struct.unpack_from("<HHI", self.rom, hook_off)
             self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Pokédex INFO/FirstCap hook @ 0x{hook_off:06X}")
-            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9E00)
+            self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FFA200)
 
     def test_pokedex_and_ability_translation_cleanups(self) -> None:
         descs = [e for e in self.dex if int(e["addr"], 16) >= 0x1196600]

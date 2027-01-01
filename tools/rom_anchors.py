@@ -68,6 +68,7 @@ HOOK_ADDRS: dict[str, int] = {
     "dex_info_firstcap_q": 0x281754,    # Quetzal Pokédex First-Capture input task
     "dex_info_browse_v": 0x11B7E0,      # Vanilla Pokédex INFO browse input task
     "dex_info_firstcap_v": 0x11C9B8,    # Vanilla Pokédex First-Capture input task
+    "pc_storage_action_text": 0x12A3A0, # PC Storage PrintStorageActionText(u8 textId)
 }
 
 # Exact original bytes at each HOOK_ADDRS entry so hooks never drift silently.
@@ -114,6 +115,7 @@ HOOK_OPCODES: dict[str, bytes] = {
     "dex_info_firstcap_q": bytes.fromhex("10b581b00006040e"),
     "dex_info_browse_v": bytes.fromhex("70b581b00006000e"),
     "dex_info_firstcap_v": bytes.fromhex("10b581b00006040e"),
+    "pc_storage_action_text": bytes.fromhex("70b583b00006060e"),
 }
 
 # Inline stack-constructed WindowTemplate immediates inside AddStartMenuWindow @ 0x218120.

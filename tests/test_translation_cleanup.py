@@ -42,7 +42,7 @@ TRANS_DIR = os.path.join(ROOT, "translations")
 EXT_DIR = os.path.join(TRANS_DIR, "extracted")
 ROM_PATH = os.path.join(ROOT, "Pokemon_Quetzal_RU.gba")
 ORIG_ZIP = os.path.join(ROOT, "Quetzal English Alpha 9v1.zip")
-EXT_DATA_BASE = 0x1FF9E00
+EXT_DATA_BASE = 0x1FFA200
 
 TAG_STRIP_RE = re.compile(
     r"\{(?:FC|FD|F7|F8|F9|RAW):[0-9A-Fa-f:]+\}|\{CASE:(?:gen|dat|acc|ins|pre)\}|\{G[0-7]?:[^|{}]*\|[^|{}]*\}"
