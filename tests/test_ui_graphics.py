@@ -399,6 +399,17 @@ class TestUiGraphicsPatching(unittest.TestCase):
         self.assertNotIn(15, money_nibbles, "Кошелёк must not use black palette index 15")
         self.assertTrue(money_nibbles.issubset({0, 2, 6, 12, 13, 14}), f"Unexpected indices: {money_nibbles}")
         self.assertTrue({6, 12, 13, 14}.issubset(money_nibbles))
+        # Verify clean clearance from 9-digit max money ₽999999999 (screen x=44 -> sprite x=57):
+        # sprite_x = screen_x + 13, sprite_y = screen_y + 5 -> keep non-zero pixels in x=[19..55] (screen 6..42) and y=[11..20] (screen 6..15)
+        from tools.patch_ui_graphics import decode_4bpp_grid
+        grid_money = decode_4bpp_grid(dec_money, 0, len(dec_money), 8)
+        m_pts = [(x, y) for y in range(32) for x in range(64) if grid_money[y][x] != 0]
+        mx0, mx1 = min(x for x, _ in m_pts), max(x for x, _ in m_pts)
+        my0, my1 = min(y for _, y in m_pts), max(y for _, y in m_pts)
+        self.assertGreaterEqual(mx0, 19, f"Кошелёк left edge {mx0} overlaps left box border (<19)")
+        self.assertLessEqual(mx1, 55, f"Кошелёк right edge {mx1} collides with ₽999999999 at sprite x=57 (need <=55)")
+        self.assertGreaterEqual(my0, 11, f"Кошелёк top edge {my0} overlaps top box border (<11)")
+        self.assertLessEqual(my1, 20, f"Кошелёк bottom edge {my1} sits too low (need <=20)")
 
         # 2. Summary Screen START ДЕКС / SELECT ЭВО ribbon tilemap (0x1989028)
         comp_rib = build_summary_ribbon_tilemap(self.orig)

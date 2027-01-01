@@ -218,7 +218,7 @@ FONT_7_NARROW = {
 
 # 7-row Title-Case golden pixel font matching Poké Mart MONEY sprite ("Кошелёк")
 FONT_7_MONEY = {
-    "К": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+    "К": ["1001", "1010", "1100", "1100", "1010", "1001", "1001"],
     "о": ["0000", "0000", "0110", "1001", "1001", "1001", "0110"],
     "ш": ["00000", "00000", "10101", "10101", "10101", "10101", "11111"],
     "е": ["0000", "0000", "0110", "1001", "1111", "1000", "0111"],
@@ -1115,8 +1115,8 @@ def build_money_koshelek_sprite(rom: bytes | bytearray) -> bytes:
     _ = rom
     grid = [[0] * 64 for _ in range(32)]
     label = "Кошелёк"
-    x = 21
-    y0 = 14
+    x = 20
+    y0 = 12
     coords: dict[tuple[int, int], int] = {}
     for ch in label:
         bmp = FONT_7_MONEY[ch]
