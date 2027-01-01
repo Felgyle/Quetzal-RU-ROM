@@ -2358,8 +2358,8 @@ u8 ext_summary_wrap(u8 *dst, const u8 *src, u8 fontId, u16 maxPx) {
         dst[0] = 0xFFu;
         return 1u;
     }
-    u8 plain[384];
-    ext_expand_dte_to_plain(src, plain, sizeof(plain));
+    u8 *plain = BATTLE_RAW_TMP;
+    ext_expand_dte_to_plain(src, plain, 512u);
     const u8 *widths = (fontId == 11u) ? (const u8 *)0x09335FD0u
                      : (fontId == 1u)  ? F4_WIDTH_TABLE
                                        : F0_WIDTH_TABLE;

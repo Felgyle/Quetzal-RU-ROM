@@ -480,10 +480,21 @@ if dte_raw:
 
 print(f"Wrote ExtData @ 0x{DATA_BASE:07X}..0x{cur:07X} ({cur - DATA_BASE:,} bytes; DTE={len(dte_table.entries)} entries, {len(dte_raw):,} B)")
 
-# 11. Install clean Thumb trampoline hooks (ldr r3, [pc, #0]; bx r3; .word target|1)
-def write_jump_hook(rom_off, target_addr, total_bytes, label):
+# 11. Install clean Thumb trampoline hooks
+#     Default (0-3 arg / mid-fn): ldr r3, [pc, #0]; bx r3; .word target|1  (clobbers r3)
+#     preserve_r3=True (4-arg):   push {r3}; ldr r3, [pc, #...]; mov ip, r3; pop {r3}; bx ip; .word target|1
+def write_jump_hook(rom_off, target_addr, total_bytes, label, preserve_r3=False):
     assert (rom_off & 1) == 0, f"{label} @ 0x{rom_off:06X} not 2-byte aligned!"
-    if (rom_off & 3) == 2:
+    if preserve_r3:
+        if (rom_off & 3) == 2:
+            assert total_bytes >= 14 and (total_bytes & 1) == 0
+            patch = struct.pack("<HHHHHI", 0xB408, 0x4B01, 0x469C, 0xBC08, 0x4760, target_addr | 1)
+            patch += struct.pack("<H", 0x46C0) * ((total_bytes - 14) // 2)
+        else:
+            assert total_bytes >= 16 and (total_bytes & 1) == 0
+            patch = struct.pack("<HHHHHHI", 0xB408, 0x4B02, 0x469C, 0xBC08, 0x4760, 0x46C0, target_addr | 1)
+            patch += struct.pack("<H", 0x46C0) * ((total_bytes - 16) // 2)
+    elif (rom_off & 3) == 2:
         assert total_bytes >= 10 and (total_bytes & 1) == 0
         patch = struct.pack("<HHHI", 0x46C0, 0x4B00, 0x4718, target_addr | 1)
         patch += struct.pack("<H", 0x46C0) * ((total_bytes - 10) // 2)
@@ -492,7 +503,7 @@ def write_jump_hook(rom_off, target_addr, total_bytes, label):
         patch = struct.pack("<HHI", 0x4B00, 0x4718, target_addr | 1)
         patch += struct.pack("<H", 0x46C0) * ((total_bytes - 8) // 2)
     rom[rom_off:rom_off + total_bytes] = patch
-    print(f"  [HOOK] {label:20s} @ 0x{rom_off:06X} -> 0x{target_addr|1:08X} ({total_bytes}B)")
+    print(f"  [HOOK] {label:20s} @ 0x{rom_off:06X} -> 0x{target_addr|1:08X} ({total_bytes}B{' r3-safe' if preserve_r3 else ''})")
 
 print("\nInstalling hooks:")
 # Text rendering, width measurement, declension & battle gender placeholder expansion hooks
@@ -571,7 +582,7 @@ write_jump_hook(HOOK_ADDRS["pokedex_size_v"],          syms["hook_dex_size_v"], 
 write_jump_hook(HOOK_ADDRS["other_menu_build"],        syms["ext_other_menu_build"],              12, "OtherMenu_Build")
 write_jump_hook(HOOK_ADDRS["other_menu_task"],         syms["ext_other_menu_task"],               12, "OtherMenu_Task")
 write_jump_hook(HOOK_ADDRS["birch_after_skins"],       syms["ext_birch_after_skins"],             12, "Birch_AfterSkins")
-write_jump_hook(HOOK_ADDRS["summary_wrap"],            syms["ext_summary_wrap"],                  12, "Summary_Wrap")
+write_jump_hook(HOOK_ADDRS["summary_wrap"],            syms["ext_summary_wrap"],                  16, "Summary_Wrap", preserve_r3=True)
 write_jump_hook(HOOK_ADDRS["dex_info_desc_q"],         syms["hook_dex_info_desc_q"],              24, "DexInfo_Desc_Q")
 write_jump_hook(HOOK_ADDRS["dex_info_desc_v"],         syms["hook_dex_info_desc_v"],              24, "DexInfo_Desc_V")
 write_jump_hook(HOOK_ADDRS["dex_info_browse_q"],       syms["ext_dex_info_browse_q"],              8, "DexInfo_Browse_Q")

@@ -601,10 +601,15 @@ class TestE2ERomAudit(unittest.TestCase):
             self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Pokédex SIZE hook @ 0x{dex_hook_off:06X}")
             self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9E00)
 
-        for other_hook_off in (0x156EF8, 0x1578E4, 0x031354, 0x29C87C):
+        for other_hook_off in (0x156EF8, 0x1578E4, 0x031354):
             op0, op1, target = struct.unpack_from("<HHI", self.rom, other_hook_off)
-            self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Other/Skin/Summary hook @ 0x{other_hook_off:06X}")
+            self.assertEqual((op0, op1), (0x4B00, 0x4718), f"Missing Other/Skin hook @ 0x{other_hook_off:06X}")
             self.assertTrue(0x09FF5300 <= (target & ~1) < 0x09FF9E00)
+
+        # 0x29C87C takes 4 args (r3 = maxPx), so it uses the 16-byte r3-preserving trampoline
+        tramp = struct.unpack_from("<HHHHHHI", self.rom, 0x29C87C)
+        self.assertEqual(tramp[:6], (0xB408, 0x4B02, 0x469C, 0xBC08, 0x4760, 0x46C0), "Missing r3-safe Summary_Wrap hook @ 0x29C87C")
+        self.assertTrue(0x09FF5300 <= (tramp[6] & ~1) < 0x09FF9E00)
 
         g_intersex, g_nonbin = struct.unpack_from("<HH", self.rom, EXT_DATA_BASE + 40)
         self.assertGreaterEqual(g_intersex, 0x201)
