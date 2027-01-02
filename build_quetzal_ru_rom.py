@@ -567,6 +567,17 @@ assert rom[0x1593E8:0x1593EC] == b"\x00\x19\x00\x78", f"Unexpected bytes at 0x15
 rom[0x1593E8:0x1593EC] = b"\x08\x20\xc0\x46"  # movs r0, #8; nop
 print("  [PATCH] NS_SetCursor_colCnt @ 0x1593E8 (movs r0, #8; nop -> no OOB x=0 jump on page>=3)")
 
+# Start ALL Naming Screens (Player, Box, Caught/Nickname, Walda) on Page 0 = Russian UPPERCASE ("АБВ")
+# instead of vanilla KBPAGE_LETTERS_UPPER == 1 (which mapped to our Page 1 = lowercase "абв").
+assert rom[0x1588EA:0x1588EC] == b"\x01\x21", f"Unexpected bytes at 0x1588EA: {rom[0x1588EA:0x1588EC].hex()}"
+assert rom[0x158914:0x158916] == b"\x01\x21", f"Unexpected bytes at 0x158914: {rom[0x158914:0x158916].hex()}"
+rom[0x1588EA:0x1588EC] = b"\x00\x21"  # movs r1, #0 -> sNamingScreen->currentPage = 0 (АБВ)
+rom[0x158914:0x158916] = b"\x00\x21"  # movs r1, #0 -> draw Page 0 (АБВ) onto visible NS_BG1_WIN
+for _tmpl_off in (0x120CD74, 0x120CD80, 0x120CD8C, 0x120CD98):
+    assert rom[_tmpl_off] == 1, f"Unexpected initialPage at 0x{_tmpl_off:X}: {rom[_tmpl_off]}"
+    rom[_tmpl_off] = 0
+print("  [PATCH] NS_DefaultUpperPage @ 0x1588EA/0x158914 + templates (default Page 0 = АБВ uppercase)")
+
 # Pokédex: native metric height/weight (dm/hg -> decimal-dot м/кг), remove hardcoded " ПОКЕМОН" suffix,
 # and wire Pokédex STATS pixel-exact word-wrap + L/R/SELECT interactive paging.
 write_jump_hook(HOOK_ADDRS["pokedex_print_height"],   syms["ext_pokedex_print_height_q"],      12, "Dex_PrintHeight_Q")

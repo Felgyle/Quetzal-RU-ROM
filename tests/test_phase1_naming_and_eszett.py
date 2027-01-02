@@ -375,6 +375,49 @@ class TestEszettGlyphs(unittest.TestCase):
             self.assertEqual(y01, extra_glyphs.EXTRA_F1_GLYPHS[cp]["y0"])
             self.assertEqual(rows1, extra_glyphs.EXTRA_F1_GLYPHS[cp]["fg_rows"])
 
+    def test_naming_screen_defaults_to_uppercase_russian_page_0_everywhere(self) -> None:
+        """All Naming Screen templates and InitDisplay must start on Page 0 (АБВ uppercase), not Page 1 (абв)."""
+        self.assertTrue(os.path.exists(ROM_PATH), f"Built ROM not found at {ROM_PATH}")
+        with open(ROM_PATH, "rb") as f:
+            rom = f.read()
+
+        # Verify Page 0 in ExtHeader kb_pages is Russian UPPERCASE ("АБВ") and Page 1 is lowercase ("абв")
+        from tools.validate_translations import CHAR_TO_PCS3
+
+        _, num_pages, _, _, _, _, kb_pages_a, _ = struct.unpack_from("<HHIIIIII", rom, DATA_BASE)
+        self.assertGreaterEqual(num_pages, 2)
+        kb_off = kb_pages_a - GBA_ROM_BASE
+        p0_first3 = struct.unpack_from("<3H", rom, kb_off)
+        p1_first3 = struct.unpack_from("<3H", rom, kb_off + 32 * 2)
+        self.assertEqual(p0_first3, tuple(CHAR_TO_PCS3[c] for c in "АБВ"), f"Page 0 must be АБВ, got {p0_first3}")
+        self.assertEqual(p1_first3, tuple(CHAR_TO_PCS3[c] for c in "абв"), f"Page 1 must be абв, got {p1_first3}")
+
+        # Verify NamingScreen_InitDisplay @ 0x1588EA sets currentPage = 0 (movs r1, #0 = 0x2100)
+        # and @ 0x158914 draws Page 0 onto the visible front keyboard window NS_BG1_WIN (movs r1, #0 = 0x2100)
+        self.assertEqual(
+            struct.unpack_from("<H", rom, 0x1588EA)[0],
+            0x2100,
+            "0x1588EA must initialize sNamingScreen->currentPage = 0 (АБВ uppercase)",
+        )
+        self.assertEqual(
+            struct.unpack_from("<H", rom, 0x158914)[0],
+            0x2100,
+            "0x158914 must draw Page 0 (АБВ uppercase) on visible front keyboard layer",
+        )
+
+        # Verify ALL NamingScreenTemplate structs (Player, Box, Caught/Nickname, Walda) have initialPage == 0
+        for label, off in [
+            ("player", 0x120CD74),
+            ("box", 0x120CD80),
+            ("pokemon", 0x120CD8C),
+            ("walda", 0x120CD98),
+        ]:
+            self.assertEqual(
+                rom[off],
+                0,
+                f"NamingScreenTemplate[{label}].initialPage @ 0x{off:X} must be 0 (АБВ), got {rom[off]}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
