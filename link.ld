@@ -1,6 +1,6 @@
 ENTRY(hook_render_fetch)
 MEMORY {
-    ROM_CODE (rx) : ORIGIN = 0x09FF5300, LENGTH = 0x4F00
+    ROM_CODE (rx) : ORIGIN = 0x09FF5300, LENGTH = 0x5100
 }
 SECTIONS {
     .text 0x09FF5300 : {

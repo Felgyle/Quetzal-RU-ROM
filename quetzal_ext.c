@@ -2,7 +2,7 @@
 #include "quetzal_declension.h"
 
 /* Fixed ROM address of our generated extended font & keyboard header */
-#define EXT_DATA_BASE  0x09FFA200u
+#define EXT_DATA_BASE  0x09FFA400u
 
 typedef struct {
     u16 idx;
@@ -2286,6 +2286,15 @@ void ext_other_menu_build(void) {
     sOtherMenuCount = cnt;
 }
 
+u32 ext_sync_player_ot_names(const u8 *sb2, u8 *party, u8 *sb1);
+
+void ext_other_rename_done(void) {
+    const u8 *sb2 = *(const u8 *const *)0x030055C0u;
+    u8 *sb1 = *(u8 *const *)0x030055BCu;
+    ext_sync_player_ot_names(sb2, (u8 *)0x020235CCu, sb1);
+    ((void (*)(void))0x080C30E5u)();
+}
+
 u8 ext_other_menu_task(void) {
     ExtOtherState *st = EXT_OTHER_STATE;
     u8 mode = st->mode;
@@ -2332,7 +2341,7 @@ u8 ext_other_menu_task(void) {
             u8 *sb2 = *(u8 **)0x030055C0u;
             st->mode = 0u;
             st->in_skin_picker = 0u;
-            Other_DoNamingScreen(0u, sb2, sb2 ? sb2[SAVEBLOCK2_GENDER_OFF] : 0u, 0u, 0u, (void *)0x080C30E5u);
+            Other_DoNamingScreen(0u, sb2, sb2 ? sb2[SAVEBLOCK2_GENDER_OFF] : 0u, 0u, 0u, (void *)ext_other_rename_done);
             return 1u;
         }
         ext_other_menu_build();
@@ -2580,6 +2589,53 @@ u32 ext_format_pc_sell_msg(
 
     dst[pos] = 0xFFu;
     return pos;
+}
+
+static u32 read_u32_le(const u8 *p) {
+    return (u32)p[0] | ((u32)p[1] << 8) | ((u32)p[2] << 16) | ((u32)p[3] << 24);
+}
+
+static __attribute__((noinline)) u32 sync_mon_array_ot(
+    u8 *base, u32 count, u32 stride, u32 player_otid, const u8 *new_name
+) {
+    u32 updated = 0u;
+    for (u32 i = 0u; i < count; i++) {
+        u8 *m = base + i * stride;
+        u16 species = (u16)m[40] | ((u16)m[41] << 8);
+        if (species == 0u) continue;
+        if (read_u32_le(m + 4) != player_otid) continue;
+        u32 k = 0u;
+        while (k < 7u && new_name[k] != 0xFFu) {
+            m[20u + k] = new_name[k];
+            k++;
+        }
+        while (k < 7u) {
+            m[20u + k] = 0xFFu;
+            k++;
+        }
+        updated++;
+    }
+    return updated;
+}
+
+/* Sync OT/ (Original Trainer) name across all uncompressed player-owned Pokemon
+ * (matching 32-bit otId) in live Party, SaveBlock1 party mirror, 6 breeding/daycare
+ * slots (SB1+0x2334), and 6 extra BoxPokemon slots (SB1+0x27BC).
+ * PC Boxes (gPokemonStoragePtr) already pull gSaveBlock2Ptr->playerName dynamically
+ * inside all four Quetzal unpackers (0x0813401C/30B4/4898/387C). */
+u32 ext_sync_player_ot_names(const u8 *sb2, u8 *party, u8 *sb1) {
+    if (!sb2 || sb2[0] == 0xFFu || sb2[0] == 0x00u) return 0u;
+    u32 player_otid = read_u32_le(sb2 + 10);
+    u32 total = 0u;
+    if (party) {
+        total += sync_mon_array_ot(party, 6u, 104u, player_otid, sb2);
+    }
+    if (sb1) {
+        total += sync_mon_array_ot(sb1 + 0x06A8u, 6u, 104u, player_otid, sb2);
+        total += sync_mon_array_ot(sb1 + 0x2334u, 6u, 92u, player_otid, sb2);
+        total += sync_mon_array_ot(sb1 + 0x27BCu, 6u, 88u, player_otid, sb2);
+    }
+    return total;
 }
 
 #ifndef QUETZAL_HOST_TEST

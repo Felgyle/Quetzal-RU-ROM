@@ -44,7 +44,7 @@ LUA_F9   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_extended.l
 LUA_F1   = os.path.join(OUT_DIR, "Quetzal-RU-Overlay", "fonts_quetzal_hp_f1.lua")
 
 CODE_BASE   = 0x1FF5300
-DATA_BASE   = 0x1FFA200
+DATA_BASE   = 0x1FFA400
 CODE_BUDGET = DATA_BASE - CODE_BASE
 FREE_END    = 0x2000000
 
